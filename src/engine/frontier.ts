@@ -732,10 +732,40 @@ function generate(c: Content, X: number, Y: number): RoomDef {
     const doors = (def.doors ?? []).every((d) => canReach(seen, (d.x0 + d.x1) / 2, (d.y0 + d.y1) / 2, 4));
     if (seen.some((v) => v) && !blockedEdges(seen, def.scene.walkTop, sides).length && things && folk && doors) {
       const reach = (x: number, y: number): boolean => canReach(seen, x, y, 22);
-      return landPass(c, X, Y, settlePass(c, X, Y, weatherPass(c, populate(c, X, Y, grow(c, X, Y, def, reach), reach))));
+      return showPass(c, X, Y, landPass(c, X, Y, settlePass(c, X, Y, weatherPass(c, populate(c, X, Y, grow(c, X, Y, def, reach), reach)))));
     }
   }
   throw new Error(`frontier: could not generate ${id} (seed ${f.seed})`);
+}
+
+const FLOORS = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine'];
+
+/**
+ * What ORUN shows where people have been: how they came and went, or how the thing they built was
+ * made. It comes after whatever a place has of its own to show, and before the comings and goings of
+ * beasts, which are told along with it.
+ */
+function showPass(c: Content, X: number, Y: number, def: RoomDef): RoomDef {
+  const f = c.frontier!;
+  const o = f.text.placeOrun;
+  const has = (id: string): boolean => !!def.things?.some((t) => t.id === id);
+  const plan = has('ruin') ? towerPlan(c, X, Y) : null;
+  const text = kindAt(c, X, Y) === 'valley' ? f.valley?.roads?.[`${X},${Y}`]?.orun
+    : !o ? undefined
+    : has('shrine') ? o.shrine
+    : plan ? o.tower.replace('%n', FLOORS[plan.rooms.length + 1] ?? `${plan.rooms.length + 1}`)
+    : has('stones') || has('wall') || has('ruin') ? o.stones
+    : has('tents') ? o.camp
+    : has('waymark') ? o.waymark
+    : undefined;
+  if (!text) return def;
+  const show = text.replaceAll('%w', COMPASS(-X, -Y));
+  const beasts = c.wildlife?.words.orun.split('%s')[0];
+  const rules = [...(def.rules ?? [])];
+  const at = beasts ? rules.findIndex((r) => r.on === 'orun' && !r.if && r.do.some((e) => 'say' in e && typeof e.say === 'string' && e.say.startsWith(beasts))) : -1;
+  if (at < 0) rules.push({ on: 'orun', do: [{ say: show }] });
+  else rules[at] = { ...rules[at], do: rules[at].do.map((e) => ('say' in e && typeof e.say === 'string' ? { ...e, say: `${show} ${e.say.replace(/^ORUN\. /, '')}` } : e)) };
+  return { ...def, rules };
 }
 
 /**

@@ -2,6 +2,7 @@
 // swap this file's contents and the same engine runs a different game.
 
 import { big, wanted } from './data/big';
+import { deeds } from './data/deeds';
 import { feats, renown } from './data/feats';
 import type { CharDef, CharSpec, Cond, Content, Effect, EnemyDef, ItemDef, PerkDef, QuestDef, RoomDef, Rule, SpellDef, WordDef } from '../engine/types';
 import { chars } from './data/cast';
@@ -326,7 +327,7 @@ const enemies: Record<string, EnemyDef> = {
   whitehart: {
     id: 'whitehart', name: 'white hart', nouns: ['stag', 'whitehart'], ai: 'prey', hp: 13, dmg: 0, speed: 2.9,
     does: {
-      bow: [{ say: 'You bow. The white hart looks at you for as long as it takes, and then the great head goes down, antlers and all, and comes up again. It may only have been after something to eat.' }],
+      bow: [{ do: [{ set: 'hart.bowed' }], say: 'You bow. The white hart looks at you for as long as it takes, and then the great head goes down, antlers and all, and comes up again. It may only have been after something to eat.' }],
       talk: [{ say: 'You say good day to it, there being nobody about to hear. One ear comes round to you, and stays.' }],
       pray: [{ say: 'You go down on one knee. When you look up it has come a step nearer, or the light has changed.' }],
       give: [{ say: 'You hold it out on the flat of your hand. The white hart looks at it, and at you, very kindly, and stays where it is.' }],
@@ -936,50 +937,6 @@ const wonder: Content['wonder'] = {
   tree: [{ if: [{ flag: 'seen.hangtree' }], say: 'A dead oak, hung with ropes, with a name cut into the bark over each one, and reavers camped as close under it as they can get.' }],
   key: [{ if: [{ flag: 'reaver.key' }], say: 'An iron door-key, worn bright, on a thong round a reaver\'s neck. Whatever door it opens is a long way from where you found it.' }],
 };
-
-const deeds: Content['deeds'] = [
-  { text: 'Came north on foot with nothing, and went down toward the one roof with smoke at it.' },
-  { if: [{ knows: 'word:iska' }], text: 'Read ISKA from the stone by the old watchtower, and held a whole sky of snow on it, for as long as one word lasts.' },
-  { if: [{ flag: 'ash.home' }], text: 'Called a grey dog by her name in the pinewood, and brought her home to Toke.' },
-  { if: [{ quest: 'wolves', is: 2 }, { not: { flag: 'ash.home' } }], text: 'Cleared the pinewood for Toke, and brought him back a collar.' },
-  { if: [{ quest: 'stores', is: 2 }, { flag: 'thieves.farm' }], text: "Carried Gorm's seed grain home for the three who took it, and brought them back a field." },
-  { if: [{ quest: 'stores', is: 2 }, { not: { flag: 'thieves.farm' } }], text: "Took back Gorm's seed grain from the robbers below the pinewood, who had never opened the sack." },
-  { if: [{ quest: 'errand', is: 2 }], text: 'Froze the tarn with a word, and gave Fenn back what the ice kept.' },
-  { if: [{ flag: 'hearth.lit' }], text: "Laid a fire on the Elder's hearth and struck the spark, when she stopped; and was named Thane of Hollowmere." },
-  { if: [{ flag: 'farm.stray' }], text: "Brought Gorm's fourth ewe home out of the wild." },
-  { if: [{ flag: 'boy.horse' }], text: 'Carried a carved horse in from a sledge in the snow, and found it somebody to belong to.' },
-  { if: [{ flag: 'bounty.n', min: 1 }, { not: { flag: 'bounty.n', min: 2 } }], text: "Did a job of the Elder's, out in the wild." },
-  { if: [{ flag: 'bounty.n', min: 2 }], text: "Did the Elder's work in the wild, a job at a time: {bounty.n} of them." },
-  { if: [{ flag: 'bier.buried' }, { flag: 'bier.gone' }], text: "Carried a reaver's word to the Elder, and his mother came home to Hollowmere, where she was born." },
-  { if: [{ flag: 'bier.buried' }, { flag: 'bier.fought' }], text: 'Killed the reavers at the sledge, and found out afterwards who they had been bringing home.' },
-  { if: [{ quest: 'message', is: 3 }, { not: { flag: 'ivar.told' } }], text: 'Carried a glove forty years late from Marta Coldhand to Ivar One-Glove, and kept her secret.' },
-  { if: [{ quest: 'message', is: 3 }, { flag: 'ivar.told' }], text: 'Carried a glove forty years late from Marta Coldhand to Ivar One-Glove, and told him the one thing she asked you not to.' },
-  { if: [{ quest: 'greyback', min: 2 }, { not: { flag: 'greyback.fed' } }], text: 'Killed the Greyback, who had robbed traps for six winters.' },
-  { if: [{ flag: 'greyback.fed' }], text: 'Fed the Greyback, who had robbed traps for six winters because he could not hunt.' },
-  { if: [{ flag: 'tonic' }], text: "Drank Runa's tonic, and kept it down." },
-  { if: [{ has: 'trappack' }, { not: { flag: 'pack.deer' } }], text: 'Carried the hides of six wolves to Brekka, and carried them away again as a pack.' },
-  { if: [{ has: 'trappack' }, { flag: 'pack.deer' }], text: 'Had a pack made by Brekka, out of four deer hides and no wolves.' },
-  { if: [{ has: 'frame' }], text: "Took up a pedlar's frame where he set it down, having further to go than he did." },
-  { if: [{ knows: 'word:veth' }], text: 'Read VETH from the stone on the west ridge.' },
-  { if: [{ flag: 'sight.shuthouse' }], text: "Opened a dead man's door with a word, and slept a night out of the wind." },
-  { if: [{ flag: 'bell.rung' }], text: 'Rang the Sunken Bell, which had waited a long time to be answered.' },
-  { if: [{ knows: 'word:sol' }], text: "Waited for dark at the Giant's Table, and read what only shows then." },
-  { if: [{ flag: 'tree.walked' }], text: 'Cut down the reavers\' dead from the Hanging Tree and laid them straight; and they got up and went north.' },
-  { if: [{ flag: 'tree.cut' }, { not: { flag: 'tree.walked' } }], text: 'Cut down the dead under the Hanging Tree, and laid them straight.' },
-  { if: [{ flag: 'tree.looted' }], text: 'Robbed the robbers under the Hanging Tree.' },
-  { if: [{ flag: 'gate.open' }], text: "Said the sun's name at the north gate, to dead men still waiting to be relieved." },
-  { if: [{ knows: 'word:orun' }], text: 'Read ORUN from the stone an old man looked sixty years for, on the far side of a gate he turned back from.' },
-  { if: [{ flag: 'hart.killed' }], text: 'Brought down the white hart, which most hunters never so much as see.' },
-  { if: [{ flag: 'deer.killed' }], text: 'Hunted your own supper, and brought it down.' },
-  { if: [{ flag: 'slept.out' }], text: 'Slept out in the wild country by a fire of your own making, and woke up.' },
-  { if: [{ flag: 'fire.made' }, { not: { flag: 'slept.out' } }], text: 'Made a fire out in the wild country, where a fire still takes.' },
-  { if: [{ flag: 'kills', min: 1 }, { not: { flag: 'kills', min: 2 } }], text: 'Felled one foe, and walked away from it.' },
-  { if: [{ flag: 'kills', min: 2 }], text: 'Felled {kills} foes, and walked away from each.' },
-  { if: [{ flag: 'coal.given' }], text: 'Held a whole sky on one word, for the space of a breath; and gave away the way home.' },
-  { if: [{ flag: 'sol.said' }], text: "Said the sun's name in the hollow, and ended the longest winter there ever was." },
-  { if: [{ flag: 'boy.home' }], text: 'Brought the boy home to the swept place.' },
-  { if: [{ flag: 'home.cup' }], text: 'Drank the cup that nobody drinks.' },
-];
 
 // What Runa and Halla have to say about what grows and what is brewed from it, and what they trade in it.
 for (const [id, topics] of Object.entries(brewTopics)) {

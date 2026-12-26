@@ -112,6 +112,7 @@ export const northgate: RoomDef = {
       enter: true, if: [{ not: { flag: 'gate.open' } }, { not: { flag: 'gate.met' } }],
       do: [{ set: 'gate.met' }, { say: 'The gate is where Fenn said it would be: two square towers in a gap in the last wall you can see, and between them, in a row, dead men in old mail. They are frost to the bone, and still at their posts, like men waiting to be relieved.\n\nWhen you come up the road they turn their heads all together to look at you, and lift what is left of their spears.' }],
     },
+    { on: 'orun', do: [{ say: "ORUN. The road goes clear, a long way down. On top it is trodden hard, by feet that come up to the towers and turn aside. Under all of those are two lines of prints that go straight on between them: a woman's, long in the stride, and a child's." }] },
     { enter: true, if: [{ flag: 'gate.open' }], do: [{ show: 'watch' }] },
     // The sun's name turns them; it does not relieve them. With the ring, it is the word whoever posted them stands them down with.
     {

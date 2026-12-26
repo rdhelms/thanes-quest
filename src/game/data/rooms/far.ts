@@ -188,9 +188,9 @@ export const hangtree: RoomDef = {
     { on: ['bury', 'bury *'], if: [{ not: CUT }], do: [{ say: 'They would have to come down out of the tree first.' }] },
     {
       on: ['bury', 'bury *', 'dig wight', 'dig bones'], if: [{ quiet: false }],
-      do: [{ set: 'tree.buried' }, { sound: 'quest' }, { say: 'The ground takes a spade now. The reavers have two between them, and you dig, turn and turn about, until there is a grave under every name, and then you all carry stones.\n\n"That\'s her seen to," says the big man in the fur cloak, when it is done. He stays where he is, and the others go and see to the fire.' }],
+      do: [{ set: 'tree.buried' }, { set: 'tree.dug' }, { sound: 'quest' }, { say: 'The ground takes a spade now. The reavers have two between them, and you dig, turn and turn about, until there is a grave under every name, and then you all carry stones.\n\n"That\'s her seen to," says the big man in the fur cloak, when it is done. He stays where he is, and the others go and see to the fire.' }],
     },
-    { on: ['bury', 'bury *', 'dig wight', 'dig bones'], do: [{ set: 'tree.buried' }, { sound: 'quest' }, { say: 'There is a spade by the tents, and the ground takes it now. You dig a grave under every name, and carry stones to heap on it. It takes a long time.' }] },
+    { on: ['bury', 'bury *', 'dig wight', 'dig bones'], do: [{ set: 'tree.buried' }, { set: 'tree.dug' }, { sound: 'quest' }, { say: 'There is a spade by the tents, and the ground takes it now. You dig a grave under every name, and carry stones to heap on it. It takes a long time.' }] },
     { on: 'orun', if: [{ not: { flag: 'tree.cache' } }], do: [{ set: 'tree.cache' }, { show: 'hoard' }, { score: 4, id: 'tree.cache' }, { say: 'ORUN. The trodden place between the roots shows for what it is: a lid, with a hand\'s depth of snow over it.' }] },
     { on: ['dig', 'dig ground', 'dig snow', 'look ground'], if: [{ not: { flag: 'tree.cache' } }], do: [{ say: 'You scrape at the hard snow between the roots with your hands. Something is there, you are sure of it; but you cannot find the edge of it. It wants uncovering by better means than fingers.' }] },
     // Taken in front of the people it belongs to: they see it done, and it can be put back.
@@ -278,6 +278,7 @@ export const dolmen: RoomDef = {
       do: [{ set: 'hero.pose', to: 'sit' }, { run: 'pass', arg: 'dusk' }, { say: 'You sit out of the wind, on rock worn smooth by everybody who has waited here before you. The sun goes down. The cold comes up out of the ground.\n\nOn the bare face under the capstone, something has begun to glow.' }],
     },
     { on: ['sit', 'sit table', 'sleep', 'wait'], do: [{ set: 'hero.pose', to: 'sit' }, { say: 'You sit a while under the capstone, out of the wind. It is a good place to wait for something. People have plainly waited here before: the rock is worn where they sat.' }] },
+    { on: 'orun', do: [{ say: 'ORUN. The bare rock under the capstone gives up everybody who ever waited on it, side by side, in the places they have worn: all of them with their backs to the one stone and their faces up.' }] },
     { on: ['push table', 'push menhir', 'pull table'], do: [{ say: 'You lean on it. It has stood through everything the sky could think of for longer than there have been people to lean on it.' }] },
   ],
 };

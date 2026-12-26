@@ -1052,6 +1052,8 @@ export const behaviours: Record<string, Behaviour> = {
     sim.award(`bounty.${n}`, 5);
     sim.sound('quest');
     f['bounty.n'] = n + 1;
+    // What the saga says of it: nothing, where it had seen to itself, or was the reavers' mother, who is sung of by name.
+    if (!f['bounty.news'] && f['bounty.what'] !== sim.text('bounty.what.bier')) [f['bounty.last'], f['bounty.far']] = [`${f['bounty.what']} ${f['bounty.name']}`, f['bounty.way']];
     for (const k of ['bounty.room', 'bounty.done', 'bounty.news', 'bier.owed', 'goal']) delete f[k];
     f['quest:bounty'] = 0;
   },

@@ -22,6 +22,7 @@
 //   need.<room>               what is wanted there ('roof', 'hay', 'stack', 'snow', 'wolves', 'ill', 'stray')
 //   need.<room>.from / .den   since which morning; and whose ground the wolves come from, or where the ewe has got to
 //   did.<kind>.<room>         the year the player last did it for them (hay, stack), or the morning
+//   neighbours                how many times the player has seen to something for somebody
 //   helped.<room>, poor.<room>, short.<room>, shut.<room>, owed.<room>
 //   need.<room>.got / .for    how much of what is wanted has been given already; and what a load that is late is of
 //   cold.<room>               the morning a load that never came was given up on, or a chill left to turn
@@ -579,6 +580,7 @@ function settle(sim: Sim, h: Hold, need: Need, theirs: boolean): void {
   if (!theirs) return;
   news(sim, `${need}.yours`, h, num(sim, 'year.day'), h.who);
   f[`helped.${h.id}`] = y;
+  f.neighbours = num(sim, 'neighbours') + 1;
   if (h.town?.good) for (const item of { food: ['venison', 'hare'], iron: ['ore'] }[h.town.good as string] ?? []) brought(sim, item);
   delete f[`cold.${h.id}`];
   if (need === 'stack' && h.settled) {

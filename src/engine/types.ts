@@ -1303,7 +1303,7 @@ export interface FrontierDef {
      * Each road written by hand, by its cell ("x,y"): how it opens its description, and anything
      * else on it worth looking at. A road not listed here opens with one of the valley's looks.
      */
-    roads?: Record<string, { look: string; things?: { nouns: string[]; look: string }[]; props?: PropDef[]; layers?: LayerDef[] }>;
+    roads?: Record<string, { look: string; things?: { nouns: string[]; look: string }[]; props?: PropDef[]; layers?: LayerDef[]; /** What ORUN shows on it. */ orun?: string }>;
   };
   /** What is met in each kind of country: lists to draw from, the later ones further from home. */
   life: Record<string, string[][]>;
@@ -1581,6 +1581,12 @@ export interface FrontierDef {
     /** ORUN said in a vault: where a flagstone was laid to be stepped on, and where none was. Then the flagstone stepped round, once it has been seen. */
     cryptTrapSeen?: string;
     cryptOrun?: string;
+    /**
+     * What ORUN shows where people have been, by what they left: a ring of stones, a waymark, a camp,
+     * a tower, or old stones and walls. %w is the way home from there, and %n how many floors there
+     * are under a tower.
+     */
+    placeOrun?: { shrine: string; waymark: string; camp: string; tower: string; stones: string };
     cryptTrapStep?: string;
     /** VETH said in a vault, by the coffins: a lid thrown off, %s being the silver under it; and said there again. */
     cryptLid?: string;

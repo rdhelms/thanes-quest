@@ -7,6 +7,11 @@
 //   npm run qa -- year       a year of days after the story is over, idle and then busy: what happens, what is told of it, and is it so?
 //   npm run qa -- trade      what there is of things and who goes without, for a year of days and in the long winter: what is short, what that does to prices, who sees to it, and what never matters
 //   npm run qa -- stray      every place, looked at word by word: is anything shown that was only meant for the game?
+//   npm run qa -- cut        every line that is drawn in one row: is any of it cut off?
+//   npm run qa -- sights     what is seen far off and what shuts each side: is it there, and is it so?
+//   npm run qa -- solemn     (with states) by the dead, and at the big moments: is any stock joke made there, or any fitting thing refused?
+//   npm run qa -- doing      (with states) is anybody said to be doing what they cannot be, asleep, at table, or without the thing?
+//   npm run qa -- orun       every place people have been: has ORUN something true to show there?
 //   npm run qa -- fights     how a player of ordinary skill fares in each fight (GENTLE=1 TAPPER=1 KITS=newcomer|saga|iska)
 
 import { Sim } from '../src/engine/sim';
@@ -36,6 +41,7 @@ import { corpusCheck } from './corpus';
 import { cutRows } from './cut';
 import { DAYS, directions, doingCheck, outside } from './doing';
 import { graves, solemnCheck } from './solemn';
+import { orunCheck } from './orun';
 import { sightsCheck } from './sights';
 import { repeatsReport } from './repeats';
 import { gridReport, newGrid, scenes as pictures, tryGrid } from './grid';
@@ -635,6 +641,14 @@ function menus(): void {
 }
 import { test as ruleTest } from '../src/engine/rules';
 if (mode === 'menus') menus();
+if (mode === 'orun') {
+  const { places, bare, said } = orunCheck();
+  if (process.env.VERBOSE) for (const [id, text] of said) console.log(`${id}: ${text}`);
+  for (const b of bare) console.log(`  only the stock line: ${b}`);
+  console.log(`${places} places where people have been; ORUN has nothing of its own to show at ${bare.length}`);
+  process.exitCode = bare.length ? 1 : 0;
+}
+
 if (mode === 'sights') process.exitCode = sightsCheck(console.log).bad.length ? 1 : 0;
 if (mode === 'doing') {
   const [part, parts] = (process.env.PART ?? '1/1').split('/').map(Number);
@@ -743,7 +757,7 @@ if (mode === 'room') {
   console.log(problems.length ? `${room.id}: rejected\n  ${problems.join('\n  ')}` : `${room.id}: accepted. It can be walked, everything in it can be reached, and every word and item it uses is known.`);
 }
 
-const MODES = ['corpus', 'promised', 'told', 'waits', 'repeats', 'asks', 'times', 'news', 'jobs', 'thaw', 'year', 'trade', 'stray', 'way', 'nouns', 'seen', 'says', 'words', 'fights', 'flee', 'country', 'music', 'phrases', 'soak', 'fuzz', 'campaign', 'menus', 'cut', 'sights', 'solemn', 'doing', 'tries', 'export', 'room', 'run', 'talk', 'looks', 'knows', 'scenes', 'said', 'glimpses', 'stuck', 'meant', 'signals'];
+const MODES = ['corpus', 'promised', 'told', 'waits', 'repeats', 'asks', 'times', 'news', 'jobs', 'thaw', 'year', 'trade', 'stray', 'way', 'nouns', 'seen', 'says', 'words', 'fights', 'flee', 'country', 'music', 'phrases', 'soak', 'fuzz', 'campaign', 'menus', 'cut', 'sights', 'solemn', 'doing', 'orun', 'tries', 'export', 'room', 'run', 'talk', 'looks', 'knows', 'scenes', 'said', 'glimpses', 'stuck', 'meant', 'signals'];
 if (!MODES.includes(mode)) console.log(`usage: qa ${MODES.join(' | ')}`);
 
 // ---------------------------------------------------------------------------------------------

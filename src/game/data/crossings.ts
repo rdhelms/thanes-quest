@@ -186,7 +186,7 @@ const tollhouse: CrossingDef = {
     paidGoods: 'You hand it over, all of it. He looks it through without hurry, and ties it up in a bundle, and lets the chain down into the snow. "Mind the step," he says. They take up their things and go off along the foot of the wall.',
     broke: 'He turns out your pack, and it is empty. He looks at you, and at the board, for a long time. Then he wipes the chalk off it with his sleeve, so that the old paint shows, and reads it out as if it were a law he had just remembered. "A soul on foot, nothing." He lets the chain down. "Go on. Before I think about it."',
     brokeHas: 'He turns out your pack: %g. None of it is anything he can sell, and he puts it back. He looks at you, and at the board, for a long time. Then he wipes the chalk off it with his sleeve, so that the old paint shows, and reads it out as if it were a law he had just remembered. "A soul on foot, nothing." He lets the chain down. "Go on. Before I think about it."',
-    brokeDo: [{ set: 'tollhouse.wiped' }, { run: 'letBy', arg: wild(TOLLHOUSE) }],
+    brokeDo: [{ set: 'tollhouse.wiped' }, { set: 'tollhouse.free' }, { run: 'letBy', arg: wild(TOLLHOUSE) }],
     answers: [
       ...ragna('The hand that was out goes down. "Toft\'s mother," says somebody, from inside the walls. The man on the chain gets off it, and lets it down. "Go on," he says. "Nothing, for you."')!,
       { on: ['ask reaver rota', 'ask bandit rota', 'ask reaver sign', 'ask bandit sign', 'ask reaver hut', 'ask bandit hut', 'ask reaver hall'], say: '"My grandfather kept this house," he says. "Two pence a cart. He used to let people off." He looks at the chalk. "I don\'t."' },
@@ -311,7 +311,7 @@ const stag: CrossingDef = {
       on: ['attack tarn', 'attack stag', 'chop tarn', 'chop stag', 'dig tarn', 'dig stag', 'melt tarn', 'melt stag', 'take stag', 'pull stag', 'push tarn', 'cast flame', 'sol'], aim: { at: 'melt the ice', use: 'thaw', nouns: ['stag', 'tarn'] }, if: [shut(STAG), near('spring')],
       do: [
         { say: 'You go at the ice with your heels and with whatever you have, and it is a long hour\'s work, with the wolves watching every stroke. At last it gives with a crack like a branch, and the stag tips forward out of it onto the snow.' },
-        { run: 'pass', arg: 400 }, { run: 'letBy', arg: wild(STAG) },
+        { run: 'pass', arg: 400 }, { run: 'letBy', arg: wild(STAG) }, { set: 'stag.freed' },
         { say: 'You are a long way back from it before the first wolf comes down. Then they all come. They do not look at you at all. They drag it off up into the rocks between them, and the gap is empty.' },
       ],
     },
@@ -385,7 +385,7 @@ const ferry: CrossingDef = {
   rules: [
     { on: ['dig', 'dig *'], if: [shut(FERRY), { flag: 'ferry.work' }], do: [
       { say: 'They give you a shovel that was an oar once, cut down, and you bank the snow up round the tent where the wind gets under it, and pack it, and wet it from their kettle so that it freezes hard. It takes an hour, and it is a good bank when it is done. The ferryman walks round it, and kicks it, and nods.' },
-      { run: 'pass', arg: 400 }, { run: 'letBy', arg: wild(FERRY) },
+      { run: 'pass', arg: 400 }, { run: 'letBy', arg: wild(FERRY) }, { set: 'ferry.worked' },
       { say: '"Passage worked," he says, and steps out of your way. "Mind the step."' },
     ] },
     { on: 'orun', do: [{ say: 'ORUN. Under the landing, a long way down, there is nothing but rock. But the footprints on it go up and down the steps, and stand, and go back, every day, as if somebody were watching for a boat.' }] },

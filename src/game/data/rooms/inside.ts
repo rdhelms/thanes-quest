@@ -617,6 +617,7 @@ export const hut: RoomDef = {
   rules: [
     firstVisit('hut'),
     { on: 'sol', if: [{ near: 'fenn', d: 400 }], do: [{ say: 'SOL. For a moment it is noon among the shelves, and you can read the back of every book there is. Fenn has both hands over his face. "My eyes," he says, through them, "are old."' }] },
+    { on: 'orun', do: [{ say: 'ORUN. The covers go clear, and the pages, all the way down, every book in the room at once. In the margins of nearly all of them, in the one small hand, somebody has written down where a stone is said to be, and drawn a line through it.' }] },
     { on: ['warm', 'warm *'], if: [LIT], do: [{ say: 'You warm yourself at the hermit\'s fire. It is a very good fire.' }] },
     { on: 'cast flame', aim: { at: 'light the hearth', use: '', nouns: ['ash'] }, if: [COLD, { near: 'hearth', d: 110 }, { not: { flag: 'hut.tried' } }], do: [{ set: 'hut.tried' }, { flare: 'hearth' }, { say: 'There is kindling in the basket, laid ready by somebody methodical. You say the spell into it, and it goes up at once. Then the flame lies down flat, and goes out. There was nothing the matter with the spell.' }] },
     { on: ['light hearth', 'light', 'use flint'], if: [COLD], do: [{ flare: 'hearth' }, { say: 'There is kindling in the basket, laid ready by somebody methodical. You strike a spark into it. The flame comes up, and lies down flat, and goes out.' }] },
