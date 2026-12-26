@@ -135,7 +135,7 @@ Not logged earlier:
 - DOESN'T FIT: a button that says "Follow the tracks" only repeated the description of the tracks.
 - The renown pop-ups land on top of tender moments, and buttons give the answer away ("Flame: thaw the box") before I have had the idea.
 
-## 01:50 (2 h 41 min played) Deeper: cistern, watch room, the hall of two dead
+## (2 h 41 min played) Deeper: cistern, watch room, the hall of two dead
 - **The cistern.** "Lift the board, and whatever is in the tank goes down the cut behind it." I said ISKA to the tank:
   "The cold goes across the water from kerb to kerb with a noise like cloth tearing, and down, and the whole tank creaks and
   is still. **Now it is a floor.**" I laughed out loud. That is a proper two-or-three-answers room. The magic is the same magic
@@ -158,7 +158,7 @@ DOESN'T FIT (small): resting in the crypt, "You sit down out of the wind for an 
 DOESN'T FIT (small): "Wait out the storm" as a button, underground.
 Correction: the gold heap IS loot: "take treasure" gave 40 silver; "take the cup" gave the line about it being no use. Two answers for one heap.
 
-## 01:58 (2 h 52 min played) THE WATER. This is the one I will tell people about
+## (2 h 52 min played) THE WATER. This is the one I will tell people about
 I went back up two floors on a hunch. Pulled the chain: "behind it is ice as far as you can see. Nothing is going down there but you."
 So I thawed the tank with Flame ("The ice goes grey under your boots, and sings; and you are off it, faster than you came") and pulled it again:
 **"The water leaves. It goes down the cut with a roar, and the roar goes on down, floor after floor, further than you had
@@ -181,7 +181,7 @@ wall and the world was honest. This is what I play these games for and hardly ev
   "Drop your pack". That is the greed story from every D&D table there has ever been, and the game set it up by itself. ISKA, and ran. (Shot: for-now-was-true.)
   Also the pack on my back is drawn bulging when I carry the silver, and the bunk I burned is gone from the watch room. Somebody cared.
 
-## 02:07 (3 h 00 min played) Home, with the bottle and two bars of silver
+## (3 h 00 min played) Home, with the bottle and two bars of silver
 - "You stand inside the door and watch her lips move, and this time you hear what they say. **You know that word. Your fingers remember it.**
   ... You look at the girl, who has not moved, or breathed, since you first saw her." Goosebumps. I learned the word off a stone, used it on a
   campfire, a fight and a water tank, and THEN I walk in and understand what she is doing. The magic taught me the plot. (Shot: you-know-that-word.)
@@ -192,3 +192,69 @@ DOESN'T FIT (bad, at the worst place): I told her I have a house. "Good. Everybo
 She is sitting with one hand flat on a dying child, saying a word without stopping for ten days. She is not sewing. Also "The bed stays where it is, all the same", what bed?
 DOESN'T FIT: "tell marta to let her go": "That's me. It has been for forty winters." It heard only the name. The most important thing I could say to her, and it answered a question about who she is.
 DOESN'T FIT (picture): when I talk to Marta my man stands inside the bed on top of the girl's legs.
+
+## (3 h 14 min played) THE COLD HEARTH
+What I tried, in order: gave the girl the bottle ("Nothing goes in, and nothing comes out. 'She can't swallow,' says Marta"); put it on the table;
+said ISKA to the girl to try to take the weight off Marta ("Marta's head comes round as if you had called her by her name... **'Don't,' says Marta. 'Please. Not in here.'**");
+lit the hearth (needs dry wood), "take a dry log" from the pile in the square (understood first time, and split with my own hatchet), laid it, struck it:
+"the little flame lies down flat, as if a wind were pressing on it". "'It won't take,' says Marta, 'while I—' and does not finish."
+Then talked to her. "If I stop, she breathes out. **She has been breathing out since midwinter.** And there is no fire in here to breathe in by." "And if it doesn't catch?"
+"You have nothing to say to that. You came here with nothing. You strike the steel once, so that she can see the spark." "When I stop. Not before."
+"She stops. The cold goes out of the hall the way water goes out of a pool when a sluice is lifted." (I lifted a sluice this afternoon. That can't have been planned for me. It landed anyway.)
+And then the game GAVE ME THE PROMPT BACK with a thread of white coming out of a child's mouth, and I had to type it. My hands were quick.
+"It does not lie down. It eats the kindling. It finds the log and climbs it." "The girl's chest does not move. Marta's hand is on it." "Then it moves."
+"thin and furious. It is the best noise you have heard in this valley."
+
+WOW? Yes. That's the word I'd use. I have to be careful, I know I'm tired and warm to it. Against the bar: it does what the end of a good Sierra game never
+did, it made me do the last thing with a verb I had been using all along, and it's about someone afraid to stop. What keeps it off the very top shelf:
+I had worked the whole trick out an hour ago, and the last 20 minutes in the room was finding which step came next, not whether.
+What was mine: nobody told me the hearth had to be lit first. (Shots: dont-please, if-it-doesnt-catch, when-i-stop, her-breath-going, hall-full.)
+"'Thane of Hollowmere,' she says." So that is what the title is. I'd forgotten it had a title.
+Marta noticing the two bars of silver on my back: "You have brought the whole country in with you. Some of it might have been left where it was." Laughed.
+
+## (3 h 30 min played) The hall, full
+- Odd, on the edge of the bed "with his daughter's foot in his hand, the way you would hold a tool you had thought was lost. ... For once he has nothing to say about iron."
+  That's the one that got me. A joke they'd been building for three hours, spent on that.
+- Marta: "The Elder before me gave me that ring and a broom. You can have the ring."
+- Marta on the word: "I was nine. I never said it again. Not till midwinter, with the child going out of the world in front of me and nothing else in my hand. **I could count, Thane.
+  I knew what it was costing, by the second day. I could not stop.**" So she knew she was freezing the whole valley for one child, and knew it, and the game doesn't tell me what to think. That is a novel's moment.
+- Toke: "They'll want a speech. Don't give them one. Nobody ever went back out into a winter the better for a speech." Gorm: "That will do." Fenn holding a book to the fire: "The shouting is a side effect."
+- The cup: tried to drink it. "Not that one. That one is for whoever it's for." The barrow has a place swept for ninety years with nobody in it. THEORY: the empty place and the full cup are for the same person:
+  someone from the village who died out there and never got home. The last Thane? "There hasn't been one since before this hall was built."
+DOESN'T FIT: Marta has her hand on the furs the whole time, and also "She bites off a thread". Sewing again. Two Martas.
+DOESN'T FIT: Marta goes from "I could not stop" to "Work for a Thane... there's 25 silver for you" in the same breath, before the party's over, with a "pays" line. Job board in a funeral dress. The reaver story itself is good ("they take turns sitting by the sledge, as if there were somebody ill on it").
+DOESN'T FIT: the QUESTS list said 229 renown while the bar on the same screen said 193.
+The QUESTS list: I counted about 22 pages of [more] in a box eight lines high. The first 6 are useful. The rest is achievements, and they tell me things I'd rather have found:
+"Ring the Sunken Bell", "Learn all 4 runewords (2/4)", "Bring people back to 5 empty houses", "31/80 places". It's a completionist's list and I am a completionist and I'm sort of cross with it.
+What I liked: "Good Girl: You called a grey dog by her name." That one I'd not been told about and it felt seen.
+
+> CORRECTION, AGAIN: I wrote five headings after the crypt with clock times I had not read. I've taken the times out and left the
+> "played" figure, which is the game's own. Headings from here are stamped by a command.
+
+## 01:52 (3 h 39 min played) The morning after
+- "A coal knows its own hearth. Breathe on that and it'll bring you back to this one, wherever you are. One, and what you can carry in your arms. **Don't sneeze.**" A town portal, and it's a thing you'd want to own. That's how you do it.
+- "You can have the ring. I'll keep the broom."
+- Tova: "Have you got a name?" "She accepts this at once, as a thing that can be mended. **'Then you're Biscuit.'**" Then "Biscuit was wrong. I thought about it. You're Door. Because you came in by it." I typed "tell tova my name is Wander":
+  "**'That's your old one,' she says. 'From before you came in by the door. I'll keep it for you, in case you want it back.' She looks at you hard. 'But here you're Door.'**" Next time I spoke to her: "Not Door... Wolf." "Big Wolf," conceding the point.
+  I would put up with a great deal for Tova. That is the best use of typing in the game: I said a thing to a child and she had an opinion about it.
+- Tova on the hut: "Has it got room for me? I don't mean now. I mean if I get cross." (Marta said yesterday everyone should have a door to be cross behind. They live in the same house. You can hear it.)
+- Marta: "It's still the coldest winter anyone can remember... One hearth doesn't mend that. Next winter will be colder than this one. She'll be eight." So that is Act Two in five words. Go and ask Fenn why. "He'll tell you it's my fault. He'll be half right."
+- Tried to sit in the high seat: "You discover you were only admiring the carving."
+DOESN'T FIT: Marta told me the ring and the swept place in the barrow twice inside ten minutes, nearly word for word, once because I asked and once because it was the scene.
+DOESN'T FIT (small): "Your mana goes up to 65." printed across the bottom of the scene where she gives me the coal.
+TOLD: ask Fenn; the reavers at Thorn Dell, 3 N 2 W; empty houses can be mended for Halla's people; a coal that takes me home.
+
+## Retelling (3 h 40 min)
+You wake up in the snow with no name near a village where every fire goes out. The Elder's sitting in a frozen hall with her hand on a dying little girl, saying something under her breath, and won't say what. The herb-wife down
+the road, who used to be her friend, will make the medicine. On the way you learn an old word off a stone that makes things hold still, and you use it on wolves and on water, and then you walk back into the hall and you hear what
+the old woman's been saying. She's been holding the kid in the middle of her last breath for nine days, and the warmth for it's coming out of everybody else's hearth. She knows. She can count. And you have to talk her into stopping. You lay the fire, she stops, and you've
+got to get it lit while the breath's going out. And it catches. And they make you Thane, which means you get a ring and a bed. And the kid calls you Biscuit.
+On the side there's a crypt under a tower where I flooded two rooms on purpose and walked out over the top of the things that wanted to kill me.
+Now it's still getting colder, and there's something about an empty grave in the barrow that somebody's been sweeping for ninety years, and a full cup nobody's allowed to drink. I want to know who it's for.
+
+### Against the bar
+Nearest to WOW: the fire scene, and the sluice. Second only to those: Tova keeping my old name for me.
+Furthest: "snow down your neck" under the ground; Marta sewing with the hand that's keeping a child alive; the job-board voice an hour after the miracle; a 22-page list of trophies.
+Honest comparison so far: as a STORY this is better than any Sierra game, and I say that as somebody who loves them. As a WORLD it is a small one with a big map. It is prettier in the words than in the pictures, though the hall with the fire in it is a proper picture.
+Combat is still the weakest limb. Arrows till the bar's empty. The words make it interesting; the bow makes it safe.
+Would I stay? Yes. It's well past when I'd have gone to bed.
