@@ -253,3 +253,42 @@ Then The Wishing Stones. Wishes scratched on flat stones: "LESS SNOW. LESS SNOW.
 DOESN'T FIT: `read stones`, with "flat stones with writing on them" in the description, made me pray ("You kneel in the snow and say what comes to mind"). `read the writing on the cairn` works. Later `read worn stones` prayed again. Cost: I'd asked to read and it knelt me down.
 DOESN'T FIT: "The ones further down are worn, and harder to make out." That says: try. I tried `read the lowest wish` (does not know "lowest"), `read the wishes further down`: "People have gone over the further, and beasts, and the wind after them. There are no words in it." It has mistaken "further" for a set of footprints. `look at the worn ones` hands me the same sentence back. Cost: it dangled depth and there was a floor painted on.
 `wish for marta to be warm`: "You wish, briefly and hard. Nothing changes, which is the usual arrangement." Good line. Same line for a dog. When a player types a wish like that at a wishing stone, I'd have liked it to be heard.
+
+### 13:33
+(clock 4h03) I am inside The Long Barrow and I have stopped being a tester for ten minutes. Let me set down how it went.
+
+I wanted to thaw the ground. `make a fire on the mound`: "You drop a spark on the mound, and it goes out." So I typed `melt the snow with flame`: "For a moment it is noon on the mound, and the snow slides off its south end all at once, like a cloth pulled off a table: a door of three great stones, with a slab in it." Yes! I worked that out, and the sentence was worth it. Then VETH: "The slab goes back into the barrow as if kicked, and falls flat inside, and the noise of it goes away down into the ground for a long time." Shot: barrow-door-kicked-in.
+
+And inside: roots through the roof, a thread of snow falling through a chink, and a sun wheel over the way on: "It is the sun, drawn by somebody who expected to see it again." That is a very good sentence.
+
+Next, a hall with three shelves and two dead on them, each with a flat stone on the chest. "One shelf is bare, with its stone lying on the floor in front of it." Oh. OH. `look at stone on the floor`: "They are not the barrow's stone. They are field stones and river stones, and one is half of a quern. They were brought down here one at a time from somewhere people lived." The stones are to hold them down. People brought what they had. Half a quern. Nobody has told me this. I did the sum. Ragna said "I never asked them to carry stones." Shot: bare-shelf.
+
+And next a floor worn hollow by feet, all but one flag. `look at unworn flag`: "Feet went round it, for as long as there were feet. You will go round it too." `step over the flag`: "nothing happens, which is what you wanted to happen." A trap told completely by the world. That is how you do it.
+
+DOESN'T FIT: VETH dropped the slab flat inside the door. Inside, `look at slab`: "You see nothing like that here", and there is no slab in the picture. Cost: small, a nick in the best sequence so far.
+DOESN'T FIT: `put the stone on the shelf` in the tomb: "You put your back to the stone, out of the wind, and get your breath." There's no wind; it heard "put" and "stone". Cost: laughed in the wrong place.
+DOESN'T FIT: `shoot the flag with the bow`: "You have nothing in hand that shoots." I have a bow on my back; every other verb readies the thing for me.
+
+### 13:35
+(clock 4h11) The last room. I need to write this down before I spoil it.
+
+Glowcaps on the way (picked them; a plant I'd only heard about till now). `read the marks` in the lower hall: "Somebody who could AGE them, or FOLLOW them, would have most of a story." Those capitals are a magic key being dangled. Hm. A bit of a game voice in a tomb.
+
+Then a round room. A body on the floor, "on their back with a stone on their chest, held there with both hands". One of the dead standing with its face to the wall. "It does not turn. The back wall is the north wall." And names cut in the stone by different hands: "SKULI. YRSA. FINN. Under them, the beginning of one more, HER, and there the marks of the chisel stop. The rest of it is only scratched in, for the chisel to follow: HERDIS." And a mallet and chisel "laid down side by side under the names, the way somebody lays down tools they mean to pick up again."
+
+It took me about five seconds. She was the last one who laid the stones. There was nobody left to lay hers. So she cut her own name as far as she could, lay down on the floor, and pulled the stone up onto her own chest and held it there. So that she wouldn't get up and walk. Nobody says so. No journal, no ghost. It's a floor, a stone, two hands and half a name.
+
+That is it. That's the thing. I actually said "oh, no" out loud. There was a button: Finish the name. I finished it. "It takes a while, and it is not good cutting either." Then I typed `say herdis`, for no reason: "You say it aloud. It is a good while since anybody did, down here, and it goes round the room and comes back to you."
+
+I would tell somebody about this. Nearest thing to wow so far and I think it is a wow. I got here through a storm by melting a hill and kicking in a door with a word, and nobody sent me. (well: a letter on the map did.)
+
+I am not taking the silver. "What the first of them was buried with, before there were any stones." No.
+
+Grumbles, because they are true: `take the dead by the hand`: "There is only the word of the dead here, and nobody to take by the arm." That's gibberish. `lead the dead back to the shelf` just described Herdis at me. There are two bare shelves and one standing dead man, and I badly want to put him back to bed with his stone. If the game lets me and I've missed the word, that's a shame. `look at staff`, with a long stick drawn leaning at the right: "does not know the word staff". 'look at sacks' (three lumps by the wall): nothing like that here.
+Shot: last-room.
+
+### 13:35
+(clock 4h14) DOESN'T FIT, and it hurt: I typed `leave crowberries for herdis`, because I'd left some on Ragna's cairn and that worked beautifully. Answer: "The herdis are only part of the scenery. Leave it be." The herdis. Two minutes after the best moment in the game it told me she was scenery. Cost: high. Exactly the player who is moved is the player who types this.
+DOESN'T FIT: there's a birch broom in the corner, "worn down to the binding". She swept in here. `sweep the floor with the broom`: "Nothing happens, though you were quite sure about it." I'd have given a lot for one sentence there.
+`push the dead man`: "There is nobody here to push." He's drawn right there and I've had a sentence about him.
+The bundled wood: "one fire's worth, for somewhere there is none." Good, though the grammar trips.
