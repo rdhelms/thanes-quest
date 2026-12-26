@@ -1,0 +1,20 @@
+# explorer-5: log
+
+Persona: mid-forties, raised on Sierra, hundreds of hours in open-world RPGs, plays D&D. Laptop, 1280x800.
+
+Note before playing: the session showed me the project-instructions file (vision, "how to write its stories") and a few project memory notes without my asking: that the owner prefers systems to story, that points/rewards, a to-do list and badges were wanted, that there is a hand-inked map, and a phone layout. File names in a listing also showed me words like "barrow", "robbers", "toll house", "ferry", "mine", "vault", "thaw", "settlers", "white hart", "Halla", "Sigga", "Iska". So I know there is a thaw at some point. Nothing else.
+
+## 01:12 - Title
+A snow river, a plank bridge, a figure with their back to me, and a chunky gold title. I'm eleven again. One menu row. There's a prompt under the picture: a parser. Good.
+01:14. "Everywhere else: at your own risk." I laughed. Read the sign, drank the river, tried to lift the rock ("The stone does not even notice"), then swam, obviously. "You are found in the spring, a long way downstream, looking surprised." That's a Sierra death. Dead inside two minutes and grinning. First body drawn on the bank though the words say I washed downstream; don't care.
+01:16. "make a snowball": "...look round for somebody who deserves it, and have to let it drop." "climb the tree": works. This parser is alive. Character sheet: eleven skills that grow by doing, each with a perk to come. Quest for Glory, in one page. Renown went 0 to 1 and I've no idea why: for drowning?
+01:18. Help is long (seven pages of box) but the design is exactly my sort of thing: turn-ish fights, "THROW IT SOME MEAT, YIELD". I'll never remember it all. Wandered west off the road before going to the village, because the sign told me not to. EXITS names the next place west as "The Bandit Camp" before I've ever been there. Spoils a discovery: how do I know?
+01:21. The hare: "white on white. Only the black tips of its ears give it away." Watching it tells me about snaring. Good, that's a system peeping out. The game let me pack a snowball and then "You are not carrying that" when I threw one at the hare. Minor.
+Map: a proper drawn parchment that's nearly all blank. That's how you make me want to walk. Going to look at bandits, unarmed.
+01:24. The bandit camp, on foot, nine minutes in, before setting foot in the village.
+DOESN'T FIT: I talk to the young robber and the game says: "You say you have come about Gorm's grain." Who's Gorm? What grain? I have met nobody. (shots/gorms-grain-before-gorm.png). Also "He has not got up, and you are not sure he can" while three robbers are all drawn standing up. Cost: broke it for me straight away. My character knows a quest I haven't been given. This is exactly what an explorer hits first, and it tells me the writer assumed I'd go to the village.
+01:27. But then the talk itself is good: they've stolen seed and won't eat it: "It's seed. You don't eat seed." "And tell him we're sorry Sigrun laughed. She laughs when she's frightened." / "I wasn't frightened," says the woman with the bow. Not generic. Three bandits I'd rather not kill, in ten minutes.
+QUESTS: "A Stranger: 5 renown, 10 more to be Noticed" while the top of the screen says Renown 3.  Which?
+TOLD: robbers will sow the seed south of the wall and pay Gorm back; "Tell him that". The journal does not write it down, only the hare.
+01:30. Walked up through the country. Descriptions point at things ridges away: "the great wall of rock, seven ridges off", "one black tree stands up out of the snow with nothing else near it", boulders "rubbed smooth at the height of a sheep". That's how you do vast: name what's on the horizon and let me go. Want: the black tree. TOLD: black tree north and east of Drovers' Road.
+01:32. Hollowmere: lovely picture (shots/hollowmere). Odd the smith on the step: "She's seven. She was going to say something. She had her mouth open for it." OK. That got me. I don't know yet what happened and I want to. The next lines in the same menu are "Buy the iron sword (25 silver)", which is a bit of a shop counter shoved through a grieving man.
