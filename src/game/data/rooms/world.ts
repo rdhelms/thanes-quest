@@ -564,6 +564,7 @@ export const tower: RoomDef = {
     { on: ['warm', 'warm *'], do: [{ say: 'You hold your hands to the fire. It is the first time since you came over the pass that you have been warm on one side.' }] },
     { on: ['enter tower', 'enter door', 'climb tower', 'open door'], do: [{ say: 'The stair fell in a hundred years ago. There is nothing inside but snow, bird bones and a great deal of sky.' }] },
     { on: 'orun', if: [{ not: { flag: 'tower.cache' } }], do: [{ set: 'tower.cache' }, { show: 'cache' }, { score: 6, id: 'cache' }, { say: 'ORUN. The word goes out of you like breath on glass, and the world shows its seams. By the path, half in the snow, a chest stands where nothing stood.' }] },
+    { on: 'orun', do: [{ say: 'ORUN. The turf in front of the stone gives up who wore the hollow in it: two children, side by side, day after day, all of one winter, with their faces to the rune.' }] },
     { on: ['open chest', 'take chest', 'look chest'], if: [{ flag: 'tower.cache' }, { not: { flag: 'tower.looted' } }, { near: 'cache' }], do: [{ set: 'tower.looted' }, { gold: 40 }, { give: 'potion', n: 2 }, { sound: 'take' }, { say: "Inside: forty silver, two red draughts, and a note. \"If you can read this you can see what is hidden, so you don't need my advice. Take the money.\"" }] },
     { on: ['open chest', 'take chest'], if: [{ flag: 'tower.looted' }], do: [{ say: 'Empty now, apart from the note.' }] },
   ],
@@ -701,6 +702,7 @@ export const camp: RoomDef = {
     { on: 'orun', if: [{ quiet: true }, { flag: 'thieves.farm' }], do: [{ say: 'ORUN. Under the flap of the nearer tent the ground has been dug and filled in again. Whatever was buried there has been taken up.' }] },
     { on: 'orun', if: [{ quiet: true }, { not: { flag: 'orun.camp' } }], do: [{ set: 'orun.camp' }, { gold: 12 }, { sound: 'take' }, { say: 'ORUN. Under the flap of the nearer tent the ground has been dug and stamped flat again. One of the three was keeping something from the other two: twelve silver in a sock, buried a hand deep. You take it, sock and all.' }] },
     { on: 'orun', if: [{ quiet: false }], do: [{ say: 'ORUN. Under the flap of the nearer tent, the ground has been dug and stamped flat again. Whatever is there will keep. The three by the fire have not taken their eyes off you.' }] },
+    { on: 'orun', do: [{ say: 'ORUN. Under the flap of the nearer tent there is a hole a hand deep, about the size of a sock. Nobody has been back to it but you.' }] },
     { on: ['enter tent', 'sleep tent', 'look tent'], do: [{ say: 'You put your head in. Three bedrolls, laid close together for the warmth, and a smell you will be some time forgetting.' }] },
   ],
 };

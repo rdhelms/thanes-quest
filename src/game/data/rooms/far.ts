@@ -192,6 +192,7 @@ export const hangtree: RoomDef = {
     },
     { on: ['bury', 'bury *', 'dig wight', 'dig bones'], do: [{ set: 'tree.buried' }, { set: 'tree.dug' }, { sound: 'quest' }, { say: 'There is a spade by the tents, and the ground takes it now. You dig a grave under every name, and carry stones to heap on it. It takes a long time.' }] },
     { on: 'orun', if: [{ not: { flag: 'tree.cache' } }], do: [{ set: 'tree.cache' }, { show: 'hoard' }, { score: 4, id: 'tree.cache' }, { say: 'ORUN. The trodden place between the roots shows for what it is: a lid, with a hand\'s depth of snow over it.' }] },
+    { on: 'orun', do: [{ say: 'ORUN. The bark goes clear, and the names stand in the wood behind it, every one. The lowest were cut first. Whoever cut the rest had to climb.' }] },
     { on: ['dig', 'dig ground', 'dig snow', 'look ground'], if: [{ not: { flag: 'tree.cache' } }], do: [{ say: 'You scrape at the hard snow between the roots with your hands. Something is there, you are sure of it; but you cannot find the edge of it. It wants uncovering by better means than fingers.' }] },
     // Taken in front of the people it belongs to: they see it done, and it can be put back.
     { on: PUT_BACK, if: [...WATCHED, { flag: 'tree.looted' }, { has: 'torc' }, { gold: 70 }], do: [{ gold: -70 }, { lose: 'torc' }, { set: 'tree.looted', to: false }, { set: 'tree.returned' }, { sound: 'take' }, { say: 'You put it back, the leather bag and the torc, and lay the lid over it. The big man in the fur cloak has watched your hands the whole time. "Hm," he says.' }] },
