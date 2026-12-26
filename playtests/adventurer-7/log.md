@@ -195,3 +195,28 @@ The Shut House. Door iced into its frame "like the seal on a jar". I tried flame
 Then, sleeping there: "He does not seem to mind the company... You set his boots straight, which they were already." That stays with me. No quest, no reward (9 silver). Best thing I've found off the road.
 DOESN'T FIT: typed "go in" to look at him, and the game slept me there a whole night. Didn't ask to sleep.
 DOESN'T FIT: "with its door standing a hand open", drawn shut tight. "go in"/"open door" from the far side of the clearing: "You put your shoulder to it, and then your boot", when I'm forty paces away; same spot, "say veth" says I'm too far off. Four tries to be stood in the right place for a word I'd already thought of.
+
+### 13:26
+Cold Camp: lit the dead fire with Flame, "after a while the kettle begins to tick, and then to sing. It is tea, black and stewed, and it tastes very old. You drink all of it, sitting where somebody sat to wait for it." Oh, lovely. A thing in the world I touched because it looked touchable and it paid me in a feeling.
+Brewing: tasted moss (wind), smelled berries (scent). Tried "brew moss and crowberries in the kettle" standing AT a kettle over a fire: "You think better of it." Then "You have no pot, and no idea yet which mushroom is the other kind." I have no mushrooms. Shrugged it off, but a shopkeeper's answer to a cook's question.
+Thorn Dell, Marta's job. I expected a fight or a sick man. "This is my mother. She was born in Hollowmere, and she's going home to be put with her own people, and not hung up on the oak with ours." "We've sat a fortnight at this fire, working out how a reaver asks a village for anything. We'd not got far." Best quest writing since the bandits. "We go in with those... We go in without them, we'll not come out. So we sit." And the oak I'd found by myself an hour ago is suddenly the reason. That's a world.
+Told the old man about the oak, which he'd just mentioned: "It passed us. Everything does. We go at her pace." Nice even though it doesn't quite answer.
+
+### 13:28
+Marta on Ragna: "Two roofs from the well. She went over the pass with a reaver when I was small, and her father burned everything she'd left behind, in the square, so the whole valley could watch... It's Sigga's bakehouse now." / "Reavers who'd sit a fortnight in the snow sooner than walk in without asking. I didn't know there were any." / the old man: "Outside the door. She'd have liked that better. She never would sit where she was told."
+Then first light at the ford. "Marta carries one, and Odd two at a time, and then doors open, and half the village is carrying them. Nobody asked it to." Lump in throat. The best side quest I've played since... honestly the Bloody Baron, and this took fifteen minutes and no fight.
+And the cairn is really there by the barrow door with the key hanging on it (ragnas-cairn.png).
+DOESN'T FIT, and it cost the scene: "First light. The three of them leave their spears..." all in two text boxes over an EMPTY ford at NIGHT, moon in the corner, nobody on the bridge (first-light-is-night.png). Then: "You wait, and stamp your feet, and wait. In the end it gets light", after the funeral's over, and it still didn't look light. The biggest scene in the wild isn't drawn, and the boxes come in the wrong order.
+Marta on the dead man: "Then he'd nowhere he would sooner be. I'd settle for that." On Fenn: "It was the longest visit he's paid me in forty years." Telling people news keeps paying off. Tova: "Is that all of it?" is a dud that doesn't sound like a child told about a dead man.
+
+## Retelling
+(3h30, a natural stop)
+"OK so the Elder was keeping the little girl alive with a word. You learn the same word off a stone, and when you say it, the snow stops in the air and the campfire next to you lies down flat, and you realise that's what's wrong with every fire in the village. It's her. She's been sitting there nine days saying it and she knows what it's costing. So you have to talk her into stopping. The kid breathes out, and out, and out. And you've got one go with a flint.
+They made me Thane, which is mostly a ring and other people's problems. The girl asked my name and I haven't got one, so I'm Biscuit.
+There's this dead tree you can see from miles off with nooses in it, and I thought, right, villains. It's a graveyard. They hang their dead up because if you leave them lying they get up and walk north. And then I walked into some fog and there they were. Walking north. 
+And there was an old reaver who'd been sat for two weeks in the snow with his mother's body, working out how you ask a village for something."
+### Against the bar
+Nearest to wow: Marta stopping. Then the Hanging Tree into the dead in the fog. Then the hall fire.
+Furthest: menu popping up over Tova's last breath; a funeral at first light shown as an empty bridge at midnight; my kindness parsed as an attack.
+Stays with me: "You set his boots straight, which they were already."
+Would I open it tomorrow without being reminded? Yes. I'd be thinking about who's up north, holding what.
