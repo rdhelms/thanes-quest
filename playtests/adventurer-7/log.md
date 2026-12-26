@@ -56,3 +56,41 @@ Best side quest opening I've played in a while. 43 minutes in. I'd keep going wi
 ### 13:03
 DOESN'T FIT: said against happens. Two minutes after I bring Ash back, and she is STANDING IN THE ROOM next to Toke, Fenn says of Toke: "A hunter who won't say what bit him. Ask about his dog. No. Don't." (shot toke-ash.png shows her there). Broke the spell just when it was strongest. Halla said nothing about it either yet.
 Next: Gorm's robbers. The quest log says "Nobody has tried asking them for it." That's an invitation. I'm going to try asking.
+
+### 13:04
+Bandits. "Tied the way he tied it. We've not had a grain of it." "You don't eat seed." So they stole a man's spring to have one of their own. And "tell him we're sorry Sigrun laughed. She laughs when she's frightened." / "I wasn't frightened." That's three people in two lines. Really good.
+DOESN'T FIT: words vs picture. "He has not got up, and you are not sure he can" / "He does not get up": he's drawn standing with a sword, all three are. (bandits.png) Costs the whole point of the line, that he's too cold or ill to stand.
+DOESN'T FIT: I typed "offer half the grain" / "share the grain". A generous, obvious idea. The game marched me across the snow INTO them and started a fight ("something is about to strike"). My peace offering read as walking at them. Typing a creative thing got me punished. That is the exact opposite of the promise.
+
+### 13:04
+Offered peace, put the hatchet down and typed 'yield': 'You have no silver to give, and they can see it.' No mercy. Restored rather than murder three frozen people.
+
+### 13:05
+Took their message to Gorm. "I went out to them in my shirt, and they laughed at me." Then: "Tell them the seed goes into my ground, and the harvest is halves, and there's a roof for them. And tell the one with the bow I'd just got out of bed. A man doesn't look his best."
+Back at camp: "Halves," he says. "He'll be robbed." HA. And the girl with a sock of silver, "I was keeping it. Don't tell the others." 
+This is the best thing so far, better than the dog. Nobody died, everyone wanted something, it's funny and it hurts. I'd put this against a good short story. The picture is the weak half: "gets up, slowly, the way a man gets up who has sat in the cold for a week" while his sprite was standing all along.
+Fast travel sentence "with nothing in it that you have not" gets old on the second time.
+
+### 13:06
+Back in the inn with the grain. "There's three more to feed now, so you'll not get the cheese." Good laugh, but DOESN'T FIT: nobody ever mentioned any cheese to me. Reads like the second half of a joke whose first half I missed.
+The robbers are really there in the inn afterwards, with names. Eyvind: "I thought it was how they fought, down here." "He'd a fire-iron, and no trousers. I'd not have liked to be hit with it." Eyvind: "I said if we ate it, we'd be what they say we are. We were that already. We just hadn't eaten it." There's the internal conflict and nobody underlined it.
+I can carry messages between Gorm and them. I like that a lot. News as a thing you carry.
+DOESN'T FIT: "talk to robbers" in the inn: "There is nobody like that here", all three are standing in front of me. And "talk to oda" / "talk to youngest" / "talk to boy": "They are asleep, in the one coat. Let them be." She's standing up in the middle of the floor (inn-after-robbers.png), and one line later "ask oda about silver" gets an answer, and a stock one: "The Elder pays for work, and the rest is what you can sell". That cost her the scene I wanted, the sock.
+
+## Retelling
+(about an hour in)
+"There's this village up north where every fire went out on midwinter night, all but one, and the one that's left lies down flat on its sticks as if something's leaning on it. Everybody's packed into the inn round it. You walk in out of nowhere and the Elder, who's sitting in a freezing hall with a little girl who's "not worse", asks "Who would miss you?" and when you can't answer says "Good", and sends you off to fetch medicine from a herb-wife. I haven't gone yet. I've been busy. A hunter had his hand bitten by what he says was a wolf and it was his own dog. And three robbers stole a farmer's seed corn, and I thought it'd be a fight, and I talked to them, and I carried messages back and forth until they moved in with him. The farmer went out to stop them in his shirt with a poker. The big one thought that was how people fought down here.
+You type, like the old days, and mostly it listens."
+### Against the bar
+Nearest to wow: Eyvind and the grain, start to finish. Also "Who would miss you?".
+Furthest: typing "offer half the grain" and being marched into a sword fight; the CALL THE DOG button giving away the dog.
+What would stay with me: "He'll be robbed." And whatever's going on with that girl.
+
+## The first hour
+Would I pay $20 now? Yes. No refund. The writing in the side quests is better than most $60 games. If the fighting stays optional and typing keeps answering I'm in for the weekend.
+
+### 13:07
+CORRECTION: the "corpse" by the table is a bearskin with "Two children, asleep in one coat, on a bearskin, as near the hearth as they were let." I only found out by typing "look at coats" for the cloaks on the wall. That's a beautiful detail hidden in a blob I couldn't read; "look at rug" gave me the room description. And it's those two that "talk to oda / youngest / boy" lands on, even though Oda is standing there.
+Carrying "Gorm had just got out of bed" to all three: three different payoffs, all funny. "I KNEW he was in his nightshirt." "Eyvind said it was a sort of coat." This system is the best thing in the game so far.
+Bought torch, draught, slept. Halla: "There are vaults out there, they say, under the old towers." TOLD: vaults under old towers.
+Marta said "there and back in a day". Off south. WANT to, though I notice nobody has hurried me and I've slept a night while a child lies dying.
