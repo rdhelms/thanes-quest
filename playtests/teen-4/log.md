@@ -477,3 +477,17 @@ I'm not stopping. The gate is RIGHT THERE.
 - A dead walker sitting down with its back on a snowdrift: "It has the look of somebody who walked a long way to hear a thing, and has heard it." I just stood there. (And I was drawn standing ON him.)
 - ASGERD. "The sledge wants dry ground. Then we go home, and see what there is of it." The door: "It's staying a door." I'm DONE. Told her the woman and her boy are home: "Somebody went and fetched her home. After all that time." She looks up the nick, where her mother went. "Good. Then it can be done."
 - "My mother went up there, the first winter. I'll go and find where, when the others have slept." I WANT TO HELP HER FIND HER MUM. Game, give me that. I'm going to look.
+- Went all the way up to the row by the wall. They've SAT DOWN. shots/they-sat-down.png. "like people at the end of a long wait who have been told they need not wait any more." I'm standing up in the middle of them this time.
+- "find asgerd's mother" -> "You could not say. Somebody else might." Nope. There's no way to. She's gone from "Asgerd's mother" to nobody. I get it's sad on purpose but I really wanted that one. That'd be the best side quest in the game: bring Asgerd her mum's name.
+- DOESN'T FIT: two tips popped up while I was looking at a row of dead people: "You read that without stopping. It is only afterward that you notice." (about the stone at the gate, 50 minutes ago) and "Light: lights a dark place." (I've been using it for TWO HOURS). shots/they-sat-down.png has it.
+
+### 5 h 49 to 6 h 00: telling Fenn
+- Marta: "You've the look of somebody with nothing to do. I had it myself for a while. It passes off." LOL she's talking to the player.
+- "The Elder before me gave me that ring and a broom. You can have the ring." The broom's for the grave. Did the sum myself.
+- "I could count, Thane. I knew what it was costing, by the second day. I could not stop."
+- Tova on my name: "she said it wasn't mine to give... My da's Odd. So you can be Even. Don't tell her." I LAUGHED SO LOUD. Best joke in the game.
+- (Correction for the thing before about the "Tell her a name..." button doing nothing, and "Work for a Thane" just saying goodbye: those two are at the bottom of the list below what fits, and the tool I'm tapping with hits FAREWELL, which sits on top of where they are. I couldn't scroll the list with a drag either. A real thumb might be fine. But I wouldn't know there was more down there, there's just a tiny fade, so I'd have missed Tova naming me completely.)
+- Quest list says "The Elder's Work: Marta pays silver. Ask her." and then she says "There's nobody wants for anything... I said that yesterday as well, to see how it sounded." So the list sends me for nothing. The line's nice. The list is wrong.
+- FENN. "On the far side of the gate." Fenn sits down. You have not seen him do that before. "Of course it was. Sixty years, and everywhere a man can walk, and the one road I never went up, for the sake of a row of dead men with spears." ... "I find I am mostly old." ... "Three hundred winters, by that snow." ... "I know a little about not being able to leave a thing where it lies."
+- And SAY ORUN at his tarn: "pressed into the ice itself, is the print of a man's two knees, worn there by forty winters of kneeling in the same place." Same as HER knees. It's all the same story, Marta, the Thane, Fenn, not letting go. Nobody says so. That's proper book stuff. I'm going to have to do this for English.
+- (The tarn's half melted now. Still says The Frozen Tarn, "the ice clears".)
