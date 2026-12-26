@@ -5,7 +5,7 @@ import { notice } from './tidings';
 import { building } from './build';
 import { ENTER_CALM, hostile, inTheWay, keeping, keepsUp, mend, playerAttack, raiseGuard, swingHit, threat, updateCombat } from './combat';
 import { command } from './commands';
-import { campKey, campProps, canStride, coldThings, numbStep, passCold, updateCold } from './cold';
+import { campKey, campParts, canStride, coldThings, numbStep, passCold, updateCold } from './cold';
 import { brokenKey, brokenThings, unbroken } from './matter';
 import { without } from './directions';
 import { toldAt } from './glimpse';
@@ -240,8 +240,8 @@ export class Sim {
   }
   private *draws(id: string, key: string): Generator<void, Scene> {
     const def = roomOf(this.content, id)!.scene;
-    // The player's own fire, or its ashes, is part of the picture where it was made.
-    const fire = campProps(this, id);
+    // The player's own fire, or its ashes, is part of the picture where it was made; and so is what dead wood has not been taken.
+    const fire = campParts(this, id);
     // Prints stand out to eyes made clear by a draught, or by the Light spell.
     const plain = sharpEyed(this);
     const thaw = thawDrawn(this, id);
@@ -808,7 +808,7 @@ export class Sim {
   }
 
   /** Whatever has been put down here, a thing like any other, to be looked at and taken up again. */
-  private lying(): ThingDef[] {
+  lying(): ThingDef[] {
     const rs = this.rs;
     const here: ThingDef[] = [];
     for (const g of rs.ground ?? []) {

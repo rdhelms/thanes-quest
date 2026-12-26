@@ -49,8 +49,16 @@ describe('things answer by what they are made of', () => {
     expect(go(sim, 'break the barrel')).toContain('staves');
     const had = sim.p.inv.firewood ?? 0;
     expect(go(sim, 'look')).toContain('not much left of the barrel');
+    // There is one armful in a barrel, and then there are splinters.
+    go(sim, 'take the boards');
+    expect(sim.p.inv.firewood).toBe(had + 1);
     expect(go(sim, 'take the boards')).toContain('splinters');
-    expect(sim.p.inv.firewood).toBeGreaterThan(had);
+    // The stack by the wall is one more, and then it is gone, from the picture too.
+    const key = sim.sceneKey();
+    expect(go(sim, 'take the woodpile')).toContain('split logs');
+    expect(sim.p.inv.firewood).toBe(had + 2);
+    expect(sim.things().some((t) => t.id === 'woodpile')).toBe(false);
+    expect(sim.sceneKey()).not.toBe(key);
   });
 
   it('leaves alone what belongs to whoever is standing there', () => {

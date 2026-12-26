@@ -5,15 +5,17 @@
 
 import { hostile as hostileNow } from './combat';
 import { all, run } from './rules';
-import { cellOf, depthOf, kindAt, parseWild } from './frontier';
+import { cellOf, depthOf, kindAt, parseWild, roomOf } from './frontier';
 import { growthTick, hasPerk, perkTells, practiseOnce } from './growth';
+import { pileHere, unbroken } from './matter';
 import { mix } from './noise';
+import { full } from './pack';
 import { PH, PW } from './scene';
 import type { Sim } from './sim';
 import { num, settled } from './settle';
 import { thawing, wintersAgain } from './thaw';
 import { airStill, noFireHere, skyBite, spelt, windHere } from './weather';
-import type { PropDef, ThingDef } from './types';
+import type { Cond, PropDef, ThingDef } from './types';
 
 /** Warmth, out of a hundred. */
 export const FULL = 100;
@@ -138,9 +140,14 @@ export function campProps(sim: Sim, id: string): PropDef[] {
   return old ? [{ t: 'campfire', v: 'ash', x: old[1], y: old[2] }] : [];
 }
 
-/** The scene's key for the player's fire in a room: it changes when the fire is lit, or goes out. */
+/** What there is of the player's fires and of dead wood to be drawn in a room. */
+export function campParts(sim: Sim, id: string): PropDef[] {
+  return [...campProps(sim, id), ...windfall(sim, id)];
+}
+
+/** The scene's key for them: it changes when the fire is lit, or goes out, and as the wood is taken. */
 export function campKey(sim: Sim, id: string): string {
-  return campProps(sim, id).map((p) => `~${p.v ?? 'lit'}${p.x},${p.y}`).join('');
+  return campParts(sim, id).map((p) => `~${p.v ?? 'lit'}${p.x},${p.y}`).join('');
 }
 
 /** Has the Frost spell laid the fire here down low, for a while? */
@@ -167,41 +174,105 @@ export function fireNear(sim: Sim, d = FIRE_REACH, low = false): boolean {
   return sim.scene().flames.some((f) => (low || !f.flat) && sim.within(f.x, f.y, d));
 }
 
-/** Wood to burn: trees in the picture, or wood carried. */
+// ---------------------------------------------------------------------------------------------
+// Dead wood. So much of it lies under the trees of a place, by how many there are; what is taken is
+// gone, and the wind brings down more in time. A pile somebody left is there the once (matter.ts).
+
+/** Wood to burn: some lying here that is nobody's, or some carried. */
 export function woodHere(sim: Sim): boolean {
-  return treesHere(sim) || (sim.p.inv[sim.content.cold?.fuel ?? ''] ?? 0) > 0;
+  return deadwood(sim) > 0 || !!pileHere(sim) || (sim.p.inv[sim.content.cold?.fuel ?? ''] ?? 0) > 0;
 }
 
-/** Is there standing or fallen wood in the picture, beyond home and out of doors? */
-export function treesHere(sim: Sim): boolean {
+/** The trees of a room that are still standing, and where what falls from them lies. Asked over and over, so kept for as long as nothing has changed. */
+const groves = new WeakMap<Sim, Map<string, { key: string; trees: PropDef[]; lies: PropDef | null }>>();
+function grove(sim: Sim, id: string): { trees: PropDef[]; lies: PropDef | null } {
   const c = sim.content.cold;
-  if (!c || sim.room.scene.kind !== 'outdoor') return false;
-  return woodProp(sim) !== null;
+  const sc = roomOf(sim.content, id)?.scene;
+  if (!c || sc?.kind !== 'outdoor') return { trees: [], lies: null };
+  let kept = groves.get(sim);
+  if (!kept) groves.set(sim, (kept = new Map()));
+  const showing = (sc.when ?? []).filter((w) => w.props?.some((p) => c.wood[p.t]) && all(sim, w.if));
+  const key = `${showing.length}|${sim.state.rooms[id]?.broken?.length ?? 0}`;
+  const was = kept.get(id);
+  if (was?.key === key) return was;
+  const trees = unbroken(sim, id, [...sc.props, ...showing.flatMap((w) => w.props!)]).filter((p) => c.wood[p.t]);
+  // Clear of whatever else is, or may come to be, standing here; and as near the middle as may be.
+  // (Not what is only here once somebody lives here, the player or anybody else: there is nothing left lying about by then.)
+  const yard = (w: { if: Cond[] }): boolean => w.if.some((q) => 'flag' in q && (q.flag === `back.${id}.come` || q.flag === 'home.at'));
+  const other = [...sc.props, ...(sc.when ?? []).flatMap((w) => (yard(w) ? [] : w.props ?? []))].filter((p) => !c.wood[p.t]);
+  const wide = (p: PropDef): [number, number] => (p.t === 'hall' ? [p.x - 12, p.x + (p.w ?? 60) + 12] : p.t === 'woodpile' ? [p.x - 6, p.x + 36] : [p.x - (p.w ?? 20) / 2 - 6, p.x + (p.w ?? 20) / 2 + 6]);
+  const clear = (x: number, y: number): boolean => x > 24 && x < PW - 24 && y > sc.walkTop + 4 && y < 166 && !other.some((p) => p.y > y - 12 && p.y < y + 14 && x + 11 > wide(p)[0] && x - 11 < wide(p)[1]) && !trees.some((p) => p.y > y && p.y < y + 24 && Math.abs(p.x - x) < 14);
+  const spots = trees.flatMap((p) => [[p.x + 13, p.y + 4], [p.x - 13, p.y + 4], [p.x + 24, p.y + 7], [p.x - 24, p.y + 7]].filter(([x, y]) => clear(x, y)).map(([x, y]): PropDef => ({ t: 'windfall', x, y, seed: p.seed })));
+  const far = (p: PropDef): number => Math.hypot(p.x - 160, (p.y - 132) * 2);
+  const out = { key, trees, lies: spots.length ? spots.reduce((a, b) => (far(b) < far(a) ? b : a)) : null };
+  kept.set(id, out);
+  return out;
 }
 
-function woodProp(sim: Sim): PropDef | null {
+/** The trees standing in a place. */
+export const treesOf = (sim: Sim, id = sim.state.room): PropDef[] => grove(sim, id).trees;
+/** Are there trees standing in the picture? They keep the wind off, whether or not there is anything lying under them. */
+export const treesHere = (sim: Sim): boolean => treesOf(sim).length > 0;
+
+const cutter = (sim: Sim): boolean => !!sim.p.inv[sim.content.cold!.axe];
+/** How many armfuls of dead wood are to be had under the trees of a place. With a hatchet there is what died standing, too. */
+export function deadwood(sim: Sim, id = sim.state.room, axe = cutter(sim)): number {
+  const c = sim.content.cold;
+  if (!c) return 0;
+  const n = treesOf(sim, id).reduce((sum, p) => sum + c.wood[p.t], 0);
+  if (!n) return 0;
+  const taken = Math.max(0, Math.ceil((Number(sim.state.flags[`dead.${id}`] ?? 0) - sim.state.tick) / c.falls));
+  return Math.max(0, Math.min(c.most, Math.max(1, Math.round(n))) + (axe ? c.standing : 0) - taken);
+}
+/** So much of it taken: it will be that much longer before there is as much lying here as there was. */
+export function useDeadwood(sim: Sim, n = 1): void {
+  const key = `dead.${sim.state.room}`;
+  sim.state.flags[key] = Math.max(Number(sim.state.flags[key] ?? 0), sim.state.tick) + n * sim.content.cold!.falls;
+}
+
+/** What has come down, as it is drawn: a good deal, or the last of it. Out in the country only: at home it is picked up as it falls. */
+function windfall(sim: Sim, id: string): PropDef[] {
+  const at = cellOf(sim.content, id);
+  if (!sim.content.cold || !at || depthOf(sim.content, at[0], at[1]) <= 0 || settled(sim, id) || sim.state.flags['home.at'] === id) return [];
+  const { lies } = grove(sim, id);
+  const n = lies ? deadwood(sim, id, false) : 0;
+  return n ? [{ ...lies!, v: n > 1 ? 'much' : 'some' }] : [];
+}
+
+/** Get an armful of it together, or two with a hatchet to cut with: it takes a little while, and there is only so much. */
+export function gather(sim: Sim): void {
   const c = sim.content.cold!;
-  const props = [...sim.room.scene.props, ...(sim.room.scene.when ?? []).filter((w) => all(sim, w.if)).flatMap((w) => w.props ?? [])];
-  return props.find((p) => c.wood.includes(p.t) && p.v !== 'felled') ?? null;
+  const left = deadwood(sim);
+  if (!all(sim, [{ quiet: true }])) return sim.say(c.words.gatherBusy);
+  if (!left) return sim.say(c.words.gatherNone);
+  if (!sim.fits(c.fuel)) return full(sim, c.fuel);
+  const n = cutter(sim) && left > 1 && sim.fits(c.fuel, 2) ? 2 : 1;
+  const fallen = deadwood(sim, undefined, false) > 0;
+  useDeadwood(sim, n);
+  sim.passTime(c.takes);
+  sim.give(c.fuel, n);
+  sim.sound('take');
+  sim.say(`${n > 1 ? c.words.gatherTwo : fallen ? c.words.gather : c.words.gatherCut}${left === n ? ` ${c.words.gatherLast}` : ''}`);
 }
 
-/** Things to be named, looked at and tried: the player's fire or its ashes here, and dead wood to be had. */
 /** Dead wood is never quite the same from one screen to the next. */
 function deadfallLook(sim: Sim): string {
+  if (!deadwood(sim)) return sim.content.cold!.words.gatherNone;
   const [what, said] = sim.content.cold!.words.deadfall;
   const at = parseWild(sim.state.room) ?? [...sim.state.room].map((ch) => ch.charCodeAt(0));
   const m = mix(...at, 7);
   return `${what[m % what.length]}, ${said[(m >>> 8) % said.length]}.`;
 }
 
+/** Things to be named, looked at and tried: the player's fire or its ashes here, and dead wood to be had. */
 export function coldThings(sim: Sim): ThingDef[] {
   const c = sim.content.cold;
   if (!c) return [];
   const out: ThingDef[] = [];
   const fire = campProps(sim, sim.state.room)[0];
   if (fire) out.push({ id: fire.v ? 'ashes' : 'campfire', nouns: c.fireNouns, x: fire.x, y: fire.y, reach: 44, look: fire.v ? c.words.ashes : c.words.camp });
-  const wood = sim.afield() ? woodProp(sim) : null;
-  if (wood) out.push({ id: 'deadfall', nouns: sim.content.items[c.fuel]?.nouns ?? [], x: wood.x, y: wood.y, reach: 400, look: deadfallLook(sim), take: c.fuel, takeSay: c.words.gather, unoffered: true });
+  const wood = sim.afield() ? grove(sim, sim.state.room) : null;
+  if (wood?.trees.length) out.push({ id: 'deadfall', nouns: sim.content.items[c.fuel]?.nouns ?? [], x: (wood.lies ?? wood.trees[0]).x, y: (wood.lies ?? wood.trees[0]).y, reach: wood.lies ? 40 : 400, look: deadfallLook(sim), of: 'firewood', ...(windfall(sim, sim.state.room).length ? { try: ['gather wood'] } : {}) });
   return out;
 }
 

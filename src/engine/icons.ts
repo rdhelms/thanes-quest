@@ -32,6 +32,16 @@ const ART: Record<string, string[]> = {
     '......kWk',
     '.......k.',
   ],
+  pickaxe: [
+    '..kkkkk..',
+    '.kmMMMmk.',
+    'kmkkWkkmk',
+    'kk.kWk.kk',
+    '...kWk...',
+    '...kwk...',
+    '...kwk...',
+    '....k....',
+  ],
   sword: [
     '.....kk',
     '....kMk',

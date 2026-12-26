@@ -31,7 +31,7 @@
 
 import { mark } from './asked';
 import { knownOf, learn } from './brew';
-import { treesHere, warm } from './cold';
+import { deadwood, warm } from './cold';
 import { threat } from './combat';
 import { cellOf, depthOf, keeperAt, parseWild, placeAt, roomOf, wildId } from './frontier';
 import { regarded } from './goals';
@@ -1136,7 +1136,7 @@ function ask(sim: Sim, key: string, arg: string | undefined, how: string | undef
   if (key === 'need') return arg ? need === arg : !!need;
   if (key === 'do') return need === arg && can(sim, need as Need, how as How);
   // The wood for it could be broken here.
-  if (key === 'short') return !!need && carried(sim) < costs(sim, need) && !!D.needs[need].did.hand && !HOWS.some((x) => can(sim, need, x)) && treesHere(sim) && all(sim, [{ quiet: true }]);
+  if (key === 'short') return !!need && carried(sim) < costs(sim, need) && !!D.needs[need].did.hand && !HOWS.some((x) => can(sim, need, x)) && deadwood(sim) > 0 && all(sim, [{ quiet: true }]);
   return false;
 }
 

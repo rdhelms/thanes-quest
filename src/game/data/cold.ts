@@ -1,5 +1,7 @@
 import type { ColdDef, Cond, ItemDef, Rule } from '../../engine/types';
 
+const DAY = 9600;
+
 // The cold, out in the country. The whole winter is about fires that will not take and a cold that
 // will not let go; out past the valley a fire still takes, and the cold gets in. It falls faster at
 // night, in the wind (which blows harder the further out), and where nothing breaks it; trees and
@@ -19,8 +21,13 @@ export const cold: ColdDef = {
   roof: 0.1,
   fire: 0.45,
   stages: [60, 25, 8],
-  wood: ['pine', 'deadtree', 'greatoak', 'woodpile'],
+  wood: { pine: 0.6, deadtree: 1, greatoak: 2 },
+  most: 6,
   fuel: 'firewood',
+  axe: 'hatchet',
+  standing: 2,
+  takes: 100,
+  falls: DAY,
   fireNouns: ['hearth'],
   burns: 1600,
   flame: [{ run: 'kindle', arg: 'flame' }],
@@ -37,7 +44,12 @@ export const cold: ColdDef = {
     warmed: ['Warm through, or near enough.', 'The cold lets go of you.', 'Warm again. You had forgotten what it was like.'],
     camp: 'Your fire: a ring of stones on ground kicked clear of snow, sticks laid crosswise, and a flame standing up out of them that does not lie down. Out here a fire still takes.',
     ashes: 'A ring of stones round grey ash, with the snow coming back over it. You made this fire. You were here.',
-    gather: 'You knock the snow off a few dead boughs, break them to length and tie them up: an armful, for somewhere with no trees.',
+    gather: 'You knock the snow off a few dead boughs, break them to length and tie them up. It takes a quarter of an hour, and makes an armful.',
+    gatherCut: 'You find a tree that died on its feet, take the limbs off it with the hatchet, and tie them up: an armful.',
+    gatherTwo: 'You go round under the trees with the hatchet, and cut what is dead and sound into lengths. It takes a quarter of an hour, and makes two armfuls.',
+    gatherLast: 'That is the last of the dead wood here.',
+    gatherNone: 'There is no more dead wood under the trees here, and what is standing is green. The wind will bring down more in a day or two.',
+    gatherBusy: 'Not with that about.',
     gatherPile: 'You knock the ice off the top of the pile and work an armful of split logs loose. You tie it up to carry.',
     deadfall: [
       [
@@ -91,7 +103,7 @@ export const coldRules: Rule[] = [
   // Making a fire, and sitting by one.
   { on: KINDLE, if: OUT, do: [{ run: 'kindle' }] },
   { on: ['camp', 'camp *'], if: [{ not: { afield: true } }], do: [{ say: 'Not in the valley. There is a roof over a bed somewhere here, and none of them a long walk off. Fires in the open are for past the wall.' }] },
-  { on: ['chop tree', 'chop woodpile', 'chop'], if: [...OUT, { near: 'deadfall' }], do: [{ cmd: 'take woodpile' }] },
+  { on: ['chop tree', 'chop woodpile', 'chop'], if: [...OUT, { near: 'deadfall', d: 400 }], do: [{ cmd: 'break a branch' }] },
   { on: ['look hearth'], if: [{ fire: true }, { not: { near: 'campfire', d: 80 } }], do: [{ say: 'A fire, and the snow round it gone to slush. It is warm here.' }] },
   { on: ['douse hearth', 'douse', 'attack hearth', 'use snow hearth', 'drop snow hearth'], if: [{ near: 'campfire', d: 60 }], do: [{ run: 'douseFire' }] },
   { on: ['douse hearth', 'douse'], do: [{ say: 'There is no fire of yours here to put out, and nobody would thank you for putting out theirs.' }] },

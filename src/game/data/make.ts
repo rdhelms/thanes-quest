@@ -162,7 +162,7 @@ export const make: MakeDef = {
       deerhide: 'A deer gives one, and Brekka sells them.',
       pelt: 'Wolves give them.',
       foxpelt: 'A fox gives one. They hunt where there are hares, late in the day and at night.',
-      firewood: 'There is wood to break wherever there are trees.',
+      firewood: 'There is dead wood to be had under trees, an armful or two in a place.',
       resin: 'Resin weeps from pines where the bark is torn.',
       ore: 'Iron-stone lies about in the old silver mines, in the crags. The miners had no use for it.',
       rimeice: 'Rime-ice grows on bare stone, on a clear night: at the crags, the old shrines and the ruins.',

@@ -4,11 +4,12 @@
 // and what nobody owns can be broken up.
 
 import { full } from './pack';
-import { flare, treesHere } from './cold';
+import { deadwood, flare, gather, treesHere } from './cold';
 import { hostile, keeping } from './combat';
-import { parseWild } from './frontier';
+import { parseWild, roomOf } from './frontier';
 import { parseHome } from './home';
 import { all, run, test } from './rules';
+import { settled } from './settle';
 import type { Sim } from './sim';
 import type { MatterKind, MatterLine, PropDef, ThingDef } from './types';
 import { parseVaultRoom } from './vaults';
@@ -132,7 +133,7 @@ export function matter(sim: Sim, verb: string, s: Subject, enter?: (noun?: strin
 export function unowned(sim: Sim): boolean {
   const id = sim.state.room;
   if (!sim.afield() || sim.content.rooms[id] || sim.room.haven || parseHome(id)) return false;
-  return (!!parseWild(id) || !!parseVaultRoom(id)) && !sim.rs.actors.some((a) => a.kind === 'npc');
+  return (!!parseWild(id) || !!parseVaultRoom(id)) && !settled(sim, id) && !sim.rs.actors.some((a) => a.kind === 'npc');
 }
 
 /** Is this somebody's house or yard, with them in it? */
@@ -154,19 +155,57 @@ function act(sim: Sim, what: NonNullable<MatterLine['act']>, s: Subject, enter?:
     run(sim, [{ run: 'kindle' }]);
     return true;
   }
-  // Dead wood: under any tree, or off any stack that is nobody's, or one's own.
-  const pile = !!s.def && s.def.nouns.includes('woodpile');
-  const trees = treesHere(sim);
+  const pile = !!s.def && s.def.id !== 'deadfall' && s.def.nouns.includes('woodpile');
   const bits = !!s.def?.id.startsWith('broken.');
-  if (sim.room.scene.kind !== 'outdoor' && !pile && !bits) return false;
-  if (!trees && !pile && !bits) return false;
-  if (pile && !unowned(sim) && !parseHome(sim.state.room)) return false;
-  if (!sim.fits(c.fuel)) return full(sim, c.fuel), true;
-  sim.give(c.fuel);
-  sim.sound('take');
-  sim.say(bits ? sim.content.matter!.gatherBits : pile && c.words.gatherPile ? c.words.gatherPile : c.words.gather);
+  // An armful tied up and put down here already is the first to be picked up; and it is all there is in what is left of something broken up.
+  if (!pile && sim.lying().some((t) => t.take === c.fuel)) {
+    if (!sim.fits(c.fuel)) return full(sim, c.fuel), true;
+    sim.pickUp(c.fuel, 1);
+    sim.sound('take');
+    return sim.say(sim.text('taken', sim.named(c.fuel, 1))), true;
+  }
+  if (bits) return sim.say(sim.content.matter!.gatherBits), true;
+  if (sim.room.scene.kind !== 'outdoor') return false;
+  // A stack that is nobody's is taken once. What has been put by for whoever comes is left there.
+  if (pile && s.def!.id === 'woodpile' && pileHere(sim)) {
+    if (!sim.fits(c.fuel)) return full(sim, c.fuel), true;
+    takePile(sim);
+    sim.give(c.fuel);
+    sim.sound('take');
+    return sim.say(c.words.gatherPile), true;
+  }
+  if (pile && (/pile|stack/.test(s.word) || !deadwood(sim))) return s.def!.id === 'putby' || s.def!.id === 'annexpile' ? (sim.say(sim.content.settle!.words.leaveIt), true) : false;
+  if (!treesHere(sim)) return false;
+  gather(sim);
   return true;
 }
+
+/** The stack of split logs somebody left at an empty house, if it is still there and there is nobody whose it is. */
+export function pileHere(sim: Sim): PropDef | null {
+  return unowned(sim) ? pileAt(sim, sim.state.room) : null;
+}
+/** The same of any place, whoever may be there. */
+export function pileAt(sim: Sim, id: string): PropDef | null {
+  const p = roomOf(sim.content, id)?.scene.props.find((q) => q.t === 'woodpile');
+  return p && !sim.state.rooms[id]?.broken?.some((k) => k.replace('*', '') === key(p)) ? p : null;
+}
+/** It is an armful, and then it is gone, from the picture as well. */
+export function takePile(sim: Sim): void {
+  const p = pileHere(sim);
+  if (!p) return;
+  (sim.rs.broken ??= []).push(`${key(p)}*`);
+  sim.rs.gone.push('woodpile');
+}
+
+/** Fell a pine: a stump is left of it. False if there is none left here that is tall enough. */
+export function fellPine(sim: Sim): boolean {
+  const p = pineHere(sim);
+  if (p) (sim.rs.broken ??= []).push(`${key(p)}*`);
+  return !!p;
+}
+/** The nearest pine here that would make a trunk. */
+export const pineHere = (sim: Sim): PropDef | undefined =>
+  unbroken(sim, sim.state.room, sim.room.scene.props).filter((p) => p.t === 'pine').sort((a, b) => Math.hypot(a.x - sim.p.x, (a.y - sim.p.y) * 2) - Math.hypot(b.x - sim.p.x, (b.y - sim.p.y) * 2))[0];
 
 // ---------------------------------------------------------------------------------------------
 // Breaking things up
@@ -178,8 +217,8 @@ export function unbroken(sim: Sim, id: string, props: PropDef[]): PropDef[] {
   const broken = sim.state.rooms[id]?.broken;
   const m = sim.content.matter;
   if (!broken?.length || !m) return props;
-  // What was burnt has gone up in smoke, and left nothing to draw.
-  return props.filter((p) => !broken.includes(`${key(p)}*`)).map((p) => (broken.includes(key(p)) && m.breaks[p.t] ? { t: m.breaks[p.t].into, x: p.x1 !== undefined ? Math.round((p.x + p.x1) / 2) : p.x, y: p.y1 !== undefined ? Math.round((p.y + p.y1) / 2) : p.y } : p));
+  // What was burnt or carried off has left nothing to draw; and a tree, a stump.
+  return props.filter((p) => p.t === 'pine' || !broken.includes(`${key(p)}*`)).map((p) => (broken.includes(`${key(p)}*`) ? { t: 'stump', x: p.x, y: p.y, seed: p.seed } : p)).map((p) => (broken.includes(key(p)) && m.breaks[p.t] ? { t: m.breaks[p.t].into, x: p.x1 !== undefined ? Math.round((p.x + p.x1) / 2) : p.x, y: p.y1 !== undefined ? Math.round((p.y + p.y1) / 2) : p.y } : p));
 }
 
 /** Marks the picture of a room with what has been broken in it. */

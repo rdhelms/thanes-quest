@@ -218,14 +218,17 @@ Out past the valley the cold gets in. It falls faster in the open, in the wind, 
 out and at night, slower among trees and rocks or sitting (`huddle`), and comes back under a roof,
 in the valley, under the Giant's Table and by a fire. It never kills: Chilled frosts the edges of
 the picture; Cold takes away the faster walk out of doors and weakens blows and breath; Numb
-weakens them more and slows every step. With wood about (any trees; or an armful carried, which
-making a fire among trees breaks off for you) and Halla's flint, a torch or the Flame spell, the
+weakens them more and slows every step. With wood about (lying under trees, or an armful
+carried) and Halla's flint, a torch or the Flame spell, the
 Make a fire button or `make camp` lights one beside you; beasts keep off it, Sit by the fire passes
 an hour, and Sleep by the fire passes a night. What is worn helps (bearskin cloak, a muffler, a
 pelt or bearskin over the shoulders, worn from the bag), wading soaks you, ISKA chills whoever says
 it and lays a fire flat while it holds, SOL and mending warm you, and Runa's tonic keeps the cold out half a day.
 A house with its fire lit keeps the cold off its step, and a wall or a crag keeps off the wind. Where a
 place wants the night, daylight or a clear sky, and that is all it wants, a button waits for it.
+Dead wood is drawn where it lies: so many armfuls to a place, by its trees, a quarter of an hour to
+gather each (`gather wood`; a hatchet cuts two at once, and finds more), and a day for the wind to bring
+down another (`src/engine/cold.ts`).
 `how cold am i`, `rub my hands`, `stamp`, and `ask <anybody> about keeping warm` are typed. The cold
 is off on gentle, in a fight it bites half as hard, once the winter has broken it is felt only above the snow line, and the road past the north gate does not have it.
 `npm run qa -- way` reports how far warmth falls on the newcomer's walk south (`FROM=ford` starts it
@@ -386,7 +389,7 @@ the game:
   north, east and south.
 - **The country lived in again.** Once the first story is done, empty steadings, reavers' camps you
   have cleared, or paid them to leave, and the toll-house can be brought back. `what does this place need` says what is wanted
-  (a roof, wood, food, a fire; each has a button), and a day or so later, if the weather lets them,
+  (a roof, wood, food, a fire; each has a button; wood somebody left by the wall counts, once), and a day or so later, if the weather lets them,
   somebody comes to live there. While the winter lasts there are only three who would, sleeping on the
   floor of the inn: ask them which house they want, and it goes on the map. The first of them asks you
   herself, in the square on the first morning after the fires are lit, and moves in within minutes of hers. After the thaw anybody may
@@ -419,8 +422,10 @@ the game:
   `npm run qa -- faces dir` reads what everybody says, and fails if a face gives it the lie.
 - **Things to build.** After the end four things can be raised again: a bridge, a mill, a beacon and a
   drove road, each in four stages of stone, timber, iron, hide and pitch, some of them barred by a
-  season. Every stage has something to settle first (`src/game/data/choices.ts`): two ways of doing it, each
-  with a cost, somebody for it, and something that is so ever after; then whom to ask, and what to do when a
+  season. Bare hands shift one loose stone a day and a pick from Odd (who sells hatchets too) as many
+  as there is time for, each tree felled is one fewer standing, and a cart from Hollowmere is paid for
+  by the piece. Every stage has something to settle first (`src/game/data/choices.ts`): two ways of
+  doing it, each with a cost, somebody for it, and something that is so ever after; then whom to ask, and what to do when a
   storm or a trouble at home wants the same day. It is in no list until it is taken up, where it stood. People who are asked come and
   work at it, and it goes on while the player is away. What each does to trade, needs, roads, beasts and
   the map, and how Hollowmere grows with it all, is in `src/engine/raise.ts`; the words and amounts are
@@ -759,6 +764,8 @@ npm run qa -- stuck      # every kind of place, by its buttons alone: waits that
                          # or have nothing left to give, shut doors that do not say why, company there is no way past but a fight
                          # (ONLY=waits,costs,menus,spent,shut,fights,daylight)
 npm run qa -- gives      # every button that names what to do about a thing: any that gives an answer away and is not kept back
+npm run qa -- honest dir # in every kind of place, every line said over and over, and every two: anything that can be had for nothing (PART=1/4, STATE=save,
+                         # ONLY=room; `slow` is what never runs out but takes time)
 npm run qa -- pops dir   # every big scene, and every place, played: anything put over one that is not part of it (PART=1/4)
 npm run qa -- jobs       # every kind of the Elder's work, in every place she could name, played by a bot until it is done (PART=1/4, SEED=n for another world)
 npm run qa -- thaw       # every place after the winter: anything still told in the winter's words (PART=1/4, STATES=dir takes in the north)

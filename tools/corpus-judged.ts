@@ -91,6 +91,10 @@ export const FAIR: Judged[] = [
   ['the walk is broken off, and says why', /^take wolf's-beard$/, /^wild/],
   ['had already', /^take deer hide$/, /^wild_3_7$/],
   ['nothing written', /^read the (?:door|cairn)$/, /^wild/],
+  // (Wood is not broken off a hut's own stack any more, or with something bad about, so there was none to stack or to give; and what is set down from the pack's own list is not in the same row now.)
+  ['had none', /^stack wood$/, /^wild_2_-3$/],
+  ['nobody there', /^what was your mother's name$/, /^wild_1_-6$/],
+  ['not carried', /^drop (?:greyback cloak|pale blue tome|green tome)$/, /^(?:wild_3_-4|wild_1_3)$/],
   ['says enough', /^(?:take all|flame at the mound|whisper goodnight|wait for somebody to come|no)$/],
   
 ];

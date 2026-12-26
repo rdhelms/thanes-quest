@@ -44,7 +44,7 @@ function find(test: (id: string, x: number, y: number) => boolean, min = 1): str
   throw new Error('no such screen');
 }
 const def = (id: string) => roomOf(content, id)!;
-const trees = (id: string) => def(id).scene.props.some((p) => content.cold!.wood.includes(p.t));
+const trees = (id: string) => def(id).scene.props.some((p) => content.cold!.wood[p.t]);
 const tracked = (id: string) => (def(id).things ?? []).some((t) => t.id === 'trail' && t.nouns.includes('tracks'));
 const OPEN_TRAIL = find((id, x, y) => tracked(id) && W.exposed.includes(kindAt(content, x, y)!));
 const WOOD_TRAIL = find((id, x, y) => tracked(id) && kindAt(content, x, y) === 'pines');

@@ -73,7 +73,7 @@ const trades: SettleDef['trades'] = {
 export const settle: SettleDef = {
   if: [{ flag: 'hearth.lit' }],
   // Before the thaw: those who came in out of the country when the fires went, and are on the floor of the inn.
-  winter: { until: [{ flag: 'thaw.home' }], who: ['hild', 'torunn', 'dagny'], wood: 3 },
+  winter: { until: [{ flag: 'thaw.home' }], who: ['hild', 'torunn', 'dagny'] },
   first: { who: 'hild', brings: ['smokedmeat'], beside: ['nails', 'smokedmeat'], comes: 400 },
   talk: settleTalkDef,
   sites: {
@@ -129,7 +129,7 @@ export const settle: SettleDef = {
     'ask.wood': 'a good stack of wood',
     'ask.food': 'something to eat put by',
     'ask.fire': 'a fire lit, so I can see it',
-    woodFrom: 'There is wood to break wherever there are trees.',
+    woodFrom: 'There is dead wood to be had under trees, an armful or two in a place.',
     nailsFrom: 'Odd makes nails, at the forge in Hollowmere.',
     foodFrom: 'Any meat, fish or cheese will do, and Halla sells smoked meat at the inn.',
     unfit: 'Somebody could live here, but not before the winter is over. Nobody would come out this far in it, and what you did would be under the snow by then. There are people at the inn in Hollowmere who would take a house nearer in.',
@@ -184,7 +184,7 @@ export const settle: SettleDef = {
     noFood: 'You have nothing to eat that would keep.',
     noSpark: 'You have nothing to light it with: a flint, a torch, or the Flame spell.',
     noFuel: 'There is nothing to burn in it. It wants an armful of wood first.',
-    fuelHere: 'There is wood to break here.',
+    fuelHere: 'There is dead wood here, under the trees.',
     litYet: 'It is warm in there now. Before anybody could live in it, it still wants %s.',
     nobodyComing: 'There is nobody on the way here to wait for.',
     waited: 'You go in and sit by the fire, and get up now and then to look out at the door.',
@@ -561,7 +561,7 @@ export const settleOffers: { label: string; say: string; if?: Cond[] }[] = [
   { label: 'Build a hut here (wood, nails)', say: 'build a hut', if: [on('kind:camp'), on('do:roof')] },
   { label: 'Put a roof on (wood, nails)', say: 'put a roof on', if: [on('kind:stone'), on('do:roof')] },
   { label: 'Build a second hut (wood, nails)', say: 'build a second hut', if: [on('kind:home'), on('do:roof')] },
-  { label: 'Break some wood', say: 'gather wood', if: [on('short')] },
+  { label: 'Break some wood', say: 'break a branch', if: [on('short')] },
   { label: 'Stack wood by the wall', say: 'stack wood', if: [on('do:wood')] },
   { label: 'Hang food under the eaves', say: 'hang food', if: [on('do:food')] },
   { label: 'Light the fire in the hut', say: 'light the fire in the hut', if: [on('do:fire')] },
@@ -573,6 +573,7 @@ export const settleOffers: { label: string; say: string; if?: Cond[] }[] = [
 
 export const settleItems: Record<string, ItemDef> = {
   nails: { id: 'nails', weight: 1, name: 'bag of nails', plural: 'bags of nails', nouns: ['nails'], kind: 'misc', icon: 'sack', look: 'Square iron nails, a finger long, in a leather bag: enough for one roof.', use: [{ cmd: 'build a hut' }] },
+  pickaxe: { id: 'pickaxe', weight: 5, name: 'pick', nouns: ['pickaxe'], kind: 'misc', icon: 'pickaxe', look: 'An iron pick with an ash haft, one end of the head a point and the other a blade. It gets stone out of ground that would sooner keep it.', use: [{ cmd: 'dig stone' }] },
   pane: { id: 'pane', weight: 2, name: 'pane of glass', plural: 'panes of glass', nouns: ['pane'], kind: 'misc', icon: 'pane', look: 'A pane of greenish glass, wrapped in straw. In the wall of a house where people live, with a lamp behind it, it would show through fog and storm.', use: [{ run: 'settle', arg: 'pane' }] },
   ewecheese: {
     id: 'ewecheese', weight: 1, name: 'round of white cheese', plural: 'rounds of white cheese', nouns: ['cheese'], kind: 'food', consumed: true, icon: 'cheese',
@@ -580,17 +581,23 @@ export const settleItems: Record<string, ItemDef> = {
   },
 };
 
-/** What goes into a house and is not to be had out there: nails from Odd, and glass from Halla. */
+/** What goes into a house and is not to be had out there: nails, a pick and a hatchet from Odd, and glass from Halla. */
 export const settleShop: Rule[] = [
   { on: ['buy nails', 'buy nails odd'], if: [{ near: 'odd', d: 400 }, { not: { flag: 'hearth.lit' } }], do: [{ say: '"With what fire?" says Odd.' }] },
   { on: ['buy nails', 'buy nails odd'], if: [{ near: 'odd', d: 400 }, { gold: 'odd.nails' }], do: [{ gold: '-odd.nails' }, { give: 'nails' }, { sound: 'take' }, { say: 'Odd counts nails into a bag, loses count, and puts in a handful more. "{Price:odd.nails} silver. That\'s a roof\'s worth."' }] },
   { on: ['buy nails', 'buy nails odd'], if: [{ near: 'odd', d: 400 }], do: [{ say: '"{Price:odd.nails} silver the bag," says Odd.' }] },
+  ...[['pickaxe', 'pick', 'Odd takes a pick down from behind the door and knocks the head tight on the step.', 'Lift with your legs.'], ['hatchet', 'hatchet', 'Odd has a hatchet on the bench, and puts an edge on it while you wait.', 'Mind your shins.']].flatMap(([item, name, say, after]): Rule[] => [
+    { on: [`buy ${item}`, `buy ${item} odd`], if: [{ near: 'odd', d: 400 }, { has: item }], do: [{ say: `"You've one there," says Odd. "It'll see you out."` }] },
+    { on: [`buy ${item}`, `buy ${item} odd`], if: [{ near: 'odd', d: 400 }, { flag: 'hearth.lit' }, { gold: 'odd.tool' }], do: [{ gold: '-odd.tool' }, { give: item }, { sound: 'take' }, { say: `${say} "{Price:odd.tool} silver. ${after}"` }] },
+    { on: [`buy ${item}`, `buy ${item} odd`], if: [{ near: 'odd', d: 400 }, { flag: 'hearth.lit' }], do: [{ say: `"{Price:odd.tool} silver, for the ${name}," says Odd.` }] },
+  ]),
   { on: ['buy pane', 'buy pane halla'], if: [{ near: 'halla', d: 400 }, { gold: 'halla.pane' }], do: [{ gold: '-halla.pane' }, { give: 'pane' }, { sound: 'take' }, { say: 'Halla brings a pane of glass up from the cellar, wrapped in straw. "{Price:halla.pane} silver. Put a lamp behind it and you\'ll see it through anything. Don\'t sit on it."' }] },
   { on: ['buy pane', 'buy pane halla'], if: [{ near: 'halla', d: 400 }], do: [{ say: '"{Price:halla.pane} silver," says Halla. "It\'s glass, not ice."' }] },
 ];
 
 export const settleNouns: Record<string, string[]> = {
   nails: ['bag of nails', 'nail', 'iron nails'],
+  pickaxe: ['pick', 'iron pick', 'pick axe', 'mattock'],
   pane: ['glass', 'pane of glass', 'panes', 'panes of glass', 'window glass', 'window pane', 'lit window'],
   settling: ['steadings', 'settlers', 'settler', 'settlement', 'settlements', 'empty house', 'empty houses', 'empty hut', 'empty huts', 'people coming back', 'people on the floor', 'people on your floor', 'your floor', 'living here', 'getting on', 'life here'],
   newhut: ['second hut', 'other hut', 'new hut', 'second house', 'new house'],

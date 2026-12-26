@@ -106,12 +106,12 @@ describe('houses in the long winter', () => {
     expect(type(sim, 'ask hild about the house').join()).toMatch(/Lee Croft.*roof mended/);
   });
 
-  it('lets one of them come to a house near in, for more wood than it would take after the thaw', () => {
+  it('lets one of them come to a house near in, before the winter is over', () => {
     const sim = winter();
     for (let i = 0; i < 40; i++) sim.step();
     expect(offered(sim)).toContain('what does this place need');
-    expect(type(sim, 'what does this place need').join()).toMatch(/three armfuls of wood stacked/);
-    Object.assign(sim.p.inv, { firewood: 4, char: 1 });
+    expect(type(sim, 'what does this place need').join()).toMatch(/one armful of wood stacked/);
+    Object.assign(sim.p.inv, { firewood: 2, char: 1 });
     for (const line of ['mend the roof', 'stack wood', 'hang food']) type(sim, line);
     expect(sim.p.inv.firewood ?? 0).toBe(0);
     expect(type(sim, 'light the fire in the hut').join()).toMatch(/Hild/);
@@ -180,14 +180,23 @@ describe('houses in the long winter', () => {
     expect(said).toMatch(/I'm next/);
   });
 
-  it('lets wood be broken beside the stack, while the stack is still short of it', () => {
+  it('counts the stack that was left at a house once, however often it is taken and put back', () => {
     const sim = winter();
-    sim.p.inv.firewood = 2;
+    sim.p.inv.firewood = 1;
     type(sim, 'mend the roof');
+    const put = (): number => Number(sim.state.flags[`back.${CROFT}.wood`] ?? 0) + (sim.p.inv.firewood ?? 0);
+    for (let i = 0; i < 6; i++) type(sim, 'take the woodpile'), type(sim, 'stack wood');
+    expect(put()).toBe(1);
+    expect(type(sim, 'what does this place need').join()).toMatch(/one armful of wood stacked/);
+    // What is stacked stays there; and more is to be had from under the trees, which takes time.
+    expect(type(sim, 'take the woodpile').join()).toMatch(/for whoever lives here/);
+    expect(offered(sim)).toContain('break a branch');
+    const was = sim.state.tick;
+    played(sim, 'break a branch', () => (sim.p.inv.firewood ?? 0) > 0);
+    expect(sim.state.tick - was).toBeGreaterThanOrEqual(100);
     type(sim, 'stack wood');
-    const pile = sim.things().find((t) => t.id === 'putby');
-    if (pile) [sim.p.x, sim.p.y] = [pile.x, pile.y + 6];
-    expect(type(sim, 'take wood').join()).not.toMatch(/for whoever lives here/);
+    expect(put()).toBe(2);
+    expect(type(sim, 'what does this place need').join()).not.toMatch(/wood stacked/);
   });
 
   it('has whoever wanted the house the player took come to live beside them, winter or no', () => {
@@ -335,7 +344,8 @@ describe('the country coming back', () => {
     const sim = thawed();
     expect(offered(sim)).toContain('what does this place need');
     expect(type(sim, 'what does this place need').join()).toMatch(/roof mended.*wood stacked.*eaves.*fire/);
-    Object.assign(sim.p.inv, { firewood: 3, hare: 1 });
+    // One for the roof, and one to go with the stack that somebody left.
+    Object.assign(sim.p.inv, { firewood: 2, hare: 1 });
     for (const line of ['mend the roof', 'stack wood', 'hang food', 'light the fire in the hut']) {
       expect(offered(sim), line).toContain(line);
       played(sim, line, () => !offered(sim).includes(line));

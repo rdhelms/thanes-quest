@@ -44,7 +44,7 @@ export const matter: MatterDef = {
     sherds: { nouns: ['pot'], look: 'Broken crockery, trodden small.', kind: 'sherds' },
     heap: { nouns: ['snowman'], look: 'A heap of snow that used to have a face.', kind: 'snow' },
   },
-  gatherBits: 'You go through the splinters for what is long enough to burn, and tie it up: an armful.',
+  gatherBits: 'What was long enough to burn has been picked out of it. The rest is splinters.',
   brokenAbout: 'There is not much left of the %s you broke.',
   kinds: {
     // -------------------------------------------------------------------------------- anything

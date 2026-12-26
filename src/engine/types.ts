@@ -377,8 +377,6 @@ export interface ThingDef {
   lookWhen?: LookWhen[];
   /** Item id gained by taking it. */
   take?: string;
-  /** Not offered as a button to take: taken only when asked for (wood to be had everywhere there are trees, say). */
-  unoffered?: boolean;
   /** Found by hand, so that what there is to try with it is offered in the dark as well. */
   felt?: true;
   takeSay?: string;
@@ -1820,9 +1818,16 @@ export interface ColdDef {
   fire: number;
   /** Below each of these the player is chilled, cold and numb. */
   stages: [number, number, number];
-  /** Kinds of prop that are wood to burn; and the item that is wood carried, where there is none. */
-  wood: string[];
+  /** Kinds of prop that are trees, with the armfuls of dead wood each lets fall; the most of it there is under any number of them; and the item that is wood carried. */
+  wood: Record<string, number>;
+  most: number;
   fuel: string;
+  /** What cuts wood, and how many armfuls more it finds in what died standing. */
+  axe: string;
+  standing: number;
+  /** How long an armful takes to get together, and how long it is before the wind has brought down another. */
+  takes: number;
+  falls: number;
   /** What the player's fire, burning or gone to ash, answers to. */
   fireNouns: string[];
   /** How long a fire made out in the country burns, in ticks. */
@@ -1845,10 +1850,16 @@ export interface ColdDef {
     ashes: string;
     /** What dead wood lying about is, and what is to be said for it: one of each, chosen by the screen, makes a sentence. */
     deadfall: [string[], string[]];
-    /** Said on gathering an armful of the dead wood. */
+    /** Said on gathering an armful of the dead wood: off the ground, with a hatchet out of what died standing, or two at once with one; and when that was the last of it. */
     gather: string;
+    gatherCut: string;
+    gatherTwo: string;
+    gatherLast: string;
+    /** There is none left; and not with something about that means harm. */
+    gatherNone: string;
+    gatherBusy: string;
     /** Said when it is taken off a stack nobody owns. */
-    gatherPile?: string;
+    gatherPile: string;
   };
 }
 
@@ -1879,6 +1890,7 @@ export interface MatterDef {
   /** Said of it in the look of the place. */
   brokenAbout: string;
   /** Firewood got out of it. */
+  /** Said of what is left of something broken up, once the armful there was in it is tied up. */
   gatherBits: string;
   kinds: Record<string, MatterKind>;
   /** Kinds by the game's own noun, for words no kind claims. */
@@ -2791,7 +2803,7 @@ export interface SettleDef {
    * the valley already, waiting somewhere for a roof (see the `waits:` condition). They want more wood
    * put by, nobody sets out in a storm, and nobody else comes to join them until it is over.
    */
-  winter?: { until: Cond[]; who: string[]; wood: number };
+  winter?: { until: Cond[]; who: string[] };
   /**
    * Whoever is next of those few comes out into the square by day to say so (`asks:` condition): what the
    * first brings, for their house. `comes`: ticks until the first of all is there, once their fire is lit.

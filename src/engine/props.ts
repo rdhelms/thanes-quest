@@ -441,6 +441,31 @@ function well(sc: Scene, p: { x: number; y: number }): void {
   sc.blockEllipse(x, y - 2, 14, 4.5);
 }
 
+/** Dead boughs lying where the wind brought them down, with snow along them: `much` of it, or the last. */
+function windfall(sc: Scene, p: { x: number; y: number; seed?: number; v?: string }): void {
+  const flip = hash2(p.seed ?? 1, 3, 71) < 0.5 ? -1 : 1;
+  const bough = (x: number, y: number, long: number, rise: number, side: number): void => {
+    const at = (t: number): [number, number] => [x + side * long * (t - 0.5), y - rise * t - Math.sin(t * 3) * 1.2];
+    const [a, b, c] = [at(0), at(0.55), at(1)];
+    sc.shadowEllipse(x + 2, y + 1, long / 2 + 1, 2);
+    line(sc, a[0], a[1], b[0], b[1], R.wood, 0.3, y, 2.4);
+    line(sc, b[0], b[1], c[0], c[1], R.wood, 0.36, y, 1.4);
+    // Twigs, bare, off either side of it.
+    for (const [t, dx, dy] of [[0.35, 3, -5], [0.55, 5, -4], [0.6, 4, 3], [0.8, 3, -4]]) line(sc, ...at(t), at(t)[0] + side * dx, at(t)[1] + dy, R.wood, 0.42, y, 1);
+    for (let t = 0.06; t < 0.7; t += 0.045) if (hash2(Math.round(t * 99), p.seed ?? 1, 72) < 0.75) sc.put(Math.round(at(t)[0]), Math.round(at(t)[1]) - 1, R.snow, 0.92, y);
+  };
+  if (p.v === 'much') bough(p.x + 2 * flip, p.y - 3, 17, 3, -flip);
+  bough(p.x, p.y, 22, 4, flip);
+}
+
+/** What is left of a tree that was cut down. */
+function stump(sc: Scene, p: { x: number; y: number }): void {
+  const { x, y } = p;
+  for (let dy = 0; dy < 5; dy++) for (let dx = -3; dx <= 3; dx++) if (dy || Math.abs(dx) < 3) sc.put(x + dx, y - dy, R.wood, dy === 4 ? 0.75 : dx < 0 ? 0.45 : 0.25, y);
+  for (const [dx, dy] of [[-6, 1], [5, 1], [7, -1], [-5, -1]]) sc.put(x + dx, y + dy, R.wood, 0.7, y);
+  sc.blockEllipse(x, y - 1, 4, 2);
+}
+
 /** Split logs stacked in three rows, snow on top unless `v` is 'dry' (indoors). */
 function woodpile(sc: Scene, p: { x: number; y: number; v?: string }): void {
   const { x, y } = p;
@@ -686,6 +711,8 @@ export const PROPS: Record<string, PropImpl> = {
   snowman: { draw: (sc, p) => snowman(sc, { x: p.x, y: p.y, ramp: R[p.ramp ?? 'purple'], v: p.v }), shadow: (sc, p) => sc.shadowEllipse(p.x + 5, p.y, 9, 2.5) },
   well: { draw: (sc, p) => well(sc, p), shadow: (sc, p) => sc.shadowEllipse(p.x + 9, p.y + 1, 19, 4.5) },
   woodpile: { draw: (sc, p) => woodpile(sc, p), shadow: (sc, p) => sc.shadowEllipse(p.x + 24, p.y, 18, 3) },
+  windfall: { draw: (sc, p) => windfall(sc, p) },
+  stump: { draw: (sc, p) => stump(sc, p), shadow: (sc, p) => sc.shadowEllipse(p.x + 3, p.y, 6, 1.5) },
   fence: { needs: ['x1', 'y1'], draw: (sc, p) => fence(sc, { x: p.x, y: p.y, x1: p.x1 ?? p.x + 40, y1: p.y1 ?? p.y }) },
   /** x is the centre, y the floor line. */
   // `plain`: no runes cut in it (a house's cellar, not a tomb).

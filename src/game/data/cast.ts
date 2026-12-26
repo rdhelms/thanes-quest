@@ -783,6 +783,8 @@ export const chars: Record<string, CharDef> = {
       { label: 'Sell back the sword (10 silver)', say: 'sell sword', if: [{ has: 'sword' }, { has: 'longsword' }] },
       { label: 'Sell back the mail (18 silver)', say: 'sell mail', if: [{ has: 'mail' }, { has: 'bearcloak' }] },
       { label: 'Buy a bag of nails ({cost:odd.nails} silver)', say: 'buy nails', if: [LIT] },
+      { label: 'Buy a pick for stone ({cost:odd.tool} silver)', say: 'buy a pick', if: [LIT, { country: 'raise:pick' }] },
+      { label: 'Buy a hatchet ({cost:odd.tool} silver)', say: 'buy a hatchet', if: [LIT, { country: 'raise:axe' }] },
       { label: 'Temper my blade ({temper.weaponCost} silver)', say: 'temper sword', if: [LIT] },
       { label: 'Temper my armour ({temper.armorCost} silver)', say: 'temper mail', if: [LIT, { any: [{ has: 'mail' }, { has: 'bearcloak' }] }] },
       { label: 'The forge', say: 'ask odd about anvil', if: [LIT] },

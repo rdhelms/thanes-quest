@@ -15,7 +15,8 @@
 //   road.<room>   the sides its road goes out by ("ns")
 //   back.n, back.trade.<trade>   how many places are lived in, and how many by each trade
 
-import { treesHere, warm } from './cold';
+import { deadwood, warm } from './cold';
+import { pileAt, pileHere, takePile } from './matter';
 import { plural } from './combat';
 import { goodBed } from './goals';
 import { gainSkill, sparing } from './growth';
@@ -65,8 +66,8 @@ export const settling = (sim: Sim): boolean => !!def(sim) && all(sim, def(sim)!.
 export const wintry = (sim: Sim): boolean => !!def(sim)?.winter && !all(sim, def(sim)!.winter!.until);
 /** Would anybody come to live at a place, as the season stands? */
 const fit = (sim: Sim, p: Place): boolean => !wintry(sim) || def(sim)!.winter!.who.includes(p.who);
-/** How much wood has to be put by before anybody would come: more, in the winter. */
-const stock = (sim: Sim, want: Want): number => (want === 'wood' && wintry(sim) ? def(sim)!.winter!.wood : def(sim)!.stock[want]);
+/** How much has to be put by before anybody would come. */
+const stock = (sim: Sim, want: Want): number => def(sim)!.stock[want];
 /** Is it no weather to set out in? */
 const foul = (sim: Sim): boolean => wintry(sim) && weatherOn(sim) && (soonest(sim) ? ['blizzard'] : ['heavy', 'blizzard']).includes(skyNow(sim));
 /** Has nobody come to live out there yet? The first of them has been watching for the smoke, and is there the same hour. */
@@ -161,8 +162,16 @@ const spark = (sim: Sim): 'flint' | 'torch' | 'spell' | null =>
 const done = (sim: Sim, p: Place, step: Step): boolean => {
   if (step === 'roof') return !!num(sim, p.id, 'roof');
   if (step === 'fire') return !!num(sim, p.id, 'lit');
-  return num(sim, p.id, step) >= stock(sim, step);
+  return (step === 'wood' ? stacked(sim, p) : num(sim, p.id, step)) >= stock(sim, step);
 };
+/** Armfuls by the wall already: what has been put by, and the stack somebody left there, for as long as it is left. */
+const stacked = (sim: Sim, p: Place): number => num(sim, p.id, 'wood') + (p.kind === 'hut' && pileAt(sim, p.id) ? 1 : 0);
+/** Whatever was left here goes in with what is put by. */
+function stackUp(sim: Sim, p: Place): void {
+  if (p.kind !== 'hut' || !pileHere(sim)) return;
+  takePile(sim);
+  sim.state.flags[flag(p.id, 'wood')] = num(sim, p.id, 'wood') + 1;
+}
 
 /** Has a place all it needs for somebody to come: a roof, wood and food put by, and a fire to be seen by. */
 export const ready = (sim: Sim, p: Place): boolean => (['roof', 'wood', 'food', 'fire'] as Step[]).every((step) => done(sim, p, step));
@@ -182,7 +191,7 @@ function can(sim: Sim, p: Place, step: Step): boolean {
   if (!done(sim, p, 'roof')) return false;
   if (step === 'wood') return wood(sim) > 0;
   if (step === 'food') return foods(sim).length > 0;
-  return (num(sim, p.id, 'wood') > 0 || wood(sim) > 0) && !!spark(sim);
+  return (stacked(sim, p) > 0 || wood(sim) > 0) && !!spark(sim);
 }
 
 const armfuls = (n: number): string => `${count(n)} ${n === 1 ? 'armful' : 'armfuls'} of wood`;
@@ -202,7 +211,7 @@ export function wants(sim: Sim, p: Place, spoken = false): string[] {
   const out: string[] = [];
   if (spoken) return (['roof', 'wood', 'food', 'fire'] as Step[]).filter((k) => !done(sim, p, k)).map((k) => w[k === 'roof' ? `ask.roof.${p.kind}` : `ask.${k}`]);
   if (!done(sim, p, 'roof')) out.push(w[`want.${p.kind}`].replace('%s', timber(sim, p)));
-  if (!done(sim, p, 'wood')) out.push(w['want.wood'].replace('%s', armfuls(stock(sim, 'wood') - num(sim, p.id, 'wood'))));
+  if (!done(sim, p, 'wood')) out.push(w['want.wood'].replace('%s', armfuls(stock(sim, 'wood') - stacked(sim, p))));
   if (!done(sim, p, 'food')) out.push(w['want.food']);
   if (!done(sim, p, 'fire')) out.push(w['want.fire']);
   return out;
@@ -280,8 +289,9 @@ export function settleDo(sim: Sim, step: Step, by?: 'mend' | 'flame'): void {
     sim.say(done(sim, p, 'fire') && ready(sim, p) ? `${said}\n\n${soon(sim, p)}` : said);
   };
   if (step === 'wood') {
-    const n = Math.min(wood(sim), stock(sim, 'wood') - num(sim, p.id, 'wood'));
-    if (!n) return sim.say(w.noWood);
+    const n = Math.min(wood(sim), stock(sim, 'wood') - stacked(sim, p));
+    if (!n) return sim.say(`${w.noWood}${deadwood(sim) ? ` ${w.fuelHere}` : ''}`);
+    stackUp(sim, p);
     sim.lose(fuel, n);
     f[flag(p.id, 'wood')] = num(sim, p.id, 'wood') + n;
     sim.sound('take');
@@ -297,10 +307,11 @@ export function settleDo(sim: Sim, step: Step, by?: 'mend' | 'flame'): void {
     return put(w['did.food'].replace('%s', sim.named(id, 1, true)));
   }
   // Whoever has mended a roof may sit under it by a fire: all it takes is something to burn, put by already or carried.
-  const n = num(sim, p.id, 'wood') ? 0 : Math.min(wood(sim), stock(sim, 'wood'));
-  if (!num(sim, p.id, 'wood') && !n) return sim.say(`${w.noFuel}${treesHere(sim) ? ` ${w.fuelHere}` : ''}`);
+  const n = stacked(sim, p) ? 0 : Math.min(wood(sim), stock(sim, 'wood'));
+  if (!stacked(sim, p) && !n) return sim.say(`${w.noFuel}${deadwood(sim) ? ` ${w.fuelHere}` : ''}`);
   const how = by === 'flame' ? 'spell' : spark(sim);
   if (!how) return sim.say(w.noSpark);
+  stackUp(sim, p);
   if (n) sim.lose(fuel, n), (f[flag(p.id, 'wood')] = n);
   if (how === 'torch') sim.lose('torch');
   if (how === 'spell') sim.p.mp -= sim.content.spells.flame?.cost ?? 6;
@@ -1122,8 +1133,8 @@ export function settleTest(sim: Sim, what: string): boolean {
     // Short of wood for what comes next here, with trees about to break it from.
     case 'short': {
       const p = open(sim);
-      const next = !p ? 0 : !done(sim, p, 'roof') ? poles(sim, p) : stock(sim, 'wood') - num(sim, id, 'wood');
-      return quiet(sim) && wood(sim) < next && treesHere(sim);
+      const next = !p ? 0 : !done(sim, p, 'roof') ? poles(sim, p) : stock(sim, 'wood') - stacked(sim, p);
+      return quiet(sim) && wood(sim) < next && deadwood(sim) > 0;
     }
     case 'begun': return !!placeOn(sim, id) && num(sim, id, 'roof') > 0;
     case 'lit': return !!placeOn(sim, id) && num(sim, id, 'lit') > 0;
@@ -1351,7 +1362,7 @@ function bring(c: Content, X: number, Y: number, room: RoomDef, site: SettleSite
     { on: ['give food', 'give food *', ...foodNouns.flatMap((n) => [`give ${n}`, `give ${n} *`, `give * ${n}`])], if: [...came, near], do: [{ run: 'settle', arg: 'give:food' }] },
     { on: ['give work', 'give work *', 'give * work', 'buy woodpile *', 'buy food *'], if: [...came, near], do: [{ run: 'settle', arg: 'pay' }] },
     { on: ['give pane', 'give pane *', 'give * pane', 'use pane', 'use pane *', 'hang pane', 'hang pane *', 'drop pane *', 'store pane *', 'close pane *'], if: came, do: [{ run: 'settle', arg: 'pane' }] },
-    { on: ['take woodpile', 'take venison'], if: [...on, is('wood'), { near: home ? 'annexpile' : 'putby', d: 40 }, { not: { settle: 'short' } }], do: [{ say: w.leaveIt }] },
+    { on: ['take venison'], if: [...on, is('wood'), { near: home ? 'annexpile' : 'putby', d: 40 }], do: [{ say: w.leaveIt }] },
     // What they have to sell.
     ...(trade.sells ?? []).flatMap((t): Rule[] => [
       { on: t.on, if: [...came, near, ...(t.silver ? [{ gold: t.silver }] : [])], do: [...(t.silver ? [{ gold: -t.silver }] : []), { give: t.item, ...(t.n ? { n: t.n } : {}) }, { sound: 'take' }, { say: t.say }] },

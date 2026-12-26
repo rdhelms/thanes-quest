@@ -112,6 +112,9 @@ describe('an empty house', () => {
     const sim = out(CROFT, 'overcast', 200, 140);
     sim.p.inv.firewood = 1;
     type(sim, 'mend the roof');
+    // The stack that was left against the wall would do; but not once it has been carried off.
+    type(sim, 'take the woodpile');
+    sim.p.inv.firewood = 0;
     expect(type(sim, 'light the fire in the hut').join()).toMatch(/nothing to burn/);
   });
 });

@@ -36,7 +36,8 @@
 //   valley.market             the morning of the last market
 
 import { command } from './commands';
-import { treesHere, warm } from './cold';
+import { warm } from './cold';
+import { fellPine, pineHere } from './matter';
 import { regarded } from './goals';
 import { begin, holds, mended, needOf, news, skies, turn, type Hold } from './country';
 import { cellOf, parseWild, roomOf } from './frontier';
@@ -162,8 +163,10 @@ export interface RaiseDef {
   /** What people say of a work: before it is begun, met at it, and once it is there. Each of them of the one nearest. */
   say: Record<string, { of: string; idea: string; site?: string; done: string }>;
   size: { at: number[]; up: string[]; down: string[]; look: string[] };
-  /** What a load of stuff costs, sent up from Hollowmere. */
+  /** What stuff sent up from Hollowmere costs, for each piece of it. */
   cart: number;
+  /** What gets stone out of the ground, more than the one load a day that lies loose. */
+  pick: string;
   words: Record<string, string>;
 }
 
@@ -505,6 +508,9 @@ function give(sim: Sim, w: WorkDef, only?: string[]): void {
 function dig(sim: Sim, w: WorkDef, n = 1): void {
   if (stopped(sim, w)) return;
   if (!lacks(sim, w).some(([s]) => s === 'stone')) return sim.say(R_.words.noStone);
+  if (!diggable(sim, w)) return sim.say(R_.words.noPick);
+  // With bare hands there is only what lies loose, and in a day no more than one of those can be shifted.
+  if (!pick(sim)) f(sim)[key(w, 'loose')] = today(sim);
   sim.passTime(1000);
   warm(sim, 10);
   f(sim)[key(w, 'stone')] = num(sim, key(w, 'stone')) + n;
@@ -513,6 +519,8 @@ function dig(sim: Sim, w: WorkDef, n = 1): void {
   sim.say(`${turn(sim, 'raise.dig', R_.words.dig.split(' | '))} ${lacks(sim, w).length ? say(sim, w, R_.words.still) : R_.words.all}`);
   sim.muster();
 }
+const pick = (sim: Sim): boolean => !!sim.p.inv[R_.pick];
+const diggable = (sim: Sim, w: WorkDef): boolean => pick(sim) || num(sim, key(w, 'loose')) !== today(sim);
 const axe = (sim: Sim): boolean => !!sim.p.inv.hatchet;
 /** Is there anywhere a trunk is wanted? */
 const timber = (sim: Sim): WorkDef | undefined => {
@@ -524,11 +532,12 @@ const shoulders = (sim: Sim): boolean => sim.load() + R_.trunk.weight <= sim.lim
 function fell(sim: Sim): boolean {
   const w = timber(sim);
   if (!w) return false;
-  if (!treesHere(sim)) return w.room === sim.state.room ? (sim.say(R_.words.noTrees), true) : false;
+  if (!pineHere(sim)) return w.room === sim.state.room ? (sim.say(R_.words.noTrees), true) : false;
   if (stopped(sim, w)) return true;
   if (!axe(sim)) return sim.say(R_.words.noAxe), true;
   const here = w.room === sim.state.room;
   if (!here && !shoulders(sim)) return sim.say(R_.words.noRoom), true;
+  fellPine(sim);
   sim.passTime(1000);
   warm(sim, 10);
   gainSkill(sim, 'craft', 3);
@@ -616,6 +625,9 @@ function take(sim: Sim, w: WorkDef): void {
 
 /** The work a cart would go to from Hollowmere: the last taken up that wants anything a cart can bring. */
 const cartFor = (sim: Sim): WorkDef | undefined => R_.works.filter((w) => open(sim, w) && !unsettled(sim, w) && lacks(sim, w).length && num(sim, key(w, 'sent')) < today(sim)).sort((a, b) => num(sim, key(b)) - num(sim, key(a)))[0];
+/** What a cart would bring: of the two things most wanted, three of each at most. It is paid for by the piece. */
+const cartload = (sim: Sim, w: WorkDef): [Stuff, number][] => lacks(sim, w).sort((a, b) => b[1] - a[1]).slice(0, 2).map(([s, n]) => [s, Math.min(3, Math.ceil(n))]);
+const pieces = (sim: Sim, w: WorkDef): number => cartload(sim, w).reduce((k, [, n]) => k + n, 0);
 /** Why no cart goes: nobody can say what it should bring until it is settled how the thing is to be done. */
 function noCart(sim: Sim): boolean {
   const going = R_.works.filter((w) => open(sim, w));
@@ -626,8 +638,9 @@ function noCart(sim: Sim): boolean {
 function cart(sim: Sim): boolean {
   const w = cartFor(sim);
   if (!w) return false;
-  if (sim.p.gold < R_.cart) return sim.say(R_.words.noSilver.replace('%s', String(R_.cart))), true;
-  sim.p.gold -= R_.cart;
+  const cost = R_.cart * pieces(sim, w);
+  if (sim.p.gold < cost) return sim.say(R_.words.noSilver.replace('%s', String(cost))), true;
+  sim.p.gold -= cost;
   f(sim)[key(w, 'sent')] = today(sim);
   sim.sound('take');
   sim.say(say(sim, w, R_.words.cart));
@@ -735,7 +748,7 @@ export function raiseDawn(sim: Sim, d: number, list: Hold[], night: SkyKind[], s
     }
     if (f(sim)[key(w, 'let')]) f(sim)[key(w, 'let')] = told_(sim, w).filter(([, how]) => how === 'stay').map((x) => `${x.join(':')},`).join('');
     // What was paid for in Hollowmere comes, whatever sort of night it has been.
-    if (num(sim, key(w, 'sent')) === d - 1) for (const [s2, n] of lacks(sim, w).sort((a, b) => b[1] - a[1]).slice(0, 2)) f(sim)[key(w, s2)] = num(sim, key(w, s2)) + Math.min(3, n);
+    if (num(sim, key(w, 'sent')) === d - 1) for (const [s2, n] of cartload(sim, w)) f(sim)[key(w, s2)] = num(sim, key(w, s2)) + n;
     // What was loose goes the once; what is left has shown that it holds.
     if (st.risk && foul && num(sim, key(w, 'work')) && !f(sim)[key(w, 'fast')] && !f(sim)[key(w, 'lost')]) {
       f(sim)[key(w, 'lost')] = true;
@@ -1032,11 +1045,14 @@ export function raiseTest(sim: Sim, what: string, which?: string): boolean {
   if (what === 'smokes') return smokes(sim) >= Number(which);
   if (what === 'up') return up(sim, which!);
   if (busy(sim) || FOUL.includes(skyNow(sim))) return false;
-  if (what === 'cart') return sim.state.room === 'village' && !!cartFor(sim) && sim.p.gold >= R_.cart;
+  if (what === 'cart') return sim.state.room === 'village' && !!cartFor(sim) && pieces(sim, cartFor(sim)!) === Number(which) && sim.p.gold >= R_.cart * Number(which);
+  // Is there stone wanted anywhere, or timber, and nothing to get it with?
+  if (what === 'axe') return !axe(sim) && !!timber(sim);
+  if (what === 'pick') return !pick(sim) && R_.works.some((x) => open(sim, x) && lacks(sim, x).some(([s]) => s === 'stone'));
   const w = workAt(sim.state.room);
-  if (what === 'fell') return axe(sim) && !!w && treesHere(sim) && open(sim, w) && !unsettled(sim, w) && lacks(sim, w).some(([s]) => s === 'timber');
+  if (what === 'fell') return axe(sim) && !!w && !!pineHere(sim) && open(sim, w) && !unsettled(sim, w) && lacks(sim, w).some(([s]) => s === 'timber');
   // One to carry, out where nobody is living.
-  if (what === 'log') return !w && axe(sim) && !!parseWild(sim.state.room) && !!timber(sim) && treesHere(sim) && shoulders(sim) && !sim.p.inv[R_.trunk.item];
+  if (what === 'log') return !w && axe(sim) && !!parseWild(sim.state.room) && !!timber(sim) && !!pineHere(sim) && shoulders(sim) && !sim.p.inv[R_.trunk.item];
   if (!w) return false;
   if (what === 'take') return w.id === which && !begun(sim, w) && !sim.kept(w.room);
   if (what === 'way') return built(sim, w) && w.id === which!.slice(0, -1) && num(sim, key(w, 'how')) !== Number(which!.slice(-1)) && !f(sim)[key(w, 'chose')];
@@ -1055,7 +1071,7 @@ export function raiseTest(sim: Sim, what: string, which?: string): boolean {
     case 'late': return room && fresh && reach(sim, w) - num(sim, key(w, 'work')) > 1;
     case 'again': return room && !fresh && num(sim, key(w, 'again')) !== today(sim) && !!bracing(sim);
     case 'give': return useful(sim, w).length > 0;
-    case 'dig': return lacks(sim, w).some(([s]) => s === 'stone');
+    case 'dig': return diggable(sim, w) && lacks(sim, w).some(([s]) => s === 'stone');
     case 'feed': return near(sim, w).length > 0 && num(sim, key(w, 'fed')) <= today(sim) && meals(sim).reduce((n, [id, each]) => n + each * sim.p.inv[id], 0) >= 2;
     case 'rope': return !!st.risk && !f(sim)[key(w, 'fast')] && Object.keys(R_.stuff.hide.of).some((id) => (sim.p.inv[id] ?? 0) - (sim.onPerson(id) ? 1 : 0) > 0);
   }
@@ -1084,7 +1100,7 @@ export function raiseOffers(): { label: string; say: string; if: Cond[]; begun?:
     { label: w.bRope, say: 'rope it down', if: on('rope'), begun: true },
     { label: w.bStoke, say: 'stack wood for the beacon', if: on('stoke'), begun: true },
     { label: w.bBox, say: 'empty the box', if: on('box'), begun: true },
-    { label: w.bCart.replace('%s', String(R_.cart)), say: 'send for a cart of stuff', if: on('cart') },
+    ...[1, 2, 3, 4, 5, 6].map((n) => ({ label: w.bCart.replace('%s', String(R_.cart * n)), say: 'send for a cart of stuff', if: on(`cart:${n}`) })),
   ];
 }
 
