@@ -150,3 +150,9 @@ Tova wakes. "Have you got a name?" You have not. "She accepts this at once, as a
 She's forgotten what she was going to say at midwinter. I hope the game hasn't.
 Marta: "Next winter will be colder than this one. She'll be eight." Whole motive in three words. And "He'll tell you it's my fault. He'll be half right."
 Achievements pop up; I don't care about them, though "Good Girl" for the dog is sweet. "There are others. Nobody will tell you what for."
+
+### 13:18
+Off to the barrow. Shut. "It is a door for the dead, and for a village leaning on it together. It is not for one person with cold hands." Nice; then the narrator gives me map coordinates: "The nearest is out in the wild country, three ridges south and one ridge west of Hollowmere, and whoever finds the door of that one may open it." Who told ME that? Reads like a quest marker wearing a cloak. TOLD: older mound 3 south 1 west of Hollowmere, can be opened.
+A bare tree on the skyline: described, and actually DRAWN, moving nearer as I walk. That's the thing Skyrim does with mountains. (tree-on-skyline.png) Makes the place feel big.
+West Ridge stone: VETH. "Open. Away. Make room." A wolf there again "keeping what it has", same words as the hut's wolf. Is it Ash's wolf? The game doesn't say, and "look at wolf" gives the same line as the other. Missed chance. Tested VETH and it threw the wolf back; torch and backing away ended it. "Throw the wolf your only food" as an option: funny and good.
+Now: "Open"? Barrow door!
