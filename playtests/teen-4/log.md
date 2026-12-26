@@ -367,3 +367,22 @@ I'm not sure what the gate is keeping in or out. I don't know why the dead walk.
 - What would stay with me: "Nobody looks toward the hall as they say it." and the bear looking back once.
 
 I'm not stopping. The gate is RIGHT THERE.
+
+### 4 h 31 to 4 h 41: Eldmark Nick
+- A fox was creeping up on a hare. Nobody told me, it was just doing it. I tried to warn the hare, didn't work. sorry hare.
+- "Tip: CAST MEND to use it" and I learned MEND (I think?) like two hours ago. Late tips.
+- "Black smoke goes up from the foot of it, to the west, the way painted wood burns." Painted wood = somebody's house. I worked that out before I got there and I felt sick. That's really good.
+- Three reavers in a gap in the wall, burning a house, one beam at a time. "Silver doesn't burn." There's a door on the sledge they won't touch.
+- "That's Eldmark. The door of the moot-hall. Every name in the town is on it... When the last beam's gone, we burn the door. Then there's no Eldmark." oh my god
+- I typed "read the names on the door": "...At the bottom, newest, smallest: ASGERD, and under it, ASGERD'S MOTHER, as if the one who cut it had not known her name." I had to put my phone down. She was a little kid and only knew her as mum. And then "My mother went up it, the first winter, while we were asleep. That's why somebody sits up now." This is the best sad bit in the game, better than Tova I think, and you only get it by typing.
+- Toll is all your silver or wood. All your silver is how much you have, sneaky. I went one screen back and cut three armfuls of wood. "She puts it on, all of it, and sits looking at it burn, and then at the door on the sledge, that will not have to go on tonight." I wasn't told that would do that. I just didn't want them to burn the door. YES. That's a real choice.
+- Tried to cut their wood by accident: "That's been cut once. It was somebody's stairs. We'll burn it the length it is." wow ok
+- It did look like a fight was coming, three of them, and I'd got a new sword. Didn't want to. First time a game's made me not want to.
+- They look exactly like every other bandit though. Asgerd's just "reaver" with yellow hair. She should look like someone.
+- So the dead walk NORTH. To the gate. I bet that's what the gate's for, or what the Thane's holding shut. Or holding open.
+- Told Asgerd that Ragna is buried in Hollowmere: "Ragna. She used to shout at my mother over the price of eggs." ... "By the barrow door. In a village." ... "Well. She got in." I'm not crying you're crying. So that funeral side quest I did paid off HERE. I take back saying it was random. News telling is my favourite system, it makes everything join up.
+
+### 4 h 45: the road of feet
+- Through the wall. "There is a road here that nobody made: only feet, year on year, all of them north." shots/road-of-the-dead.png. And there's one just walking along it with snow on his shoulders not looking at me. SO GOOD. So creepy.
+- Asgerd said "Stand still and most of them go by". I walked right into one so I stood still and he went "The dead walker swings from the shoulder, like somebody asleep." and wouldn't stop. OK so not him.
+- SAY SOL: clouds rip open, sun comes out on the snow, dead flinch. That's my thing now. It's my superpower. And the button-pressers don't even know it's there? Is there a button for it? I've never seen one.
