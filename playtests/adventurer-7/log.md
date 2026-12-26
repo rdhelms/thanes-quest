@@ -674,3 +674,32 @@ And now I'm building a bridge. I don't know why. The sheep have to get over.
 
 ### Against the bar
 Nearest: Marta's "I could count, Thane." It changes the first hour. The bell under ORUN. Furthest: Tova asking when, and the game not listening. What stays if I stop now: all of the above, and the bear eating with a paw over it.
+
+### 14:30
+**The next day.** (Third sitting. Continued from the title menu, `:reload` first. 8h56 on.)
+(A note for whoever runs this: the machine keeps putting bits of the project's own notes in front of me between turns, about what the owner wants and how sessions are run. I didn't open them, and I'm playing on as if I hadn't seen them.)
+
+Straight to the ford. "You have done your day here, and your hands have closed up. Tomorrow." Went to Halla's, paid my four silver ("under a fur that has opinions of its own"), and came back. Halla: "There was a drip off the eaves this morning. A drip! In this month!" I asked her about the bridge, then about the SEA, and she gave me the same brush-off word for word twice: "Ask somebody who goes out. Everything I hear comes in through that door, and that hasn't." It's a good line the first time.
+
+"The last of the squared stones is up out of the river. Laid out in rows along the bank, they are already the shape of something. One has a hand cut in it, small and plain, by whoever set it the first time."
+So there *was* a stone bridge. That's Hanne's people, or the road's. I like that I'm not first. And Torunn just turned up beside me and there were footings standing in the river (`shots/bridge-2.png`).
+- DOESN'T FIT: typed `look at the hand` straight after that box. Got the signpost: "Below, in a different hand: 'Everywhere else: at your own risk.'" The one thing on that whole bank I wanted to look at. `put my hand on the hand` gives me a line about the cold. Cost: it's the best detail in the bridge and I couldn't touch it.
+- DOESN'T FIT: Torunn walks a day to stand next to me and help, and when I `ask torunn about the bridge` it's "Don't know. Next." In character, but she's standing ON IT.
+- "The river is up, with the snow coming down it. Nobody could stand in that until the summer." Good reason to make me wait. I typed `wait until summer`. "The game does not know the word 'summer'." It just said it! Cost: small, stupid, and exactly the sort of thing a typing player does.
+- `say ORUN` at the ford: a purse "wedged between the two trunks", eight silver "gone black". Eight silver. Fine.
+
+**Odd's girl** is at the forge now (`shots/odds-girl.png`), next to him, with her pack still on. "She's named the bellows," says Odd. "I'm not to tell you what." That's the pay-off for a whole side story, in eleven words, and I laughed. This game's at its best at eleven words.
+There's a "Send a cartload up (10 silver)" button too: money for stone, so I needn't dig it all. Sensible. Next morning I'd paid for a cart and saw no cart, only stones. Fine.
+
+**The Toll-House.** Hadn't known I'd already been through it; this is the reavers' chain. No roof. Mend did it for two armfuls and no nails. You watch the roof appear (`shots/toll-house-roof.png`).
+- DOESN'T FIT: "You stack the wood by the wall, under the eaves, where it will stay dry." Picture: the woodpile is out in the rain on the far side of the yard, on top of the cliff, sort of growing out of the chain-post (`shots/woodpile-in-the-rain.png`).
+- "the thatch gets up off the floor": it's drawn as planks. And "an armful, for somewhere with no trees", with a birchwood drawn all down the left side.
+- `say ORUN` there: "The road is worn into two ruts as deep as your knee, by carts at two pence, and between them a path worn smooth by souls on foot, for nothing." The board says A SOUL ON FOOT, NOTHING. So good. That's the kind of thing I'd read out to someone.
+
+Needed something for the eaves, so I went one ridge north to fish, and **the white hart was standing there in the wet grass**. In the rain. In spring. I haven't seen it for hours. I bowed. "The white hart looks at you for as long as it takes, and then the great head goes down, antlers and all, and comes up again. It may only have been after something to eat." Then I cut a hole and fished for an hour, and it turned round and *watched me* (`shots/fishing-with-the-hart.png`). Nobody wrote that. Nobody planned that. That's the closest thing to Skyrim in here and it's better than Skyrim, because Skyrim's deer would've run into a rock.
+
+- DOESN'T FIT: `hang the fish`, twice, with a fish: "The board by the door knocks against the wall in the wind. Nobody comes out." So I thought the fish didn't count, and slept, and waited a day. Then I pressed "Hang food under the eaves" and it hung the char. Cost: a day and some faith in typing. This game's sold on typing!
+
+**And then it was summer.** "It is a warm morning. The last of the snow has gone, and the hills are green to the top." I sat up. Nine hours of white, and it's GREEN, and the tarn's blue, and my roof's on (`shots/toll-house-summer.png`). I did that. I mean I did it five times over, and I hadn't been told it'd get this far.
+- It says "a warm morning" with a moon up in the corner and the night colours on. (It's a far-north summer night, so maybe. If it's meant, say so.)
+- The birches are still brown winter twigs in high summer.
