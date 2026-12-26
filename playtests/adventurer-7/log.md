@@ -973,8 +973,8 @@ In the order I met them. I never opened the hint book.
 - The ending: surprising, inevitable, and it didn't cheat.
 
 **Where it doesn't.**
-- The people come apart if you ask them about their own lives. Six stock dodges each, and I met them all.
-- The pictures don't draw the best things. The woman kneeling, the funeral, the bear eating, the summer. Landscapes, weather, light: beautiful. People: nine standing dolls.
+- The people come apart if you ask them about their own lives. A stock dodge or two each, and I met them all.
+- The pictures don't draw the best things. The woman kneeling, the funeral, the bear eating, the summer. Landscapes, weather, light: beautiful. People: standing dolls.
 - Systems with nice words on top. Sick person, two herbs. House, four chores. Stage, four days. You see it on the third go.
 - It's shy about its best scene. Nothing on earth sends you back to that tree.
 - Game noises: perks, renown, achievements, over the silences.
@@ -996,7 +996,7 @@ What I'd weigh it against, best first.
 
 ## A public review
 
-**Recommended.** 10.9 hours by the clock (story finished at 7.6; I stayed on for three more).
+**Recommended.** 10 h 51 min by the clock (story finished at 7 h 34; I stayed on for three more).
 
 I bought this because it looked like the games I had when I was nine, and it does, and you can type at it. I expected a cute throwback. It's the best thing I've played this year and I'm slightly cross about it.
 
@@ -1014,7 +1014,7 @@ Tips: type things. Go down everything that goes down. When it's over, don't stop
 
 **$40:** yes, now I've finished it. No, if you'd shown me the shop page. What makes the difference is the ending, the tree afterwards and the seasons, and none of those can be seen from the shop. What would make me pay $40 up front: a face for each of the ten people who matter, that one picture in the snow, and nobody answering "I haven't got to that one yet". (I can't speak for the music, I can't hear it from here. That could be worth a lot either way.)
 
-**Tell a friend?** Two people, by name: my sister, who had the other half of the keyboard in 1996, and a friend who only reads. I'd say: "There's a game where you build a house for someone and they turn up to help you build a bridge. Don't look anything up. Type to it like it's a person. Ring me when you get to the gate."
+**Tell a friend?** Two people: my sister, who had the other half of the keyboard in 1996, and a friend who only reads. I'd say: "There's a game where you build a house for someone and they turn up to help you build a bridge. Don't look anything up. Type to it like it's a person. Ring me when you get to the gate."
 
 **What would make it a game I'd tell *everyone* about?** The people. If the village answered the way the door did.
 
