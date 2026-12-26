@@ -886,7 +886,7 @@ Most costly first. "Kind" is what didn't match what.
 23. SOL drawn as an R-rune, which is "road"; the sun's is the zigzag S. And it hangs in the air under a stone the words say it's cut into. `shots/sol.png`.
 24. The saga's counting lines ("Felled 5 foes", "Brought people back to 2 empty houses"), and it left out telling the door. `shots/saga.png`.
 25. The `look` surveyor: "X lies two ridges off", every ridge, every time. I stopped reading, and the wolves are in the last line.
-26. Fast travel's "with nothing in it that you have not", forty times.
+26. Fast travel's "with nothing in it that you have not", every single time.
 27. `hang the fish`, twice, with a fish: a line about the board knocking. The button worked. Cost a day.
 28. "It has turned off its way to come at you": said of dead who hadn't. Twice.
 29. The Shut House: door "a hand open", drawn shut; four goes at standing in the right spot for the right word; `go in` slept me there overnight.
@@ -917,7 +917,7 @@ Most costly first. "Kind" is what didn't match what.
 51. "The country lies open to the north, with the tame ground of the valley next", when it was south. "Three stones… with daylight under the top one", at night. "The cold comes down out of the blue", under a moon. "By day there was only bare rock", never been by day.
 52. The signpost that "leans"; the one thread of smoke; the "grey" shield; the hart grey till dark; the wolves lying down, drawn standing; grey sea, drawn blue; a thatch that's planks; the birches bare in the first days of summer; "somewhere with no trees", with trees.
 53. Marta's "it is only ever the roof that has gone": Ash Rest had no house at all.
-54. The feast has "everybody", without Dagny. The cheese nobody'd mentioned. `cheese` jokes aside, "You read that without stopping", when I hadn't read anything.
+54. The feast has "everybody", without Dagny. The joke about a cheese nobody had mentioned. "You read that without stopping", when I had not read anything.
 55. `shoot the flag with the bow`, `shoot the bell`, `walk out on the ice`, `sell venison`, `buy from stall`: polite nonsense or nothing.
 56. "though there is nobody to call to", with Torunn beside me. "New perk, Good Kindling", while freezing. "Good Name", half tolls, after I'd passed the last toll.
 57. "Nobody here has anything left to steal", in the richest summer they've had.
@@ -934,3 +934,98 @@ Most costly first. "Kind" is what didn't match what.
 - "There and back in a day, if the wolves are busy elsewhere": held.
 - "Three ridges south and one west", "only at night", "two ways through", "the dead cannot stand the sun's name", "somebody will come in the next day or so", "until the summer": all held.
 - Never checked: the wall "seven ridges off"; a mill on the Wide Reach (Yrsa); a fire on the tower at the Vigil (Torunn); Ivar One-Glove at the Lee Hut; a cart at the Toll-House meaning Brekka can sell furs; the mound at the Burnt Grove; whatever Yrsa was sent that never came; "all of them turn out to be yours".
+
+## Puzzles
+
+In the order I met them. I never opened the hint book.
+
+1. **Three robbers and Gorm's grain.** Learned at the inn. Got past by talking and giving. Fair, and the consequences are wonderful (they end up in Gorm's barn). Should have taken: `offer half the grain`, `share the grain`.
+2. **Ash and Toke's hand.** Learned from Toke not saying. Called her by name. Fair, but the CALL THE DOG button gives it away.
+3. **What's wrong with the fires.** Learned by saying ISKA next to a campfire. Best clue in the game: I did it to myself. Runa then nearly says it out loud, which I'd cut. Should have taken: `tell runa that marta is holding the girl with iska`. I'd solved it and couldn't say so.
+4. **Getting Marta to stop.** Tonic, kindling, flint, then persuading her. Completely fair. Everything I typed was answered.
+5. **The wolf on its kill, the first hut.** Torch. Fair once close enough. `wave torch at wolf` was taken as hello.
+6. **The barrow door.** Not by VETH, and it knew I'd try: "One word is not a village." Fair, then the narrator hands you directions to another one.
+7. **Fenn and the moonstone.** ISKA on the ice. Fair, sweet.
+8. **Ash Rest.** Paid them ten silver to go. Then a house to build. Fair.
+9. **The Shut House.** VETH. Fair idea, fiddly standing.
+10. **Thorn Dell, Ragna.** Not a puzzle, a question: ask on their behalf. Perfect.
+11. **The Long Barrow.** Melt the snow with Flame, kick the slab in with VETH, step round the unworn flag, finish the name. Fair all the way down; the flag trap is told by worn stone alone. `dig` at least told me why not.
+12. **The Drovers' Notch.** Light the old fires. Fair, and the solution's the history.
+13. **The Giant's Table.** Go at night. Told plainly by Fenn.
+14. **The toll-house.** ISKA to read the board, VETH and run. The fight I got for reading the board wasn't fair.
+15. **Eyvind's cure.** Frostcaps "beside still water": fair clue, held. Too late, and nobody noticed. Unfair in that it didn't say so.
+16. **Telling the door.** Not a puzzle. The best thing typing did.
+17. **The bear.** Left him, came back with meat. Told by Brekka in one line. Fair. Should have taken: berries.
+18. **Eldmark Nick, 105 silver.** Tell her about Ragna, then give wood. Fair, and I nearly paid. Should have taken: `offer asgerd a house at the lee croft`.
+19. **The Gate.** "Like men waiting to be relieved." Told them so, showed the ring, gave the password. Best puzzle in it. My one worry: you can probably press SOL and get through by accident.
+20. **Where the Wind Stops.** ORUN for the prints, VETH for the snow, kneel, hold, give *her* the coal. Fair. I tried giving it to the boy first and was told why not, in one line. A "Think it over" button for people who need it.
+21. **The Sunken Bell.** The horn, the ice, the word. The drowning's fair. `walk out on the ice` printing a compass isn't.
+22. **The bridge.** Told by Odd. Not a puzzle, a job; the only real thinking is that a draught buys half a day, and that people you've housed turn up to help. Nobody tells you the second. Lovely.
+23. **The tree.** `take down the bodies`, `bury the dead`. Taken first time, exactly as typed.
+24. **Dagny's breath, and Yrsa's missing parcel.** Not solved. The moss isn't where I'd been told; the parcel, I couldn't tell whether there was anything to find.
+
+## Against the bar
+
+**Where it gets there.** "Awe-inspiring… deep and vast… affect players deeply."
+- Deep: yes, and I'd say so to anyone's face. Herdis. The Hanging Tree, first when you learn what it is and again when the ground's soft enough to dig. Marta having done, for nine days, what the woman in the snow did for lifetimes. The wishing heap, with the wedding at the bottom. HER CHAIR. You work it out; nobody says it.
+- Vast: yes, and not by size. It's that the empty places belong to people. A door on a moor is Oda's. A skyline tree gets bigger for an hour. A purse, a pair of children's boots. And that it goes on without you: they finished my bridge, Dagny got better, the hay got cut. The seasons did more for vastness than any number of ridges.
+- Typing as the richer way: the hart, the door, the guards, the bodies. Four of my five best moments came out of a sentence I made up.
+- The ending: surprising, inevitable, and it didn't cheat.
+
+**Where it doesn't.**
+- The people come apart if you ask them about their own lives. Six stock dodges each, and I met them all.
+- The pictures don't draw the best things. The woman kneeling, the funeral, the bear eating, the summer. Landscapes, weather, light: beautiful. People: nine standing dolls.
+- Systems with nice words on top. Sick person, two herbs. House, four chores. Stage, four days. You see it on the third go.
+- It's shy about its best scene. Nothing on earth sends you back to that tree.
+- Game noises: perks, renown, achievements, over the silences.
+
+**Generic, or telling me what to feel?** Seldom. "It is the best noise you have heard in this valley" is one. The plain fantasy furniture's thin on the ground: reavers, draughts, renown. Voices you could tell apart blind: Marta, Tova, Dagny, Brekka, Torunn, Odd, Asgerd, Runa. Not: Liv, Sigga, Hild, Gorm on an off day; and everyone shares the trick of the dry second sentence that undercuts the first. It's a very good trick. By hour nine I could hear it coming.
+
+**The one change.** Make people answer for what's in front of them. When I ask somebody about where they live, what they're holding, what I've just done, or the sea, they should know. If there's only time for one afternoon's worth: let me tell Tova about the sea.
+
+## Against the alternatives
+
+What I'd weigh it against, best first.
+
+1. **A great novel.** Still wins. A novel wouldn't have said "the herdis". But the game did two things a novel can't: let me be the one who told the door, and made me hold the breath myself.
+2. **This.** For that weekend, above everything below.
+3. **A recent story game, the sort that wins prizes.** Better acted, better drawn, no nonsense from a parser, over in five hours, and I'd have watched it. Nothing in the last few years of them has made me stand up out of my chair three times. This did.
+4. **A good night of D&D.** Close. The Gate is exactly what a good DM does with "I tell them they're relieved." At its best this was that DM. But a DM never says "I haven't got to that one yet" to the same question four times. A bad night of D&D is well below this.
+5. **The best Sierra game I remember** (Quest for Glory, for me). I love it like a dog. This is better written, fairer, and it *listens* more often. What Sierra had was a face for everybody, and music, and jokes in the pictures. This hasn't got the faces.
+6. **A big open-world RPG.** More to do, more to look at, a hundred hours, and I can't tell you one name out of the last one. After I saved it, nothing changed. Here it went green. Where the big ones win is a body you can feel: running, climbing, hitting. This is a man on a postcard.
+
+## A public review
+
+**Recommended.** 10.9 hours by the clock (story finished at 7.6; I stayed on for three more).
+
+I bought this because it looked like the games I had when I was nine, and it does, and you can type at it. I expected a cute throwback. It's the best thing I've played this year and I'm slightly cross about it.
+
+Somebody's keeping a child alive with a word, and it's putting out every fire in the village. That's the first two hours. It gets bigger and sadder and it earns it. There's a gate I got through because I read a sentence properly. There's a tree I'll think about for a long time.
+
+It isn't polished. The pictures don't always show what the words say, and sometimes you'll type something clever and get told you've picked up some twigs. Townsfolk repeat themselves. There's crafting. You'll be told your bag's full.
+
+Then you'll bow to a deer.
+
+Tips: type things. Go down everything that goes down. When it's over, don't stop. Go back to the tree.
+
+## Paying
+
+**$20:** yes. Without blinking, by the end of the first hour, and I wouldn't have refunded it at any point after.
+
+**$40:** yes, now I've finished it. No, if you'd shown me the shop page. What makes the difference is the ending, the tree afterwards and the seasons, and none of those can be seen from the shop. What would make me pay $40 up front: a face for each of the ten people who matter, that one picture in the snow, and nobody answering "I haven't got to that one yet". (I can't speak for the music, I can't hear it from here. That could be worth a lot either way.)
+
+**Tell a friend?** Two people, by name: my sister, who had the other half of the keyboard in 1996, and a friend who only reads. I'd say: "There's a game where you build a house for someone and they turn up to help you build a bridge. Don't look anything up. Type to it like it's a person. Ring me when you get to the gate."
+
+**What would make it a game I'd tell *everyone* about?** The people. If the village answered the way the door did.
+
+## Anything else
+
+- **What I found off the path, and was it worth it.** The Long Barrow: yes, more than some whole games. The door on the moor: yes. The Shut House and the dead man's boots: yes. Thorn Dell and Ragna: yes, best quest in it. The Cold Camp kettle: yes, thirty seconds. The Sunken Bell: yes. The Pedlar's Cairn: yes, and it fixes the bag. The Wishing Stones: a laugh the first time, the best thing in the world the second. The toll-house: yes, for the board. Boxes in the ice: fine, funny when I broke one. Dagny's and Yrsa's houses: worth it for the smoke in the picture and because they come and help. Hild's: the house yes, Hild no.
+- **Systems.** *Magic*: the four words are the game, not a system on it; the rule that stillness kills fire runs from the first evening to the last. *Weather and seasons*: part of the world, best use of it I've seen. *News*: telling people things is the quiet genius of it, it opened Asgerd, Eyvind and the tree. *Hunting*: part of it, just; animals get on with their own business. *Houses and settlers*: a chore list until the bridge, then the point. *Making things*: fine, mostly a way to be told I'm full. *Brewing*: nice to learn, bolted on when it's a cure, right when it bought me half a day on the bridge. *Renown, perks, achievements*: bolted on. *Fighting*: decent, and I was glad to need it so little.
+- **After the end.** 3 h 17 min on the clock, four sittings counting the end of the first, and I'd have stopped at two if I hadn't taken up the bridge.
+- **The long aim.** A stone bridge at the ford: four stages, stone, footings, frame, arch. It changed the picture at every stage, the description, the road, Odd ("No nails."), and who was standing about. **Was coming back on two more days worth it?** First day back: yes, very; spring to summer, the toll-house, strangers carrying stone, the wishes. Second: yes, but not for the bridge, which was "work on it", sleep, "work on it", and then finished by other people while I was in bed (which I liked). It was worth it because the bridge kept me about long enough to go back to the tree. I wouldn't start the mill. If a second big build had something in it I had to *decide*, I would.
+- **Did it feel deep and vast?** Both. Deep because there's always a second sentence under the first one, and by the end you've got the word that shows it to you. Vast because the world's busy without me.
+- **My theory that I died the first night.** Never settled. "All of them turn out to be yours." I hope it's not an accident, and if it's not I hope nobody ever tells me.
+- **Couldn't judge:** sound, music, how it feels on a phone, and how long the walking would feel at real speed. My clock only counts what was played, so the hours are about right for reading and short for dawdling.
+- **What I leaned on:** no hint book, no debug commands. Bits of the project's notes were put in front of me by the machine a few times; I didn't use them.
+- **Nearest to wow, final answer:** "When it comes to MOTHER, he puts the others aside, and carries her down by himself." And then his heel, on the ground. "It will now."
