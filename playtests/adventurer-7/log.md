@@ -292,3 +292,25 @@ Shot: last-room.
 DOESN'T FIT: there's a birch broom in the corner, "worn down to the binding". She swept in here. `sweep the floor with the broom`: "Nothing happens, though you were quite sure about it." I'd have given a lot for one sentence there.
 `push the dead man`: "There is nobody here to push." He's drawn right there and I've had a sentence about him.
 The bundled wood: "one fire's worth, for somewhere there is none." Good, though the grammar trips.
+
+### 13:37
+(clock 4h23) Out of the barrow. I stopped at the first hall and tried `lift the stone`, just to see: "It is heavy, and it was put there to be heavy, and under the folded hands beneath it something glints. Lift it, if you mean to." I took my hands away. A game that asks you that and then lets you not. Good.
+
+Tasting plants is a lovely idea: glowcap "tastes of a cellar", reed root "tastes of very cold water. Your heart slows". The journal fills in what each does. I now want to brew. Also the journal says I can make boots and snowshoes out of deer hide. I want snowshoes. (want)
+
+South of the Wishing Stones: a rock wall across the whole country, with a road into a notch. Drovers' Notch. Three wolves in the throat of it "the way dogs wait at a gate". Two rings of black fire-stones, one each side. A standing stone with a stroke for every beast, each row shorter than the one above: "The last row has nine strokes in it, and below that the stone is clean." That is a whole village dying in one sentence, done as arithmetic. Lit the fire. "The wolves get up. They look at the fire, not at you, and one by one they go off up a cleft in the side of the notch, the way their mothers must have taught them to, and their mothers' mothers, when there were still droves to wait for."
+
+Superb. The puzzle and the history are the same thing. Fair: the fire rings are in the picture, everybody already knows wolves hate fire. I solved it by reading. Shots: drovers-notch, notch-fire.
+DOESN'T FIT (small): the words have the wolves lying "chins on their paws"; the picture has them on their feet, milling. One fire was enough, though the stone says the drovers kept two and brought beasts between. Cost: tiny.
+Also `climb to the top` in snow: "nothing at the top to see but weather. It will be there when this has cleared." Fine, I'll come back.
+
+### 13:37
+(clock 4h27) A door on the moor with no house. `knock`: "It seems only polite. Nobody answers, as you knew nobody would, but you notice you were listening all the same." `open the door`: "You are standing in the snow, exactly as cold as you were a moment ago, on the other side of nothing. You wipe your boots anyway."
+I wiped my boots anyway. It has children's heights notched up the post. The best jokes in this game are the saddest things in it. Shot: the-door.
+On from the notch: iron pegs like a ladder up a crag. Coming back for that by daylight.
+The banner "Achievement: Safe Passage. Someone was guarding the way, and you got past without a fight. +10 renown." landed while I was still thinking about the mothers' mothers. It explains the thing I just felt. I'd rather it didn't.
+
+### 13:37
+(clock 4h28) WAIT. I read the names on the doorpost. "EYVIND, SIGRUN, and LITTLE ODA. Their notches climb the post a hand at a time, a year at a time, LITTLE ODA's fastest of all. The last three were cut deeper than the rest, and all on the same day, by the look of them."
+
+Those are my people. The two brothers' feud I mended a day ago; Sigrun and Oda. This was their house, before they came north. The day they cut deeper is the day they left. Nobody pointed me here. It's a door on a moor three ridges past a wall of wolves, and it turns out to belong to people I know. I stood up. I am going to go and tell Oda. That's twice in half an hour. This is what I mean by vast: the empty bit is somebody's.
