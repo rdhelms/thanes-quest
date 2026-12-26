@@ -5,7 +5,7 @@ import { hostile, mend, threat } from '../engine/combat';
 import { beaten } from '../engine/foes';
 import { gainSkill, hasPerk } from '../engine/growth';
 import { listen } from '../engine/heard';
-import { goHome, lure, payOff, smokedOut, spare, tollTaken } from '../engine/leave';
+import { depart, goHome, lure, payOff, smokedOut, spare, tollTaken } from '../engine/leave';
 import { pay, soldFor } from '../engine/price';
 import { cellOf, depthOf, findNear, holdAt, homes, lair, parseWild, passBetween, roomOf, sights, toward, wayTo, wildId } from '../engine/frontier';
 import { pointOut } from '../engine/asked';
@@ -15,7 +15,7 @@ import { DAY_LENGTH, type Behaviour, type Sim } from '../engine/sim';
 import { burns, camp, coldOn, douse, drift, feed, fireNear, inLee, kindle, stage, treesHere, warm, wornWarmth } from '../engine/cold';
 import { makeById, smokeHang, smokeSettle, smokeTake } from '../engine/make';
 import { carrierSays, listed, needs, settleAsk, settled, settleDo, settleGive, settleKeep, settleMark, settlePane, settlePay, settleSleep, settleTalk, settleTest, settleWait, tamed, type Step } from '../engine/settle';
-import type { Want } from '../engine/types';
+import type { ActorState, Want } from '../engine/types';
 import { FEASTING } from './data/big';
 import { nearestGround } from '../engine/walk';
 import { awaits, waitFor } from '../engine/waiting';
@@ -78,11 +78,13 @@ function carried(sim: Sim): string {
 function letBy(sim: Sim, arg: string): void {
   // `id:gone`: they have left it, and nobody stays to stand aside.
   const [id, gone] = arg.split(':');
-  sim.rs.actors = sim.rs.actors.filter((a) => !a.id.startsWith(`${id}:hold`));
+  const held = sim.rs.actors.filter((a) => a.id.startsWith(`${id}:hold`));
+  sim.rs.actors = sim.rs.actors.filter((a) => !held.includes(a));
   sim.state.flags[`pass.${id}`] = true;
   if (!gone) sim.state.flags[`let.${id}`] = true;
   // Whoever stays on, once they have let the player by, is to be seen at once.
   if (sim.state.room === id) sim.muster();
+  if (!sim.rs.actors.some((a) => a.kind === 'npc')) depart(sim, held);
   sim.award(`pass.${id}`, 5);
   sim.sound('quest');
 }
@@ -228,7 +230,7 @@ export const behaviours: Record<string, Behaviour> = {
 
   /** The sun's name is said at the gate: the guards go back into their towers. */
   guardsGo: (sim) => {
-    sim.rs.actors = sim.rs.actors.filter((a) => a.ref !== 'gateguard');
+    depart(sim, sim.rs.actors.filter((a) => a.ref === 'gateguard'), (a) => ({ x: a.x < 160 ? 112 : 208, y: 116 }));
   },
 
   /** The word ends. From here the weather is only weather; how soon Hollowmere knows it depends on how the news travels. */
@@ -916,10 +918,12 @@ export const behaviours: Record<string, Behaviour> = {
    */
   ashComes: (sim) => {
     const f = sim.state.flags;
-    const gone = (ref: string): void => void (sim.rs.actors = sim.rs.actors.filter((a) => !(a.kind === 'enemy' && a.ref === ref && a.act !== 'dead')));
+    const living = (ref: string): ActorState[] => sim.rs.actors.filter((a) => a.kind === 'enemy' && a.ref === ref && a.act !== 'dead');
     const wolf = sim.rs.actors.some((a) => a.ref === 'wolf' && a.act !== 'dead' && !beaten(a));
     sim.say('You say her name. The grey dog stops as if she had walked into a wall. Her ears come up, and her head goes over on one side, and for a long moment she only looks at you.');
-    gone('ash');
+    // (She is at the hero's heel, and drawn there, from now on.)
+    const ash = living('ash');
+    sim.rs.actors = sim.rs.actors.filter((a) => !ash.includes(a));
     f['ash.called'] = true;
     f['ash.named'] = true;
     f['pinewood.clear'] = true;
@@ -927,7 +931,7 @@ export const behaviours: Record<string, Behaviour> = {
     sim.give('dog');
     sim.sound('quest');
     sim.say('Then she comes, low, with her tail going, the last of the way on her belly, and puts her nose into your hand and leaves it there.');
-    gone('wolf');
+    depart(sim, living('wolf'), 'n');
     if (wolf) sim.say('The wolf stands a while longer under the pines, watching her. Then it turns and goes off up the hill toward the ridge, by itself.');
   },
 
@@ -946,7 +950,7 @@ export const behaviours: Record<string, Behaviour> = {
     sim.say(
       `The woman with the bow takes the arrow off the string. She picks the sack up off the chest herself and puts it into your arms. "You carry it in," she says. "He'll want to see it come back over his own doorstep. Not in our hands."`,
     );
-    sim.rs.actors = sim.rs.actors.filter((a) => !(a.kind === 'enemy' && ['eyvind', 'sigrun', 'oda'].includes(a.ref)));
+    depart(sim, sim.rs.actors.filter((a) => a.kind === 'enemy' && ['eyvind', 'sigrun', 'oda'].includes(a.ref)), 'n');
     f['thieves.farm'] = true;
     // The youngest of them had been keeping something back from the other two.
     if (!f['orun.camp']) sim.p.gold += 12;
@@ -966,7 +970,7 @@ export const behaviours: Record<string, Behaviour> = {
     sim.say(
       `You tell the old reaver: the ford at first light, the spears left on the far side, and the Toft stone by the barrow door.\n\nHe hears it out without moving. Then he takes his hand off the sledge, for the first time since you came, and rubs his face with it.\n\n"Toft," he says. "She never told us that." Something happens to his face that might be a smile. "Outside the door. She'd have liked that better. She never would sit where she was told."`,
     );
-    sim.rs.actors = sim.rs.actors.filter((a) => !(a.kind === 'enemy' && ['mourner', 'bearer'].includes(a.ref)));
+    depart(sim, sim.rs.actors.filter((a) => a.kind === 'enemy' && ['mourner', 'bearer'].includes(a.ref)), 's');
     f['bier.gone'] = true;
     f['bounty.news'] = '';
     f['goal.ragna'] = 'ford';

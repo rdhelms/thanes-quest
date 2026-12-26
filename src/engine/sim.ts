@@ -9,7 +9,8 @@ import { campKey, campProps, canStride, coldThings, numbStep, passCold, updateCo
 import { brokenKey, brokenThings, unbroken } from './matter';
 import { without } from './directions';
 import { toldAt } from './glimpse';
-import { thawDrawn, thawScene, thawed } from './thaw';
+import { leavingTick, type Leaving } from './leave';
+import { thawDrawn, thawScene, thawed, inSeason } from './thaw';
 import { brewEnter, brewLook } from './brew';
 import { makeGiven, makeLook } from './make';
 import { howls } from './heard';
@@ -116,6 +117,8 @@ export class Sim {
   get shared(): Pictures {
     return this.scenes;
   }
+  /** Whoever is on their way out of the picture (see leave.ts). */
+  leaving: Leaving[] = [];
   private scenes: Pictures = new Recent<Scene>(SCENES);
   /** The picture the player was last stood in: when it changes round them, they are stood clear of whatever arrived. */
   private sceneWas = '';
@@ -240,12 +243,13 @@ export class Sim {
     const fire = campProps(this, id);
     // Prints stand out to eyes made clear by a draught, or by the Light spell.
     const plain = sharpEyed(this);
-    const thaw = thawDrawn(this, id, def.kind);
+    const thaw = thawDrawn(this, id);
+    const roofed = def.kind === 'indoor';
     // Whatever was made of snow is gone by the summer.
-    const stands = (ps?: PropDef[]): PropDef[] => (ps ?? []).filter((p) => thaw < 3 || !this.content.year!.gone.includes(p.t)).flatMap((p) => { const c = countryOf(this); return c ? c.drawn(this, id, p) ?? [] : p; });
+    const stands = (ps?: PropDef[]): PropDef[] => (ps ?? []).flatMap((p) => inSeason(p, thaw, roofed) ?? []).filter((p) => thaw < 3 || !this.content.year!.gone.includes(p.t)).flatMap((p) => { const c = countryOf(this); return c ? c.drawn(this, id, p) ?? [] : p; });
     const sharp = (ls?: LayerDef[]): LayerDef[] | undefined => (plain ? ls?.map((l) => (l.t === 'prints' ? { ...l, plain: 1 } : l)) : ls);
     const sc = yield* building({ ...def, layers: sharp(def.layers)!, props: stands(unbroken(this, id, def.props)) }, [...(def.when ?? []).filter((w) => all(this, w.if)).map((w) => (plain && w.layers ? { ...w, layers: sharp(w.layers) } : w)).map((w) => (w.props ? { ...w, props: stands(w.props) } : w)), ...(fire.length ? [{ props: fire }] : []), ...roadParts(this, id), ...(countryOf(this)?.parts(this, id) ?? [])]);
-    thawScene(sc, thaw, [...id].reduce((n, ch) => (n * 31 + ch.charCodeAt(0)) % 9973, 7), def.horizon);
+    if (!roofed) thawScene(sc, thaw, [...id].reduce((n, ch) => (n * 31 + ch.charCodeAt(0)) % 9973, 7), def.horizon);
     this.scenes.set(key, sc);
     this.drawing.delete(key);
     return sc;
@@ -254,7 +258,7 @@ export class Sim {
   /** Identifies the room's picture as it stands now, including which conditional parts are showing. */
   sceneKey(id = this.state.room): string {
     const { when, kind } = roomOf(this.content, id)!.scene;
-    const thaw = thawDrawn(this, id, kind);
+    const thaw = thawDrawn(this, id);
     return (when ? `${id}#${when.map((w) => (all(this, w.if) ? 1 : 0)).join('')}` : id) + campKey(this, id) + brokenKey(this, id) + roadKey(this, id) + (countryOf(this)?.key(this, id) ?? '') + (thaw ? `*${thaw}` : '') + (sharpEyed(this) && kind === 'outdoor' ? '^' : '');
   }
 
@@ -779,7 +783,7 @@ export class Sim {
     const shows = (t: ThingDef): boolean => (!t.take || t.id.startsWith('fall.') || plantShows(this, t.take)) && !(t.id.startsWith('far.') && skylineLost(this));
     const here = (this.room.things ?? []).filter((t) => !gone(t) && now(t) && shows(t) && (!t.hidden || rs.shown.includes(t.id)) && all(this, t.if));
     // Whatever is drawn and is nothing of the room's own answers to its name all the same.
-    here.push(...drawnThings(this.content, this.room, rs.broken), ...brokenThings(this));
+    here.push(...drawnThings(this.content, this.room, rs.broken).filter((t) => all(this, t.if)), ...brokenThings(this));
     // A fire the player made here, or its ashes; and dead wood to be had for the next one.
     here.push(...coldThings(this), ...(countryOf(this)?.things(this, this.state.room) ?? []));
     // The road trodden here since people came back to the country.
@@ -1061,6 +1065,7 @@ export class Sim {
     }
     const first = !this.state.rooms[id];
     this.state.room = id;
+    this.leaving = [];
     const rs = this.roomState(id);
     const sc = this.scene(id);
 
@@ -1209,6 +1214,7 @@ export class Sim {
       this.settle(this.scene());
     }
     this.state.tick++;
+    if (this.leaving.length) leavingTick(this);
     goalsTick(this);
     if (daybreaks(this.state.tick) > daybreaks(this.state.tick - 1)) this.dawn();
     // Out of doors, the day's turning is worth a word.
@@ -1621,7 +1627,7 @@ export function drawnThings(c: Content, room: RoomDef, broken?: string[]): Thing
   const kept = broken?.length ? undefined : drawnCache.get(room);
   if (kept) return kept;
   const out: ThingDef[] = [];
-  const answers = (n: string): boolean => (room.things ?? []).some((t) => t.nouns.includes(n)) || out.some((t) => t.nouns.includes(n));
+  const answers = (n: string): boolean => (room.things ?? []).some((t) => t.nouns.includes(n)) || out.some((t) => !t.if && t.nouns.includes(n));
   // What is only drawn at times (by day, once the fire is lit) is only there at those times.
   const all: [PropDef, ThingDef['if']][] = [...(room.scene.props ?? []).map((p): [PropDef, undefined] => [p, undefined]), ...(room.scene.when ?? []).flatMap((w) => (w.props ?? []).map((p): [PropDef, ThingDef['if']] => [p, w.if]))];
   for (const [p, when] of all) {

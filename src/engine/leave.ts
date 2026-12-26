@@ -3,7 +3,8 @@
 // meat thrown out past them, and be gone for a day. Which of them would is told of the kind
 // (EnemyDef.leaves), and what is kept in it for the place is one flag, `left.<room>`: the tick they
 // are back, or as good as never. Beasts led off do not come back to a fire: one made where they lay,
-// while they are gone, keeps them away for good.
+// while they are gone, keeps them away for good. Whoever leaves a place, for whatever reason, is seen
+// to go (`depart`).
 
 import { threat } from './combat';
 import { holdAt, parseWild, saidAt } from './frontier';
@@ -11,6 +12,7 @@ import { gainSkill, hasPerk } from './growth';
 import { inWords, priceOf } from './price';
 import { run } from './rules';
 import { listed } from './settle';
+import { PW, footOf } from './scene';
 import { DAY_LENGTH, type Sim } from './sim';
 import type { ActorState } from './types';
 
@@ -94,9 +96,51 @@ export function wouldLeave(sim: Sim, what: For): boolean {
   return keepers(sim, what).length > 0 && (what === 'silver' || !!food(sim));
 }
 
+/** Somebody on their way out of a place, who is no longer part of anything that goes on there: only to be seen going. */
+export interface Leaving { a: ActorState; to: { x: number; y: number }; n: number }
+
+/**
+ * Whoever leaves is out of it at once, and is seen to go: off by the side given, or by the nearer one
+ * away from the player, or to a spot in the picture. Nothing hangs on it, and nothing of it is saved.
+ */
+export function depart(sim: Sim, list: ActorState[], where?: 'n' | 's' | ((a: ActorState) => { x: number; y: number })): void {
+  const out = new Set(list);
+  sim.rs.actors = sim.rs.actors.filter((a) => !out.has(a));
+  // (They go together, the way most of them would.)
+  const west = list.reduce((d, a) => d + a.x - sim.p.x, 0) < 0;
+  const { walkTop } = sim.scene();
+  for (const a of list) {
+    if (a.act === 'dead') continue;
+    const to = typeof where === 'function' ? where(a) : where === 'n' ? { x: a.x * 0.3 + 112, y: walkTop - 8 } : where === 's' ? { x: a.x * 0.5 + 80, y: footOf() + 40 } : { x: west ? -30 : PW + 30, y: a.y };
+    sim.leaving.push({ a: { ...a, act: 'walk', t: 0, frame: 0, ai: {} }, to, n: 0 });
+  }
+}
+
+/** A step for each of them, round what stands in the way; until they are out of sight. */
+export function leavingTick(sim: Sim): void {
+  const sc = sim.scene();
+  sim.leaving = sim.leaving.filter((l) => {
+    const { a, to } = l;
+    const def = a.kind === 'npc' ? sim.content.chars[a.ref] : sim.content.enemies[a.ref];
+    const beast = ['wolf', 'bear', 'deer', 'sheep'].includes(def?.spec.body ?? '');
+    const pace = beast ? 1.5 : 1.2;
+    const far = Math.hypot(to.x - a.x, to.y - a.y);
+    if (far < pace + 1 || l.n++ > 400) return false;
+    const [dx, dy] = [((to.x - a.x) / far) * pace, ((to.y - a.y) / far) * pace];
+    // Straight on, or else aside of it, whichever way is open; and through it sooner than stand there.
+    const open = (x: number, y: number): boolean => x < 4 || x > PW - 5 || y <= sc.walkTop || y >= footOf() - 3 || !sc.blocked(x, y);
+    const step = [[dx, dy], [dx * 0.5, dy + pace * 0.6], [dx * 0.5, dy - pace * 0.6], [dx + pace * 0.8, dy * 0.3], [dx - pace * 0.8, dy * 0.3]].find(([u, v]) => open(a.x + u * 2, a.y + v * 2)) ?? [dx, dy];
+    a.x += step[0];
+    a.y += step[1];
+    a.dir = Math.abs(to.x - a.x) > Math.abs(to.y - a.y) || beast ? (dx < 0 ? 'left' : 'right') : dy < 0 ? 'up' : 'down';
+    a.frame = Math.floor(++a.t / (beast ? 2 : 4)) & 3;
+    return true;
+  });
+}
+
 function gone(sim: Sim, list: ActorState[], until: number): void {
   sim.state.flags[`left.${sim.state.room}`] = until;
-  sim.rs.actors = sim.rs.actors.filter((a) => !list.includes(a));
+  depart(sim, list);
   sim.award(`left.${sim.state.room}`, 3);
 }
 
@@ -141,7 +185,7 @@ export function lure(sim: Sim): void {
   sim.sound('take');
   const only = sim.content.enemies[list[0].ref]?.fed;
   if (only) {
-    sim.rs.actors = sim.rs.actors.filter((a) => !list.includes(a));
+    depart(sim, list);
     gainSkill(sim, 'tracking', 12);
     return run(sim, only);
   }

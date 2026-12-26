@@ -7,6 +7,7 @@ import { Parser, matches } from '../src/engine/parser';
 import { all } from '../src/engine/rules';
 import { Shell } from '../src/engine/shell';
 import { DAY_LENGTH, Sim } from '../src/engine/sim';
+import { thawDrawn } from '../src/engine/thaw';
 import type { ActorState, Intent } from '../src/engine/types';
 import { validate } from '../src/engine/validate';
 import { mainGround } from '../src/engine/walk';
@@ -3963,15 +3964,17 @@ describe('the thaw, where it can be seen', () => {
     expect(shown(sim, 'village')).toContain('hall');
     expect(shown(sim, 'village')).not.toContain('hall:cold');
     expect(shown(sim, 'farm')).toContain('hall:smoke');
-    expect(shown(sim, 'village')).not.toContain('melt');
+    const gone = (id: string): number => thawDrawn(sim, id);
+    expect(gone('village')).toBe(0);
     // The winter breaking far to the north changes nothing here until the thaw has come south.
     sim.state.flags['winter.broken'] = true;
-    expect(shown(sim, 'village')).not.toContain('melt');
+    expect(gone('village')).toBe(0);
     sim.state.flags['thaw.home'] = true;
     for (const room of ['village', 'farm']) {
       expect(shown(sim, room), room).toContain('hall:thaw');
-      expect(shown(sim, room), room).toContain('melt');
     }
+    // The square is brown and wet; the fields are only going soft, as they are said to be.
+    expect([gone('village'), gone('farm')]).toEqual([2, 1]);
     // A thawed picture is a different picture, and can still be walked about in.
     const before = game('village').scene('village');
     const after = sim.scene('village');

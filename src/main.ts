@@ -70,6 +70,8 @@ bring(() => import('./whole'), (w) => {
   w.setupFeedback(shell, touch, (words, email) => sendFeedback(shell, touch, words, email));
   bring(() => import('./game/under'), (u) => arrived(() => u.dig(w.content)), missed);
   bring(() => import('./game/after'), (a) => arrived(() => a.turn(w.content)), missed);
+  bring(() => import('./game/spring'), (t) => arrived(() => t.melt(w.content)), missed);
+  bring(() => import('./game/faces'), (f) => arrived(() => f.show()), missed);
   if (import.meta.env.DEV) Object.assign(window, { game: { shell, renderer, content: w.content, music, outbox } });
 }, missed);
 /** A part has come, and is put where it goes. */

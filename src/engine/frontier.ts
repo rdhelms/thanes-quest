@@ -941,9 +941,10 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
     ...(ground === 'open' || ground === 'crags' ? [] : [{ t: 'treeline', y: hz + 4, seed: Math.floor(roll() * 900), shade: 0.34, hmin: 5, hvar: 7, spacing: 5 }]),
     { t: 'snow', from: hz + 4 },
     ...(ground === 'open' || ground === 'crags' || ground === 'deadwood' ? [] : [{ t: 'treeline', y: hz + 10, seed: Math.floor(roll() * 900), shade: 0.2, hmin: 8, hvar: 11, spacing: 7 }]),
-    // A mere beside a road lies off to one side of it, small enough to walk round.
-    ...(ground === 'mere' && valley ? [{ t: 'ice', x: roll() < 0.5 ? 62 + Math.floor(roll() * 16) : 242 + Math.floor(roll() * 16), y: 157, rx: 34 + Math.floor(roll() * 10), ry: 8 }] : []),
-    ...(ground === 'mere' && !valley ? [{ t: 'ice', x: 80 + Math.floor(roll() * 160), y: 156, rx: 54 + Math.floor(roll() * 22), ry: 10 }] : []),
+    // A mere beside a road lies off to one side of it, small enough to walk round. Where a wall
+    // shuts the south, and would stand in front of it, it lies further up.
+    ...(ground === 'mere' && valley ? [{ t: 'ice', x: roll() < 0.5 ? 62 + Math.floor(roll() * 16) : 242 + Math.floor(roll() * 16), y: walls.includes('s') ? 122 : 157, rx: 34 + Math.floor(roll() * 10), ry: 8 }] : []),
+    ...(ground === 'mere' && !valley ? [{ t: 'ice', x: 80 + Math.floor(roll() * 160), y: walls.includes('s') ? 121 : 156, rx: 54 + Math.floor(roll() * 22), ry: 10 }] : []),
     ...(theirs ? [{ t: 'path', w: 12, pts: [[150 + Math.floor(roll() * 20), 204], [158, 160], [154 + Math.floor(roll() * 12), 118], [160, hz + 8]] }] : []),
     ...(valley || theirs ? [] : (trodden = roll() < (biome === 'steading' ? 1 : 0.45) && !sight?.untrodden) ? [{ t: 'path', w: 9, pts: [[-6, 136 + roll() * 6], [100, 134], [220, 140], [326, 136 + roll() * 6]] }] : []),
     // A valley road always has its path, trodden wide, running through to the places on either side.

@@ -16,13 +16,14 @@ import { ravensNear } from './wildlife';
 import { GAP, HERD, auroraNight, herdPassing } from './rare';
 import { thawAt, yearNow } from './thaw';
 import { flyLow, sightDist, skyView, squareAcross, squareAlong, type SkyView } from './weather';
+import { facesHere } from './looks';
 import { all } from './rules';
 import { PH, PW, Recent, deep, flameAt, type Flame, type Scene } from './scene';
-import type { Shell } from './shell';
+import { FACED, type Shell } from './shell';
 import { DAY_LENGTH, type Sim } from './sim';
 import { mainGround, showing } from './walk';
 import { countryOf } from './works';
-import type { Act, CharSpec, Dir, EnemyDef, SceneDef, Shot } from './types';
+import type { Act, CharSpec, Dir, EnemyDef, Faces, Look, SceneDef, Shot } from './types';
 
 export const SW = 320;
 export const SH = 200;
@@ -779,7 +780,7 @@ export class Renderer {
         fb[(4 + dy) * SW + 5 + dx] = moon ? spriteColour(R.blue, 1) : d > 5 ? UI.gold : spriteColour(R.fire, 3);
       }
     // No ceiling is shown: the world is meant to keep growing, and renown with it.
-    drawText(fb, SW, 14, 0, `Renown ${shell.renown}`, UI.black);
+    drawText(fb, SW, 14, 0, `Renown ${shell.renownShown}`, UI.black);
     // Silver in the purse: a silver coin with a dark rim, then how many.
     const cx = 109;
     for (let dy = -3; dy <= 3; dy++)
@@ -836,9 +837,11 @@ export class Renderer {
     this.view = { x: Math.max(lo, Math.min(hi, Math.round(this.cam.x + this.peek))), w };
   }
 
-  private box(cols: number, rows: number): { x: number; y: number } {
-    const w = cols * 8 + 20;
-    const h = rows * 9 + 17;
+  /** A box for so many letters by so many rows, with a face at the left of them if there is one to show; and where the letters start. */
+  private box(cols: number, rows: number, look?: Look, faces?: Faces): { x: number; y: number } {
+    const aside = look && faces ? faces.w + 6 : 0;
+    const w = cols * 8 + 20 + aside;
+    const h = Math.max(rows * 9 + 17, aside ? faces!.h + 20 : 0);
     const x = (SW - w) >> 1;
     const y = PIC_Y + Math.max(0, (PH - h) >> 1);
     this.overlay = { x, y, w, h };
@@ -851,7 +854,12 @@ export class Renderer {
     this.fill(x + 3, y + h - 5, w - 6, 2, UI.red);
     this.fill(x + 3, y + 3, 2, h - 6, UI.red);
     this.fill(x + w - 5, y + 3, 2, h - 6, UI.red);
-    return { x: x + 10, y: y + 9 };
+    if (look && faces) {
+      const cells = faces.draw(look);
+      this.fill(x + 8, y + 9, faces.w + 2, faces.h + 2, UI.black);
+      for (let j = 0; j < faces.h; j++) this.fb.set(cells.subarray(j * faces.w, (j + 1) * faces.w), (y + 10 + j) * SW + x + 9);
+    }
+    return { x: x + 10 + aside, y: y + 9 };
   }
 
   private drawModal(shell: Shell): void {
@@ -864,9 +872,11 @@ export class Renderer {
     if (m.k === 'msg') {
       // Speech carries the speaker's name above it.
       const head = m.who ? [m.who, ''] : [];
-      const lines = [...head, ...wrap(m.text, 32)];
-      const cols = Math.max(...lines.map((l) => l.length), m.more ? 32 : 0);
-      const o = this.box(cols, lines.length + (m.more ? 1 : 0));
+      const face = m.face && facesHere();
+      const wide = face ? FACED : 32;
+      const lines = [...head, ...wrap(m.text, wide)];
+      const cols = Math.max(...lines.map((l) => l.length), m.more ? wide : 0);
+      const o = this.box(cols, lines.length + (m.more ? 1 : 0), face ? m.face : undefined, face);
       lines.forEach((l, i) => drawText(fb, SW, o.x, o.y + i * 9, l, m.who && i === 0 ? UI.red : UI.black));
       if (m.who) this.fill(o.x, o.y + 10, m.who.length * 8, 1, UI.red);
       // A long message continues in the next box.
@@ -898,7 +908,7 @@ export class Renderer {
       if (m.sel < first) first = m.sel;
       if (m.sel >= first + n) first = m.sel - n + 1;
       if (n < m.items.length || m.top !== undefined) m.top = first;
-      const o = this.box(cols, title.length + 1 + Math.ceil((n * pitch) / 9));
+      const o = this.box(cols, title.length + 1 + Math.ceil((n * pitch) / 9), cols <= FACED ? m.face : undefined, facesHere());
       title.forEach((l, i) => drawText(fb, SW, o.x, o.y + i * 9, l, m.lead && i === 0 ? UI.red : UI.black));
       if (m.lead) this.fill(o.x, o.y + 8, title[0].length * 8, 1, UI.red);
       const top = o.y + (title.length + 1) * 9 + ((pitch - 9) >> 1);
@@ -1104,7 +1114,7 @@ export class Renderer {
     };
     const wanted = dark || shell.modal ? undefined : shell.wanted;
     if (wanted) mark(wanted.x, wanted.y);
-    for (const a of sim.rs.actors) {
+    for (const a of sim.leaving.length ? [...sim.rs.actors, ...sim.leaving.map((l) => l.a)] : sim.rs.actors) {
       const char = a.kind === 'npc' ? sim.content.chars[a.ref] : undefined;
       // Somebody who looks different for what has happened (no muffler, now) has a drawing for each way they look.
       const who = char ?? sim.content.enemies[a.ref];

@@ -14,6 +14,7 @@ import { ICONS } from './icons';
 import { askers, fresh, inText, look, renown, tasks, type Place } from './goals';
 import { offerLabel, tryLabel } from './leave';
 import { all, questKey } from './rules';
+import { facesHere } from './looks';
 import { howMany } from './price';
 import { type Flame, PH, PW, footOf } from './scene';
 import { spellOffers } from './spellwork';
@@ -21,7 +22,7 @@ import { chose, talkRows, type TalkFold, type TalkRow } from './talkrows';
 import { sure } from './sure';
 import { DAY_LENGTH, Sim, type Behaviour } from './sim';
 import { goodbye } from './tidings';
-import type { ActorState, Board, ChoiceRow, Content, DoorDef, GameState, Intent, MoveDef, SimEvent } from './types';
+import type { ActorState, Board, ChoiceRow, Content, DoorDef, GameState, Intent, Look, MoveDef, SimEvent } from './types';
 import { lacksUnder } from './vaults';
 import { routeTo, type Pace } from './walk';
 import { countryOf } from './works';
@@ -34,9 +35,10 @@ export interface Store {
 
 /**
  * What every box may carry: `at`, the moment its words were said at, which the picture shows for as
- * long as the box is up; and `cues`, whatever is to be heard or named as it comes up.
+ * long as the box is up; `cues`, whatever is to be heard or named as it comes up; and `face`, whoever
+ * is speaking, as they looked at that moment.
  */
-export type Modal = { at?: GameState; cues?: (() => void)[] } & (
+export type Modal = { at?: GameState; cues?: (() => void)[]; face?: Look } & (
   /** `any`: goes away on any key at all, not only the usual ones. `stays`: goes away on none, but by itself. `late`: ticks it holds back, while the picture behind it shows something. */
   | { k: 'msg'; text: string; more?: boolean; who?: string; any?: boolean; stays?: boolean; late?: number }
   /** `heads`: which of these lines head a section. */
@@ -107,6 +109,8 @@ const cap = (s: string): string => s[0].toUpperCase() + s.slice(1);
 const MAX_INPUT = 96;
 /** Lines of text a box can hold before it must continue on another. */
 const BOX_LINES = 13;
+/** How many letters go across a box with a face in it. */
+export const FACED = 30;
 
 /**
  * Words too long for one box, shared out over several. A box ends where a paragraph or a sentence
@@ -326,7 +330,7 @@ export class Shell {
   /** Is a part of the game wanted now that has not come yet? The world makes no move until it has. */
   private get wanting(): boolean {
     const c = this.content;
-    return !!c.partial || lacksUnder(c, this.sim.state.room) || (!c.year && !!c.later && all(this.sim, c.later));
+    return !!c.partial || lacksUnder(c, this.sim.state.room) || (!c.year && !!c.later && all(this.sim, c.later)) || (!!c.thaw && !c.thaw.turns.length && all(this.sim, c.thaw.begins));
   }
 
   /** The whole of the game is here, and takes the place of its first part (src/game/front.ts), under whatever is being read. */
@@ -394,6 +398,7 @@ export class Shell {
     this.sim = sim;
     this.waits = null;
     this.gains = [];
+    this.renownShown = this.renown;
     this.waitingTurn = [];
     this.telling = null;
     this.parted = -1;
@@ -575,11 +580,21 @@ export class Shell {
   }
 
   /** Show a message, split across several boxes if it is long. */
-  message(text: string, who?: string): void {
+  message(text: string, who?: string, at?: GameState): void {
     this.remember(who ? `${who}: ${text}` : text);
-    if (wrap(text, 32).length <= BOX_LINES) return void this.modals.push({ k: 'msg', text, who });
-    const parts = boxed(text, BOX_LINES);
-    parts.forEach((part, i) => this.modals.push({ k: 'msg', text: part, more: i < parts.length - 1, who }));
+    const faces = facesHere();
+    const sim = at ? this.sim.asOf(at) : this.sim;
+    const face = faces?.of(sim, who, text) ?? undefined;
+    // (A face takes up some of the width of a box drawn in the picture; the page has a place of its own for it.)
+    const cols = face && !this.pads ? FACED : 32;
+    const parts = wrap(text, cols).length <= BOX_LINES ? [text] : boxed(text, BOX_LINES, cols);
+    parts.forEach((part, i) => {
+      const box: Modal = { k: 'msg', text: part, who, ...(parts.length > 1 ? { more: i < parts.length - 1 } : {}) };
+      // Each part of something long is said with the face that goes with it, if anybody speaks in it.
+      const now = parts.length > 1 && face ? faces!.of(sim, face.name, part) : face;
+      if (now && (who || part.includes('"'))) box.face = now;
+      this.modals.push(box);
+    });
   }
 
   /** A page to read, over as many boxes as it takes. A line that is only "\f" starts a new box. */
@@ -681,6 +696,23 @@ export class Shell {
     if (this.parted === this.closed && this.cameIn < this.closed) return quiet >= PAUSE / 2;
     return quiet >= (this.openRoad || this.settled ? LULL : STILLNESS);
   }
+
+  /**
+   * Is nothing being said, or played out, or waited for, that something earned would come over? What
+   * has been given its turn may still have to wait for this before it is on the screen, or go from it
+   * early: a scene can begin in between.
+   */
+  get quiet(): boolean {
+    return !this.modal && !this.talkingTo && !this.hushed && !this.wanted;
+  }
+
+  /** The next of what has been earned, for a screen that shows it with a card of its own (`boards`). */
+  nextGain(): Gain | undefined {
+    return this.gains.length && this.quiet ? this.gains.shift() : undefined;
+  }
+
+  /** The player's renown as the bar over the picture has it. It does not go up in the middle of a scene, either. */
+  renownShown = 0;
 
   /** Is this a stretch of country with no name of its own, that nobody was sent to, with nobody in it? */
   private get openRoad(): boolean {
@@ -812,6 +844,7 @@ export class Shell {
     this.uiTick++;
     if (this.modal && this.big && this.uiTick <= this.big.until) this.big.until = this.uiTick + this.big.lull;
     if (this.waitingTurn.length) this.takeTurn();
+    if (this.renownShown !== this.renown && this.quiet) this.renownShown = this.renown;
     if (this.modal !== this.shown) [this.shown, this.shownAt] = [this.modal, this.uiTick];
     this.cueUp();
     if ((this.waiting || !this.modal) && this.settle()) return;
@@ -1379,7 +1412,7 @@ export class Shell {
       const at = this.sim.momentOf(e);
       const open = this.modals.length;
       if (e.t === 'say') {
-        this.message(e.text, e.who);
+        this.message(e.text, e.who, at);
         const box = this.modals[open];
         if (flared && box?.k === 'msg') box.late = FLARE;
         flared = false;
@@ -2089,6 +2122,7 @@ export class Shell {
       this.talkingTo = this.talkFold = null;
       return;
     }
+    const face = facesHere()?.of(this.sim, def.name, '') ?? undefined;
     this.talkKept ??= new Set(rows.flatMap((r) => ('say' in r ? [r.label] : [])));
     const leave = (): void => {
       this.talkingTo = this.talkFold = null;
@@ -2120,7 +2154,7 @@ export class Shell {
     const back = (f: TalkFold): void => void ((this.talkFold = null), (this.talkLast = f.label));
     // A fold stands in place of the list it was opened from, and going back opens that again.
     const unfold = (f: TalkFold): Modal => ({
-      k: 'list', title: def.name, items: [...f.rows.map((o) => this.sim.fill(o.label)), 'Back'], sel: at(f.rows, this.talkLast), cancel: true,
+      k: 'list', face, title: def.name, items: [...f.rows.map((o) => this.sim.fill(o.label)), 'Back'], sel: at(f.rows, this.talkLast), cancel: true,
       // (Put away by a line typed over it, it is the conversation that is left.)
       onCancel: (typed) => (typed ? leave() : back(f)),
       pick: (i) => (f.rows[i] ? send(f.rows[i]) : back(f)),
@@ -2130,7 +2164,7 @@ export class Shell {
     if (fold) return void this.modals.push(unfold(fold));
     this.talkFold = null;
     this.modals.push({
-      k: 'list', title: def.name, items: [...rows.map((o) => this.sim.fill(o.label)), 'Farewell'], sel: at(rows, this.talkLast), cancel: true, onCancel: leave,
+      k: 'list', face, title: def.name, items: [...rows.map((o) => this.sim.fill(o.label)), 'Farewell'], sel: at(rows, this.talkLast), cancel: true, onCancel: leave,
       pick: (i) => {
         const r = rows[i];
         if (!r) {

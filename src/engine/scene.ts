@@ -84,6 +84,8 @@ export class Scene {
   far?: Uint8Array;
   /** Where the bare twigs of birches are, to be put into leaf in the summer (see thaw.ts). */
   twigs: number[] = [];
+  /** Where snow lies on a roof: there is thatch under it. */
+  roofs: number[] = [];
   walkTop = 0;
   /** Points on ground that counts as the room's own, as well as the middle (see SceneDef). */
   grounds: [number, number][] = [];

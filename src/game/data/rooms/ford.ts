@@ -34,4 +34,10 @@ export const fordScene: SceneDef = {
     { t: 'pine', x: 26, y: 184, h: 92, seed: 75 },
     { t: 'pine', x: 296, y: 186, h: 98, seed: 76 },
   ],
+  // Hollowmere's smoke, over the trees: one thread, then one from every roof, then all of them bent by the wind.
+  when: [
+    { if: [{ not: { flag: 'hearth.lit' } }], props: [{ t: 'threads', x: 176, y: 72, v: 'one' }] },
+    { if: [{ flag: 'hearth.lit' }, { not: { flag: 'winter.broken' } }], props: [{ t: 'threads', x: 176, y: 72, v: 'all' }] },
+    { if: [{ flag: 'winter.broken' }], props: [{ t: 'threads', x: 176, y: 72, v: 'bent' }] },
+  ],
 };

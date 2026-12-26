@@ -6,7 +6,7 @@ export const year: Omit<YearDef, 'if'> = {
   from: 'year.tick',
   days: 5,
   turns,
-  gone: ['snowman', 'snowseat'],
+  gone: ['snowseat'],
   ground: {
     summer: [
       'Grass, to the shin, with something flying up out of it at every step.',
