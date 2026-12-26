@@ -317,3 +317,12 @@ TOLD: be at the ford at first light.
 DOESN'T FIT: Hild is "only short of wood", standing beside a stack of nineteen logs and an unlimited pile next door. And that's her answer to both "How are you getting on?" and "Have you seen anything about?".
 DOESN'T FIT: "The storm is on you" and then a man builds a house in it, in half a day, by himself. Cheap. I'd have liked it to take me two or three visits.
 DOESN'T FIT (small): "with smoke at its roof", no smoke in the picture. No light in the windows of either hut at night (there are no windows).
+
+## 02:01 (4 h 43 min played) Runa, and news
+- Hild, next visit: **"They tell me Hollowmere buried a reaver as if she had been an Elder. Did they get it right?"** I did that yesterday, in the snow, with four people watching. It's gone thirty miles and got bigger. WOW, small one.
+- The map's drawn a proper road from Hollowmere to my hut now, because people use it.
+- Runa: "Marta stopped. I'd not have bet on that." She thinks. "No. For a child, I would." On Marta: "Quicker than me at everything, and never once enjoyed it... Tell her the stuff is three frostcaps a bottle and she owes me three frostcaps."
+- Runa on Ragna: **"She taught me to whistle through my fingers, and her father thrashed her for it, and she whistled at him from the roof. I'd not thought of her in fifty years."** So a dead woman I never met has now got: a village, a father, a key, a temper, a son, and a whistle. Five people each gave me one piece. That's the thing. That's how you do depth.
+- Runa on Fenn: "Then he'll stop going down to that shore every morning, and come out here to argue with me instead. Wonderful." On the Giant's Table: "I've gathered red moss off its north side for thirty years. I never looked under the top. Why would anybody look under the top?"
+DOESN'T FIT: I typed "whistle through my fingers" straight after. "You sing the one verse you know." They planted the whistle and didn't pick it up. That was the Easter egg and it wasn't there.
+DOESN'T FIT: "ask runa about being soaked through" (Gorm's ill): "The through? It was only the end of a sentence. It had to end somewhere." Funny once. But I was trying to help a sick man and she's the herb-wife. "ask runa about gorm": "Robbed, is he? Of what?" She doesn't know he's ill and I can't tell her.
