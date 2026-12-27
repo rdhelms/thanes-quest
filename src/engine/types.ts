@@ -1603,6 +1603,8 @@ export interface FrontierDef {
    * each side, and every pass is held by something that has to be beaten before anyone gets by.
    */
   marches?: {
+    /** EXPERIMENT: cells let into a country by hand. */
+    bulge?: Record<string, number>;
     /** The rings that have a wall along their outer edge, nearest first. */
     rings: number[];
     /** Passes on each side of a ring. */

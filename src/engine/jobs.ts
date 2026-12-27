@@ -19,6 +19,7 @@ import { bandOf, cellOf, countryAt, crossingAt, depthOf, edgeOf, homes, isPass, 
 import { greatAt, greatHands } from './greats';
 import { gainSkill } from './growth';
 import { depart } from './leave';
+import { BEYOND, zoneAt } from './marches';
 import { mix } from './noise';
 import { lookAt, siteAt } from './outposts';
 import { footOf, PW } from './scene';
@@ -43,8 +44,7 @@ const levelAt = (c: Content, [X, Y]: Cell): number => Math.max(0, Math.min(TOUGH
 
 /** Is this open country of the far countries with nothing in it that anything else has a use for? (`across`: something smaller's trail may go by.) */
 function free(c: Content, [X, Y]: Cell, across = false): boolean {
-  const north = c.frontier!.northWall;
-  if (bandOf(c, X, Y) < 1 || (north !== undefined && Y < -north) || !onlyCountry(c, X, Y) || onDeadRoad(c, X, Y)) return false;
+  if (bandOf(c, X, Y) < 1 || zoneAt(c, X, Y) === BEYOND || !onlyCountry(c, X, Y) || onDeadRoad(c, X, Y)) return false;
   return !greatAt(c, X, Y) && !siteAt(c, X, Y) && !keeperAt(c, X, Y) && !(across ? legAt(c, X, Y)?.to === null : legAt(c, X, Y)) && !Object.values(homes(c)).some(([x, y]) => x === X && y === Y);
 }
 

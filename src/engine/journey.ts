@@ -5,7 +5,7 @@
 // way that has not stayed open.
 
 import { threat } from './combat';
-import { cellOf, crossingAt, homes, parseWild, placeAt, roomOf, sights, wildId } from './frontier';
+import { bandOf, cellOf, crossingAt, homes, parseWild, placeAt, roomOf, sights, wildId } from './frontier';
 import { greatHands } from './greats';
 import { owned } from './home';
 import { road, roadAhead, walked } from './pack';
@@ -31,20 +31,14 @@ export function named(sim: Sim, id: string): boolean {
 const been = (sim: Sim, id: string): boolean => sim.state.rooms[id] !== undefined || !!sim.state.flags[`seen.${id}`];
 
 /** Which band of country, between the walls of the marches, a cell lies in: 0 inside the first wall. */
-function band(sim: Sim, x: number, y: number): number {
-  const rings = sim.content.frontier?.marches?.rings ?? [];
-  const ring = Math.max(Math.abs(x), Math.abs(y));
-  const k = rings.findIndex((r) => ring <= r);
-  return k < 0 ? rings.length : k;
-}
+const band = (sim: Sim, x: number, y: number): number => bandOf(sim.content, x, y);
 
 /** Has any way through this wall been opened, and stayed open? */
 function wallOpen(sim: Sim, wall: number): boolean {
-  const ring = sim.content.frontier?.marches?.rings[wall];
   return Object.keys(sim.state.flags).some((k) => {
     if (!k.startsWith('pass.wild_') || !sim.state.flags[k]) return false;
     const [x, y] = k.slice(10).split('_').map(Number);
-    return Math.max(Math.abs(x), Math.abs(y)) === ring;
+    return bandOf(sim.content, x, y) === wall;
   });
 }
 

@@ -4,6 +4,7 @@
 // (greatart.ts draws them.)
 
 import { bandOf, edgeOf, onDeadRoad, onlyCountry, homes } from './frontier';
+import { BEYOND, zoneAt } from './marches';
 import { mix } from './noise';
 import type { Behaviour, Sim } from './sim';
 import type { Chore, Content, GreatDef, RoomDef } from './types';
@@ -16,9 +17,8 @@ const cache = new WeakMap<Content, Map<string, Great | null>>();
 
 /** May one stand here: open country with no wall by it, nobody living beside it, and nothing written there already? */
 function free(c: Content, X: number, Y: number): boolean {
-  const north = c.frontier!.northWall;
   // (North of the last wall there is one road, and nothing to either side of it.)
-  if (bandOf(c, X, Y) < 1 || (north !== undefined && Y < -north) || onDeadRoad(c, X, Y) || !onlyCountry(c, X, Y)) return false;
+  if (bandOf(c, X, Y) < 1 || zoneAt(c, X, Y) === BEYOND || onDeadRoad(c, X, Y) || !onlyCountry(c, X, Y)) return false;
   if ((['n', 's', 'e', 'w'] as const).some((w) => edgeOf(c, X, Y, w) !== 'open')) return false;
   const hand = Object.values(c.frontier!.grid).concat(Object.values(homes(c)));
   return !hand.some(([x, y]) => Math.max(Math.abs(x - X), Math.abs(y - Y)) <= 1);
