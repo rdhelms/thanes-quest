@@ -6,6 +6,7 @@ import { Sim } from '../src/engine/sim';
 import type { ActorState, Intent, SimEvent } from '../src/engine/types';
 import { behaviours } from '../src/game/behaviours';
 import { content } from '../src/game/content';
+import { depthEnemies } from '../src/game/data/depths';
 
 export const says = (ev: SimEvent[]): string[] => ev.flatMap((e) => (e.t === 'say' ? [e.text] : []));
 
@@ -18,6 +19,11 @@ export function game(room?: string, x = 160, y = 140): Sim {
 }
 
 /** What the buttons under the picture would offer, standing where the player stands: the lines they send. */
+/** Under the ground, with whoever lives there out of the way: how they fight is depths.test.ts's business. */
+export function nobodyBelow(sim: Sim): void {
+  sim.rs.actors = sim.rs.actors.filter((a) => !(a.ref in depthEnemies) && a.ref !== 'rimewalker');
+}
+
 export function offered(sim: Sim): string[] {
   const mem = new Map<string, string>();
   const shell = new Shell(content, { get: (k) => mem.get(k) ?? null, set: (k, v) => void mem.set(k, v) }, false, behaviours);
@@ -294,7 +300,7 @@ export class Bot {
         this.step([{ t: 'move', dx: 0, dy: 0 }]);
         return;
       }
-      if (p.hp < 18 && p.inv.potion) this.say('drink potion');
+      if (p.hp < Math.max(18, p.maxHp * 0.35) && p.inv.potion) this.say('drink potion');
       else if (p.hp < 18 && p.spells.includes('mend') && p.mp >= 8) this.say('cast mend');
       if (foes.length > 1 && p.words.includes('word:iska') && !(p.cd['word:iska'] > 0)) this.say('iska');
       const e = foes.reduce((a, b) => (Math.hypot(a.x - p.x, (a.y - p.y) * 2) < Math.hypot(b.x - p.x, (b.y - p.y) * 2) ? a : b));

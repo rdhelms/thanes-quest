@@ -11,7 +11,7 @@ import { byFire, coming, hitEnemy, hostile, keeping, plural } from './combat';
 import { parseWild } from './frontier';
 import { regarded } from './goals';
 import { gainSkill, hasPerk, perkTells, practiseOnce } from './growth';
-import { ground, placed } from './heard';
+import { ground, placed, underground } from './heard';
 import { only } from './leave';
 import { all, run } from './rules';
 import { PH, PW, footOf } from './scene';
@@ -71,6 +71,12 @@ export const onKnees = (sim: Sim): ActorState[] => sim.rs.actors.filter((a) => a
 // ---------------------------------------------------------------------------------------------
 // What each does
 
+/** What it has in it to do, hurt as it is. */
+const able = (sim: Sim, a: ActorState, t: TemperDef): MoveDef[] => {
+  const left = a.hp / (a.ai.max ?? defOf(sim, a).hp);
+  return t.moves.filter((m) => left > (m.over ?? 0) && left <= (m.under ?? Infinity));
+};
+
 const byOdds = (sim: Sim, list: MoveDef[]): MoveDef => {
   let r = sim.rand() * list.reduce((n, m) => n + m.odds, 0);
   return list.find((m) => (r -= m.odds) < 0) ?? list[0];
@@ -85,7 +91,7 @@ export function planOf(sim: Sim, a: ActorState, def: EnemyDef): MoveDef | undefi
   if (!t) return undefined;
   if (a.ai.plan === undefined) {
     const first = t.moves.findIndex((m) => m.first);
-    a.ai.plan = first >= 0 && !a.ai.began && a.hp >= (a.ai.max ?? def.hp) ? first : a.ai.sure > 0 ? t.moves.findIndex((m) => m.dash) : t.moves.indexOf(byOdds(sim, t.moves));
+    a.ai.plan = first >= 0 && !a.ai.began && a.hp >= (a.ai.max ?? def.hp) ? first : a.ai.sure > 0 ? t.moves.findIndex((m) => m.dash) : t.moves.indexOf(byOdds(sim, able(sim, a, t)));
     a.ai.room = 0;
   }
   return t.moves[a.ai.plan];
@@ -161,7 +167,7 @@ export function comesAgain(sim: Sim, a: ActorState, m: MoveDef): boolean {
   const t = temperOf(sim, defOf(sim, a));
   if (!t?.again || m.dash || sim.state.flags.gentle || a.ai.second > 0) return false;
   if (sim.rand() >= Math.min(0.75, t.again + 0.1 * (a.ai.lv ?? 0))) return false;
-  const others = t.moves.filter((o) => !o.from && o !== m);
+  const others = able(sim, a, t).filter((o) => !o.from && !o.bluff && o !== m);
   a.ai.plan = t.moves.indexOf(others[0] ?? m);
   a.ai.next = 1;
   a.ai.cool = 0;
@@ -191,17 +197,27 @@ export function shown(sim: Sim, a: ActorState, def: EnemyDef, m: MoveDef): void 
   a.ai.atk = 0;
   const ran = Math.hypot(p.x - a.ai.gx, (p.y - a.ai.gy) * 2) > 14 && off(sim, a) > Math.hypot(a.x - a.ai.gx, (a.y - a.ai.gy) * 2);
   if (ran) {
-    a.ai.sure = 1;
+    a.ai.sure = temperOf(sim, def)!.moves.some((o) => o.dash) ? 1 : 0;
     a.ai.cool = 4;
     delete a.ai.plan;
     once(sim, `taught.${m.id}`, m.taught);
     return;
   }
-  a.ai.cool = 34;
+  if (m.open) a.ai.open = a.ai.stun = m.open;
+  else a.ai.cool = 34;
   sim.note(fill(m.miss, def));
   read(sim, m);
+  if (m.open) opened(sim, def);
   gainSkill(sim, 'tracking', 8);
   shake(sim, a, 2);
+}
+
+/** Struck at while it was ready for just that: it comes straight out from behind its guard. */
+export function answers(sim: Sim, a: ActorState, def: EnemyDef): void {
+  const m = moveOf(sim, a, def);
+  a.ai.atk = a.ai.cool = 0;
+  a.ai.plan = nearMove(temperOf(sim, def)!);
+  if (m) taught(sim, m);
 }
 
 /** What was learned by meeting it the wrong way. */
@@ -244,7 +260,7 @@ export function dashes(sim: Sim, a: ActorState, def: EnemyDef, m: MoveDef, land:
       const hard = solid(sim, nx, ny);
       wasted(sim, a, def, m, hard ? 24 : 0);
       if (hard) {
-        sim.note(fill(words(sim).crash, def).replace('%s', standing(sim, nx, ny)));
+        sim.note(fill(words(sim)[underground(sim.state.room) ? 'crashUnder' : 'crash'], def).replace('%s', standing(sim, nx, ny)));
         sim.impact('kill');
         sim.sound('fall', placed(sim, a.x, a.y, 200));
       }
@@ -592,7 +608,7 @@ function giveIn(sim: Sim): void {
 
 const STANDS: Record<string, string> = {
   pine: 'tree', hungpine: 'tree', greatoak: 'tree', deadtree: 'tree', hangtree: 'tree', boulder: 'boulder', crag: 'rock', stone: 'stone', tallystone: 'stone', dolmen: 'stones', cairn: 'cairn',
-  tent: 'tent', bigtent: 'tent', cart: 'cart', sledge: 'sledge', handcart: 'cart', woodpile: 'woodpile', logpile: 'woodpile', haystack: 'haystack', stonewall: 'wall', tower: 'tower', tollhouse: 'wall', pillar: 'pillar', sarcophagus: 'tomb', bookcase: 'bookcase', barrel: 'barrel',
+  tent: 'tent', bigtent: 'tent', cart: 'cart', sledge: 'sledge', handcart: 'cart', woodpile: 'woodpile', logpile: 'woodpile', haystack: 'haystack', stonewall: 'wall', tower: 'tower', tollhouse: 'wall', pillar: 'pillar', sarcophagus: 'tomb', bookcase: 'bookcase', barrel: 'barrel', caskrack: 'casks', pitprop: 'prop',
 };
 /** What the thing standing at a spot is called, for somebody with their back to it. */
 function standing(sim: Sim, x: number, y: number): string {

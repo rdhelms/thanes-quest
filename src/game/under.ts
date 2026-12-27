@@ -4,13 +4,22 @@
 import '../engine/under';
 import '../engine/deep';
 import '../engine/tower';
+import '../engine/depths';
 import '../engine/underroof';
 import type { Content } from '../engine/types';
 import { below } from './data/below';
+import { depthEnemies, depths, depthTempers, uneasy } from './data/depths';
 import { house } from './data/house';
 import { undercroft } from './data/tower';
 
 export function dig(content: Content): void {
   content.frontier!.home!.inside = house;
-  for (const v of content.frontier!.vaults!) v.below = v.id === 'undercroft' ? undercroft : below[v.id];
+  for (const v of content.frontier!.vaults!) {
+    const under = v.id === 'undercroft' ? undercroft : below[v.id];
+    // Where there is somebody to be heard, what is heard is them.
+    const held = Object.fromEntries(Object.entries(depths[v.id] ?? {}).map(([k, piece]) => [k, { ...piece, rules: [...(piece.rules ?? []), { on: ['listen', 'listen *'], do: [{ run: 'listen' }] }] }]));
+    v.below = { ...under, rooms: { ...under.rooms, ...held }, rules: [...(uneasy[v.id] ? [uneasy[v.id]] : []), ...(under.rules ?? [])] };
+  }
+  Object.assign(content.enemies, depthEnemies);
+  Object.assign(content.fight!.tempers, depthTempers);
 }

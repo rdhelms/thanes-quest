@@ -5,6 +5,7 @@ import { Renderer } from '../src/engine/render';
 import type { Shell } from '../src/engine/shell';
 import { DAY_LENGTH } from '../src/engine/sim';
 import { content } from '../src/game/content';
+import { depthEnemies } from '../src/game/data/depths';
 import '../src/game/all';
 import { frame, setup } from './frame';
 
@@ -34,8 +35,8 @@ export interface Seen { foe: string; sky: string; hour: number; at: number;
 /** Every sky there is, clear among them. */
 export const skies = (): string[] => ['clear', ...Object.keys(content.weather?.kinds ?? {}).filter((k) => k !== 'clear')];
 
-/** Everything that would hurt you. */
-export const foes = (): string[] => Object.values(content.enemies).filter((e) => e.dmg > 0).map((e) => e.id);
+/** Everything that would hurt you, out in the open: what never comes up from under the ground is never stood in snow. */
+export const foes = (): string[] => Object.values(content.enemies).filter((e) => e.dmg > 0 && !(e.id in depthEnemies)).map((e) => e.id);
 
 /** Hours to look at, as parts of the day's round: broad day, the light half gone, dusk, and the middle of the night. */
 export const HOURS = [0.3, 0.49, 0.52, 0.538, 0.55, 0.7];

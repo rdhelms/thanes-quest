@@ -178,6 +178,14 @@ function held(P: Pose, what: Held, x: number, y: number, k: number, on: number, 
     P.rect(x - 2, y + 2, x + 2.4, y + 7, W, 2, 1);
     P.rect(x - 2, y + 3.6, x + 2.4, y + 4.4, R.metal, 1);
     P.rect(x - 1.4, y + 2, x + 1.8, y + 2.8, R.ice, 3);
+  } else if (what === 'shield') {
+    // A long one, on the arm, from the chin to the shin: edge on from the side, but for a hand's breadth.
+    const [w, at] = k ? [2.4, x + 5.5] : [3.6, x + 1];
+    P.rect(at - w, 13 + on, at + w, 29 + on, W, 2, 1);
+    P.rect(at - w + 1, 29 + on, at + w - 1, 31 + on, W, 1, 1);
+    P.rect(at - w, 13 + on, at - w + 1, 29 + on, R.metal, 2);
+    P.rect(at + w - 1, 13 + on, at + w, 29 + on, R.metal, 1);
+    P.ell(at, 20 + on, 1.6, 1.8, R.metal, 3);
   } else if (what === 'knife') P.seg(x, y, x + (k ? 5 : 1), y + (k || low ? -1 : 4.5), 1.3, R.metal, 3);
   else if (what === 'pen') P.seg(x, y, x + 2, y - 4, 1, R.white, 3);
   else if (what === 'cup') {
@@ -591,7 +599,7 @@ function human(sp: HumanSpec, dir: Facing, frame: number, act: Action, xs: numbe
 const WW = 34;
 const WH = 21;
 
-function wolf(frame: number, xs: number, outlined: boolean, F: number = R.fur, size = 1): Sprite {
+function wolf(frame: number, xs: number, outlined: boolean, F: number = R.fur, size = 1, eyes: number = R.blond): Sprite {
   const P = new Pose();
   const f = frame & 3;
   const a = [2.6, 0.8, -2.6, -0.8][f];
@@ -619,7 +627,7 @@ function wolf(frame: number, xs: number, outlined: boolean, F: number = R.fur, s
   P.rect(31.5, 7.8 + b, 32.5, 8.8 + b, R.ink, 0);
   P.seg(25.3, 6 + b, 24.8, 3.8 + b, 1.8, F, 1);
   P.seg(27.3, 5.8 + b, 27.8, 3.6 + b, 1.8, F, 3);
-  if (xs >= 1) P.rect(27.5, 6.8 + b, 28.5, 7.8 + b, R.blond, 3);
+  if (xs >= 1) P.rect(27.5, 6.8 + b, 28.5, 7.8 + b, eyes, eyes === R.blond ? 3 : 0);
   // near legs
   P.seg(20.5, 13.5 + b, 20.5 + a, g - 1, 2.2, F, 2);
   P.rect(20.5 + a - 1, g - 1, 20.5 + a + 2, g, F, 3);
@@ -774,6 +782,41 @@ function hare(frame: number, run: boolean, F: number, size: number): Sprite {
   return raster(P.shapes, 18, 14, 1, 8, g + 2, [R.ink, 0], size);
 }
 
+/** A rat: a round back, a long face, a bare tail behind; up on its hind legs to strike. */
+function rat(frame: number, act: Act, F: number, size: number, eyes: number): Sprite {
+  const P = new Pose();
+  const f = frame & 3;
+  const walk = act === 'walk';
+  const a = walk ? [2, 0.6, -2, -0.6][f] : 0;
+  const b = walk && f & 1 ? -0.5 : 0;
+  const g = 16;
+  const pink = R.skin;
+  // How far the front of it is lifted.
+  const up = act === 'swing' ? [5, 2.4, 0.6, 0.6][f] : 0;
+  // the tail, in two bends
+  P.seg(9, 13.4 + b, 4.4, 14.6, 1.7, pink, 1);
+  P.seg(4.4, 14.6, 0.6, 12.6 - (f & 1), 1.2, pink, 2);
+  // far legs
+  P.seg(18.5 + a * 0.6, 12.4 + b - up, 19 - a + up * 0.4, g - 1 - up, 1.2, pink, 0);
+  P.seg(10.6, 13 + b, 10.6 + a, g - 1, 1.6, F, 0);
+  // body: the haunch high, the shoulders low
+  P.ell(11, 10.8 + b, 5, 4.6, F, 2);
+  P.ell(15.6, 11.2 + b - up * 0.5, 5, 3.6, F, 2);
+  P.ell(13.4, 13.8 + b - up * 0.2, 4.6, 1.2, F, 3, true);
+  // head: long, coming to a point
+  P.ell(20.6, 10.6 + b - up, 2.8, 2.4, F, 2);
+  P.seg(21.6, 11 + b - up, 25.4, 12.2 + b - up, 2, F, 3);
+  P.rect(25, 11.6 + b - up, 26, 12.6 + b - up, pink, 3);
+  P.ell(19.4, 7.8 + b - up, 1.7, 1.8, pink, 1);
+  P.rect(21.8, 9.6 + b - up, 22.7, 10.5 + b - up, eyes, eyes === R.ink ? 0 : 3);
+  if (up > 1) P.rect(23.4, 13 + b - up, 24.6, 14.6 + b - up, R.white, 2);
+  // near legs
+  P.seg(17.6, 13 + b - up * 0.7, 18 + a + up * 0.6, g - 1 - up, 1.4, pink, 2);
+  P.seg(11.4, 13.4 + b, 11.4 - a, g - 1, 2, F, 1);
+  P.rect(10.6 - a, g - 1, 13.6 - a, g, pink, 2);
+  return raster(P.shapes, 28, 18, 1, 14, g, [R.ink, 0], size);
+}
+
 /** A fox: slight, on long dark legs, with a brush longer than its body that carries a white tip. Frame 0 of a swing is the pounce. */
 function fox(frame: number, act: Act, F: number, size: number): Sprite {
   const P = new Pose();
@@ -917,9 +960,9 @@ export function charSprite(spec: CharSpec, facing: Facing, act: Act, frame: numb
     for (let y = 0; y < s.h; y++) cells.set(s.cells.subarray(y * s.w, (y + 1) * s.w), (s.h - 1 - y) * s.w);
     return { ...s, cells, oy: s.h - 2 };
   }
-  if (spec.body === 'wolf' || spec.body === 'bear' || spec.body === 'deer' || spec.body === 'sheep') {
+  if (spec.body === 'wolf' || spec.body === 'bear' || spec.body === 'deer' || spec.body === 'sheep' || spec.body === 'rat') {
     const f = act === 'walk' ? frame : 1;
-    const s = spec.body === 'bear' ? bear(f, R[spec.skin], size, spec.eyes && R[spec.eyes]) : spec.body === 'deer' ? deer(f, R[spec.skin], size) : spec.body === 'sheep' ? sheep(f, R[spec.skin], size) : wolf(f, 1, true, R[spec.skin], size);
+    const s = spec.body === 'rat' ? rat(act === 'swing' ? frame : f, act, R[spec.skin], size, R[spec.eyes ?? 'ink']) : spec.body === 'bear' ? bear(f, R[spec.skin], size, spec.eyes && R[spec.eyes]) : spec.body === 'deer' ? deer(f, R[spec.skin], size) : spec.body === 'sheep' ? sheep(f, R[spec.skin], size) : wolf(f, 1, true, R[spec.skin], size, spec.eyes && R[spec.eyes]);
     // Lying down, for the night or out of the wind: the legs folded under.
     if (act === 'sit') return lying(s, Math.round((spec.body === 'deer' ? 9 : 5) * size));
     if (act !== 'dead') return s;

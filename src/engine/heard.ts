@@ -165,7 +165,7 @@ interface Was {
 }
 
 /** The beasts that growl, and how: which sound, and how high. */
-const VOICE: Record<string, [sound: string, high: number]> = { wolf: ['growl', 1], bear: ['growl', 0.6] };
+const VOICE: Record<string, [sound: string, high: number]> = { wolf: ['growl', 1], bear: ['growl', 0.6], rat: ['snarl', 2.4] };
 
 /**
  * Listens to the game a tick at a time. It keeps its own dice, so that listening changes nothing
@@ -225,7 +225,7 @@ export class Ear {
         const g = ground(sim, a.x, a.y);
         if (body === 'deer') say('step.hoof', fast ? 0.5 : 0.07, at);
         else if (body === 'human') say(`step.${g}`, 0.2, at, 0.9 / big);
-        else say(`step.${g}`, body === 'bear' ? 0.42 : fast || a.ai.seen ? 0.2 : 0.05, at, body === 'bear' ? 0.6 : 1.35);
+        else say(`step.${g}`, body === 'bear' ? 0.42 : fast || a.ai.seen ? 0.2 : 0.05, at, body === 'bear' ? 0.6 : body === 'rat' ? 2 / big : 1.35);
       }
       if (a.kind === 'npc' || held) continue;
       const voice = VOICE[body];
@@ -360,7 +360,7 @@ export function howls(sim: Sim): void {
 
 const SIDES: Record<Side, string> = { n: 'north', s: 'south', e: 'east', w: 'west' };
 
-const underground = (id: string): boolean => !!parseCrypt(id) || !!parseVaultRoom(id);
+export const underground = (id: string): boolean => !!parseCrypt(id) || !!parseVaultRoom(id);
 
 /** What is about in a place next door, by the sort of noise it makes, or nothing. */
 function next(sim: Sim, to: string): string | null {

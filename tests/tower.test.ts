@@ -4,7 +4,7 @@ import type { Sim } from '../src/engine/sim';
 import { validate } from '../src/engine/validate';
 import { towerPlan, vaultRoomId, type VaultPlan } from '../src/engine/vaults';
 import { content } from '../src/game/content';
-import { game, offered, played, type } from './helpers';
+import { game, nobodyBelow, offered, played, type } from './helpers';
 
 // Under every ruined tower is a vault, and under that is the undercroft: the water at the top, the
 // lamps and the bear and the watch's fire, and the silver at the bottom. What is done on one floor
@@ -56,7 +56,7 @@ describe('under the towers', () => {
         expect(validate(content, room), room.id).toEqual([]);
         expect(JSON.stringify(room), room.id).not.toMatch(/\{\w+\}/);
         // Up, on down, and out by the hole where the hill has fallen in; and the hole is there from outside.
-        expect(room.doors!.length, room.id).toBe((k < plan.rooms.length - 1 ? 2 : 1) + (piece === 'den' ? 1 : 0));
+        expect(room.doors!.length, room.id).toBe((k !== plan.order.at(-1) ? 2 : 1) + (piece === 'den' ? 1 : 0));
         if (piece === 'den') expect(roomOf(content, wildId(x, y))!.doors!.some((d) => d.to === room.id), room.id).toBe(true);
       });
     }
@@ -74,6 +74,7 @@ describe('under the towers', () => {
         let n = 0;
         // What walks down there is somebody else's test.
         for (const a of sim.rs.actors) if (a.ref === 'wight' || a.ref === 'rimewalker') a.act = 'dead';
+        nobodyBelow(sim);
         const out = played(sim, line, () => ++n > 500);
         sim.p.hp = sim.p.maxHp;
         said.push(`[${sim.state.room}] ${line}: ${out}`);

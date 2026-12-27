@@ -135,6 +135,7 @@ const barrow: VaultDef = {
     { chance: 0.4, pieces: ['older', 'older2'] },
     { pieces: ['keeper', 'keeper2'] },
   ],
+  between: [{ pieces: ['risen', 'risen2'] }, { pieces: ['seat'] }],
 };
 
 // =============================================================================================
@@ -202,6 +203,7 @@ const mine: VaultDef = {
     { chance: 0.5, pieces: ['fall'] },
     { pieces: ['deep', 'deep2', 'deep3'] },
   ],
+  between: [{ pieces: ['kennel', 'kennel2'], before: ['damp', 'fall', 'deep', 'deep2', 'deep3'] }, { pieces: ['dam'] }],
 };
 
 // =============================================================================================
@@ -286,6 +288,7 @@ const cellar: VaultDef = {
     { pieces: ['door'] },
     { pieces: ['kept'] },
   ],
+  between: [{ pieces: ['breach', 'breach2'], before: ['door'] }, { pieces: ['larder'], before: ['door'] }],
 };
 
 // =============================================================================================
@@ -311,6 +314,7 @@ const undercroft: VaultDef = {
     { pieces: ['hall'] },
     { pieces: ['strong', 'strong2'] },
   ],
+  between: [{ pieces: ['muster', 'muster2'], before: ['hall'] }, { pieces: ['captain'] }],
   outlet: {
     piece: 'den', x: 166, open: [{ any: [flag('{room}.out'), flag('winter.broken')] }], prop: { t: 'burrow' },
     look: 'A hole low down by the foot of the tower, big enough to crawl through, with the dark in it and a smell of bear.',

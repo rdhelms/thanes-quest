@@ -10,7 +10,7 @@ const sung = new Set(deeds.flatMap((d) => flags(d.if)));
 /** The effects of every rule, however it is reached. */
 const effects = JSON.stringify(content);
 /** Kept by the engine or a behaviour, and not by any rule. */
-const COUNTED = ['kills', 'tonic', 'bier.gone', 'bounty.n', 'bounty.last', 'bier.told', 'back.n', 'neighbours', 'hands.spared', 'hands.struck', 'home.at', 'slept.out', 'fire.made', 'thieves.farm', 'wild.known.whitehart', 'let.wild_-2_6'];
+const COUNTED = ['kills', 'tonic', 'bier.gone', 'bounty.n', 'bounty.last', 'bier.told', 'back.n', 'neighbours', 'hands.spared', 'hands.struck', 'home.at', 'slept.out', 'fire.made', 'thieves.farm', 'wild.known.whitehart', 'let.wild_-2_6', 'slain.howeking', 'slain.whitedam', 'slain.cellarer', 'slain.watchcaptain'];
 
 /**
  * What is done out at the sights, and is not sung of: looking and reading, what a story of its own
