@@ -78,6 +78,9 @@ function inBlock(c: Content, bx: number, by: number): Great | null {
   return found;
 }
 
+/** What the thing is called, in its room, that is the landmark. */
+export const GREAT = 'great';
+
 /** The great landmark that stands in a cell, if one does. */
 export function greatAt(c: Content, X: number, Y: number): Great | null {
   if (!c.frontier?.greats || bandOf(c, X, Y) < 1) return null;

@@ -21,7 +21,7 @@ export const cold: ColdDef = {
   roof: 0.1,
   fire: 0.45,
   stages: [60, 25, 8],
-  wood: { pine: 0.6, deadtree: 1, greatoak: 2 },
+  wood: { pine: 0.6, deadtree: 1, greatoak: 2, bole: 1.5 },
   most: 6,
   fuel: 'firewood',
   axe: 'hatchet',

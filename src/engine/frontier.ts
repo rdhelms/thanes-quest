@@ -6,7 +6,7 @@
 import { buildGround } from './build';
 import { mix, stream } from './noise';
 import { dealt } from './glimpse';
-import { greatAt, greatSpot, greatsNear, type Great } from './greats';
+import { GREAT, greatAt, greatSpot, greatsNear, type Great } from './greats';
 import type { Cond, Content, CrossingDef, DoorDef, Effect, FindDef, LayerDef, LookWhen, NpcDef, PropDef, RegionDef, RoomDef, Rule, SightDef, SpawnDef, StoodDown, ThingDef, Told, TollDef, TrailWords } from './types';
 import { landPass } from './land';
 import { spied } from './outlook';
@@ -1140,7 +1140,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
       rules.push({ cleared: true, if: [{ not: gone }], do: [{ set: `fort.${id}` }, { sound: 'quest' }, { score: 5, id: `fort.${id}` }, { note: held.left }] });
     } else props.push(it);
     things.push({
-      id: 'great', nouns: great.def.nouns, x: gx, y: gy + 8, reach: 400, look: great.def.look, try: held ? [] : great.def.try,
+      id: GREAT, nouns: great.def.nouns, x: gx, y: gy + 8, reach: 400, look: great.def.look, try: held ? [] : great.def.try,
       tryWhen: [...(great.def.use.every || great.def.use.view ? [] : [{ if: [{ flag: `great.${id}` }], try: [] }]), ...(held ? [{ if: [gone], try: great.def.try }] : [])],
     });
     for (let k = 0; k < 3 && !bare; k++) {

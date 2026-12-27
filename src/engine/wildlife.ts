@@ -220,7 +220,7 @@ export function populate(c: Content, X: number, Y: number, def: RoomDef, reach: 
       const n = life.n[0] + Math.floor(r() * (life.n[1] - life.n[0] + 1));
       const at = spot(40, 280, 132, 166, 10);
       if (!at) continue;
-      add(life.kind, n, at, c.enemies[life.kind]?.habit?.flock ? 18 : 70, { ...(life.hours ? { hours: life.hours } : {}), by: anySide() });
+      add(life.kind, n, at, c.enemies[life.kind]?.habit?.flock ? ((c.enemies[life.kind]?.spec.size ?? 1) > 1.2 ? 40 : 18) : 70, { ...(life.hours ? { hours: life.hours } : {}), by: anySide() });
       if (w.orun[life.kind]) ways.push(w.orun[life.kind]);
     }
   // Wherever something has been killed and left lying, by day, the ravens.

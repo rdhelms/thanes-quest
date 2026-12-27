@@ -13,6 +13,7 @@ import { roadText } from './pack';
 import { musings, offerHeld, triesOn } from './knots';
 import { ICONS } from './icons';
 import { askers, fresh, inText, look, renown, tasks, type Place } from './goals';
+import { GREAT } from './greats';
 import { offerLabel, tryLabel } from './leave';
 import { all, questKey } from './rules';
 import { facesHere } from './looks';
@@ -2051,6 +2052,7 @@ export class Shell {
       const r = sim.parser.parse(line);
       return r.ok && r.nouns.some((n) => !about.has(n) && !things.some((t) => t.nouns.includes(n)) && Object.values(c.items).some((it) => it.nouns.includes(n)) && !Object.keys(p.inv).some((id) => c.items[id]?.nouns.includes(n)));
     };
+    // (What is done at one of the great landmarks is done with what is there, whatever else has the name.)
     // In the dark there is nothing to be seen to try, only the light to make, and what the hand finds.
     for (const t of sim.isDark() ? close.filter((t) => t.felt) : close) {
       if (t.take && !hands) here.push({ label: `Take the ${t.nouns[0]}`, line: `take ${t.nouns[0]}` });
@@ -2058,7 +2060,7 @@ export class Shell {
       const see = muse.look.find((l) => l.t === t)?.word;
       if (see) here.push({ label: `Look at the ${see}`, line: `look ${see}` });
       const lines = hands ? sim.triesOf(t) : triesOn(sim, t).lines;
-      for (const line of lines) if (line !== wanted?.line && !lacking(line) && (!hands || touches(line))) here[hands ? 'unshift' : 'push']({ label: tryLabel(sim, line), line }), doing.add(same(sim.parser.parse(line)));
+      for (const line of lines) if (line !== wanted?.line && (t.id === GREAT || !lacking(line)) && (!hands || touches(line))) here[hands ? 'unshift' : 'push']({ label: tryLabel(sim, line), line }), doing.add(same(sim.parser.parse(line)) || line);
     }
     if (p.inv.torch && sim.isDark()) here.push({ label: 'Light the torch', line: 'light torch' });
     // The other way of fighting: a bow carried and not in hand is offered, since it reaches what a
