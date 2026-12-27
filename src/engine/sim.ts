@@ -19,7 +19,7 @@ import { rareTick } from './rare';
 import { cutHole, due, wildEnter, wildTick } from './wildlife';
 import { roadKey, roadParts, settled, settleThings, settleTick, tamed } from './settle';
 import { exposed, sharpEyed, plantShows, skylineLost, stormStep, stormy, sweep, weatherTick } from './weather';
-import { cellOf, depthOf, kindAt, parseWild, roomOf, standIn, stands, waysRound } from './frontier';
+import { cellOf, depthOf, fitFor, isPass, kindAt, parseWild, roomOf, standIn, stands, waysRound } from './frontier';
 import { adoptGoals, goalsTick } from './goals';
 import { adoptGrowth, freshSkills, hasPerk, perkTells, practiseOnce } from './growth';
 import { journey, named } from './journey';
@@ -754,7 +754,11 @@ export class Sim {
     this.p.act = 'dead';
     this.p.mdx = this.p.mdy = 0;
     this.sound('death');
-    this.tell({ t: 'died', text: this.told(text) });
+    // Somebody who was out past what they are up to is told that this was why.
+    const at = parseWild(this.state.room);
+    const fit = at ? fitFor(this.content, ...at) : 0;
+    const far = this.p.level < fit - 1 ? this.content.frontier?.text.fellUnfit : undefined;
+    this.tell({ t: 'died', text: this.told(text) + (far ? ' ' + far.replace('%n', String(fit)).replace('%l', String(this.p.level)) : '') });
   }
 
   win(text: string, end = false): void {
@@ -1067,7 +1071,7 @@ export class Sim {
     const a = this.makeActor(s.id, 'enemy', s.kind, sx, sy, 'down', Math.round(e.hp * (1 + 0.25 * level)));
     a.ai.lv = level;
     a.ai.max = a.hp;
-    if (s.post) [a.ai.post, a.ai.px, a.ai.py] = [s.post, sx, sy];
+    if (s.post && !(s.hunts && this.p.level < s.hunts && !this.state.flags.gentle)) [a.ai.post, a.ai.px, a.ai.py] = [s.post, sx, sy];
     // Whoever walks in is given a moment to see what is here before anything can come at them.
     a.ai.calm = Math.round(ENTER_CALM * (this.state.flags.gentle ? 1.5 : 1));
     this.rs.actors.push(a);
@@ -1135,8 +1139,10 @@ export class Sim {
     // is left there.)
     for (const a of rs.actors) {
       const sp = def.spawns?.find((x) => x.id === a.id);
-      if (!(a.ai.post > 0) || !sp?.warn) continue;
-      const room = a.ai.post + 30;
+      // (What comes hunting is seen coming, too.)
+      if (!sp?.warn || !(a.ai.post > 0 || sp.hunts)) continue;
+      const room = a.ai.post > 0 ? a.ai.post + 30 : 100;
+      if (!(a.ai.post > 0)) [a.ai.px, a.ai.py] = [a.x, a.y];
       const [ux, uy] = [a.ai.px - p.x, (a.ai.py - p.y) * 2];
       const d = Math.hypot(ux, uy);
       if (d >= room) continue;
@@ -1161,8 +1167,26 @@ export class Sim {
     if (this.isDark()) this.say(this.text('dark'));
     // The room's own rules for arriving, then the game's.
     for (const r of [...(def.rules ?? []), ...this.content.rules]) if (r.enter && this.state.room === id && all(this, r.if)) run(this, r.do);
+    this.warnUnfit();
     // A nose made keen by something drunk says what is about, on every side.
     if (this.state.room === id) brewEnter(this);
+  }
+
+  /** At a way out through a wall, somebody not up to the country past it is told so, before they are in it: once at each level they come at. */
+  private warnUnfit(): void {
+    const c = this.content;
+    const at = parseWild(this.state.room);
+    const said = c.frontier?.text.unfit;
+    if (!at || !said || !isPass(c, ...at)) return;
+    const fit = fitFor(c, ...at, 1);
+    const told = `unfit.${fit}`;
+    const before = this.state.flags[told];
+    if (this.p.level >= fit - 1 || before === this.p.level) return;
+    this.state.flags[told] = this.p.level;
+    // The first time, it stops them: whoever holds the pass has something to say as well, and would talk over it.
+    const line = said.replace('%n', String(fit)).replace('%l', String(this.p.level));
+    if (before === undefined) this.say(line);
+    else this.tip(line);
   }
 
   /** Is the player out beyond the valley? Indoors counts as wherever the door leads out. */

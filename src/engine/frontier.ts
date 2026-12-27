@@ -50,6 +50,12 @@ function placeName(first: string, seconds: string[], pick: <T>(list: T[]) => T):
  */
 const NAME_APART = 14;
 
+/** What the country's foes grow to, a wall's march short of the last: past that, no worse of them, only more. */
+export const TOUGHEST = 34;
+
+/** How many levels past what a country is fit for a hero is before its beasts know better than to come hunting them. */
+const KNOWN = 8;
+
 type Names = { at: Map<string, string>; used: Map<string, [number, number][]>; reserved: Set<string>; ring: number };
 const nameCache = new WeakMap<Content, Names>();
 
@@ -82,6 +88,17 @@ const byPlace = (v: string | string[], k: number): string => (Array.isArray(v) ?
 // (A long list is gone through in longer steps from row to row, so that what comes round again is well away.)
 const spread = (X: number, Y: number, n: number): number => (((X + (n < 30 ? 2 : Math.round(n * 0.45)) * Y) % n) + n) % n;
 export const saidAt = (v: Told, X: number, Y: number): string => (Array.isArray(v) ? v[spread(X, Y, v.length)] : v);
+/** Which march a cell is in, counting from 0 inside the first wall to as many as there are walls, past the last of them. */
+export const bandOf = (c: Content, X: number, Y: number): number => {
+  const rings = c.frontier?.marches?.rings ?? [];
+  const at = rings.findIndex((r) => ringOf(X, Y) <= r);
+  return at < 0 ? rings.length : at;
+};
+/** The hero's level that a cell's country is fit for; or, at a pass, the country it leads out to (`past`). Nothing, inside the first wall. */
+export function fitFor(c: Content, X: number, Y: number, past = 0): number {
+  const fit = c.frontier?.marches?.fit ?? [];
+  return fit[Math.min(fit.length - 1, bandOf(c, X, Y) + past)] ?? 0;
+}
 /** Out past the first march, and past the last of those that keep what is inside them tame. */
 const pastFirst = (c: Content, X: number, Y: number): boolean => ringOf(X, Y) > (c.frontier!.marches?.rings[0] ?? Infinity);
 const untamed = (c: Content, X: number, Y: number): boolean => ringOf(X, Y) > (c.frontier!.marches?.rings[(c.frontier!.marches.within?.length ?? 0) - 1] ?? Infinity);
@@ -104,6 +121,8 @@ export function nameAt(c: Content, X: number, Y: number): string {
   }
   const want = ringOf(X, Y);
   for (let r = n.ring + 1; r <= want; r++) {
+    // Places too far in to matter to this ring are let go of, or a long way out this would take for ever.
+    for (const [name, at] of n.used) if (at.length) n.used.set(name, at.filter(([u, v]) => ringOf(u, v) >= r - NAME_APART));
     const ring: [number, number][] = [];
     for (let k = -r; k <= r; k++) ring.push([k, -r]);
     for (let k = -r + 1; k <= r; k++) ring.push([r, k]);
@@ -143,7 +162,9 @@ export function nameAt(c: Content, X: number, Y: number): string {
 const OPEN_APART = 4;
 /** And how far apart, if it can be helped, for somebody walking straight from one to the other. */
 const STRAIGHT = 12;
-type Openings = { at: Map<string, string>; used: Map<string, [number, number][]>; ring: number };
+/** One number for a cell, to look it up by. */
+const cellKey = (x: number, y: number): number => (x + 50000) * 100000 + y + 50000;
+type Openings = { used: Map<number, string>; ring: number };
 const openCache = new WeakMap<Content, Openings>();
 
 /**
@@ -154,7 +175,7 @@ const openCache = new WeakMap<Content, Openings>();
 export function openingAt(c: Content, X: number, Y: number): string {
   const f = c.frontier!;
   let o = openCache.get(c);
-  if (!o) openCache.set(c, (o = { at: new Map(), used: new Map(), ring: -1 }));
+  if (!o) openCache.set(c, (o = { used: new Map(), ring: -1 }));
   const want = ringOf(X, Y);
   for (let r = o.ring + 1; r <= want; r++) {
     const ring: [number, number][] = [];
@@ -168,20 +189,25 @@ export function openingAt(c: Content, X: number, Y: number): string {
       const here = f.text[biome as Biome] ?? f.text.crags;
       const all = [...here.look, ...(pastFirst(c, x, y) ? here.lookFar ?? [] : [])];
       const start = mix(x, y, f.seed, 47) % all.length;
-      const nearby = (line: string): number => (o!.used.get(line) ?? []).reduce((n, [u, v]) => n + (Math.max(Math.abs(u - x), Math.abs(v - y)) <= OPEN_APART ? 4 : (u === x || v === y) && Math.abs(u - x) + Math.abs(v - y) <= STRAIGHT ? 1 : 0), 0);
+      const round = new Map<string, number>();
+      const heed = (u: number, v: number, n: number): void => {
+        const theirs = o!.used.get(cellKey(u, v));
+        if (theirs) round.set(theirs, (round.get(theirs) ?? 0) + n);
+      };
+      for (let v = -OPEN_APART; v <= OPEN_APART; v++) for (let u = -OPEN_APART; u <= OPEN_APART; u++) heed(x + u, y + v, 4);
+      for (let d = OPEN_APART + 1; d <= STRAIGHT; d++) heed(x + d, y, 1), heed(x - d, y, 1), heed(x, y + d, 1), heed(x, y - d, 1);
       let line = all[start];
       let best = Infinity;
       for (let k = 0; k < all.length && best; k++) {
         const cand = all[(start + k) % all.length];
-        const score = nearby(cand);
+        const score = round.get(cand) ?? 0;
         if (score < best) [line, best] = [cand, score];
       }
-      o.at.set(`${x},${y}`, line);
-      (o.used.get(line) ?? o.used.set(line, []).get(line)!).push([x, y]);
+      o.used.set(cellKey(x, y), line);
     }
     o.ring = r;
   }
-  return o.at.get(`${X},${Y}`) ?? (f.text[kindAt(c, X, Y) as Biome] ?? f.text.crags).look[0];
+  return o.used.get(cellKey(X, Y)) ?? (f.text[kindAt(c, X, Y) as Biome] ?? f.text.crags).look[0];
 }
 
 const COUNT = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve'];
@@ -625,7 +651,7 @@ export function keeperAt(c: Content, X: number, Y: number): string | null {
   if (biome === 'steading' && Object.values(homes(c)).some(([x, y]) => x === X && y === Y)) return null;
   if ((['n', 's', 'e', 'w'] as Side[]).some((w) => edgeOf(c, X, Y, w) !== 'open')) return null;
   const depth = depthOf(c, X, Y);
-  const level = Math.max(0, Math.min(40, depth - 1));
+  const level = Math.max(0, Math.min(TOUGHEST, depth - 1));
   const march = f.marches?.rings.findIndex((r) => ringOf(X, Y) <= r) ?? -1;
   const cap = march >= 0 ? (f.marches?.within?.[march] ?? Infinity) : Infinity;
   const crowd = march >= 0 ? (f.marches?.crowd?.[march] ?? Infinity) : Infinity;
@@ -911,7 +937,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
   const depth = depthOf(c, X, Y);
   // The further out, the tougher, with no end to it: the edge of what can be survived moves out
   // only as the player grows. The valley and the first ring beyond it are as gentle as it gets.
-  const level = Math.max(0, Math.min(40, depth - 1));
+  const level = Math.max(0, Math.min(TOUGHEST, depth - 1));
   // A valley road is drawn as the woodland, open ground or mere it runs through; elsewhere the
   // kind of country is what is drawn.
   const valley = biome === 'valley' ? f.valley ?? null : null;
@@ -1276,7 +1302,11 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
     const alone = fit.filter((w) => !/^Wolves|\bone of them\b/.test(w));
     const ways = dwellers.length > 1 || !alone.length ? fit : alone;
     const warn = ways[Math.floor(kr() * ways.length)];
+    // Further out, some beasts do not wait to be come near. (Never those with a name of their own to be sent after, nor by a sight.)
+    const odds = f.marches?.hunts ?? [];
+    const hunts = beasts && !sight && stream(mix(X, Y, f.seed, 523))() < (odds[Math.min(odds.length - 1, bandOf(c, X, Y))] ?? 0);
     dwellers.forEach((sp, k) => {
+      if (hunts) sp.hunts = fitFor(c, X, Y) + KNOWN;
       sp.x = Math.round(Math.max(30, Math.min(290, cx + (k === 0 ? 0 : (k % 2 ? -1 : 1) * (12 + 6 * k)))));
       sp.y = Math.round(Math.max(walkTop + 10, Math.min(168, cy + (k === 0 ? 0 : (k % 2 ? 4 : -4)))));
       sp.post = beasts ? 36 : 52;
@@ -1894,7 +1924,7 @@ function crypt(c: Content, X: number, Y: number): RoomDef | undefined {
   if (!above || !way) return undefined;
   const roll = stream(mix(X, Y, f.seed, 977));
   const pick = <T>(list: readonly T[]): T => list[Math.floor(roll() * list.length)];
-  const level = Math.max(0, Math.min(40, depthOf(c, X, Y) - 1));
+  const level = Math.max(0, Math.min(TOUGHEST, depthOf(c, X, Y) - 1));
   const FL = 98;
   // The stair goes on down, into whatever the builders of the tower had under it.
   const deeper = !!towerPlan(c, X, Y);

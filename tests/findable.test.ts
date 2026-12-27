@@ -76,9 +76,14 @@ describe('a fight that is not set to gentle', () => {
     expect(keepsUp(sim, bandit, 0)).toBe(0);
     Object.assign(sim.p, { maxHp: 95, armor: 'mail' });
     sim.give('longsword');
-    expect(keepsUp(sim, bandit, 0)).toBeGreaterThan(2);
-    expect(keepsUp(sim, greyback, 0)).toBeGreaterThan(2);
+    // Near home only so far, so that having grown strong is felt there; past the walls, as far as it goes.
+    expect(keepsUp(sim, bandit, 0)).toBe(2);
+    expect(keepsUp(sim, greyback, 0)).toBe(2);
     expect(keepsUp(sim, bandit, 9)).toBe(9);
+    const near = sim.state.room;
+    sim.state.room = 'wild_12_3';
+    expect(keepsUp(sim, bandit, 0)).toBeGreaterThan(2);
+    sim.state.room = near;
     expect(keepsUp(sim, hare, 0)).toBe(0);
     sim.state.flags.gentle = true;
     expect(keepsUp(sim, bandit, 0)).toBe(0);
