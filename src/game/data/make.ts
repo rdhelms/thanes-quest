@@ -4,6 +4,7 @@
 // thing does something of its own, in the cold, in a fight or at home, and none of it is needed by
 // any story. There are no more of these than a player can keep in their head.
 
+import { jobRecipes } from './jobgear';
 import type { CharDef, Cond, ItemDef, MakeDef, Rule } from '../../engine/types';
 
 const FORGE: Cond = { flag: 'hearth.lit' };
@@ -109,6 +110,7 @@ export const make: MakeDef = {
       why: 'There is no better blade anywhere.',
       done: 'Odd turns the lump over for a long time before he puts it in the fire. It will not go red. It goes white, and then it lets him. When it is done he does not hand it to you at once.',
     },
+    ...jobRecipes,
     {
       id: 'smokerack', work: true, label: 'A smoke rack', names: ['smoke rack', 'rack', 'drying rack', 'meat rack', 'smokehouse', 'smoker'], of: { firewood: 2, deerhide: 1 },
       why: 'Meat hung on it, with the fire in, comes down smoked after half a day: light to carry, and good against the cold.',
@@ -220,6 +222,12 @@ export const make: MakeDef = {
       blackglass: 'Black glass lies about in the Cinder Country, and most of all under the spires of it.',
       stariron: 'Star-iron falls out of the sky, and not often. There is some in the Cinder Country.',
       wormtooth: 'There are old bones on the Bare Fells, with teeth in them.',
+      boarhead: 'There are great boars in the Tall Woods. Something so big leaves tracks.',
+      icebearhead: 'There are white bears in the Thousand Meres. Something so big leaves tracks.',
+      lionhead: 'There are snow lions on the Bare Fells. Something so big leaves tracks.',
+      wyrmhead: 'There are black dragons in the Cinder Country, away to the south. Something so big leaves tracks.',
+      redwyrmhead: 'There are red dragons in the Cinder Country, away to the east. Something so big leaves tracks.',
+      palewyrmhead: 'There are white dragons in the Cinder Country, away to the west. Something so big leaves tracks.',
       feather: 'Ptarmigan give them. They feed in flocks on open snow, by day.',
       deerhide: 'A deer gives one, and Brekka sells them.',
       pelt: 'Wolves give them.',

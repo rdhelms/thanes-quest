@@ -1,7 +1,8 @@
 // The ways through the first wall, drawn as their words have them: the roofless toll-house and its
 // chain, a sledge of somebody's house, a frozen spring, a ferry landing dug in the snow, the
 // register in its tent, seats cut round a cask, the drovers' walls. Importing this file registers
-// them alongside the rest of the library, as scenery.ts and under.ts are.
+// them alongside the rest of the library, as under.ts does: nobody is anywhere near them before the
+// whole of the game is here, so it comes with that (src/whole.ts).
 //
 // y is always the foot line: where the thing meets the snow.
 
@@ -9,21 +10,10 @@ import { R } from './palette';
 import { PROPS } from './props';
 import { PW, Scene, line } from './scene';
 import { clamp, fbm, hash2, vnoise } from './noise';
+import { smoke } from './steads';
 import type { PropDef } from './types';
 
 type P = PropDef;
-
-/** Smoke going up from a point, straight in the frost, thinning as it rises. */
-export function smoke(sc: Scene, x: number, y: number, n = 26, lean = 0.12, seed = 50): void {
-  for (let k = 0; k < n; k++) {
-    const cx = x + k * lean + Math.sin(k * 0.45 + seed) * 1.2;
-    const cy = y - 2 - k * 1.25;
-    const rad = 1.4 + k * 0.16;
-    for (let py = Math.floor(cy - rad); py <= cy + rad; py++)
-      for (let px = Math.floor(cx - rad); px <= cx + rad; px++)
-        if (Math.hypot(px - cx, py - cy) < rad && hash2(px, py, seed) > 0.3 + k * 0.022) sc.put(px, py, R.rock, 0.84 + 0.16 * hash2(px, py, seed + 1));
-  }
-}
 
 /** Paint the ground, under whatever stands on it already: for things that lie flat in the snow. */
 function ground(sc: Scene, x: number, y: number, ramp: number, shade: number): void {

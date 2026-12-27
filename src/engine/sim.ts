@@ -1344,7 +1344,8 @@ export class Sim {
     p.dir = mdx > 0 ? 'right' : mdx < 0 ? 'left' : mdy > 0 ? 'down' : 'up';
     // Numb with cold, a step now and then does not come; nor, into the teeth of a storm on open ground.
     if (stormy(this) && exposed(this)) perkTells(this, 'headdown');
-    if (numbStep(this) || stormStep(this)) {
+    const drag = greatHands.drag?.(this) ?? 0;
+    if (numbStep(this) || stormStep(this) || (drag > 1 && this.state.tick % 4 === 0)) {
       p.act = 'walk';
       return;
     }
@@ -1363,8 +1364,8 @@ export class Sim {
     // Out in the open country beyond the valley, with nothing about that means harm, a traveller
     // steps out: half as fast again, so that the wild between places is crossed at a walker's
     // pace and not a stroller's.
-    // On snowshoes, over the drifts and not through them, a little further again.
-    if ((this.state.tick % 2 || (this.state.tick % 4 === 0 && this.keeps('drifts'))) && this.state.room === room && this.striding()) {
+    // On snowshoes, over the drifts and not through them, a little further again. (And with a loaded sledge behind, no further.)
+    if (!drag && (this.state.tick % 2 || (this.state.tick % 4 === 0 && this.keeps('drifts'))) && this.state.room === room && this.striding()) {
       if (mdx && mx) this.tryStep(mdx * 2, 0);
       if (mdy && this.state.room === room) my = this.tryStep(0, mdy) || my;
     }

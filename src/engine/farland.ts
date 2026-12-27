@@ -67,6 +67,22 @@ function* waste(sc: Scene, v: string, seed: number): Generator<void> {
   if (sc.bare) return;
   const top = sc.walkTop;
   const [n, fine, bend, crack] = [new NearFbm(seed + 4, 3), new NearFbm(seed + 5, 2), new Near(seed + 8), new Near(seed + 9)];
+  // What the country beyond comes down to at the edge of the near ground (vista.ts), all along it: how much of it
+  // is bare, and how light. The near ground takes up from there and only by degrees goes its own way, or
+  // there would be a line ruled across the picture where the one stops and the other starts.
+  const rows = [2, 3, 4, 5, 6, 7].map((k) => (top - k) * PW);
+  const seen = (x: number, on: (i: number) => number): number => {
+    let sum = 0, of = 0;
+    for (let k = -7; k <= 7; k++) if (x + k >= 0 && x + k < PW) for (const r of rows) if (r >= 0 && !sc.pri[r + x + k]) (sum += on(r + x + k)), of++;
+    return of ? sum / of : 0.5;
+  };
+  const [bald, light] = [new Float32Array(PW), new Float32Array(PW)];
+  for (let x = 0; x < PW; x++) {
+    bald[x] = seen(x, (i) => (sc.ramp[i] === R.snow || sc.ramp[i] === R.ice ? 0 : 1));
+    light[x] = bald[x] ? seen(x, (i) => (sc.ramp[i] === R.snow || sc.ramp[i] === R.ice ? 0 : sc.shade[i])) / bald[x] : 0.4;
+  }
+  yield;
+  const least = v === 'moor' ? 0.56 : v === 'floor' ? 0.5 : v === 'ash' ? 0.6 : 0.66;
   for (let y = Math.max(0, top - 24); y < PH; y++) {
     if (y % 32 === 31) yield;
     const t = clamp((y - top) / (PH - top));
@@ -74,7 +90,9 @@ function* waste(sc: Scene, v: string, seed: number): Generator<void> {
       const i = y * PW + x;
       if (sc.ramp[i] !== R.snow || sc.pri[i] || (y < top && (sc.far?.[i] ?? 0) > 12)) continue;
       const b = 34 * bend.at(x * 0.05, y * 0.09);
-      const m = n.at((x + b) * 0.02, (y + b * 0.3) * (0.085 - 0.025 * t));
+      const far = clamp(1 - (y - top - 1) / (16 + 14 * bend.at(x * 0.04, 7)));
+      const own = n.at((x + b) * 0.02, (y + b * 0.3) * (0.085 - 0.025 * t));
+      const m = own + (least + (0.5 - bald[x]) * 0.3 - own) * far * 0.9;
       const g = hash2(x, y, seed);
       const s = sc.shade[i];
       if (v === 'moor') {
@@ -97,7 +115,8 @@ function* waste(sc: Scene, v: string, seed: number): Generator<void> {
         if (v === 'cinders' && c < 0.008 + 0.012 * t && m < 0.5) { [sc.ramp[i], sc.shade[i]] = [R.fire, 0.34 + 0.4 * g]; continue; }
         if (m > (v === 'ash' ? 0.6 : 0.66)) { sc.shade[i] = clamp(s - 0.24 - 0.1 * g); continue; }
         const edge = clamp((m - 0.5) * 6);
-        [sc.ramp[i], sc.shade[i]] = [R.fur, clamp((v === 'ash' ? 0.42 : 0.16) + 0.34 * (f - 0.3) + (s - 0.85) * 0.7 + 0.22 * edge + (c < 0.03 && v === 'cinders' ? -0.12 : 0) + 0.06 * g)];
+        const lies = (v === 'ash' ? 0.42 : 0.16) + 0.34 * (f - 0.3) + (s - 0.85) * 0.7 + 0.22 * edge + (c < 0.03 && v === 'cinders' ? -0.12 : 0) + 0.06 * g;
+        [sc.ramp[i], sc.shade[i]] = [R.fur, clamp(lies + (light[x] + 0.2 * (f - 0.5) + 0.06 * g - lies) * far)];
       }
     }
   }

@@ -12,7 +12,8 @@
 //   daylight   no picture out of doors is lit as a room is
 
 import { hostile, keeping, threat } from '../src/engine/combat';
-import { roomOf, wildId } from '../src/engine/frontier';
+import { parseWild, roomOf, wildId } from '../src/engine/frontier';
+import { huntAt } from '../src/engine/jobs';
 import { Shell, type Offer } from '../src/engine/shell';
 import { DAY_LENGTH, Sim } from '../src/engine/sim';
 import type { RoomDef, Rule } from '../src/engine/types';
@@ -297,6 +298,8 @@ const LEFT_BE: Record<string, string> = {
   ridge: 'the stone is read from outside the wolf\'s ground',
   hangtree: 'the way through is outside their ground, and nobody is sent to move them',
 };
+/** Where a great beast lies: nobody has to go there but whoever wants the beast. */
+const lair = (room: string): boolean => { const at = parseWild(room); const on = at && huntAt(content, ...at); return !!on && on.k >= on.hunt.den; };
 /** What has been learnt or done elsewhere, by the time a player with no wish to fight comes back here. */
 const KNOWN: Record<string, Setup> = {
   camp: { flags: { 'thieves.asked': true, 'stores.offer': true, 'quest:stores': 1 } },
@@ -305,7 +308,7 @@ const KNOWN: Record<string, Setup> = {
 
 function fightsCheck(): string[] {
   const wrong: string[] = [];
-  const rooms = places((r) => [...new Set((r.spawns ?? []).filter((s) => content.enemies[s.kind]?.ai !== 'prey').map((s) => s.kind))].sort().join());
+  const rooms = places((r) => [...new Set((r.spawns ?? []).filter((s) => content.enemies[s.kind]?.ai !== 'prey' && !s.id.includes(':fell')).map((s) => s.kind))].sort().join());
   for (const room of rooms) {
     const sim = stand(room, { bag: { silver: 400, venison: 4, flint: 1, wood: 8, ...KNOWN[room]?.bag }, words: ['sol', 'iska', 'veth'], flags: { 'ash.named': true, 'ash.seen': true, 'greyback.told': true, ...KNOWN[room]?.flags }, at: 2.2, y: 160 });
     const foes = () => sim.rs.actors.filter((a) => a.kind === 'enemy' && a.act !== 'dead' && content.enemies[a.ref]?.ai !== 'prey' && hostile(sim, a) && !(content.enemies[a.ref].habit));
@@ -323,7 +326,7 @@ function fightsCheck(): string[] {
     const left = foes();
     const calm = left.every((a) => keeping(sim, a) || !threat(sim, a));
     const how = `${room}: ${there.join(', ')}: ${by.join(' / ') || 'no button'}${left.length ? ` leaves ${[...new Set(left.map((a) => a.ref))].join(', ')}${calm ? ', keeping to their ground' : ''}` : ''}`;
-    if (left.length && !(calm && LEFT_BE[room])) wrong.push(how);
+    if (left.length && !(calm && (LEFT_BE[room] || lair(room)))) wrong.push(how);
     else if (verbose) console.log(`  ${how}`);
   }
   console.log(`fights: ${rooms.length} kinds of company.`);

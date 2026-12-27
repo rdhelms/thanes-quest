@@ -24,7 +24,7 @@ const trails = (() => {
 const ofKind = (kind: string): Leg[][] => [...trails.values()].filter((legs) => legs[0].trail.kind === kind && legs.length === legs[0].trail.cells.length);
 const room = (x: number, y: number): RoomDef => roomOf(content, wildId(x, y))!;
 const printsOf = (def: RoomDef): number[][][] =>
-  [...def.scene.layers, ...(def.scene.when ?? []).flatMap((w) => w.layers ?? [])].filter((l) => l.t === 'prints').map((l) => l.pts ?? []);
+  [...def.scene.layers, ...(def.scene.when ?? []).flatMap((w) => w.layers ?? [])].filter((l) => l.t === 'prints' && !/^(?:great|blood)\./.test(String(l.v ?? ''))).map((l) => l.pts ?? []);
 
 describe('trails across the snow', () => {
   it('are found near home, of every kind, and leave most of the country open', () => {

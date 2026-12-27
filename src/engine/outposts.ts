@@ -424,6 +424,8 @@ function ride(sim: Sim, to: string): void {
   const w = defOf(sim.content).words;
   const list = rides(sim);
   if (sim.rs.actors.some((a) => threat(sim, a))) return sim.say(w.busy);
+  const tied = greatHands.tied?.(sim);
+  if (tied) return sim.say(tied);
   if (!list.length) return sim.say(w.noRide);
   const l = to.toLowerCase();
   const it = list.find((q) => l.includes(q.name.toLowerCase())) ?? (/\b(?:home|back|village|town)\b/.test(l) ? list.find((q) => q.id === villageOf(sim.content)) : undefined);

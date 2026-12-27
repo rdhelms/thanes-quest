@@ -5,6 +5,7 @@
 // lead to it.
 
 import { cellOf, homes, nameAt, parseWild, roomOf, toward, wildId } from './frontier';
+import { greatHands } from './greats';
 import { all, questKey } from './rules';
 import { lived, settleChores } from './settle';
 import { DAY_LENGTH, type Sim } from './sim';
@@ -72,7 +73,7 @@ export function tasks(sim: Sim): { open: Task[]; leads: Task[]; done: Task[] } {
     out[!stage ? 'leads' : over ? 'done' : 'open'].push({ id: q.id, name: nameOf(sim, q), text: sim.fill(text), main: !!q.main, ...(where ? { at, where } : {}) });
   }
   // And whatever a neighbour is in want of that the player has heard of, or has taken on: it is as open as any story.
-  for (const c of [...(countryOf(sim)?.chores(sim) ?? []), ...settleChores(sim), ...wordChores(sim)]) {
+  for (const c of [...(countryOf(sim)?.chores(sim) ?? []), ...settleChores(sim), ...wordChores(sim), ...(greatHands.chores?.(sim) ?? [])]) {
     const where = c.at && wayLine(sim, c.at);
     out.open.push({ id: c.id, name: c.name, text: c.text, main: false, small: true, ...(where ? { at: c.at, where } : {}) });
   }

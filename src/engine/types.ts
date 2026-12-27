@@ -91,7 +91,7 @@ export interface Faces {
 export type Held = 'bow' | 'spear' | 'axe' | 'rake' | 'buckets' | 'knife' | 'cup' | 'pen' | 'lamb' | 'shield';
 
 export interface CharSpec {
-  body?: 'human' | 'wolf' | 'bear' | 'deer' | 'sheep' | 'hare' | 'fox' | 'bird' | 'rat';
+  body?: 'human' | 'wolf' | 'bear' | 'deer' | 'sheep' | 'hare' | 'fox' | 'bird' | 'rat' | 'boar' | 'icebear' | 'lion' | 'wyrm' | 'redwyrm' | 'palewyrm' | 'sledge';
   /** Drawn this many times life size (1 if absent). For beasts, `skin` is the colour of the coat. */
   size?: number;
   skin: RampName;
@@ -784,6 +784,14 @@ export interface EnemyDef {
   ai: 'wolf' | 'melee' | 'archer' | 'wight' | 'boss' | 'prey';
   /** How far its blows carry, if not the usual for its kind. Big things reach further. */
   reach?: number;
+  /** For something really big: how far out from the middle of it its hide is, for a blade or an arrow. */
+  girth?: number;
+  /** How much of an arrow gets through the hide of it, if not all; and what is said when an arrow, or a bolt of somebody's
+   *  magic, comes from somebody too new to it to drive it in. */
+  scales?: number;
+  glances?: [arrow: string, bolt: string];
+  /** A beast that is no more afraid of fire than of anything else. */
+  fearless?: boolean;
   /** One of the walking dead: there is a word that such things cannot abide. */
   undead?: boolean;
   /** What it hurls at anyone who keeps their distance, if anything. */
@@ -884,6 +892,17 @@ export interface MoveDef {
   turns?: string;
   /** Cold it puts into whoever it takes hold of. */
   chill?: number;
+  /** It goes on for this many ticks once it has come, all the way out to `to`, and has whoever is in front of it for any of them (a dragon's fire, say). */
+  hold?: number;
+  /** Gathering itself, it gives ground, so as to have whoever it is for out in front of it; and whoever is nearer than `gap` by the time it comes is in under it, and is missed. */
+  back?: true;
+  gap?: number;
+  /** Which of its own ways of striking it is drawn doing, for something with more than one (dragon.ts). */
+  pose?: number;
+  /** What it sounds like. */
+  sound?: string;
+  /** Said by whoever it lands on, in place of what is said of anything else it does. */
+  hits?: string;
   /** Ticks it is left open by its missing (or, for a show, by being stood up to). */
   open: number;
   /** How often, against its others. */
@@ -1439,6 +1458,16 @@ export interface OutpostPiece {
   use?: { on: string; try: string; every: number; time: number; say: string; after: string; gives?: [item: string, n: number]; mends?: true; warms?: number; boon?: [flag: string, ticks: number]; note?: string };
 }
 
+/** The jobs that are come upon in the far country (jobs.ts), and what is said of them. */
+export interface JobsDef {
+  /** The great beasts, by their kind: which country's each is, and what it leaves. (`side`: only the ones out that way from the valley. `post`: how near it lets anybody come, if it is one of the biggest.) */
+  beasts: Record<string, { land: string; side?: 'n' | 'e' | 's' | 'w'; post?: number; name: string; prints: string; head: string; sign: string }>;
+  hunt: Record<string, string>;
+  goods: Record<string, { name: string; cloth: RampName; pay: number; catch: string; gives: Record<string, number>; opened: string; robbers: number; wolves?: true; heavy?: true; spoils?: number }>;
+  haul: { base: number; each: number; band: number; back: number; sulk: number; names: string[] } & Record<Exclude<string, 'base'>, string | number | string[]>;
+  fell: { ring: number; every: number; near: number; toll: number; holds: number; chest: number } & Record<string, string | number>;
+}
+
 /** Outposts (outposts.ts): what they are called, what they are made of, and what is said about them. */
 export interface OutpostDef {
   names: Record<string, string[]>;
@@ -1499,6 +1528,7 @@ export interface FrontierDef {
   greats?: Record<string, GreatDef>;
   /** What can be made of a camp out past the first wall, by somebody who claims it (outposts.ts). */
   posts?: OutpostDef;
+  jobs?: JobsDef;
   /** Cells whose kind of country is settled by hand, not by the dice: "x,y" to a kind (a steading somebody is to live at, say). */
   kinds?: Record<string, string>;
   /**

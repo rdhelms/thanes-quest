@@ -21,7 +21,7 @@ type Shape =
   | { k: 's'; x0: number; y0: number; x1: number; y1: number; w: number; r: number; t: number }
   | { k: 'e'; cx: number; cy: number; rx: number; ry: number; r: number; t: number; flat?: boolean };
 
-class Pose {
+export class Pose {
   shapes: Shape[] = [];
   bias = 0;
   /** Added to every y, to leave headroom above the figure. */
@@ -38,7 +38,7 @@ class Pose {
 }
 
 /** `k` enlarges the whole figure: shapes are scaled before they are drawn, so edges stay clean. */
-function raster(shapes: Shape[], W: number, H0: number, xs: number, ox: number, oy: number, outline: [number, number] | null, k = 1): Sprite {
+export function raster(shapes: Shape[], W: number, H0: number, xs: number, ox: number, oy: number, outline: [number, number] | null, k = 1): Sprite {
   const w = Math.round(W * xs * k);
   const H = Math.round(H0 * k);
   const cells = new Uint8Array(w * H);
@@ -947,12 +947,19 @@ function fallen(s: Sprite): Sprite {
   return { w, h, ox: w >> 1, oy: bottom + 1, cells };
 }
 
+/** Bodies that come later than the rest, by name (greatbeasts.ts). */
+export const bodies: Record<string, (frame: number, act: Act, spec: CharSpec) => Sprite> = {};
+/** Which of those are drawn breathing, stood still or asleep: four frames of it. */
+export const breathes = new Set<string>();
+
 /** The sprite for a character in a pose. Callers cache the result. */
 export function charSprite(spec: CharSpec, facing: Facing, act: Act, frame: number): Sprite {
   // A guard is the middle of a swing, held.
   const pose: Action = act === 'walk' ? 'walk' : act === 'swing' || act === 'block' ? 'swing' : act === 'sit' || act === 'kneel' ? act : 'idle';
   if (act === 'block') frame = 1;
   const size = spec.size ?? 1;
+  const late = bodies[spec.body ?? ''];
+  if (late) return late(frame, act, spec);
   if (spec.body === 'hare' || spec.body === 'fox' || spec.body === 'bird') {
     const s = spec.body === 'hare' ? hare(frame, act === 'walk', R[spec.skin], size) : spec.body === 'fox' ? fox(frame, act === 'dead' ? 'idle' : act, R[spec.skin], size) : bird(frame, act === 'dead' ? 'idle' : act, R[spec.skin], R[spec.hair], size);
     if (act !== 'dead') return s;

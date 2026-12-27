@@ -3,7 +3,7 @@
 
 import { above, below, type Beyond } from './beyond';
 import { coldOn, fireLow, stage as coldStage, warmth } from './cold';
-import { charSprite, type Facing, type Sprite } from './doll';
+import { breathes, charSprite, type Facing, type Sprite } from './doll';
 import { ROW, drawText, notePages, wrap } from './font';
 import { depthOf, made, parseWild, roomOf } from './frontier';
 import { ICONS } from './icons';
@@ -140,11 +140,11 @@ export class Renderer {
   private trail: { room: string; tick: number; x: number; y: number; dir: Dir; act: Act; frame: number; t: number } | null = null;
 
   /** Move what follows at the hero's heel on toward a stride behind him, once for each tick gone by. */
-  private heel(room: string, tick: number, p: { x: number; y: number; dir: Dir }): { x: number; y: number; dir: Dir; act: Act; frame: number } {
-    const back = p.dir === 'left' ? 16 : p.dir === 'right' ? -16 : p.x > 160 ? -14 : 14;
+  private heel(room: string, tick: number, p: { x: number; y: number; dir: Dir }, off = 16): { x: number; y: number; dir: Dir; act: Act; frame: number } {
+    const back = p.dir === 'left' ? off : p.dir === 'right' ? -off : p.x > 160 ? 2 - off : off - 2;
     const [tx, ty] = [Math.max(8, Math.min(PW - 9, p.x + back)), p.y + (p.dir === 'up' ? 6 : p.dir === 'down' ? -6 : 1)];
     let f = this.trail;
-    if (!f || f.room !== room || tick < f.tick || tick - f.tick > 40) f = this.trail = { room, tick, x: tx, y: ty, dir: p.dir === 'left' ? 'left' : 'right', act: 'idle', frame: 0, t: 0 };
+    if (!f || f.room !== room || tick < f.tick || tick - f.tick > 40) f = this.trail = { room, tick, x: tx, y: ty, dir: tx > p.x ? 'left' : 'right', act: 'idle', frame: 0, t: 0 };
     for (; f.tick < tick; f.tick++) {
       const [dx, dy] = [tx - f.x, ty - f.y];
       const far = Math.hypot(dx, dy * 2);
@@ -415,7 +415,7 @@ export class Renderer {
 
   private sprite(key: string, spec: CharSpec, dir: Dir, act: Act, frame: number): Sprite {
     const facing = facingOf(dir);
-    const f = act === 'walk' || act === 'swing' ? frame : act === 'block' ? 1 : 0;
+    const f = act === 'walk' || act === 'swing' ? frame : act === 'block' ? 1 : breathes.has(spec.body ?? '') && act !== 'dead' ? frame : 0;
     const k = `${key}|${facing}|${act}|${f}`;
     let sp = this.sprites.get(k);
     if (!sp) this.sprites.set(k, (sp = charSprite(spec, facing, act, f)));
@@ -1102,8 +1102,8 @@ export class Renderer {
           const tone = flash ? -1 : lightAt(a.x, a.y);
           // Far off in a fog or a storm, only a shape in it, or nothing; never the hero, or what is at his heel.
           const veil = key.startsWith('hero') || key === 'heel' ? 0 : this.veilAt(a.x, a.y, Math.round(a.x), Math.round(a.y), shell.uiTick, foe ? FOE_VEIL : THING_VEIL);
-          // The very moment a blow lands, the one struck shows white all over.
-          this.drawSprite(sc, this.sprite(key, spec, a.dir, a.act, a.frame), a.x, a.y, a.dir === 'left', tone, dark, white && !dark ? UI.white : -1, lift, veil, wild ? this.night : 0, key.startsWith('hero') && showing(sc, Math.round(a.x), Math.round(a.y)) < HIDDEN);
+          // The very moment a blow lands, the one struck shows white all over: but not something that would fill the picture with it.
+          this.drawSprite(sc, this.sprite(key, spec, a.dir, a.act, a.act === 'idle' || a.act === 'sit' ? (shell.uiTick >> (a.act === 'sit' ? 4 : 3)) & 3 : a.frame), a.x, a.y, a.dir === 'left', tone, dark, white && !dark && !breathes.has(spec.body ?? '') ? UI.white : -1, lift, veil, wild ? this.night : 0, key.startsWith('hero') && showing(sc, Math.round(a.x), Math.round(a.y)) < HIDDEN);
         },
       });
     };
@@ -1233,7 +1233,7 @@ export class Renderer {
       if (outdoors && thawAt(sim) < 3) items.push({ y: p.y + 0.6, draw: () => this.breath(p, shell.uiTick) });
       // Whatever follows the hero rather than being carried keeps at his heel, a few steps behind.
       const heel = Object.keys(p.inv).map((id) => (p.inv[id] > 0 ? sim.content.items[id]?.follows : undefined)).find(Boolean);
-      if (heel) person('heel', heel, this.heel(st.room, st.tick, p), false);
+      if (heel && (outdoors || heel.body !== 'sledge')) person('heel', heel, this.heel(st.room, st.tick, p, heel.body === 'sledge' ? 27 : 16), false);
       else this.trail = null;
       // While ISKA holds, every fire in sight lies down flat on its sticks, and does not flicker.
       // In a wind they lean with it, and so does their smoke.
@@ -1252,8 +1252,10 @@ export class Renderer {
     items.sort((a, b) => a.y - b.y).forEach((it) => it.draw());
     this.foot.set(under);
     // Come to a place with a name of its own: the name, large, across the top of the picture.
+    // (Not across the health of anything that has some.)
+    const boss = dark ? undefined : sim.rs.actors.find((a) => a.kind === 'enemy' && a.act !== 'dead' && (sim.content.enemies[a.ref]?.ai === 'boss' || (a.ai.seen > 0 && !(a.ai.post > 0 && a.act === 'sit') && !!sim.content.enemies[a.ref]?.phases)));
     const ban = shell.banner;
-    if (ban && shell.uiTick < ban.until && !shell.modal) {
+    if (ban && !boss && shell.uiTick < ban.until && !shell.modal) {
       const { x: vx, w: vw } = this.view;
       const scale = ban.text.length * 16 <= vw - 16 ? 2 : 1;
       const bx = vx + ((vw - ban.text.length * 8 * scale) >> 1);
@@ -1427,7 +1429,6 @@ export class Renderer {
     drawText(fb, SW, 0, PIC_Y + PH + 16, line.slice(0, room), UI.dim);
 
     // Something that takes a whole fight to bring down gets its name and its health across the top.
-    const boss = dark ? undefined : sim.rs.actors.find((a) => a.kind === 'enemy' && a.act !== 'dead' && (sim.content.enemies[a.ref]?.ai === 'boss' || (a.ai.seen > 0 && !!sim.content.enemies[a.ref]?.phases)));
     if (boss) {
       const name = sim.content.enemies[boss.ref].name;
       const w = Math.min(160, this.view.w - 16);

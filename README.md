@@ -396,6 +396,11 @@ the game:
   time and from what that country gives: a house to sleep in, a wall that keeps hunters out, a lookout that marks
   the country round, a stall that buys and sells, and one piece of the country's own. With stalls at two, a carrier
   takes you between them. Without a wall, somebody may come in the night. `outposts` lists yours.
+- **Jobs out there.** Nobody gives them. A great beast (a boar, a white bear, a snow lion, or one of three dragons: black to
+  the south, red to the east, white to the west) leaves prints at its kill, which lead over several screens to where it sleeps
+  (`follow the tracks`); hurt, it runs, and is found by its blood. Its head sells, hangs on a wall at home, or makes one piece
+  of gear. At a carriers' shelter there may be a loaded sledge to haul to another, for silver (`see to the sledge`, `ring the
+  bell`). And a pass opened out there may be taken back by reavers: smoke over it says so.
 - **Making things.** What the country gives can be made into things that change how you play. By a
   fire, Make something (or `what can i make`, `make mittens`, `what could the hide become`) lists
   what there is stuff for: mittens, a fur hood and hide boots, each of which stops one thing the cold does to
@@ -572,6 +577,7 @@ src/engine/          the engine; nothing in here knows about this particular gam
   greats.ts greatuse.ts greatart.ts   the great landmarks: where they stand, what they give, how they are drawn
   farland.ts         how the countries past the first wall are painted
   outposts.ts postart.ts   camps claimed and built up: what can be done there, and how the pieces are drawn
+  jobs.ts jobart.ts greatbeasts.ts dragon.ts   the jobs out there, and how what is in them is drawn; the dragons
   matter.ts          how things answer the plain verbs and the runewords by what they are made of
   growth.ts price.ts leave.ts   skills and what practice builds; what things cost; paying reavers to go
   spellwork.ts       what each spell does to things and weather: targets, buttons, costs, typed wording
@@ -607,6 +613,7 @@ src/game/            the game itself, as data
   data/wildlife.ts   the animals, their habits and words, snares, fishing, and who buys what
   data/countries.ts  the countries past the first wall, and the landmarks in them
   data/outposts.ts   what can be built at an outpost, what it costs, and what a stall buys and sells
+  data/jobs.ts jobgear.ts   the great beasts, the carriers' loads, a pass retaken; what is made of a head
   data/answers.ts    what people and places say to the plain verbs a typist tries in a story
                      scene (hold her hand, give him the boy, sit by the fire)
   data/frontier.ts   where the hand-made places stand, settings and wording for generated country
@@ -718,6 +725,9 @@ in `src/inks.ts`. `tests/greats.test.ts` goes to every one and uses it.
 
 An outpost's pieces are in `src/game/data/outposts.ts`, one entry each: what it costs in each country, its words and
 what it does. `src/engine/postart.ts` draws them. `tests/posts.test.ts` claims, builds and uses one.
+
+What the jobs out there say, pay and are fought against is in `src/game/data/jobs.ts`, and what comes of them in `jobgear.ts`. A beast is
+drawn by a function in `src/engine/greatbeasts.ts` or `dragon.ts`, one picture for each pose. `tests/jobs.test.ts` does one of each.
 
 ### Adding something to find in the wild
 

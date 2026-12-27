@@ -40,6 +40,7 @@ import { grave } from './data/grave';
 import { tried } from './data/tried';
 import { prices } from './data/prices';
 import { make, makeItems, makeMenus, makeNouns, makeRules, makeTopics, makeVerbs } from './data/make';
+import { jobItems, jobNouns } from './data/jobgear';
 import { spoilItems, spoilNouns } from './data/spoils';
 import { brekkaMenu, brekkaTopics, deerHabit, folkMenu, hallaMenu, hallaTopics, tokeMenu, tokeTopics, wildEnemies, wildItems, wildlife, wildNouns, wildOffers, wildRules, wildVerbs } from './data/wildlife';
 import { asides, campRules, charDoes, crossingAsides, crossingRules, dogRules, foeDoes, gateRules, hallBare, hallRules, hangingRules, hangtreeRules, hollowRules, innRules, oldroadRules, towerRules, villageRules } from './data/answers';
@@ -55,6 +56,7 @@ const items: Record<string, ItemDef> = {
   ...wildItems,
   ...makeItems,
   ...spoilItems,
+  ...jobItems,
   ...settleItems,
   ...brewItems,
   // Every draught that can be brewed from what grows wild.
@@ -1099,7 +1101,7 @@ export const content: Content = {
   vocab: {
     ...vocab,
     verbs: { ...vocab.verbs, ...makeVerbs, ...Object.fromEntries(Object.entries(wildVerbs).map(([k, v]) => [k, [...(vocab.verbs[k] ?? []), ...v]])) },
-    nouns: { ...vocab.nouns, ...brewNouns(brew), ...makeNouns, ...greatNouns, ...spoilNouns, ...settleNouns, ...Object.fromEntries(Object.entries(wildNouns).map(([k, v]) => [k, [...(vocab.nouns[k] ?? []), ...v]])), stag: [...(vocab.nouns.stag ?? []), 'herd', 'herds', 'hind', 'hinds', 'red deer'] },
+    nouns: { ...vocab.nouns, ...brewNouns(brew), ...makeNouns, ...greatNouns, ...spoilNouns, ...jobNouns, ...settleNouns, ...Object.fromEntries(Object.entries(wildNouns).map(([k, v]) => [k, [...(vocab.nouns[k] ?? []), ...v]])), stag: [...(vocab.nouns.stag ?? []), 'herd', 'herds', 'hind', 'hinds', 'red deer'] },
   },
   wildlife,
   drawn,

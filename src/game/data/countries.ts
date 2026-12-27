@@ -194,7 +194,7 @@ export const greats: Record<string, GreatDef> = {
     ],
   },
   giantribs: {
-    names: ['The Ribs', "The Worm's Bed", 'Bone Hall', 'The Long Dead', 'The White Keel', 'Old Hunger'], kind: 'open', nouns: ['skull', 'bones'],
+    names: ['The Ribs', "The Worm's Bed", 'Bone Hall', 'The Long Dead', 'The White Keel', 'Old Hunger'], kind: 'open', nouns: ['skull', 'bones', 'wyrm'],
     opens: 'Something lay down here and died, and it was longer than a hall.',
     look: 'The ribs meet over your head. The skull has teeth in it as long as your hand, and one or two of them are loose.',
     far: 'a row of white posts, bent over all one way', try: ['pull a tooth'],
@@ -281,7 +281,7 @@ export const greatNouns: Record<string, string[]> = {
   greatfir: ['great fir', 'fir', 'giant fir'],
   stonehead: ['stone head', 'giant head', 'head', 'statue', 'forehead', 'face'],
   ship: ['longship', 'cargo', 'trader', 'boat', 'mast', 'sail', 'sails', 'oar', 'hull', 'shields'],
-  skull: ['skulls', 'jaw', 'jaws', 'ribs', 'rib', 'worm', 'dragon'],
+  skull: ['skulls', 'jaw', 'jaws', 'ribs', 'rib', 'worm'],
   fort: ['ruined fort', 'fortress', 'castle', 'broken tower'],
   firehill: ['volcano', 'fire hill', 'smoking hill', 'smoking mountain', 'hot pool', 'hot spring', 'crater'],
   fallenstar: ['fallen star', 'lump of iron', 'black iron', 'meteor'],

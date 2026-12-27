@@ -6,6 +6,7 @@
 
 import { threat } from './combat';
 import { cellOf, crossingAt, homes, parseWild, placeAt, roomOf, sights, wildId } from './frontier';
+import { greatHands } from './greats';
 import { owned } from './home';
 import { road, roadAhead, walked } from './pack';
 import { PH } from './scene';
@@ -59,6 +60,8 @@ export function journeyBar(sim: Sim, id: string): string | null {
   const hand = placeAt(c, from[0], from[1]);
   if (c.frontier?.gates[hand] === '') return sim.text('journeyRoad');
   if (sim.rs.actors.some((a) => threat(sim, a))) return sim.text('journeyFight');
+  const tied = greatHands.tied?.(sim);
+  if (tied) return tied;
   const [a, b] = [band(sim, from[0], from[1]), band(sim, to[0], to[1])];
   for (let w = Math.min(a, b); w < Math.max(a, b); w++) if (!wallOpen(sim, w)) return sim.text('journeyWall');
   return null;

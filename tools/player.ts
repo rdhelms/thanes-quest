@@ -60,7 +60,7 @@ export class Player {
       else {
         const before = [this.sim.p.x, this.sim.p.y];
         shell.tick();
-        if (shell.busy || shell.heading || before[0] !== this.sim.p.x || before[1] !== this.sim.p.y) quiet = 0;
+        if (shell.busy || shell.heading || shell.dimming >= 0 || before[0] !== this.sim.p.x || before[1] !== this.sim.p.y) quiet = 0;
         else quiet++;
       }
       if (shell.noteText !== note) (note = shell.noteText) && note !== this.sim.room.name && said.push(`(${note})`);

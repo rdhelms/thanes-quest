@@ -49,6 +49,9 @@ export function brawl(sim: Sim, who: Skill, maxTicks = 4000): { hp: number; tick
     const e = foes.reduce((a, b) => (Math.hypot(a.x - p.x, (a.y - p.y) * 2) < Math.hypot(b.x - p.x, (b.y - p.y) * 2) ? a : b));
     const dx = e.x - p.x;
     const dy = e.y - p.y;
+    // (Something really big is struck from the edge of it, and not from the middle.)
+    const girth = (a: typeof e): number => sim.content.enemies[a.ref]?.girth ?? 0;
+    const near = 24 + girth(e);
     const it: Intent[] = [];
     if (who.drinks && p.hp < p.maxHp * 0.35 && p.inv.potion && wait <= 0) {
       it.push({ t: 'say', line: 'drink potion' });
@@ -59,7 +62,7 @@ export function brawl(sim: Sim, who: Skill, maxTicks = 4000): { hp: number; tick
       continue;
     }
     // Guarding: notice a wind-up, and get the shield up a reaction time later.
-    const threat = foes.find((f) => f.ai.wind > 0 && Math.hypot(f.x - p.x, (f.y - p.y) * 2) < 60);
+    const threat = foes.find((f) => f.ai.wind > 0 && Math.hypot(f.x - p.x, (f.y - p.y) * 2) < 60 + girth(f));
     if (who.guards && threat && sawWind < 0 && guardFor <= 0) sawWind = who.react;
     if (who.reads && guardFor <= 0) {
       const at = foes.filter((f) => (f.ai.atk > 0 || f.ai.draw > 0) && f.ai.wind > 0 && Math.hypot(f.x - p.x, (f.y - p.y) * 2) < 150).sort((a, b) => (b.ai.atk ?? 0) - (a.ai.atk ?? 0))[0];
@@ -104,14 +107,14 @@ export function brawl(sim: Sim, who: Skill, maxTicks = 4000): { hp: number; tick
       send(it);
       continue;
     }
-    if (Math.abs(dx) < 24 && Math.abs(dy) <= 6) {
+    if (Math.abs(dx) < near && Math.abs(dy) <= 6) {
       if (!facing) it.push({ t: 'move', dx: Math.sign(dx) || 1, dy: 0 });
       else if (p.act !== 'swing') {
         it.push({ t: 'move', dx: 0, dy: 0 }, { t: 'attack' });
         wait = 8 + who.react;
       }
     } else if (halt && t % (halt * 2) >= halt) it.push({ t: 'move', dx: 0, dy: 0 });
-    else it.push({ t: 'move', dx: Math.abs(dx) >= 20 ? Math.sign(dx) : 0, dy: Math.abs(dy) > 3 ? Math.sign(dy) : 0 });
+    else it.push({ t: 'move', dx: Math.abs(dx) >= near - 4 ? Math.sign(dx) : 0, dy: Math.abs(dy) > 3 ? Math.sign(dy) : 0 });
     send(it);
   }
   return { hp: p.dead ? 0 : Math.round(p.hp), ticks: sim.state.tick - start, parries };

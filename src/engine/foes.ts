@@ -556,6 +556,7 @@ function torch(sim: Sim): void {
   const beasts = foes.filter((a) => isBeast(defOf(sim, a)));
   sim.note(beasts.length ? w.torch : w.torchDead);
   for (const a of beasts) {
+    if (defOf(sim, a).fearless) continue;
     a.ai.atk = 0;
     a.ai.scared = Math.max(a.ai.scared ?? 0, 26);
     shake(sim, a, a.ai.brand ? 0.75 : 1.5);
