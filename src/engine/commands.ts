@@ -10,7 +10,7 @@ import { doing, doingWords, wildAbout, wildCommand, wildJournal, wildLine } from
 import { levelNeed, practiseOnce } from './growth';
 import { atPeace, coming, hostile, keeping, playerAttack, plural as foes } from './combat';
 import { beyond, cellOf, firstStep, nameAt, parseWild, passBetween, roomOf, wayTo, wildId } from './frontier';
-import { houseFlag, houseIn, houseName, houses, indoorsOf } from './home';
+import { holds, houseFlag, houseIn, houseName, houses, indoorsOf } from './home';
 import { journey, journeyBar } from './journey';
 import { cast, invoke, touched } from './magic';
 import { brokenAbout, kindOf, matter, type Subject } from './matter';
@@ -1375,7 +1375,7 @@ function placeAsked(sim: Sim, line: string): boolean {
     places.push([id, [plain(def.name), id, ...(called ? [plain(called)] : []), ...(f.grid[id] && !['snow', 'stops'].includes(words[words.length - 1]) ? [words[words.length - 1]] : [])]]);
   }
   // The player's own hut, by whatever it is called.
-  const own = houses(flags);
+  const own = holds(flags);
   // (One with a name of its own is that one, and "home" is the first there was.)
   for (const [k, home] of own.entries()) places.push([home, [plain(String(houseFlag(flags, home, 'name') ?? '')), ...(k ? [] : ['home', 'my home', 'my hut', 'hut', 'the hut', 'your hut', plain(c.frontier?.home?.name ?? '')])].filter(Boolean)]);
   // And anywhere the game has named in telling the way somewhere else.

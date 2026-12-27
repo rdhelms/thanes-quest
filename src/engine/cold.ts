@@ -199,7 +199,7 @@ function grove(sim: Sim, id: string): { trees: PropDef[]; lies: PropDef | null }
   const trees = unbroken(sim, id, [...sc.props, ...showing.flatMap((w) => w.props!)]).filter((p) => c.wood[p.t]);
   // Clear of whatever else is, or may come to be, standing here; and as near the middle as may be.
   // (Not what is only here once somebody lives here, the player or anybody else: there is nothing left lying about by then.)
-  const yard = (w: { if: Cond[] }): boolean => w.if.some((q) => ('flag' in q && q.flag === `back.${id}.come`) || ('house' in q && q.house === 'mine'));
+  const yard = (w: { if: Cond[] }): boolean => w.if.some((q) => ('flag' in q && (q.flag === `back.${id}.come` || q.flag.startsWith('post.'))) || ('house' in q && q.house === 'mine'));
   const other = [...sc.props, ...(sc.when ?? []).flatMap((w) => (yard(w) ? [] : w.props ?? []))].filter((p) => !c.wood[p.t]);
   const wide = (p: PropDef): [number, number] => (p.t === 'hall' ? [p.x - 12, p.x + (p.w ?? 60) + 12] : p.t === 'woodpile' ? [p.x - 6, p.x + 36] : [p.x - (p.w ?? 20) / 2 - 6, p.x + (p.w ?? 20) / 2 + 6]);
   const clear = (x: number, y: number): boolean => x > 24 && x < PW - 24 && y > sc.walkTop + 4 && y < 166 && !other.some((p) => p.y > y - 12 && p.y < y + 14 && x + 11 > wide(p)[0] && x - 11 < wide(p)[1]) && !trees.some((p) => p.y > y && p.y < y + 24 && Math.abs(p.x - x) < 14);
@@ -234,7 +234,7 @@ export function useDeadwood(sim: Sim, n = 1): void {
 /** What has come down, as it is drawn: a good deal, or the last of it. Out in the country only: at home it is picked up as it falls. */
 function windfall(sim: Sim, id: string): PropDef[] {
   const at = cellOf(sim.content, id);
-  if (!sim.content.cold || !at || depthOf(sim.content, at[0], at[1]) <= 0 || settled(sim, id) || owned(sim.state.flags, id)) return [];
+  if (!sim.content.cold || !at || depthOf(sim.content, at[0], at[1]) <= 0 || settled(sim, id) || owned(sim.state.flags, id) || sim.state.flags[`post.${id}`]) return [];
   const { lies } = grove(sim, id);
   const n = lies ? deadwood(sim, id, false) : 0;
   return n ? [{ ...lies!, v: n > 1 ? 'much' : 'some' }] : [];

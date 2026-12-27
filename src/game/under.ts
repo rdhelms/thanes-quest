@@ -9,17 +9,23 @@ import '../engine/underroof';
 import '../engine/farland';
 import '../engine/greatart';
 import '../engine/greatuse';
+import '../engine/postart';
+import '../engine/outposts';
 import { forget } from '../engine/frontier';
 import type { Content } from '../engine/types';
 import { below } from './data/below';
 import { depthEnemies, depths, depthTempers, uneasy } from './data/depths';
 import { house } from './data/house';
+import { outpostFeats, outpostOffers, outposts } from './data/outposts';
 import { undercroft } from './data/tower';
 
 export function dig(content: Content): void {
   // The far country was made without knowing how what stands in it is drawn, or where that can be walked.
   forget(content);
   content.frontier!.home!.inside = house;
+  content.frontier!.posts = outposts;
+  content.offers!.push(...outpostOffers);
+  content.feats!.push(...outpostFeats);
   for (const v of content.frontier!.vaults!) {
     const under = v.id === 'undercroft' ? undercroft : below[v.id];
     // Where there is somebody to be heard, what is heard is them.

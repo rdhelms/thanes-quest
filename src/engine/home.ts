@@ -45,6 +45,8 @@ export function houses(flags: Flags): string[] {
   const first = homeAt(flags);
   return [...(first ? [first] : []), ...Object.keys(flags).flatMap((k) => (k.startsWith('house.') && k.endsWith('.mine') && flags[k] ? [k.slice(6, -5)] : []))];
 }
+/** And every outpost, whether or not it has a house yet (outposts.ts). */
+export const holds = (flags: Flags): string[] => [...new Set([...houses(flags), ...Object.keys(flags).flatMap((k) => /^post\.(wild_[^.]+)$/.exec(k)?.[1] ?? [])])];
 export const owned = (flags: Flags, wild: string): boolean => flags['home.at'] === wild || !!flags[`house.${wild}.mine`];
 
 /** Where something about a house is kept in the flags. */

@@ -23,7 +23,7 @@ export function named(sim: Sim, id: string): boolean {
   if (!f || !roomOf(c, id) || roomOf(c, id)!.scene.kind !== 'outdoor') return false;
   if (f.grid[id]) return f.gates[id] !== '';
   const at = parseWild(id);
-  return sights(c).has(id) || (!!at && !!crossingAt(c, at[0], at[1])) || Object.values(homes(c)).some((h) => wildId(h[0], h[1]) === id) || owned(sim.state.flags, id) || !!sim.state.flags[`raised.${id}`] || settled(sim, id) || marked(sim, id);
+  return sights(c).has(id) || (!!at && !!crossingAt(c, at[0], at[1])) || Object.values(homes(c)).some((h) => wildId(h[0], h[1]) === id) || owned(sim.state.flags, id) || !!sim.state.flags[`post.${id}`] || !!sim.state.flags[`raised.${id}`] || settled(sim, id) || marked(sim, id);
 }
 
 /** Has the player stood in this place? */
@@ -70,7 +70,7 @@ function walkTakes(sim: Sim, from: [number, number], to: [number, number]): numb
   const over = Math.abs(to[0] - from[0]) + Math.abs(to[1] - from[1]);
   // Inside the valley the roads are what they always were.
   const roads = Object.keys(sim.state.flags).some((k) => k.startsWith('road.wild_'));
-  return Math.round((roads && road !== null ? Math.min(over, road / 2) : over) * JOURNEY_PACE * journeyPace(sim));
+  return Math.round((roads && road !== null ? Math.min(over, road / 2) : over) * JOURNEY_PACE * journeyPace(sim) * (Number(sim.state.flags['reins.until'] ?? 0) > sim.state.tick ? 0.5 : 1));
 }
 
 const HOURS = ['', 'an hour', 'two hours', 'three hours', 'four hours', 'five hours', 'six hours', 'seven hours', 'eight hours', 'nine hours', 'ten hours'];

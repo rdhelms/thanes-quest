@@ -270,7 +270,8 @@ export class Sim {
 
   /** What the place is called, on the screen: a house of the player's by the name they gave it. */
   placeName(): string {
-    const wild = houseIn(this);
+    const { room, flags } = this.state;
+    const wild = houseIn(this) ?? (flags[`post.${room}`] && room);
     return (wild && houseName(this.content, this.state.flags, wild)) || this.room.name;
   }
 
@@ -1072,7 +1073,7 @@ export class Sim {
     const a = this.makeActor(s.id, 'enemy', s.kind, sx, sy, 'down', Math.round(e.hp * (1 + 0.25 * level)));
     a.ai.lv = level;
     a.ai.max = a.hp;
-    if (s.post && !(s.hunts && this.p.level < s.hunts && !this.state.flags.gentle)) [a.ai.post, a.ai.px, a.ai.py] = [s.post, sx, sy];
+    if (s.post && !(s.hunts && this.p.level < s.hunts && !this.state.flags.gentle && !greatHands.calm?.(this))) [a.ai.post, a.ai.px, a.ai.py] = [s.post, sx, sy];
     // Whoever walks in is given a moment to see what is here before anything can come at them.
     a.ai.calm = Math.round(ENTER_CALM * (this.state.flags.gentle ? 1.5 : 1));
     this.rs.actors.push(a);
@@ -1508,7 +1509,7 @@ export class Sim {
       if (after && def.drift && (a.ai.chase ?? 0) >= 1) return !(turned = true);
       return after;
     });
-    if (close.length && (!parseWild(to) || roomOf(this.content, to)?.haven || settled(this, to))) {
+    if (close.length && (!parseWild(to) || roomOf(this.content, to)?.haven || settled(this, to) || this.state.flags[`post.${to}.wall`] === 2)) {
       const shaken = this.content.frontier?.text.shaken;
       if (shaken) this.note(shaken);
       return [];

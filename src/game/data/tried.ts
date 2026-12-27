@@ -243,7 +243,7 @@ const said: PlainLine[] = [
   { like: /^sit(?: down)? (?:with|by|beside|among) (?:them|him|her|the (?:robbers?|bandits?|reavers?))$/, if: [{ any: [{ thing: 'reaver' }, { thing: 'bandit' }, { thing: 'chief' }] }], as: 'sit' },
   { like: /^bow (?:to|before) .+$/, if: [{ any: [{ thing: 'reaver' }, { thing: 'bandit' }, { thing: 'chief' }] }], say: 'You bow. They look at one another, to see whether it was meant for any of them.' },
   { like: /^ride (?:the |a |on )?(?:sheep|ewe|ewes)$/, say: 'The nearest ewe sees what you have in mind, and lies down.' },
-  { like: /^ride\b.*$/, say: 'You have nothing to ride on but your boots.' },
+  { like: /^ride\b(?!.*deer).*$/, if: [not({ flag: 'outpost.stall' })], say: 'You have nothing to ride on but your boots.' },
   { like: /^(?:hug|embrace|cuddle|kiss) (?:the )?(?:snowman|man of snow|snow man)$/, if: [{ thing: 'snowman' }], say: 'You put your arms round him. He is very cold and very well made, and he does not hug back.' },
   { like: /^(?:mend|fix|repair|patch)(?: up)? (?:the )?(?:snowman|man of snow|snow man)$/, if: [{ thing: 'snowman' }], say: 'You go round him and press a little snow in where he has lost it. He looks no worse, and possibly no better.' },
   { like: /^(?:enter|go in|go into|step in|step into|stand in|stand inside|sit in|go inside) (?:the )?(?:stone |standing )?(?:circle|ring|stones|ring of stones|shrine)$/, if: [here('shrine')], say: 'You step over into the ring and stand by the cairn. It is only quieter.' },

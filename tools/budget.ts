@@ -12,7 +12,7 @@ export const WEIGHT: Record<string, number> = {
   engine: 230,
   index: 45,
   whole: 388,
-  under: 74,
+  under: 88,
   after: 66,
   spring: 18,
   faces: 14,
