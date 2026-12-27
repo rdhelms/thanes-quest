@@ -209,6 +209,9 @@ export const settle: SettleDef = {
     homeHere: '%s is coming up the road with a bundle, and home again. They have seen the smoke.',
     arrivesHere: 'Somebody is coming up the road with a pack: %s. They have seen the smoke.',
     arrivesFirst: 'Hild is coming up the road, with her crook and her bundle. She stops when she sees the roof, and looks at it for some time. Then she goes in, and comes out again without the bundle.',
+    homeIn: 'The door opens, and it is %s, with a bundle, home again. They have seen the smoke.',
+    arrivesIn: 'The door opens on somebody with a pack and snow to the knees: %s. They have seen the smoke.',
+    arrivesFirstIn: 'The door opens, and Hild stands in it with her crook and her bundle. She looks up at the roof for some time. Then she puts the bundle down by the bed.',
     grewHere: 'Somebody else has come up the road to live here too.',
     sleptAlone: 'You bar the door, and sleep on the floor by the fire you lit. It is light when you wake, and you are whole.',
     slept: 'They make you up a bed by the fire, and ask for nothing. You sleep until it is light, and wake whole.',
@@ -555,7 +558,7 @@ export const settleRules: Rule[] = [
 ];
 
 /** The buttons for it, out in the country. */
-export const settleOffers: { label: string; say: string; if?: Cond[] }[] = [
+export const settleOffers: { label: string; say: string; if?: Cond[]; fore?: true }[] = [
   { label: 'Set the glass in the wall', say: 'put the glass in the wall', if: [on('pane'), { has: 'pane' }] },
   { label: 'Mend the roof (1 wood)', say: 'mend the roof', if: [on('kind:hut'), on('do:roof')] },
   { label: 'Build a hut here (wood, nails)', say: 'build a hut', if: [on('kind:camp'), on('do:roof')] },
@@ -569,12 +572,16 @@ export const settleOffers: { label: string; say: string; if?: Cond[] }[] = [
   { label: 'Wait for somebody to come', say: 'wait for somebody to come', if: [on('due')] },
   { label: 'Sleep in the hut', say: 'sleep', if: [on('lit'), { not: on('settled') }, { night: true }, { not: on('kind:home') }] },
   { label: 'What does this place need?', say: 'what does this place need', if: [on('want')] },
+  // Under a roof: the player's own, done up as they like; and one that could be theirs.
+  { label: 'Do up the house', say: 'do up the house', fore: true, if: [{ at: ['home_*'] }, { house: 'mine' }, { calm: true }] },
+  { label: 'Claim this house', say: 'claim the house', fore: true, if: [{ at: ['home_*'] }, { not: { house: 'mine' } }, { not: { house: 'theirs' } }, { not: on('lit') }, { calm: true }] },
 ];
 
 export const settleItems: Record<string, ItemDef> = {
   nails: { id: 'nails', weight: 1, name: 'bag of nails', plural: 'bags of nails', nouns: ['nails'], kind: 'misc', icon: 'sack', look: 'Square iron nails, a finger long, in a leather bag: enough for one roof.', use: [{ cmd: 'build a hut' }] },
   pickaxe: { id: 'pickaxe', weight: 5, name: 'pick', nouns: ['pickaxe'], kind: 'misc', icon: 'pickaxe', look: 'An iron pick with an ash haft, one end of the head a point and the other a blade. It gets stone out of ground that would sooner keep it.', use: [{ cmd: 'dig stone' }] },
   pane: { id: 'pane', weight: 2, name: 'pane of glass', plural: 'panes of glass', nouns: ['pane'], kind: 'misc', icon: 'pane', look: 'A pane of greenish glass, wrapped in straw. In the wall of a house where people live, with a lamp behind it, it would show through fog and storm.', use: [{ run: 'settle', arg: 'pane' }] },
+  cloth: { id: 'cloth', weight: 1, name: 'length of cloth', plural: 'lengths of cloth', nouns: ['cloth'], kind: 'misc', icon: 'cloth', look: 'Undyed wool, close woven, with madder, woad and weld folded into it: enough for red, for blue, or, with two of them, green. It would make a curtain or a rug, or two of them would go round the walls of a house.', use: [{ run: 'house', arg: 'menu' }] },
   ewecheese: {
     id: 'ewecheese', weight: 1, name: 'round of white cheese', plural: 'rounds of white cheese', nouns: ['cheese'], kind: 'food', consumed: true, icon: 'cheese',
     look: 'A small white cheese, wrapped in a leaf.', use: [{ heal: 12 }, { say: 'It is soft and salt and tastes of grass, which you had forgotten about.' }],
@@ -592,6 +599,8 @@ export const settleShop: Rule[] = [
     { on: [`buy ${item}`, `buy ${item} odd`], if: [{ near: 'odd', d: 400 }, { flag: 'hearth.lit' }], do: [{ say: `"{Price:odd.tool} silver, for the ${name}," says Odd.` }] },
   ]),
   { on: ['buy pane', 'buy pane halla'], if: [{ near: 'halla', d: 400 }, { gold: 'halla.pane' }], do: [{ gold: '-halla.pane' }, { give: 'pane' }, { sound: 'take' }, { say: 'Halla brings a pane of glass up from the cellar, wrapped in straw. "{Price:halla.pane} silver. Put a lamp behind it and you\'ll see it through anything. Don\'t sit on it."' }] },
+  { on: ['buy cloth', 'buy cloth halla'], if: [{ near: 'halla', d: 400 }, { gold: 'halla.cloth' }], do: [{ gold: '-halla.cloth' }, { give: 'cloth' }, { sound: 'take' }, { say: 'Halla measures a length of wool against her arm, and folds a twist of madder, one of woad and one of weld into it. "{Price:halla.cloth} silver. Dye it in a pot you don\'t eat out of."' }] },
+  { on: ['buy cloth', 'buy cloth halla'], if: [{ near: 'halla', d: 400 }], do: [{ say: '"{Price:halla.cloth} silver the length," says Halla.' }] },
   { on: ['buy pane', 'buy pane halla'], if: [{ near: 'halla', d: 400 }], do: [{ say: '"{Price:halla.pane} silver," says Halla. "It\'s glass, not ice."' }] },
 ];
 
@@ -599,7 +608,10 @@ export const settleNouns: Record<string, string[]> = {
   nails: ['bag of nails', 'nail', 'iron nails'],
   pickaxe: ['pick', 'iron pick', 'pick axe', 'mattock'],
   pane: ['glass', 'pane of glass', 'panes', 'panes of glass', 'window glass', 'window pane', 'lit window'],
+  cloth: ['woollen cloth', 'length of cloth', 'lengths of cloth', 'length of wool', 'woollen', 'hangings'],
   settling: ['steadings', 'settlers', 'settler', 'settlement', 'settlements', 'empty house', 'empty houses', 'empty hut', 'empty huts', 'people coming back', 'people on the floor', 'people on your floor', 'your floor', 'living here', 'getting on', 'life here'],
+  bedroom: ['bed room', 'bedchamber', 'back room'],
+  workshop: ['work shop', 'workroom', 'lean to', 'lean-to', 'workbench'],
   newhut: ['second hut', 'other hut', 'new hut', 'second house', 'new house'],
   neighbours: ['neighbour', 'neighbors', 'neighbor', 'lives near', 'live near', 'living near', 'lives nearby', 'anybody near', 'anyone near', 'nearby'],
   stall: ['market', 'market stall', 'awning'],

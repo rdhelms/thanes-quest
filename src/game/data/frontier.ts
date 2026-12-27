@@ -1098,10 +1098,9 @@ export const frontier: FrontierDef = {
     hutDoorLived: 'You put your head in. One room, one bed, a great many skins, and a smell of smoke and tallow. Its owner would rather talk out here.',
     hutKnock: 'You knock, and stand and listen. Nobody comes. The door moves a little under your knuckles: it is not fast.',
     hutDoorEmpty: parts(
-      ['Inside there is a cold hearth, '],
-      ['a broken stool', 'half a table', 'a row of empty pegs', 'a shelf with one cup on it', 'a bench on three legs'],
-      [' and a drift of snow.', ' and a sill of snow under the roof-hole.', ' and snow blown in as far as the ash.', ' and a heap of snow where the roof has let it in.'],
-      [once('hut.in', '', ' Whoever lived here took what they could carry.'), ' Mice have had the rest.', ' The floor was swept before it was left.', '', ' There is a paler patch on the wall where something used to hang.', ' It smells of old smoke, and of nobody.', ' The peg that barred the door is lying behind it.'],
+      ['Nobody lives here. There are heights cut in the doorpost, with a name to each, and the lowest was cut last.', 'Nobody lives here. Whoever it was raked out the hearth before they went.', 'Nobody lives here. The bed was made before it was left.', 'Nobody lives here. There is a paler patch on the wall where something used to hang.', 'Nobody lives here. The peg that barred the door is lying behind it.', 'Nobody lives here. Somebody has scratched the days on the wall by the bed, in sevens, and stopped in the middle of one.', 'Nobody lives here. A name was burnt into the beam over the hearth, once, and the soot has nearly had it.', 'Nobody lives here. A string is tied across the corner by the hearth, for drying things on.', 'Nobody lives here. Three names are cut in the side of the bed, and one of them has been cut out again.', 'Nobody lives here. There is a child\'s boat on the sill, with a feather for a sail.', 'Nobody lives here. The floor by the hearth is worn to a hollow, where somebody always stood.'],
+      ['', ' Mice have had the straw.', ' It smells of old smoke, and of nobody.', ' There is one cup on the sill, upside down.', ' The latch still works.', ' Nothing has been broken.', ' It is very quiet.'],
+      ['', once('hut.in', '', ' They took what they could carry.'), ' It would not take much.', ' The hearth looks sound.'],
     ),
     waymark: [once('waymark', 'A waymark: flat stones piled chest-high, with an arrow scratched on the top one, pointing %s.',
       'A waymark: flat stones piled chest-high, with a rag on a stick. An arrow scratched on the top stone points %s. Under it someone has cut a small kettle, or possibly a helmet.',

@@ -53,7 +53,7 @@ export const deeds: Content['deeds'] = [
   { if: [{ flag: 'eldmark.wood' }], text: "Put wood on Asgerd's fire, so that a door need not go on it." },
   { if: [{ flag: 'hands.spared', min: 1 }, { not: { flag: 'hands.struck' } }], text: 'Let go whoever put their hands up.' },
   { if: [{ flag: 'hands.struck' }], text: 'Killed somebody who had both hands up.' },
-  { if: [{ flag: 'home.at' }], text: 'Took an empty hut, and had a door to shut.' },
+  { if: [{ house: 'any' }], text: 'Took an empty hut, and had a door to shut.' },
   { if: [{ flag: 'back.n', min: 1 }, { not: { flag: 'back.n', min: 2 } }], text: 'Mended an empty house, and somebody came to live in it.' },
   { if: [{ flag: 'back.n', min: 2 }], text: 'Brought people back to {back.n} empty houses.' },
   { if: [{ flag: 'neighbours', min: 1 }], text: 'Saw to it, when a neighbour was cold, or ill, or short of something.' },

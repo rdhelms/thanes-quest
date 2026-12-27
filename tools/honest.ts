@@ -27,7 +27,12 @@ function owned(sh: Shell): Sums {
   for (const [id, n] of Object.entries(sim.p.inv)) add(id, n);
   for (const g of sim.rs.ground ?? []) add(g.item, g.n);
   for (const [id, n] of Object.entries(sim.rs.stored ?? {})) add(id, n);
-  for (const [k, v] of Object.entries(sim.state.flags)) if (/^home\.wood$|^back\..*\.(?:wood|food|laid\.\w+)$|^raise\.\w+\.(?:stone|timber|iron|hide|pitch|wood)$/.test(k)) add(/wood/.test(k) ? 'firewood' : k.split('.').pop()!, Number(v));
+  for (const [k, v] of Object.entries(sim.state.flags)) if (/^(?:home|house\.\w[-\w]*)\.wood$|^back\..*\.(?:wood|food|laid\.\w+)$|^raise\.\w+\.(?:stone|timber|iron|hide|pitch|wood)$/.test(k)) add(/wood/.test(k) ? 'firewood' : k.split('.').pop()!, Number(v));
+  // What is put up in a house of the player's, or stands on its shelf.
+  for (const [k, v] of Object.entries(sim.state.flags)) {
+    const m = /^(?:home|house\.[-\w]+)\.(?:has\.(\w+)|shelf\.\d)$/.exec(k);
+    if (m && v) add(m[1] ?? String(v), 1);
+  }
   return out;
 }
 
@@ -46,7 +51,7 @@ function say(sh: Shell, line: string): void {
 export interface Free { room: string; state: string; lines: string[]; what: string; each: number; ticks: number }
 
 const VERBS = ['take', 'attack', 'open', 'search', 'chop', 'use', 'gather'];
-const ALWAYS = ['gather wood', 'take wood', 'break a branch', 'chop wood', 'stack wood by the wall', 'drop the wood', 'take logs', 'light a fire', 'put out the fire', 'dig stone', 'fell a tree', 'put down what you have for it', 'claim the hut', 'follow the trail', 'fish', 'check the snare', 'set a snare', 'say veth', 'say orun', 'say iska', 'cast mend', 'take everything', 'send for a cart of stuff'];
+const ALWAYS = ['gather wood', 'take wood', 'break a branch', 'chop wood', 'stack wood by the wall', 'drop the wood', 'take logs', 'light a fire', 'put out the fire', 'dig stone', 'fell a tree', 'put down what you have for it', 'claim the hut', 'follow the trail', 'fish', 'check the snare', 'set a snare', 'say veth', 'say orun', 'say iska', 'cast mend', 'take everything', 'send for a cart of stuff', 'take wood from the woodpile', 'put the potion on the shelf', 'take the potion off the shelf', 'hang the shield', 'take the shield', 'take the potion', 'claim the house', 'build a bedroom', 'make a table', 'take table', 'take a cloak'];
 // More goes than there is of anything in one place.
 const TIMES = 10;
 const KEEP = /^(?:weapon|bow|shield|armor|gear)$/;
@@ -65,7 +70,7 @@ export function honest(states: { name: string; state: GameState }[], how: { only
     const sort = `${k}${(room.things ?? []).map((t) => t.id).filter((t) => !/^(?:trees|boulders|scarp|prints)$/.test(t)).sort()}`;
     if ((seen[sort] = (seen[sort] ?? 0) + 1) <= 1) wild.push(room.id);
   }
-  const rooms = (how.only ?? [...Object.keys(content.rooms), ...wild, 'home_1_1', ...raise.works.map((w) => w.room).filter((r) => !content.rooms[r] && !wild.includes(r))]).filter((_, i) => i % (how.parts ?? 1) === (how.part ?? 1) - 1);
+  const rooms = (how.only ?? [...Object.keys(content.rooms), ...wild, 'home_1_1', 'home_-7_-6', 'home_-7_-6_back', 'home_-7_-6_shop', 'home_-3_7', 'home_1_3', ...raise.works.map((w) => w.room).filter((r) => !content.rooms[r] && !wild.includes(r))]).filter((_, i) => i % (how.parts ?? 1) === (how.part ?? 1) - 1);
   const told = new Set<string>();
   for (const s of states) for (const id of rooms) {
     if (!roomOf(content, id)) continue;
@@ -179,5 +184,13 @@ export function lately(): { name: string; state: GameState }[] {
     }
     return JSON.parse(JSON.stringify(sim.state));
   };
-  return [{ name: 'home', state: kept(0) }, { name: 'works', state: kept(1) }, { name: 'works3', state: kept(3) }];
+  // Two houses of the player's, one of them built on to and full of things, and one that somebody has come to.
+  const houses = kept(0);
+  const [first, more, theirs] = ['wild_-7_-6', 'wild_-3_7', 'wild_1_3'];
+  Object.assign(houses.flags, {
+    'home.at': first, 'home.burns': 1e9, 'home.back': 2, 'home.shop': 2, 'home.shelf': true, 'home.shelf.0': 'potion', 'home.has.shield': 'backwall', 'home.has.venison': true, 'home.done.smokerack': true,
+    [`house.${more}.mine`]: true, [`house.${more}.wood`]: 5, [`house.${more}.has.shield`]: true,
+    ...Object.fromEntries(['roof', 'lit', 'come', 'grown'].map((k) => [`back.${theirs}.${k}`, 1])), [`back.${theirs}.wood`]: 3, [`back.${theirs}.food`]: 3,
+  });
+  return [{ name: 'houses', state: houses }, { name: 'home', state: kept(0) }, { name: 'works', state: kept(1) }, { name: 'works3', state: kept(3) }];
 }

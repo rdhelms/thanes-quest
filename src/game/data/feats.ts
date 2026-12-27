@@ -37,7 +37,7 @@ export const feats: Content['feats'] = [
   { id: 'tonic', name: 'Down in One', points: 5, if: [{ flag: 'tonic' }], did: "You drank Runa's tonic. It tasted like the bottom of a well.", shout: "They drank Runa's tonic! All of it!" },
   // Home, and people
   { id: 'last', name: 'The Last Drop', points: 10, if: [{ flag: 'gave.last' }], did: 'Two houses were ill and you had one flask. You chose, and gave it away.', shout: "They only had one bottle! And they gave it away! I'd have drunk it!" },
-  { id: 'home', name: 'A Roof of Your Own', points: 10, if: [{ flag: 'home.at' }], did: 'You claimed an empty hut as your home. The roof has a hole in it.', shout: 'They live in a house with a hole in it! On purpose!' },
+  { id: 'home', name: 'A Roof of Your Own', points: 10, if: [{ house: 'any' }], did: 'You claimed an empty house as your home. It wanted everything doing to it.', shout: 'They live in a house with a hole in it! On purpose!' },
   { id: 'called', name: 'Over the Door', points: 5, if: [{ flag: 'home.name' }], did: 'You gave your hut a name.' },
   { id: 'back1', name: 'A Light in the Window', points: 10, count: { n: 1, flag: 'back.n' }, did: 'You mended an empty house and found somebody to live in it.', shout: "There's a light over there where nobody lives! Somebody lives there!" },
   { id: 'back5', name: 'A Country Again', points: 20, count: { n: 5, flag: 'back.n' }, did: 'Five empty houses have people living in them again, thanks to you.', shout: "There's five more houses! I counted! I can count to five!" },

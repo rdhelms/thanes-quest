@@ -4,6 +4,7 @@
 // done to the house and brought to the door, and by whom. Nothing is said that is not so.
 
 import { cellOf, depthOf, keeperAt, parseWild, roomOf, toward, wildId } from './frontier';
+import { placeNow } from './home';
 import { pointOut } from './asked';
 import { plural } from './combat';
 import { mix } from './noise';
@@ -81,7 +82,7 @@ export function settlerSays(sim: Sim, who: string, word: string): string | null 
   const s = sim.content.settle;
   const plain = s?.talk.says[s.talk.manner[who]];
   if (!s || !plain) return null;
-  const here = placeOn(sim, sim.state.room);
+  const here = placeOn(sim, placeNow(sim));
   // Away from home (at work on something, or at the market) they are still somebody with a house.
   const away = here && settled(sim, here.id) ? null : lived(sim).find((q) => q.who === who);
   const p = here && settled(sim, here.id) ? here : away ?? null;

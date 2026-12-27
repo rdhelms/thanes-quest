@@ -332,13 +332,18 @@ the game:
   barrow, an old mine, a cellar under a fallen house. Below are three to six dark rooms, each with
   something in the way that the place explains and more than one way past it, and something at the
   bottom.
-- **A home.** An empty hut out in the wild that nothing keeps can be claimed (Claim the hut).
-  It goes on the map, `call it <name>` names it, and `go home` finds the way back from anywhere.
-  Inside are a chest that keeps things, a hearth that burns two days on an armful of wood, a bed
-  that gives a night's sleep while the fire is lit, and a stack for wood. The place shows what is
-  done to it: the drift swept out, the roof patched, the stool mended, and pelts, a bearskin, a
-  shield, weapons, meat and herbs put up about it. The data is `src/game/data/home.ts`, and the
-  rooms are made in `src/engine/home.ts`.
+- **Houses to live in.** Every empty steading in the wild can be gone into, and one that nothing
+  keeps can be claimed (Claim this house, or `claim the hut`), and more than one: so can a hut
+  you built or a roof you put on. Each goes on the map, `call it <name>` names it, and `go home` finds
+  the way back. Inside are a chest, a hearth that burns two days on an armful of wood, a bed while the
+  fire is lit, and a stack for wood. Do up the house (or `make a table`, `hang blue cloth on the walls`,
+  `move the shield over the hearth`, `put the cup on the shelf`) lists what can be made of it: the walls,
+  the floor, furniture, the bed-curtain, the outside, and where things hang. A bedroom and a workshop
+  can be built on, in two goes each. A night in the bedroom teaches quicker for a day after, and at the
+  bench things take less and need no fire. All of it takes wood, nails (Odd), or cloth and glass
+  (Halla), and shows, inside and from the yard. What there is to do is in `src/game/data/house.ts`;
+  the door, and whose a house is, in `src/engine/home.ts`; the rooms in `src/engine/underroof.ts`, and
+  how they are drawn in `underart.ts`.
 - **Things to find.** Eighteen small scenes written by hand stand once each somewhere in the
   generated country: a cold camp with a kettle, a signpost where no roads meet, a sledge, a sleeping
   bear, a ferry-horn by a frozen mere, a bread oven in a ruin, a door with no house round it.
@@ -390,7 +395,7 @@ the game:
 - **The country lived in again.** Once the first story is done, empty steadings, reavers' camps you
   have cleared, or paid them to leave, and the toll-house can be brought back. `what does this place need` says what is wanted
   (a roof, wood, food, a fire; each has a button; wood somebody left by the wall counts, once), and a day or so later, if the weather lets them,
-  somebody comes to live there. While the winter lasts there are only three who would, sleeping on the
+  somebody comes to live there, and can be called on: go in, and they are at home with their work about them. While the winter lasts there are only three who would, sleeping on the
   floor of the inn: ask them which house they want, and it goes on the map. The first of them asks you
   herself, in the square on the first morning after the fires are lit, and moves in within minutes of hers. After the thaw anybody may
   come, and places grow. Roads are trodden between them and Hollowmere, where nothing attacks and

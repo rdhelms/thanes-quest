@@ -12,7 +12,7 @@
 // (tools/shared.ts).
 
 import { heard } from '../src/engine/heard';
-import { edgeOf, parseWild, roomOf, wildId } from '../src/engine/frontier';
+import { edgeOf, kindAt, parseWild, roomOf, wildId } from '../src/engine/frontier';
 import { PALETTE, sceneColour } from '../src/engine/palette';
 import { PH, PW } from '../src/engine/scene';
 import { Sim } from '../src/engine/sim';
@@ -144,7 +144,7 @@ export function calls(far = 14, last = 8): { huts: number; hut: number; camps: n
     const room = roomOf(content, id);
     if (!room || room.id !== id || !parseWild(id)) continue;
     const kept = (room.spawns ?? []).some((s) => s.post && content.enemies[s.kind]?.leaves === 'silver');
-    const empty = (room.rules ?? []).some((r) => JSON.stringify(r.on ?? '').includes('claim'));
+    const empty = kindAt(content, x, y) === 'steading' && (room.rules ?? []).some((r) => JSON.stringify(r.on ?? '').includes('claim'));
     if (!kept && !empty) continue;
     const sim = new Sim(content, { behaviours });
     sim.enterRoom(id, 160, 140);

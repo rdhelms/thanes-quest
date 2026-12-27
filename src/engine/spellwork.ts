@@ -15,7 +15,7 @@ import { camp, coldOn, couldKindle, feed, fireLow, fireNear, kindle, stage, warm
 import { hostile, keeping, threat } from './combat';
 import { dazzle, fightOn, ice, slick } from './foes';
 import { gainSkill, hasPerk, practiseOnce } from './growth';
-import { parseHome } from './home';
+import { houseFlag, houseLit, houseRoofed, owned, yardOf } from './home';
 import { burnable, burnUp, kindOf, mendWreck, unowned, wrecks, type Subject } from './matter';
 import { answers, might, run, test } from './rules';
 import { mendable, settleDo } from './settle';
@@ -135,8 +135,9 @@ function flameAims(sim: Sim): Aim[] {
   // Dead wood lying about, or carried: a camp fire.
   if (couldKindle(sim)) out.push({ use: 'fire', label: 'light a fire', word: 'wood', nouns: ['woodpile', 'camp', 'hearth', 'ashes', 'tree', 'deadtree'], kinds: ['firewood', 'tree', 'ash', 'fire'], offer: stage(sim) > 0 || sim.daylight() < 0.35 || brewKit(sim), do: () => run(sim, [{ run: 'kindle', arg: 'flame' }]) });
   // The hearth at home, and the first fire under a roof somebody is coming back to.
-  if (parseHome(sim.state.room) && !(Number(sim.state.flags['home.burns'] ?? 0) > sim.state.tick) && ((p.inv.firewood ?? 0) > 0 || Number(sim.state.flags['home.wood'] ?? 0) > 0))
-    out.push({ use: 'hearth', label: 'light the hearth', word: 'hearth', nouns: ['hearth', 'woodpile'], kinds: ['fire', 'firewood'], offer: true, cost: 0, do: () => run(sim, [{ run: 'homeFire', arg: 'flame' }]) });
+  const house = yardOf(sim.state.room);
+  if (house && !test(sim, { settle: 'want' }) && !houseLit(sim, house) && ((p.inv.firewood ?? 0) > 0 || Number(houseFlag(sim.state.flags, house, 'wood') ?? 0) > 0))
+    out.push({ use: 'hearth', label: 'light the hearth', word: 'hearth', nouns: ['hearth', 'woodpile'], kinds: ['fire', 'firewood'], offer: true, cost: 0, do: () => run(sim, [{ run: 'house', arg: 'fire:flame' }]) });
   if (test(sim, { settle: 'do:fire' })) out.push({ use: 'hearth', label: 'light the hearth inside', word: 'hearth', nouns: ['hearth', 'newhut', 'hut', 'hall'], kinds: ['fire', 'house'], offer: true, cost: 0, do: () => settleDo(sim, 'fire', 'flame') });
   // Meat, cooked with no fire.
   if (w && !sim.rs.actors.some((a) => threat(sim, a)))
@@ -272,12 +273,12 @@ function mendAims(sim: Sim): Aim[] {
     const ready = mendable(sim);
     out.push({ use: 'roof', label: 'mend the roof', word: 'roof', nouns: ['roof', 'hut', 'newhut', 'hall', 'door'], kinds: ['house'], offer: ready, cost: ready ? 2 : 0, do: () => void settleDo(sim, 'roof', 'mend') });
   }
-  if (parseHome(sim.state.room) && !sim.state.flags['home.done.roof'])
+  const house = yardOf(sim.state.room);
+  if (house && owned(sim.state.flags, house) && !houseRoofed(sim.state.flags, house))
     out.push({
       use: 'roof', label: 'mend the roof', word: 'roof', nouns: ['roof'], kinds: ['house'], offer: true, cost: 2,
       do: () => {
-        sim.state.flags['home.done.roof'] = true;
-        sim.award('home.done.roof', 2);
+        run(sim, [{ run: 'house', arg: 'did:roof' }]);
         sim.say(words(sim, 'mend.roof'));
       },
     });

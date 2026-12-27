@@ -221,11 +221,14 @@ describe('houses in the long winter', () => {
     expect(type(sim, 'light a fire in the hut').join()).toMatch(/hole in it/);
     expect(type(sim, 'light a fire in the house').join()).toMatch(/hole in it/);
     expect(type(sim, 'fix the hole in the roof').join()).toMatch(/across the hole/);
-    expect(type(sim, 'go inside').join()).toMatch(/dry inside.*cold/);
+    type(sim, 'go inside');
+    expect(sim.state.room).toBe(CROFT.replace('wild', 'home'));
+    expect(type(sim, 'look').join()).toMatch(/hearth is cold.*new split wood|new split wood.*hearth is cold|hearth is cold/);
     for (const line of ['stack wood', 'hang food', 'light a fire inside']) type(sim, line);
     expect(sim.state.flags[`back.${CROFT}.lit`]).toBeTruthy();
     sim.p.warm = 20;
-    expect(type(sim, 'knock on the door').join()).toMatch(/the fire you lit/);
+    expect(type(sim, 'look').join()).toMatch(/The fire is in/);
+    expect(type(sim, 'sit by the fire').join()).toMatch(/sit by the fire/);
     expect(sim.p.warm).toBeGreaterThan(80);
   });
 
@@ -250,7 +253,7 @@ describe('houses in the long winter', () => {
     expect(sim.p.inv.firewood).toBe(5);
     const far = Object.keys(content.settle!.sites).find((k) => {
       const room = wildId(...(k.split(',').map(Number) as [number, number]));
-      return !WAITING.includes(content.settle!.sites[k].who) && roomOf(content, room)!.rules!.some((r) => r.on?.includes('claim hut'));
+      return !WAITING.includes(content.settle!.sites[k].who) && kindAt(content, ...(k.split(',').map(Number) as [number, number])) === 'steading';
     })!;
     arrive(sim, wildId(...(far.split(',').map(Number) as [number, number])));
     type(sim, 'claim the hut');
@@ -355,6 +358,9 @@ describe('the country coming back', () => {
     expect(sim.p.inv.hare ?? 0).toBe(0);
     pass(sim, DAY);
     expect(sim.rs.actors.some((a) => a.ref === 'hild')).toBe(true);
+    // (They were in there by the fire when she came: she lives there now, and it looks like it.)
+    expect(type(sim, 'look').join()).toMatch(/Hild the herder lives here/);
+    type(sim, 'go out');
     expect(type(sim, 'look').join()).toMatch(/Hild the herder.*trodden road goes north to Hollowmere/);
     expect(chart(content, sim.state.flags, CROFT).find((c) => c.here)).toMatchObject({ mark: 'lived', named: true, folk: 'Hild the herder' });
   });

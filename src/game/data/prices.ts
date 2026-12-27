@@ -53,6 +53,7 @@ export const prices: Record<string, PriceDef> = {
   // What a reaver sitting on a camp or a roof wants to leave it: so much a head.
   'reaver.leave': { base: 5 },
   'halla.pane': { base: 9, by: [{ if: [from('carter')], add: -2 }] },
+  'halla.cloth': { base: 5, by: [{ if: [from('herder')], add: -2 }] },
   // What a settler is short of, sent for: more in the winter, when it has to come over the snow.
   'settle.share': { base: 8, by: [{ if: [THAW], add: -2 }] },
   'runa.recipe': { base: 3 },

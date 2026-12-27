@@ -50,7 +50,10 @@ export const FAIR: Judged[] = [
   ['had already', /^(?:take|get|pick up) (?:flint|wood|hatchet|amulet|pot|arrows|mushrooms|draught|pelt)$/],
   // (Picked up a step sooner than by the tester, who had less breath in the saga as it was then.)
   ['had already', /^take (?:venison|hide|cheese)$/, /^(?:wild_-3_-4|farm)$/],
-  ['not carried', /^(?:stack wood|hang food under the eaves)$/, /^wild_(?:1_3|3_-4)$/],
+  ['not carried', /^(?:stack wood|hang food under the eaves)$/, /^(?:wild_(?:1_3|3_-4)|home_.*)$/],
+  // Out in the yard, and the player indoors (as the testers could not be), or the other way about.
+  ['on the other side of the door', /^look at barrel$/, /^home_/],
+  ['on the other side of the door', /^sit on the stool$/, /^wild_1_3$/],
   ['nothing written', /^read (?:flag|cairn|stone|their mail)$/],
   ['says enough', /^(?:open horn|take bucket|take cloak|dance|wait|wait \w+|pet the dog|shout|talk to guard|show ring to guards|hang smoked meat under eaves|ask about flame|use coals|dig up mound|read stone|push coffin lid)$/],
   // Somebody else's hut wants building first: the one there was not built in this saga.

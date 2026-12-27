@@ -8,11 +8,10 @@ import { brewable } from './brew';
 import { feed, fireNear } from './cold';
 import { threat } from './combat';
 import { gainSkill, hasPerk, sparing } from './growth';
-import { homeAt, homeId } from './home';
+import { hearthOf, houseFlag, houseIn, houseKey, houses, partOf } from './home';
 import { mix, stream } from './noise';
 import { all } from './rules';
 import type { Sim } from './sim';
-import { parseWild } from './frontier';
 import type { ChoiceRow, Content, MakeDef, MakeRecipe, MakeStuff, ThingDef } from './types';
 
 const def = (sim: Sim): MakeDef | undefined => sim.content.make;
@@ -22,38 +21,41 @@ const listed = (parts: string[], and = 'and'): string => (parts.length < 2 ? par
 /** Say it, and that is the line answered. */
 const said = (sim: Sim, text: string): true => (sim.say(text), true);
 
-/** Is the player in their own house? */
-export function atHome(sim: Sim): boolean {
-  const at = parseWild(homeAt(sim.state.flags) ?? '');
-  return !!at && sim.state.room === homeId(at[0], at[1]);
-}
+/** Is the player in a house of their own? */
+export const atHome = (sim: Sim): boolean => !!houseIn(sim);
+/** At the bench in the workshop of one, where it can be seen to make things, and there is less to throw away. */
+export const atBench = (sim: Sim): boolean => atHome(sim) && partOf(sim.state.room) === 'shop';
+
+/** Something kept about the house that is meant by "home": and the same, set. */
+const kept = (sim: Sim, what: string): number => Number((hearthOf(sim) && houseFlag(sim.state.flags, hearthOf(sim)!, what)) ?? 0);
+const keep = (sim: Sim, what: string, to: number | boolean): void => void (sim.state.flags[houseKey(sim.state.flags, hearthOf(sim)!, what)] = to);
 
 /** Work at home that has been done, by what it is. */
-const built = (sim: Sim, work: string): boolean => !!sim.state.flags[`home.done.${work}`];
+const built = (sim: Sim, work: string): boolean => !!hearthOf(sim) && !!houseFlag(sim.state.flags, hearthOf(sim)!, `done.${work}`);
 
 /** How many of a thing there are to be used: not one that is worn; and at home, the wood on the stack too. */
 function have(sim: Sim, item: string): number {
   const own = Math.max(0, (sim.p.inv[item] ?? 0) - (sim.onPerson(item) ? 1 : 0));
-  return own + (item === sim.content.cold?.fuel && atHome(sim) ? Number(sim.state.flags['home.wood'] ?? 0) : 0);
+  return own + (item === sim.content.cold?.fuel && atHome(sim) ? kept(sim, 'wood') : 0);
 }
 
 /** Use up some of a thing: out of the pack first, then off the stack. */
-function spend(sim: Sim, item: string, n: number): void {
+export function spend(sim: Sim, item: string, n: number): void {
   const own = Math.min(n, sim.p.inv[item] ?? 0);
   if (own) sim.lose(item, own);
-  if (own < n) sim.state.flags['home.wood'] = Math.max(0, Number(sim.state.flags['home.wood'] ?? 0) - (n - own));
+  if (own < n) keep(sim, 'wood', Math.max(0, kept(sim, 'wood') - (n - own)));
 }
 
-/** What a recipe takes: an armful less, to a sparing hand, of any wood it takes two or more of. */
-const takes = (sim: Sim, r: MakeRecipe): Record<string, number> =>
-  Object.fromEntries(Object.entries(r.of).map(([id, n]) => [id, id === sim.content.cold?.fuel ? sparing(sim, n) : n]));
+/** What a recipe takes: one less of whatever it takes two or more of, at a bench; or an armful less of wood, to a sparing hand. */
+export const takes = (sim: Sim, r: MakeRecipe): Record<string, number> =>
+  Object.fromEntries(Object.entries(r.of).map(([id, n]) => [id, n > 1 && !r.by && !r.work && atBench(sim) ? n - 1 : id === sim.content.cold?.fuel ? sparing(sim, n) : n]));
 
 /** What a recipe still wants, by item: how many more of each. */
-const wanting = (sim: Sim, r: MakeRecipe): [string, number][] =>
+export const wanting = (sim: Sim, r: MakeRecipe): [string, number][] =>
   Object.entries(takes(sim, r)).map(([id, n]): [string, number] => [id, n - have(sim, id)]).filter(([, n]) => n > 0);
 
 /** The things a recipe takes, in words: "2 hareskins and a deer hide". */
-const parts = (sim: Sim, r: MakeRecipe): string => listed(Object.entries(takes(sim, r)).map(([id, n]) => sim.named(id, n)));
+export const parts = (sim: Sim, r: MakeRecipe): string => listed(Object.entries(takes(sim, r)).map(([id, n]) => sim.named(id, n)));
 
 /** Is it something to be worn and kept, and not used up? */
 const keeps = (sim: Sim, r: MakeRecipe): boolean => ['gear', 'wrap', 'trinket'].includes(sim.content.items[r.id]?.kind ?? '');
@@ -75,20 +77,20 @@ const stuff = (sim: Sim): string[] => Object.keys(sim.p.inv).filter((id) => isSt
 
 /** The recipes something carried could go into (or one of these things, if any are given), the ones that want nothing first. */
 function open(sim: Sim, of: string[] = stuff(sim)): MakeRecipe[] {
-  const list = def(sim)!.recipes.filter((r) => of.some((id) => r.of[id]) && !got(sim, r) && !(r.work && !homeAt(sim.state.flags)));
+  const list = def(sim)!.recipes.filter((r) => of.some((id) => r.of[id]) && !got(sim, r) && !(r.work && !houses(sim.state.flags).length));
   return [...list].sort((a, b) => wanting(sim, a).length - wanting(sim, b).length);
 }
 
 /** Can things be made here and now: a fire, quiet, and something to make them of? */
 export function makeHere(sim: Sim): boolean {
-  return !!def(sim) && fireNear(sim, undefined, true) && open(sim).some((r) => !r.by && !wanting(sim, r).length);
+  return !!def(sim) && (atBench(sim) || fireNear(sim, undefined, true)) && open(sim).some((r) => !r.by && !wanting(sim, r).length);
 }
 
 // ---------------------------------------------------------------------------------------------
 // Choosing
 
 /** What a recipe is, does and takes, and what it still wants: the head of its own page. */
-function about(sim: Sim, r: MakeRecipe): string {
+export function about(sim: Sim, r: MakeRecipe): string {
   const w = def(sim)!.words;
   const short = wanting(sim, r);
   const takes = `It takes ${parts(sim, r)}${r.by ? `, and ${r.by.silver} silver` : ''}.`;
@@ -137,7 +139,7 @@ function make(sim: Sim, r: MakeRecipe, line: string | null): true {
   const p = sim.p;
   const f = sim.state.flags;
   if (got(sim, r)) return said(sim, r.work ? w.workDone : r.edge ? w.edgeDone : w.haveOne.replace('%s', sim.named(r.id, 1, true)));
-  if (r.work && !homeAt(f)) return said(sim, w.noHome);
+  if (r.work && !houses(f).length) return said(sim, w.noHome);
   const short = wanting(sim, r);
   if (short.length) {
     const from = short.map(([id]) => w.from[id]).filter(Boolean)[0] ?? '';
@@ -160,7 +162,7 @@ function make(sim: Sim, r: MakeRecipe, line: string | null): true {
     if (sim.rs.actors.some((a) => threat(sim, a))) return said(sim, w.busy);
     if (r.work) {
       if (!atHome(sim)) return said(sim, w.notHome);
-    } else if (!fireNear(sim, undefined, true)) {
+    } else if (!atBench(sim) && !fireNear(sim, undefined, true)) {
       // A fire in sight is walked to first, and the line said again there.
       const near = (x: number, y: number): number => Math.hypot(x - p.x, (y - p.y) * 2);
       const flame = line && Number(f.stilled ?? 0) <= sim.state.tick ? [...sim.scene().flames].sort((a, b) => near(a.x, a.y) - near(b.x, b.y))[0] : undefined;
@@ -174,8 +176,8 @@ function make(sim: Sim, r: MakeRecipe, line: string | null): true {
     // An hour's work, by a fire that is kept in the while.
     feed(sim, sim.state.tick + m.time + 200);
     smokeSettle(sim);
-    sim.passTime(m.time);
-    if (!r.work) f['hero.pose'] = 'sit';
+    sim.passTime(atBench(sim) ? m.time / 2 : m.time);
+    if (!r.work && !atBench(sim)) f['hero.pose'] = 'sit';
   }
   sim.sound('take');
   // What somebody else makes for the player is no practice.
@@ -183,7 +185,7 @@ function make(sim: Sim, r: MakeRecipe, line: string | null): true {
   f[`made.${r.id}`] = Number(f[`made.${r.id}`] ?? 0) + 1;
   sim.award(`made.${r.id}`, 2);
   if (r.work) {
-    f[`home.done.${r.id}`] = true;
+    keep(sim, `done.${r.id}`, true);
     return said(sim, r.done);
   }
   if (r.edge) {
@@ -332,7 +334,7 @@ function ofNothing(sim: Sim, phrase: string): boolean {
 /** "It could go into fur mittens, a hood or hide boots." */
 function usesOf(sim: Sim, id: string): string {
   const m = def(sim);
-  const into = m?.recipes.filter((r) => r.of[id] && !got(sim, r) && !(r.work && !homeAt(sim.state.flags))) ?? [];
+  const into = m?.recipes.filter((r) => r.of[id] && !got(sim, r) && !(r.work && !houses(sim.state.flags).length)) ?? [];
   return into.length ? m!.words.uses.replace('%s', listed(into.map((r) => r.label[0].toLowerCase() + r.label.slice(1)), 'or')) : '';
 }
 
@@ -358,7 +360,7 @@ export function makeJournal(sim: Sim): string[] {
   const m = def(sim);
   if (!m) return [];
   const f = sim.state.flags;
-  const known = m.recipes.filter((r) => Object.keys(r.of).some((id) => isStuff(sim.content, id) && !sim.content.brew?.plants[id] && f[`make.seen.${id}`]) && !(r.work && !homeAt(f)));
+  const known = m.recipes.filter((r) => Object.keys(r.of).some((id) => isStuff(sim.content, id) && !sim.content.brew?.plants[id] && f[`make.seen.${id}`]) && !(r.work && !houses(f).length));
   if (!known.length) return [];
   return [m.words.journal, ...known.map((r) => `  ${r.label}${r.by ? ` (${who(sim, r)}, ${r.by.silver} silver)` : ''}: ${parts(sim, r)}${f[`made.${r.id}`] ? ' - made' : ''}`), ''];
 }
@@ -418,22 +420,22 @@ export function lieUnder(c: Content, vault: string, X: number, Y: number, k: num
 // Meat in the smoke, at home
 
 const rack = (sim: Sim): boolean => atHome(sim) && !!def(sim) && built(sim, def(sim)!.smoke.work);
-const hung = (sim: Sim): number => Number(sim.state.flags['home.smoke.n'] ?? 0);
+const hung = (sim: Sim): number => kept(sim, 'smoke.n');
 
 /** Bring the smoking up to date: it goes on only while the fire at home is in. Called before the fire is fed or put out. */
 export function smokeSettle(sim: Sim): void {
   const f = sim.state.flags;
   if (!hung(sim)) return;
-  const last = Number(f['home.smoke.at'] ?? 0);
-  const burnt = Math.min(sim.state.tick, Number(f['home.burns'] ?? 0)) - last;
-  if (burnt > 0) f['home.smoke.left'] = Math.max(0, Number(f['home.smoke.left'] ?? 0) - burnt);
-  f['home.smoke.at'] = sim.state.tick;
+  const last = kept(sim, 'smoke.at');
+  const burnt = Math.min(sim.state.tick, kept(sim, 'burns')) - last;
+  if (burnt > 0) keep(sim, 'smoke.left', Math.max(0, kept(sim, 'smoke.left') - burnt));
+  keep(sim, 'smoke.at', sim.state.tick);
 }
 
 /** How long the meat has still to hang, as things stand; 0 when it is done. */
 function smokeLeft(sim: Sim): number {
   smokeSettle(sim);
-  return Number(sim.state.flags['home.smoke.left'] ?? 0);
+  return kept(sim, 'smoke.left');
 }
 
 /** The meats carried that could be hung. */
@@ -443,10 +445,9 @@ const meats = (sim: Sim): string[] => Object.keys(def(sim)?.smoke.meats ?? {}).f
 export function smokeHang(sim: Sim, only?: string): void {
   const m = def(sim)!;
   const w = m.words;
-  const f = sim.state.flags;
   const list = meats(sim).filter((id) => !only || id === only);
   if (!list.length) return sim.say(w.smokeNone);
-  if (Number(f['home.burns'] ?? 0) <= sim.state.tick) return sim.say(w.smokeNoFire);
+  if (kept(sim, 'burns') <= sim.state.tick) return sim.say(w.smokeNoFire);
   // What is done already comes down before more goes up.
   if (hung(sim) && !smokeLeft(sim)) smokeTake(sim);
   let n = hung(sim);
@@ -461,9 +462,9 @@ export function smokeHang(sim: Sim, only?: string): void {
     if (k) put.push(sim.named(id, k, true));
   }
   if (!put.length) return sim.say(w.smokeFull);
-  f['home.smoke.n'] = n;
-  f['home.smoke.left'] = m.smoke.time;
-  f['home.smoke.at'] = sim.state.tick;
+  keep(sim, 'smoke.n', n);
+  keep(sim, 'smoke.left', m.smoke.time);
+  keep(sim, 'smoke.at', sim.state.tick);
   sim.sound('take');
   sim.say(w.smokeHung.replace('%s', listed(put)));
 }
@@ -474,8 +475,8 @@ export function smokeTake(sim: Sim): void {
   const w = m.words;
   const n = hung(sim);
   if (!n) return sim.say(w.smokeEmpty);
-  if (smokeLeft(sim)) return sim.say(Number(sim.state.flags['home.burns'] ?? 0) > sim.state.tick ? w.smokeNotYet : w.smokeOut);
-  sim.state.flags['home.smoke.n'] = 0;
+  if (smokeLeft(sim)) return sim.say(kept(sim, 'burns') > sim.state.tick ? w.smokeNotYet : w.smokeOut);
+  keep(sim, 'smoke.n', 0);
   sim.give(m.smoke.into, n);
   sim.sound('take');
   sim.award('home.smoked', 2);

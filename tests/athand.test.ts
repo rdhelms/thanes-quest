@@ -52,4 +52,36 @@ describe('what a phone offers', () => {
     expect(here.slice(0, fight.length).map((o) => o.line).sort()).toEqual([...fight].sort());
     expect(here.map((o) => o.line)).toContain('look');
   });
+
+  it("puts what can be made of the player's own house first, and one way in at its door", () => {
+    const shell = playing();
+    Object.assign(shell.sim.state.flags, { 'home.at': 'wild_-7_-6' });
+    shell.sim.enterRoom('wild_-7_-6', 90, 145, 'up');
+    shell.modals = [];
+    expect(atHand(shell).here.map((o) => o.line).filter((l) => /^go in/.test(l))).toEqual(['go inside']);
+    shell.sim.enterRoom('home_-7_-6', 200, 140, 'up');
+    shell.modals = [];
+    const lines = shell.suggest().map((o) => o.line);
+    expect(lines.indexOf('do up the house')).toBe(lines.indexOf('leave') + 1);
+    expect(atHand(shell).here[0].line).toBe('do up the house');
+  });
+});
+
+describe('pointing at a door', () => {
+  it('goes to that one, and not to the nearest, where a house has three of them', () => {
+    const shell = playing();
+    Object.assign(shell.sim.state.flags, { 'home.at': 'wild_-7_-6', 'home.back': 2, 'home.shop': 2 });
+    for (const part of ['back', 'shop']) for (const y of [106, 90]) {
+      shell.sim.enterRoom('home_-7_-6', part === 'shop' ? 214 : 114, 140, 'up');
+      shell.tick(); // (There, before setting off.)
+      shell.modals = [];
+      const d = shell.sim.room.doors!.find((x) => x.to.endsWith(part))!;
+      shell.walkTo((d.x0 + d.x1) / 2, y);
+      for (let i = 0; i < 400 && shell.sim.state.room === 'home_-7_-6'; i++) {
+        shell.tick();
+        if (shell.modal) shell.keyDown('Enter');
+      }
+      expect(shell.sim.state.room).toBe(`home_-7_-6_${part}`);
+    }
+  });
 });

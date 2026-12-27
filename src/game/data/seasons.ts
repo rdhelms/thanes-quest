@@ -185,7 +185,6 @@ export const turns: YearDef['turns'] = [
   t('A ewe, thin, mud to the knees, and alive, against all sense.', 'A ewe, fat, burrs to the ears, and in no hurry to be found.', 'A ewe, burrs to the ears, and in no hurry to be found.'),
 
   // --- Houses
-  t(/Inside there is a cold hearth, (.+?) and (?:a puddle|a wet patch under the roof-hole|a pool where the roof has let it in|rain blown in as far as the ash)\./, 'Inside there is a cold hearth, $1, and a swallow going in and out by the hole in the roof.', 'Inside there is a cold hearth, $1, and leaves blown in as far as the ash.'),
   t('A hut with a puddle at the door.', 'A hut with nettles at the door.', 'A hut with leaves at the door.'),
   t('A hut with its roof sagging at one end, dripping.', 'A hut with its roof sagging at one end, and grass growing on it.', 'A hut with its roof sagging at one end, and wet through.'),
   t(/has not been touched since the first snow\./, 'has nettles growing up through it.', 'has a hedgehog in it, from the sound.'),

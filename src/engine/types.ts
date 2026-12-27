@@ -199,6 +199,12 @@ export type Cond =
    */
   | { settle: string }
   /**
+   * One of a house's own questions (see home.ts), asked of the one the player is in or outside, or of
+   * any other by the room outside it (`of`): 'any' (the player has one), 'mine', 'theirs', 'grown', 'lit',
+   * 'burns', 'roof', or anything kept about one ('wood', 'done.sweep', 'walls'), at least `min` or just `is`.
+   */
+  | { house: string; of?: string; min?: number; is?: Value }
+  /**
    * One of the country's questions once the year goes round (see country.ts): 'on', 'season:<season>',
    * 'need' or 'need:<what>' (something is wanted here), 'do:<what>:<how>' (that can be seen to here now,
    * that way), 'short' (of the wood for it, with trees about), 'out:<who>' (away along a road just now).
@@ -1955,8 +1961,8 @@ export interface Content {
   /** What each new morning brings (see DawnDef). */
   dawn?: DawnDef;
   /** Things worth doing anywhere their conditions hold, offered as buttons with what is here. */
-  /** `knot`: it is the answer to something, and kept back (see knots.ts) until this is so: with nothing in it, until it has been thought over. `seen`: or until this thing here, which says so, has been looked at. `begun`: it is part of what has been taken up here, and goes first. */
-  offers?: { label: string; say: string; if?: Cond[]; knot?: Cond[]; seen?: string; begun?: true }[];
+  /** `knot`: it is the answer to something, and kept back (see knots.ts) until this is so: with nothing in it, until it has been thought over. `seen`: or until this thing here, which says so, has been looked at. `begun`: it is part of what has been taken up here, and goes first. `fore`: it goes next to the way out. */
+  offers?: { label: string; say: string; if?: Cond[]; knot?: Cond[]; seen?: string; begun?: true; fore?: true }[];
   /** World flags as they stand before anything has happened. */
   flags?: Record<string, Value>;
   start: { room: string; x: number; y: number; dir: Dir };
@@ -2394,10 +2400,57 @@ export interface HomeDef {
   burns: number;
   /** The words, by key (see data). `%w` is which way something lies; `%s` a name. */
   text: Record<string, string>;
+  /** What is behind the door: fetched with what is under the ground (src/game/under.ts). */
+  inside?: HouseDef;
+}
+
+/** Everything about the inside of a house (see engine/underroof.ts). */
+export interface HouseDef {
+  text: Record<string, string>;
   /** Things that can be put up about the place: each drawn while it is there, and told of in LOOK. */
   fixtures: HomeFixture[];
   /** Work that can be done to the place: each changes how it looks for good. */
   works: HomeWork[];
+  /** How it can be done up, and built on to. */
+  ups: HouseUp[];
+  /** What the lists of them are called, in order. */
+  groups: { id: string; label: string; title: string }[];
+  /** The colours cloth can be had in. */
+  colours: { id: string; ramp: RampName }[];
+  /** Where a thing put up can be moved to: `on` a wall or the floor, and which room of the house. */
+  spots: HouseSpot[];
+  /** How a house somebody else lives in is furnished, by their trade: and what is to be said of it. */
+  theirs: Record<string, { props: PropDef[]; look: string; nouns: string[]; x: number; y: number }>;
+}
+
+/** Something a house can have done to it, made of what is honestly come by, that shows from then on. */
+export interface HouseUp extends MakeRecipe {
+  group: string;
+  /** What is set by it, about the house. */
+  set: [what: string, to: Value];
+  /** Only offered while these hold, and `not` what is said of asking for it before. */
+  if?: Cond[];
+  not?: string;
+  /** The line its button sends. */
+  say: string;
+  /** For LOOK, while it is so. */
+  look: string;
+  /** Takes this many times as long as anything else that is made. */
+  long?: number;
+}
+
+export interface HouseSpot {
+  id: string;
+  /** "over the hearth" */
+  label: string;
+  on: 'wall' | 'floor';
+  part?: 'back' | 'shop';
+  x: number;
+  y: number;
+  /** Only free while these hold. */
+  if?: Cond[];
+  /** Typed: the last words of "move the shield …". */
+  names: string[];
 }
 
 /**
