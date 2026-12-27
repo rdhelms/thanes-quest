@@ -5,6 +5,7 @@ import { howMany, priceOf } from '../src/engine/price';
 import { DAY_LENGTH, type Sim } from '../src/engine/sim';
 import { behaviours } from '../src/game/behaviours';
 import { content } from '../src/game/content';
+import { finished } from '../tools/finished';
 import { game, offered, played, thought, type } from './helpers';
 
 // How the hero grows by what is done, what silver is for, and getting by without a fight.
@@ -40,6 +41,21 @@ describe('growing by what is done', () => {
     expect(sim.p.level).toBeGreaterThan(1);
     expect(sim.p.maxMp).toBeGreaterThan(before.mp);
     expect(sim.p.maxHp).toBeGreaterThan(before.hp);
+  });
+
+  it('says which level has been reached, and shows it over the picture once nothing else has the screen', () => {
+    const shell = finished(1);
+    const { sim } = shell;
+    const was = sim.p.level;
+    expect(shell.levelShown).toBe(was);
+    while (sim.p.level === was) gainSkill(sim, 'craft', 12);
+    expect(sim.drain().some((e) => e.t === 'note' && e.text.startsWith(`You are now level ${was + 1}. `))).toBe(true);
+    shell.modals = [{ k: 'page', title: '', lines: [] }];
+    shell.tick();
+    expect(shell.levelShown).toBe(was);
+    shell.modals = [];
+    for (let n = 0; n < 400 && shell.levelShown === was; n++) shell.tick();
+    expect(shell.levelShown).toBe(was + 1);
   });
 
   it('tells it in a line in passing, and never in a box or a choice', () => {

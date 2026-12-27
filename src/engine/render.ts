@@ -762,36 +762,42 @@ export class Renderer {
   }
 
   /**
-   * The line across the top. From the left: a sun or a moon for the hour, renown, the silver
-   * in the purse (a silver coin, the amount and the word), then health, mana and stamina. Each has
-   * a place of its own, wide enough for four figures, so nothing runs into anything else.
+   * The line across the top. From the left: the hero's level, on a red plate of its own, since
+   * it says at a glance how far a game has got; a sun or a moon for the hour; renown; the silver in
+   * the purse (a silver coin and the amount); then health, mana and stamina. Each has a place of its
+   * own, so nothing runs into anything else.
    */
   private statusLine(shell: Shell): void {
     const { fb } = this;
     const sim = shell.view;
     const p = sim.p;
     this.fill(0, 0, SW, 8, UI.white);
+    // (Just gone up, it blinks for as long as it takes to be seen.)
+    const lit = shell.uiTick < shell.levelLit && (shell.uiTick >> 3) & 1;
+    const level = `Level ${shell.levelShown}`;
+    this.fill(0, 0, level.length * 8 + 3, 8, UI.red);
+    drawText(fb, SW, 2, 0, level, lit ? UI.gold : UI.white);
     // A small sun or moon, so the hour can be told at a glance: night matters out in the wild.
     const moon = sim.daylight() < 0.5;
     for (let dy = -3; dy <= 3; dy++)
       for (let dx = -3; dx <= 3; dx++) {
         const d = dx * dx + dy * dy;
         if (d > 10 || (moon && (dx + 2) * (dx + 2) + (dy + 1) * (dy + 1) < 8)) continue;
-        fb[(4 + dy) * SW + 5 + dx] = moon ? spriteColour(R.blue, 1) : d > 5 ? UI.gold : spriteColour(R.fire, 3);
+        fb[(4 + dy) * SW + 74 + dx] = moon ? spriteColour(R.blue, 1) : d > 5 ? UI.gold : spriteColour(R.fire, 3);
       }
     // No ceiling is shown: the world is meant to keep growing, and renown with it.
-    drawText(fb, SW, 14, 0, `Renown ${shell.renownShown}`, UI.black);
+    drawText(fb, SW, 81, 0, `Renown ${shell.renownShown}`, UI.black);
     // Silver in the purse: a silver coin with a dark rim, then how many.
-    const cx = 109;
+    const cx = Math.max(169, 85 + 8 * `Renown ${shell.renownShown}`.length);
     for (let dy = -3; dy <= 3; dy++)
       for (let dx = -3; dx <= 3; dx++) {
         const d = dx * dx + dy * dy;
         if (d > 10) continue;
         fb[(4 + dy) * SW + cx + dx] = d > 5 ? spriteColour(R.metal, 1) : (dx + dy < -1 ? spriteColour(R.metal, 3) : spriteColour(R.metal, 2));
       }
-    drawText(fb, SW, cx + 6, 0, `${p.gold} silver`, UI.black);
+    drawText(fb, SW, cx + 5, 0, String(p.gold), UI.black);
     // Badly hurt, the health bar flashes: it is easy to miss in the middle of a fight.
-    const bw = 24;
+    const bw = 22;
     const step = bw + 14;
     const bx = SW - 3 * step;
     // (And so, more slowly, does whichever a step up in renown has just made longer.)

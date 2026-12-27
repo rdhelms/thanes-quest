@@ -340,11 +340,12 @@ describe('the character sheet', () => {
       }
       expect(pages.length).toBe(3);
       expect(pages.every((p) => p.title === 'Character')).toBe(true);
-      // Health, mana and stamina, what builds them, and no levels to count.
+      // The hero's level, health, mana and stamina, what builds them, and how far off the next level is.
       const first = pages[0].lines;
-      expect(first[0]).toMatch(/^Health +\d+\/\d+ +Mana +\d+\/\d+$/);
-      expect(first[1]).toMatch(/^Stamina +\d+\/\d+ +Day +1$/);
-      expect(pages.flatMap((p) => p.lines).join('\n')).not.toMatch(/level/i);
+      expect(first[0]).toMatch(/^Level +1 +Renown +\d+$/);
+      expect(first[1]).toMatch(/^Health +\d+\/\d+ +Mana +\d+\/\d+$/);
+      expect(first[2]).toMatch(/^Stamina +\d+\/\d+ +Day +1$/);
+      expect(first.join('\n')).toMatch(/Level 2: 0% of the way there/);
       // Skills are a section of their own, under a heading, and so are perks and travels.
       const heads = pages.flatMap((p) => (p.heads ?? []).map((i) => p.lines[i]));
       expect(heads[0]).toMatch(/^Skill +Next perk$/);
@@ -462,8 +463,8 @@ describe('the line across the top', () => {
       return n;
     };
     // Something is drawn for the silver, and nothing is drawn between it and the health bar.
-    expect(ink(113, 204)).toBeGreaterThan(0);
-    expect(ink(203, 206)).toBe(0);
+    expect(ink(177, 210)).toBeGreaterThan(0);
+    expect(ink(210, 212)).toBe(0);
   });
 });
 

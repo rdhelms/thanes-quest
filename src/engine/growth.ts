@@ -22,6 +22,7 @@ export const freshSkills = (): PlayerState['skills'] => Object.fromEntries(Objec
 
 /** Practice needed for the next skill level: gentle at first, steep for a master. */
 const skillNeed = (lv: number): number => 8 + lv * 2 + Math.floor(Math.max(0, lv - 10) ** 2 * 0.06);
+/** And, of skill levels, for the next level of the hero: the one number that says how far they have come. */
 export const levelNeed = (level: number): number => 6 + level * 4;
 
 /** The steps at which somebody notices that they have come on at a thing, where there is no perk to say so. */
@@ -67,12 +68,12 @@ export function gainSkill(sim: Sim, id: string, amount: number): void {
   while (p.xp >= levelNeed(p.level)) {
     p.xp -= levelNeed(p.level);
     p.level++;
-    toughen(sim);
+    toughen(sim, undefined, sim.text('levelUp', String(p.level)));
   }
 }
 
-/** A step up in the body, into whatever has been practised most of late (or the pool named). */
-export function toughen(sim: Sim, pool?: Pool): void {
+/** A step up in the body, into whatever has been practised most of late (or the pool named); and what is said before what it did. */
+export function toughen(sim: Sim, pool?: Pool, first = ''): void {
   const p = sim.p;
   const bent = (p.bent = { hp: 0, mp: 0, sp: 0, ...p.bent });
   const into = pool ?? (['hp', 'sp', 'mp'] as const).reduce((a, b) => (bent[b] > bent[a] ? b : a));
@@ -86,7 +87,7 @@ export function toughen(sim: Sim, pool?: Pool): void {
     if (into === 'mp') p.mp = p.maxMp += STEP;
     else p.sp = p.maxSp += STEP;
   }
-  sim.tip(sim.text(`stronger.${into}`), 'level');
+  sim.tip(`${first} ${sim.text(`stronger.${into}`)}`.trim(), 'level');
   // A deeper wind makes a broader back.
   if (sim.limit() > could) sim.tip(sim.text('strongerBack'));
 }

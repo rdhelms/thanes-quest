@@ -37,7 +37,10 @@
 /* --- the top */
 #phone .top { position: absolute; inset: 0 0 auto; padding: var(--t) var(--r) 0 var(--l); pointer-events: none; display: flex; flex-direction: column; align-items: center; gap: 10px; }
 #phone .bar { align-self: stretch; display: flex; justify-content: space-between; align-items: flex-start; }
-#phone .vitals { display: flex; flex-direction: column; gap: 5px; padding-top: 8px; }
+#phone .vitals { display: flex; flex-direction: column; gap: 5px; }
+#phone .level { align-self: flex-start; margin-bottom: 1px; color: var(--gold); font-size: 17px; line-height: 1.1; font-weight: 700; text-shadow: 0 1px 3px #000, 0 0 2px #000; transform-origin: left; }
+#phone .level.lit { animation: level 0.5s 6 alternate; }
+@keyframes level { to { color: #fff; transform: scale(1.18); } }
 #phone .gauge { position: relative; width: 132px; height: 12px; border-radius: 6px; background: rgba(8, 10, 20, 0.62); box-shadow: 0 0 0 1.5px rgba(8, 10, 20, 0.5); overflow: hidden; transition: opacity 0.4s; }
 #phone .gauge i { position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(#ee6257, #c42f2c); transform-origin: left; transition: transform 0.15s; }
 #phone .sp, #phone .mp { width: 112px; height: 9px; }
@@ -318,6 +321,13 @@
 .sideways #phone .deeds.all { bottom: var(--b); max-height: calc(100% - var(--t) - var(--b) - 92px); }
 .sideways #phone.reach .deeds.all, .sideways #phone.armed .deeds.all { right: calc(var(--r) + 178px); }
 .sideways #phone .toast { max-width: 100%; }
+/* Where there is not, they go under the bars, which then take no more of the height than they must. */
+@media (max-width: 639px) {
+  .sideways #phone .top { gap: 2px; }
+  .sideways #phone .toast { padding-block: 4px; }
+  .sideways #phone .vitals { gap: 3px; }
+  .sideways #phone .level { margin: 0; font-size: 14px; line-height: 1; }
+}
 /* The words go between the bars and the buttons, where there is the width for them. */
 @media (min-width: 640px) {
   .sideways #phone .bar { position: absolute; left: var(--l); right: var(--r); top: var(--t); }
