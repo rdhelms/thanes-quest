@@ -6,7 +6,8 @@
 import { buildGround } from './build';
 import { mix, stream } from './noise';
 import { dealt } from './glimpse';
-import type { Cond, Content, CrossingDef, DoorDef, Effect, FindDef, LayerDef, LookWhen, NpcDef, PropDef, RoomDef, Rule, SightDef, SpawnDef, StoodDown, ThingDef, Told, TollDef, TrailWords } from './types';
+import { greatAt, greatSpot } from './greats';
+import type { Cond, Content, CrossingDef, DoorDef, Effect, FindDef, LayerDef, LookWhen, NpcDef, PropDef, RegionDef, RoomDef, Rule, SightDef, SpawnDef, StoodDown, ThingDef, Told, TollDef, TrailWords } from './types';
 import { landPass } from './land';
 import { spied } from './outlook';
 import { crossing, fillTrail, legAt, type Leg } from './trails';
@@ -111,6 +112,8 @@ function company(c: Content, biome: string, X: number, Y: number, kinds: string[
 }
 export function nameAt(c: Content, X: number, Y: number): string {
   const f = c.frontier!;
+  const great = greatAt(c, X, Y);
+  if (great) return great.name;
   let n = nameCache.get(c);
   if (!n) {
     const at = new Map<string, string>();
@@ -569,7 +572,7 @@ export function onDeadRoad(c: Content, X: number, Y: number): boolean {
   const r = ringOf(X, Y);
   if (r <= d.from || r > d.to) return false;
   const lies = d.side === 'n' ? Y < 0 && -Y >= Math.abs(X) : d.side === 's' ? Y > 0 && Y >= Math.abs(X) : d.side === 'e' ? X > 0 && X >= Math.abs(Y) : X < 0 && -X >= Math.abs(Y);
-  return lies && !['camp', 'steading', 'shrine', 'pass'].includes(kindAt(c, X, Y) ?? '');
+  return lies && !['camp', 'steading', 'shrine', 'pass'].includes(rolledKind(c, X, Y) ?? '');
 }
 
 /**
@@ -618,10 +621,57 @@ export function kindAt(c: Content, X: number, Y: number): string | null {
   if (!mine) kindCache.set(c, (mine = new Map()));
   const cell = X * 65536 + Y;
   let kind = mine.get(cell);
-  if (kind === undefined) mine.set(cell, (kind = rollKind(c, X, Y)));
+  if (kind === undefined) mine.set(cell, (kind = settledKind(c, X, Y)));
   return kind;
 }
 const kindCache = new WeakMap<Content, Map<number, string | null>>();
+const rollCache = new WeakMap<Content, Map<number, string | null>>();
+
+/** The country a cell is in, where it is one of those with ways of their own: not under a pass, nor on the dead's road, nor back inside the first wall. */
+export function countryAt(c: Content, X: number, Y: number): RegionDef | null {
+  const f = c.frontier;
+  const d = f?.deadRoad;
+  // The dead keep their road the same all the way, on both sides of it.
+  if (!f?.countries || (d?.side === 'n' && Y < 0 && -Y >= Math.abs(X) && bandOf(c, X, Y) === 1)) return null;
+  return f.countries[bandOf(c, X, Y) - 1] ?? null;
+}
+
+/**
+ * The kind a cell would be if all the wild were one country: what everything that has to stand
+ * where it stands is placed by (the sights, the homes, the lairs, the ways down), so that none of it
+ * moves for how the countries beyond the walls are made up.
+ */
+export function rolledKind(c: Content, X: number, Y: number): string | null {
+  let mine = rollCache.get(c);
+  if (!mine) rollCache.set(c, (mine = new Map()));
+  const cell = X * 65536 + Y;
+  let kind = mine.get(cell);
+  if (kind === undefined) mine.set(cell, (kind = rollKind(c, X, Y)));
+  return kind;
+}
+
+/** Country that is only country: nothing that anybody built, or lives in, or has to be where it is. */
+const NATURAL = ['pines', 'open', 'mere', 'crags', 'deadwood'];
+export function onlyCountry(c: Content, X: number, Y: number): boolean {
+  if (!NATURAL.includes(rolledKind(c, X, Y) ?? '') || c.frontier!.kinds?.[`${X},${Y}`] || sights(c).has(wildId(X, Y)) || vaultAt(c, X, Y)) return false;
+  return !(c.frontier!.haunts ?? []).some((h) => { const at = lair(c, h.kind); return at?.[0] === X && at[1] === Y; });
+}
+
+function settledKind(c: Content, X: number, Y: number): string | null {
+  const kind = rolledKind(c, X, Y);
+  if (bandOf(c, X, Y) < 1 || !kind || !onlyCountry(c, X, Y)) return kind;
+  const great = greatAt(c, X, Y);
+  if (great) return great.def.kind;
+  const odds = countryAt(c, X, Y)?.odds;
+  return odds ? weighed(odds, mix(X, Y, c.frontier!.seed, 6211)) : kind;
+}
+
+/** One of several, by weights and a throw of the dice. */
+function weighed(odds: Record<string, number>, dice: number): string {
+  let roll = (dice / 4294967296) * Object.values(odds).reduce((n, v) => n + v, 0);
+  for (const [kind, weight] of Object.entries(odds)) if ((roll -= weight) < 0) return kind;
+  return Object.keys(odds)[0];
+}
 
 function rollKind(c: Content, X: number, Y: number): string | null {
   const f = c.frontier;
@@ -631,9 +681,7 @@ function rollKind(c: Content, X: number, Y: number): string | null {
   if (isPass(c, X, Y)) return 'pass';
   const set = f.kinds?.[`${X},${Y}`];
   if (set) return set;
-  let roll = (mix(X, Y, f.seed) / 4294967296) * Object.values(f.odds).reduce((n, v) => n + v, 0);
-  for (const [biome, weight] of Object.entries(f.odds)) if ((roll -= weight) < 0) return biome;
-  return Object.keys(f.odds)[0];
+  return weighed(f.odds, mix(X, Y, f.seed));
 }
 
 /**
@@ -641,10 +689,10 @@ function rollKind(c: Content, X: number, Y: number): string | null {
  * of thing they are), or null where nothing does: worked out as compose works it out, without
  * building the place. Trails are laid by it, and must come only to ground that is really kept.
  */
-export function keeperAt(c: Content, X: number, Y: number): string | null {
+export function keeperAt(c: Content, X: number, Y: number, kind = kindAt): string | null {
   const f = c.frontier;
   if (!f?.keep) return null;
-  const biome = kindAt(c, X, Y);
+  const biome = kind(c, X, Y);
   if (!biome || biome === 'valley' || biome === 'pass' || biome === 'shrine') return null;
   if (sights(c).has(wildId(X, Y)) || onDeadRoad(c, X, Y)) return null;
   // Where somebody lives, nothing else keeps ground; nor anything along the foot of a march's wall.
@@ -682,7 +730,7 @@ export function homes(c: Content): Record<string, [number, number]> {
   for (const who of folk) {
     const from = past[who] ? c.frontier?.grid[past[who]] : undefined;
     if (!from) continue;
-    const at = findNear(c, from[0], from[1], ['steading'], 8, 0, (x, y) => Math.hypot(x, y) > Math.hypot(from[0], from[1]) && !taken.has(wildId(x, y)));
+    const at = findNear(c, from[0], from[1], ['steading'], 8, 0, (x, y) => Math.hypot(x, y) > Math.hypot(from[0], from[1]) && !taken.has(wildId(x, y)), rolledKind);
     if (!at) continue;
     found[who] = [at.x, at.y];
     taken.add(wildId(at.x, at.y));
@@ -692,7 +740,7 @@ export function homes(c: Content): Record<string, [number, number]> {
   for (let r = 1; r <= 16 && n < rest.length; r++)
     for (let dy = -r; dy <= r && n < rest.length; dy++)
       for (let dx = -r; dx <= r && n < rest.length; dx++)
-        if (Math.max(Math.abs(dx), Math.abs(dy)) === r && kindAt(c, dx, dy) === 'steading' && !taken.has(wildId(dx, dy))) found[rest[n++]] = [dx, dy];
+        if (Math.max(Math.abs(dx), Math.abs(dy)) === r && rolledKind(c, dx, dy) === 'steading' && !taken.has(wildId(dx, dy))) found[rest[n++]] = [dx, dy];
   return found;
 }
 
@@ -723,7 +771,7 @@ export function sights(c: Content): Map<string, SightDef> {
       for (let k = 0; k < ring.length; k++) {
         const [x, y] = ring[(start + k) % ring.length];
         const id = wildId(x, y);
-        if (taken.has(id) || !s.biomes.includes(kindAt(c, x, y) ?? '') || (s.side && !lies(s.side, x, y))) continue;
+        if (taken.has(id) || !s.biomes.includes(rolledKind(c, x, y) ?? '') || (s.side && !lies(s.side, x, y))) continue;
         taken.add(id);
         found!.set(id, s);
         return;
@@ -737,17 +785,17 @@ export function sights(c: Content): Map<string, SightDef> {
 export function lair(c: Content, kind: string): [number, number] | null {
   const h = c.frontier?.haunts?.find((k) => k.kind === kind);
   const from = h && homes(c)[h.near];
-  const at = h && from && findNear(c, from[0], from[1], [h.biome], 8);
+  const at = h && from && findNear(c, from[0], from[1], [h.biome], 8, 0, undefined, rolledKind);
   return at ? [at.x, at.y] : null;
 }
 
 /** The nearest cell of one of the given kinds, searching outward ring by ring. */
-export function findNear(c: Content, X: number, Y: number, kinds: string[], reach: number, skip = 0, ok: (x: number, y: number) => boolean = () => true): { x: number; y: number; kind: string } | null {
+export function findNear(c: Content, X: number, Y: number, kinds: string[], reach: number, skip = 0, ok: (x: number, y: number) => boolean = () => true, asked = kindAt): { x: number; y: number; kind: string } | null {
   for (let r = Math.max(1, skip); r <= reach; r++)
     for (let dy = -r; dy <= r; dy++)
       for (let dx = -r; dx <= r; dx++) {
         if (Math.max(Math.abs(dx), Math.abs(dy)) !== r) continue;
-        const kind = kindAt(c, X + dx, Y + dy);
+        const kind = asked(c, X + dx, Y + dy);
         if (kind && kinds.includes(kind) && ok(X + dx, Y + dy)) return { x: X + dx, y: Y + dy, kind };
       }
   return null;
@@ -952,6 +1000,8 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
 
   // Something written by hand, if this is where one of them stands.
   const sight = bare ? undefined : sights(c).get(id);
+  // One of the great landmarks, if one stands here: it does whichever attempt this is.
+  const great = greatAt(c, X, Y);
   // A way down under the ground, if one is here: it is here whichever attempt this is.
   const vault = valley || hold ? null : planOf(c, X, Y);
   // Tracks that lead somewhere, if a trail crosses this place or ends in it (see trails.ts).
@@ -977,7 +1027,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
     ...(ground === 'mere' && valley ? [{ t: 'ice', x: roll() < 0.5 ? 62 + Math.floor(roll() * 16) : 242 + Math.floor(roll() * 16), y: walls.includes('s') ? 122 : 157, rx: 34 + Math.floor(roll() * 10), ry: 8 }] : []),
     ...(ground === 'mere' && !valley ? [{ t: 'ice', x: 80 + Math.floor(roll() * 160), y: walls.includes('s') ? 121 : 156, rx: 54 + Math.floor(roll() * 22), ry: 10 }] : []),
     ...(theirs ? [{ t: 'path', w: 12, pts: [[150 + Math.floor(roll() * 20), 204], [158, 160], [154 + Math.floor(roll() * 12), 118], [160, hz + 8]] }] : []),
-    ...(valley || theirs ? [] : (trodden = roll() < (biome === 'steading' ? 1 : 0.45) && !sight?.untrodden) ? [{ t: 'path', w: 9, pts: [[-6, 136 + roll() * 6], [100, 134], [220, 140], [326, 136 + roll() * 6]] }] : []),
+    ...(valley || theirs ? [] : (trodden = roll() < (biome === 'steading' ? 1 : 0.45) && !sight?.untrodden && !great) ? [{ t: 'path', w: 9, pts: [[-6, 136 + roll() * 6], [100, 134], [220, 140], [326, 136 + roll() * 6]] }] : []),
     // A valley road always has its path, trodden wide, running through to the places on either side.
     ...(road && (road.ways.includes('e') || road.ways.includes('w')) ? [{ t: 'path', w: 11, pts: [[-6, 134 + Math.floor(roll() * 6)], [96, 136 + Math.floor(roll() * 4)], [224, 134 + Math.floor(roll() * 4)], [326, 134 + Math.floor(roll() * 6)]] }] : []),
     ...(road && (road.ways.includes('n') || road.ways.includes('s')) ? [{ t: 'path', w: 10, pts: [[156 + Math.floor(roll() * 8), 176], [160, 150], [158 + Math.floor(roll() * 6), 118], [160 + Math.floor(roll() * 6) - 3, walkTop - 6], [162, hz + 8]] }] : []),
@@ -1058,7 +1108,19 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
   if (ends && leg!.trail.by === 'folk' && !bare) chest = true;
   const side = roll() < 0.5 ? -1 : 1;
 
-  if (!bare) {
+  if (great) {
+    // It has one side of the picture, and hardly anything else is let near it.
+    peaceful = !great.def.held;
+    chest = false;
+    mark = 'great';
+    const [gx, gy] = greatSpot(great);
+    props.push({ t: great.id, x: gx, y: gy, seed: mix(X, Y, 6311) % 900 });
+    things.push({ id: 'great', nouns: great.def.nouns, x: gx, y: gy + 8, reach: 400, look: great.def.look, try: great.def.try });
+    for (let k = 0; k < 3 && !bare; k++) {
+      const x = gx < 160 ? 306 - k * 34 - Math.floor(roll() * 16) : 14 + k * 34 + Math.floor(roll() * 16);
+      if (k < 1 + roll() * 2.5) props.push({ t: 'pine', x, y: walkTop + 6 + Math.floor(roll() * 20), h: 44 + Math.floor(roll() * 40), seed: Math.floor(roll() * 900) });
+    }
+  } else if (!bare) {
     if (valley) {
       if (ground === 'pines') {
         pines(5 + Math.floor(roll() * 3));
@@ -1226,7 +1288,9 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
     things.push({ id: 'scarp', nouns: ['scarp', 'inscription'], x: sx, y: sy, reach: 400, look: (walls.some((w) => edgeOf(c, X, Y, w) === 'pass') && f.text.scarpLookPass) || f.text.scarpLook || String(f.text.scarp).replace('%s', WAY[walls[0]]) });
     rules.push({ on: ['climb scarp', 'climb inscription', 'climb mountain', 'climb', 'climb boulder', 'climb crag'], do: [{ say: f.text.scarpClimb ?? f.text.scarpLook ?? '' }] });
   }
-  if (biome !== 'deadwood' || bare) things.push({ id: 'trees', nouns: ['tree'], x: 160, y: 110, reach: 400, look: pick(text.trees ?? f.text.trees) });
+  if (great?.def.nouns.includes('tree')) {
+    // (Anybody who says "the tree" here means that one.)
+  } else if (biome !== 'deadwood' || bare) things.push({ id: 'trees', nouns: ['tree'], x: 160, y: 110, reach: 400, look: pick(text.trees ?? f.text.trees) });
   else things.push({ id: 'trees', nouns: ['tree'], x: 160, y: 110, reach: 400, look: f.text.deadtrees });
   // Trees in the foreground frame the picture and block nothing: their feet are below the foot of
   // the picture, so that nobody walking along its edge, or off it, is caught on one.
@@ -1234,7 +1298,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
   for (const x of [4 + Math.floor(roll() * 20), 296 + Math.floor(roll() * 20)])
     if (roll() < 0.75) {
       const tree: PropDef = { t: biome === 'deadwood' && !bare ? 'deadtree' : 'pine', x, y: 203 + Math.floor(roll() * 8), h: 86 + Math.floor(roll() * 30), seed: Math.floor(roll() * 900) };
-      if (!walls.includes(x < 160 ? 'w' : 'e') && !walls.includes('s')) props.push(tree);
+      if (!walls.includes(x < 160 ? 'w' : 'e') && !walls.includes('s') && !(great && x < 160 === greatSpot(great)[0] < 160)) props.push(tree);
     }
 
   // What lives here. Further out, more of it, and tougher.
@@ -1431,7 +1495,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
   // By day there may be game, for anyone with a bow and the patience to use it.
   const game = f.game?.[biome];
   const rare = f.rareGame && depth >= f.rareGame.minDepth && roll() < f.rareGame.odds ? f.rareGame.kind : null;
-  if (game && !bare && roll() < 0.45 && !deadRoad) {
+  if (game && !bare && roll() < 0.45 && !deadRoad && !great) {
     const it: SpawnDef = { id: `${id}:game`, kind: rare ?? game, x: Math.round(roll() < 0.5 ? 50 + roll() * 60 : 210 + roll() * 60), y: Math.round(130 + roll() * 26), respawn: 4000, when: 'day' };
     // (None of it grazes under the noses of wolves, or of a bear.)
     if (!dwellers.some((sp) => ['wolf', 'bear'].includes(c.enemies[sp.kind]?.spec.body ?? ''))) spawns.push(it);
@@ -1515,11 +1579,11 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
   // Where people's trail ends, it is always the same one, whichever attempt this is, even the bare one.
   const fledEnd = ends && leg!.trail.by === 'fled';
   // Where a creature's trail ends, its ground is what is found there.
-  const finding = (bare && (!fledEnd || attempt > 5)) || (ends && !fledEnd) || valley || sight || hold || vault ? null : chooseFind(c, X, Y, biome, depth, fledEnd ? 0 : attempt);
+  const finding = (bare && (!fledEnd || attempt > 5)) || (ends && !fledEnd) || valley || sight || hold || vault || great ? null : chooseFind(c, X, Y, biome, depth, fledEnd ? 0 : attempt);
   const boxed = !!finding?.def.thing.nouns.includes('chest');
 
   // Small things to find.
-  if (!bare) {
+  if (!bare && !great) {
     // A waymark: a cairn that points the way home.
     if ((biome === 'open' && roll() < 0.6) || (biome === 'crags' && roll() < 0.3)) {
       const at = spot();
@@ -1727,7 +1791,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
   placeName(pick(text.first), text.second, pick);
   const drawn = pick(text.look);
   const byHand = valley?.roads?.[`${X},${Y}`];
-  const opening = byHand?.look ?? hold?.cross?.opening ?? (valley ? drawn : openingAt(c, X, Y));
+  const opening = great?.def.opens ?? byHand?.look ?? hold?.cross?.opening ?? (valley ? drawn : openingAt(c, X, Y));
   // On the dead's road, what the snow says of who went this way; under the last wall, who is still there.
   const trail = deadRoad && f.text.deadRoad?.length ? ' ' + saidAt(f.text.deadRoad, X, Y) : '';
   const standing = atWall && f.text.wallDead ? ' ' + f.text.wallDead.seen : '';

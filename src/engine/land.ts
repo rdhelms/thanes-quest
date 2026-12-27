@@ -8,7 +8,7 @@
 // A height of 1 is as high as the hero's eye is from the ground, as the picture has it; the country
 // is drawn a good deal steeper than it would be, as country in pictures is.
 
-import { depthOf, edgeOf, homes, kindAt, onDeadRoad, openingAt, wildId, type Side } from './frontier';
+import { countryAt, depthOf, edgeOf, homes, kindAt, onDeadRoad, openingAt, wildId, type Side } from './frontier';
 import { iceHole } from './wildlife';
 import { hash2, mix, vnoise } from './noise';
 import type { Content, LayerDef, PropDef, RoomDef } from './types';
@@ -158,6 +158,8 @@ export interface Prospect {
   river(x: number, y: number): River | null;
   ford(x: number, y: number, s: Side): number;
   lived(x: number, y: number): boolean;
+  /** Which country it is (RegionDef.look), where it is one with a look of its own. */
+  look(x: number, y: number): string;
 }
 
 const ease = (t: number): number => t * t * (3 - 2 * t);
@@ -213,14 +215,16 @@ export function prospect(c: Content, X: number, Y: number): Prospect {
     kind: each((x, y) => lies_(c, X + x, Y - y)),
     river: each((x, y) => riverAt(c, X + x, Y - y)),
     ford: (x, y, s) => fordAt(c, X + x, Y - y, s),
+    look: each((x, y) => countryAt(c, X + x, Y - y)?.look ?? ''),
     lived: (x, y) => folk.some(([a, b]) => a === X + x && b === Y - y),
   };
 }
 
 /** What lies on the ground in a place, underfoot, which the picture draws and the words tell. */
-export type Ground = 'smooth' | 'ribbed' | 'drifts' | 'heath' | 'litter' | 'stones' | 'crust';
+export type Ground = 'smooth' | 'ribbed' | 'drifts' | 'heath' | 'litter' | 'stones' | 'crust' | 'ash' | 'cinders' | 'moor' | 'floor';
 export function groundOf(c: Content, X: number, Y: number): Ground {
-  const all = c.land!.ground[lies_(c, X, Y)] ?? ['smooth'];
+  const kind = lies_(c, X, Y);
+  const all = countryAt(c, X, Y)?.ground?.[kind] ?? c.land!.ground[kind] ?? ['smooth'];
   // No two neighbours along a walk alike, where there is a choice.
   return all[(((X + 2 * Y) % all.length) + all.length) % all.length] as Ground;
 }
@@ -233,8 +237,10 @@ export function standOf(c: Content, X: number, Y: number): Stand {
   const says = openingAt(c, X, Y);
   if (kind !== 'valley') for (const [re, stand] of d.stands) if (re.test(says)) return stand as Stand;
   const g = vnoise(X * 0.4 + 70, Y * 0.4 + 70, c.frontier!.seed + 81);
+  const look = countryAt(c, X, Y)?.look;
+  if (look === 'black') return 'burnt';
   if (kind === 'deadwood') return g > 0.58 ? 'burnt' : 'dead';
-  return g > 0.6 && kind !== 'valley' ? 'birch' : 'firs';
+  return g > (look === 'broken' ? 0.36 : look === 'tall' ? 0.8 : 0.6) && kind !== 'valley' ? 'birch' : 'firs';
 }
 
 /** The country to be seen from each place made so far, for the layer that draws it to ask for by name: a picture is only data, and this is not. */
@@ -257,20 +263,25 @@ export function landPass(c: Content, X: number, Y: number, def: RoomDef): RoomDe
   const from = `${c.frontier!.seed} ${X},${Y}`;
   views.set(from, () => prospect(c, X, Y));
   const view: LayerDef[] = [{ t: 'land', from }];
-  const own: LayerDef[] = [{ t: 'ground', v: ground, seed: seed % 900, wood: kind === 'pines' || kind === 'deadwood' }];
+  const look = countryAt(c, X, Y)?.look;
+  const own: LayerDef[] = [{ t: WASTE.includes(ground) ? 'waste' : 'ground', v: ground, seed: seed % 900, wood: kind === 'pines' || kind === 'deadwood' }];
   if (river) own.push({ t: 'stream', seed: seed % 900, pts: courseOf(c, X, Y, river, def.scene.walkTop, start) });
   const layers: LayerDef[] = [];
   for (const l of def.scene.layers) {
     if (l.t === 'mountains' || l.t === 'treeline') continue;
     // Nobody treads a path beside a river that bears: they walk on the river.
-    if (l.t === 'path' && river) continue;
+    if (l.t === 'path' && (river || (look === 'broken' && kind === 'mere'))) continue;
+    // (Among the meres it is nearly all ice, and there is no need of a tarn as well.)
+    if (l.t === 'ice' && look === 'broken') continue;
     layers.push(l.t === 'sky' ? { ...l, over: 1 + (seed % 97) } : l);
     // One range of mountains, a long way off, that goes slowly by as the country is crossed.
     if (l.t === 'sky') layers.push({ t: 'mountains', base: hz + 3, height: Math.max(34, Math.min(62, 46 - Y)), seed: 415, far: true, slide: X * 17 });
+    if (l.t === 'sky' && look === 'black') layers.push({ t: 'fumes', seed: seed % 900 });
     if (l.t === 'snow') layers.push(...view, ...own);
+    if (l.t === 'snow' && look) layers.push(...over(look, kind, seed));
   }
   const things = (def.things ?? []).filter((t) => !river || t.id !== 'path');
-  const props = def.scene.props.flatMap((p) => dress(p, stand, seed, kind));
+  const props = def.scene.props.flatMap((p) => dress(p, stand, seed, kind, look));
   const when = [...(def.scene.when ?? [])];
   const w = c.land.words;
   if (river) things.push({ id: 'stream', nouns: ['river'], x: 160, y: 138, reach: 400, look: w.say.river, try: ['follow the river'] });
@@ -300,6 +311,14 @@ export function landPass(c: Content, X: number, Y: number, def: RoomDef): RoomDe
   return { ...def, things, ...(rules.length ? { rules } : {}), scene: { ...def.scene, layers, props, ...(when.length ? { when } : {}) } };
 }
 
+/** Ground that is drawn by the country's own part (farland.ts). */
+const WASTE = ['ash', 'cinders', 'moor', 'floor'];
+/** What hangs over a place, or stands behind it, in a country with a look of its own. */
+const over = (look: string, kind: string, seed: number): LayerDef[] =>
+  look === 'tall' && kind === 'pines' ? [{ t: 'boles', seed: seed % 900, thick: 1 }]
+  : look === 'broken' ? [...(kind === 'mere' || kind === 'open' ? [{ t: 'flood', seed: seed % 900, most: kind === 'mere' ? 0.56 : 0.4 }] : []), { t: 'mist', seed: seed % 900 }]
+  : [];
+
 /** Where in a place a river has its middle. */
 const midOf = (X: number, Y: number): [number, number] => [160 + ((mix(X, Y, 6133) % 21) - 10), 137 + ((mix(X, Y, 6143) % 9) - 4)];
 
@@ -314,9 +333,18 @@ function courseOf(c: Content, X: number, Y: number, r: River, top: number, start
 }
 
 /** A tree as it stands in this wood, drawn otherwise than the common fir but standing in the same place, and as much in the way. */
-function dress(p: PropDef, stand: Stand, seed: number, kind: string): PropDef[] {
+function dress(p: PropDef, stand: Stand, seed: number, kind: string, look?: string): PropDef[] {
+  if (look === 'black' && p.t === 'crag') return [{ ...p, t: 'columns' }];
   if (p.t !== 'pine' && p.t !== 'deadtree') return [p];
   const dice = mix(seed, p.x, p.y);
+  // Timber such as there is nowhere nearer home; or none at all.
+  if (look === 'tall' && p.t === 'pine' && kind === 'pines') {
+    if (p.y > 200) return [{ t: 'bole', x: p.x < 160 ? -4 : 324, y: 214, w: 20 + (dice % 9), seed: p.seed }];
+    if (dice % 5 < 2) return [{ t: 'bole', x: p.x, y: p.y, w: 7 + (dice % 5), seed: p.seed }];
+    if (dice % 5 === 2) return [{ ...p, v: 'old' }];
+  }
+  if (look === 'bare') return p.y > 200 ? [{ ...p, t: dice % 3 ? 'heather' : 'outcrop', y: 176, h: 20 + (dice % 17) }] : [];
+  if (look === 'black' && p.t === 'pine') p = { ...p, t: 'deadtree' };
   if (p.y > 200) {
     // What frames the picture, close to: not the same two firs everywhere.
     const n = dice % 100;

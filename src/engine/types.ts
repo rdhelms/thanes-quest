@@ -1348,6 +1348,38 @@ export interface TrailWords {
   more?: { on: string[]; say: string }[];
 }
 
+export interface RegionDef {
+  /** What it is called, lettered across the map. */
+  name: string;
+  /** How it is drawn (land.ts, vista.ts): tall timber, broken water, bare fell, or black ground. */
+  look: 'tall' | 'broken' | 'bare' | 'black';
+  /** What its land runs to, as weights: any of pines, open, mere, crags and deadwood. */
+  odds: Record<string, number>;
+  /** What may lie underfoot, by kind of place, where that is not what it would be anywhere (LandDef.ground). */
+  ground?: Record<string, string[]>;
+  /** What the first of it to be come to says of it. */
+  into: string;
+  /** Which landmarks stand in it, turn and turn about. */
+  greats: string[];
+}
+
+/** One kind of great landmark: something as big as the picture will take, to be seen from a long way off and worth reaching. */
+export interface GreatDef {
+  /** What each of its kind is called, in turn. */
+  names: string[];
+  /** The kind of country it makes of the place it stands in. */
+  kind: string;
+  nouns: string[];
+  /** How the place opens its description, and what LOOK says of the thing itself. */
+  opens: string;
+  look: string;
+  /** What can be made out from a long way off: "a tree that stands up out of the wood like a mast". */
+  far: string;
+  try: string[];
+  /** Somebody has it: a band of the sort that camps in such country. */
+  held?: true;
+}
+
 export interface FrontierDef {
   seed: number;
   /**
@@ -1381,6 +1413,14 @@ export interface FrontierDef {
   under: string;
   /** How common each kind of country is, as weights. */
   odds: Record<string, number>;
+  /**
+   * The countries beyond the first wall, one to a march, counting out from the one behind it: what the
+   * land there runs to instead of `odds`, how it looks, and which of the great landmarks stand in it.
+   * Past the last of them every country has something of all the rest.
+   */
+  countries?: RegionDef[];
+  /** The great landmarks (see greats.ts), by the prop each is drawn as. */
+  greats?: Record<string, GreatDef>;
   /** Cells whose kind of country is settled by hand, not by the dice: "x,y" to a kind (a steading somebody is to live at, say). */
   kinds?: Record<string, string>;
   /**
