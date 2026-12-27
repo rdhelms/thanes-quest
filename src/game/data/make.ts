@@ -79,7 +79,7 @@ export const make: MakeDef = {
     },
     // Of what only the countries beyond the wall have.
     {
-      id: 'heartbow', label: 'A heartwood bow', names: ['heartwood bow', 'bow', 'long bow', 'longbow', 'great bow'], of: { heartwood: 2, deerhide: 1 },
+      id: 'heartbow', label: 'A heartwood bow', names: ['heartwood bow', 'heart bow', 'heartbow', 'great bow'], of: { heartwood: 2, deerhide: 1 },
       why: 'Nothing you could buy shoots as hard.',
       done: 'You split the two staves, glue them back to back with what you boil off the hide, and scrape until it bends evenly. It takes both arms and a word or two to string it.',
     },
@@ -99,12 +99,12 @@ export const make: MakeDef = {
       done: 'Antler for the runners, sticks across, and thongs to hold it all together. You pull it once round the fire, and it follows you like a dog.',
     },
     {
-      id: 'toothcharm', label: 'A worm\'s tooth, hung', names: ['worm tooth charm', 'worms tooth charm', 'tooth charm', 'tooth necklace', 'tooth', 'charm', 'necklace', 'pendant'], of: { wormtooth: 1, deerhide: 1 },
+      id: 'toothcharm', label: 'A worm\'s tooth, hung', names: ['worm tooth charm', 'worms tooth charm', 'tooth charm', 'tooth necklace', 'worms tooth', 'worm tooth'], of: { wormtooth: 1, deerhide: 1 },
       why: 'Worn, it makes you hit harder and get your breath back sooner.',
       done: 'You drill it at the thick end, which takes most of the hour, and hang it on a thong. It weighs on you. You stand differently.',
     },
     {
-      id: 'starsword', label: 'A star-iron sword', names: ['star iron sword', 'star sword', 'starsword', 'star iron blade', 'star blade', 'sword', 'blade'], of: { stariron: 1, ore: 1 },
+      id: 'starsword', label: 'A star-iron sword', names: ['star iron sword', 'star sword', 'starsword', 'star iron blade', 'star blade'], of: { stariron: 1, ore: 1 },
       by: { who: 'odd', silver: 40, if: [FORGE], not: '"With what fire?" says Odd.', short: '"Forty silver," says Odd. "I\'ll burn a week\'s charcoal on it."' },
       why: 'There is no better blade anywhere.',
       done: 'Odd turns the lump over for a long time before he puts it in the fire. It will not go red. It goes white, and then it lets him. When it is done he does not hand it to you at once.',
@@ -271,7 +271,7 @@ export const makeItems: Record<string, ItemDef> = {
   heartbow: { id: 'heartbow', weight: 5, icon: 'bow', name: 'heartwood bow', nouns: ['heartbow', 'bow'], kind: 'bow', power: 10, look: 'A bow of red heartwood, taller than you are. It hits twice as hard as Toke\'s.' },
   glassarrows: { id: 'glassarrows', weight: 0, icon: 'arrows', name: 'glass arrow', nouns: ['glassarrows'], kind: 'arrows', arrow: { power: 2 }, look: 'An arrow with a splinter of black glass for a head. It strikes twice as hard as a plain one, once.' },
   quilt: { id: 'quilt', weight: 2, icon: 'cloth', name: 'eiderdown quilt', nouns: ['quilt'], kind: 'misc', bed: true, look: 'A quilt stuffed with eiderdown, rolled up small. In it you can sleep a night out in the country without a fire.', offer: { label: 'Sleep in the quilt', say: 'sleep in the quilt', if: [{ open: true }, { afield: true }, { calm: true }, { night: true }] } },
-  handsledge: { id: 'handsledge', weight: 0, icon: 'firewood', name: 'hand-sledge', nouns: ['handsledge'], kind: 'misc', carry: 30, look: 'A little sledge on antler runners. It comes along behind you, and carries what you cannot.' },
+  handsledge: { id: 'handsledge', weight: 0, keep: true, icon: 'firewood', name: 'hand-sledge', nouns: ['handsledge'], kind: 'misc', carry: 30, look: 'A little sledge on antler runners. It comes along behind you, and carries what you cannot.' },
   toothcharm: { id: 'toothcharm', weight: 1, icon: 'amulet', name: 'worm\'s-tooth charm', nouns: ['toothcharm', 'trinket'], kind: 'trinket', mods: { dmg: 15, stamina: 20 }, look: 'A worm\'s tooth on a thong. Worn, it makes you hit harder and get your breath back sooner. Wolves look at it before they look at you.' },
   starsword: { id: 'starsword', weight: 7, icon: 'sword', name: 'star-iron sword', nouns: ['starsword', 'sword'], kind: 'weapon', power: 14, look: 'Dark iron, with a pattern in it like water going over stones. Odd made it, and has asked twice since whether you still have it.' },
   mittens: { id: 'mittens', weight: 1, icon: 'mittens', name: 'pair of fur mittens', plural: 'pairs of fur mittens', nouns: ['mittens', 'glove'], kind: 'gear', slot: 'hands', warm: 10, keeps: ['hands'], wear: { mitts: 'white' }, look: 'Hareskin mittens, fur in, cut big enough to go over anything. In them, cold hands strike as hard as warm ones.' },
@@ -288,11 +288,11 @@ export const makeItems: Record<string, ItemDef> = {
 /** Words for what the country gives and what is made of it. */
 export const makeNouns: Record<string, string[]> = {
   heartwood: ['heart wood', 'splinter of heartwood', 'length of heartwood', 'lengths of heartwood'],
-  eiderdown: ['down', 'eider down', 'bundle of eiderdown', 'bundles of eiderdown', 'nest'],
+  eiderdown: ['eider down', 'bundle of eiderdown', 'bundles of eiderdown', 'nest'],
   shedantler: ['shed antler', 'shed antlers', 'reindeer antler', 'reindeer antlers', 'dropped antler'],
   blackglass: ['black glass', 'splinter of black glass', 'splinters of black glass', 'splinter of glass', 'obsidian', 'glass splinter', 'glass splinters'],
   stariron: ['star iron', 'lump of star iron', 'lumps of star iron', 'meteorite', 'sky iron'],
-  wormtooth: ['worms tooth', "worm's tooth", 'worm tooth', 'worms teeth', 'worm teeth', 'tooth', 'teeth'],
+  wormtooth: ['worms tooth', "worm's tooth", 'worm tooth', 'worms teeth', 'worm teeth'],
   heartbow: ['heartwood bow', 'red bow', 'long bow'],
   glassarrows: ['glass arrows', 'glass arrow', 'black arrows', 'black glass arrows'],
   quilt: ['eiderdown quilt', 'eider quilt', 'down quilt', 'sleeping bag', 'bedroll'],

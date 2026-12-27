@@ -1365,6 +1365,8 @@ export interface RegionDef {
   greats: string[];
   /** How a place in it opens its description, by kind of place, where the lines for any country will not do (FrontierDef.text). */
   opens?: Record<string, string[]>;
+  /** What its places are called, by kind of place, put together as any country's are (a first word and a second). */
+  names?: Record<string, { first: string[]; second: string[] }>;
   /** How hard the cold bites here, against anywhere else. */
   bite?: number;
   /** What its own weather makes of the country's: for each kind, what it may come out as instead, and how often, out of a hundred. */

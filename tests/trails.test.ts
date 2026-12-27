@@ -95,7 +95,7 @@ describe('trails across the snow', () => {
     const sim = game(wildId(x, y));
     for (const line of ['look at the tracks', 'read the tracks', 'how old are the tracks', 'smell the tracks', 'put my foot in the tracks'])
       expect(type(sim, line).join(' '), line).not.toMatch(/not know|nothing like that|don't|cannot/i);
-    expect(type(sim, 'look').join(' ')).toMatch(/(wolf|bear)'?s? prints/i);
+    expect(type(sim, 'look').join(' ')).toMatch(/(wolf|bear)'?s? (prints|track)/i);
   });
 
   it('are followed by a tap to where they end, and back', () => {

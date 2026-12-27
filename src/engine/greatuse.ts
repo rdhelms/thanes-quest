@@ -7,6 +7,7 @@ import { threat } from './combat';
 import { warm } from './cold';
 import { bandOf, countryAt, parseWild, roomOf, toward, wildId } from './frontier';
 import { greatAt, greatHands, greatSpot, greatsNear, type Great } from './greats';
+import { isTop } from './land';
 import { overlook } from './outlook';
 import { all } from './rules';
 import type { Sim } from './sim';
@@ -66,7 +67,8 @@ greatHands.line = (sim, line, afoot) => {
   const said = line.toLowerCase().replace(/[.!?]+\s*$/, '').trim();
   const use = g.def.use;
   if (!new RegExp(use.on).test(said)) {
-    const more = g.def.more?.find((m) => new RegExp(m.on).test(said));
+    // (Where it stands on a height, the top of the hill is another matter.)
+    const more = isTop(sim.content, ...at) && /\b(?:top|hill|summit|ridge)\b/.test(said) ? undefined : g.def.more?.find((m) => new RegExp(m.on).test(said));
     return !!more && (sim.say(more.say), true);
   }
   const [x, y] = greatSpot(g);

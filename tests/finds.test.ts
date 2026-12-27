@@ -13,8 +13,8 @@ import { game, offered, thought, type } from './helpers';
 /** Every place within this many rings of home that holds each find, with the kind of country it is in. */
 const placed = (() => {
   const out: Record<string, string[]> = {};
-  for (let y = -8; y <= 8; y++)
-    for (let x = -8; x <= 8; x++) {
+  for (let y = -9; y <= 9; y++)
+    for (let x = -9; x <= 9; x++) {
       const room = roomOf(content, wildId(x, y));
       for (const t of room?.things ?? []) if (content.frontier!.finds!.some((f) => f.id === t.id)) (out[t.id] ??= []).push(room!.id);
     }

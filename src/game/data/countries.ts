@@ -8,6 +8,12 @@ export const countries: RegionDef[] = [
     ground: { pines: ['floor', 'floor', 'litter'] },
     into: 'The trees are bigger here. This is the edge of the Tall Woods.',
     greats: ['greatfir', 'stonehead', 'ruinfort'],
+    names: {
+      pines: {
+        first: ['The Tall', 'The Dim', 'The Pillared', 'The Mossy', 'The Hushed', 'The Resin', 'The Woodpecker', 'The Marten', 'The Elk', 'The Green', 'The High', 'The Elder', 'The Straight', 'The Needle', 'The Capercaillie', 'The Lynx'],
+        second: ['Timber', 'Aisle', 'Rows', 'Nave', 'Trunks', 'Dark', 'Roof', 'Columns', 'Colonnade', 'Masts', 'Shade'],
+      },
+    },
     // The trees keep the wind off, and most of what falls.
     bite: 0.85, sky: { wind: ['overcast', 70], blizzard: ['heavy', 100], heavy: ['snow', 50] },
     live: [{ kind: 'elk', in: { pines: 0.35, deadwood: 0.3, open: 0.2, mere: 0.3 }, n: [1, 2] }],
@@ -23,6 +29,12 @@ export const countries: RegionDef[] = [
     name: 'The Thousand Meres', look: 'broken', odds: { mere: 56, pines: 14, open: 16, deadwood: 6, crags: 6 },
     into: 'There is more ice than ground from here on. These are the Thousand Meres.',
     greats: ['iceship', 'greatfall', 'ruinfort'],
+    names: {
+      mere: {
+        first: ['Eider', 'Pike', 'Sedge', 'Bittern', 'Rush', 'Long', 'Little', 'Crooked', 'Teal', 'Goose', 'Eel', 'Mist', 'Fog', 'Withy', 'Splinter', 'Smoke', 'Shallow', 'Nameless', 'Sister', 'Bent', 'Marsh', 'Swan', 'Perch', 'Alder', 'Cold'],
+        second: ['Broad', 'Eye', 'Tarn', 'Neck', 'Reach', 'Holm', 'Arm', 'Sound', 'Bay', 'Lagoon', 'Skerry', 'Ford', 'Loop', 'Mirror', 'Ait'],
+      },
+    },
     // Wherever there is this much water, frozen or not, there is fog.
     bite: 1, sky: { overcast: ['fog', 55], snow: ['fog', 35], wind: ['fog', 25] },
     live: [{ kind: 'eider', in: { mere: 0.6, open: 0.15 }, n: [3, 6], hours: [0.94, 0.62] }],
@@ -39,6 +51,12 @@ export const countries: RegionDef[] = [
     ground: { open: ['moor', 'moor', 'ribbed'], crags: ['moor', 'stones'], ruin: ['moor', 'stones'], camp: ['moor'], steading: ['moor'], shrine: ['moor'] },
     into: 'The trees give up here, and the wind does not. These are the Bare Fells.',
     greats: ['rockarch', 'giantribs', 'ruinfort'],
+    names: {
+      open: {
+        first: ['The Brown', 'The Scoured', 'The High', 'The Reindeer', 'The Plover', 'The Curlew', 'The Bald', 'The Rolling', 'The Loud', 'The Thin', 'The Upper', 'The Combed', 'The Kite', 'The Lichen', 'The Tussock', 'The Treeless', 'The Flayed', 'The Whistling'],
+        second: ['Fell', 'Moor', 'Rigg', 'Heath', 'Brow', 'Back', 'Slope', 'Upland', 'Rise', 'Ridge', 'Down', 'Pasture', 'Swell', 'Common'],
+      },
+    },
     // Nothing stands between here and wherever the wind comes from.
     bite: 1.25, sky: { clear: ['wind', 45], overcast: ['wind', 55], fog: ['wind', 60], heavy: ['blizzard', 35] },
     herd: { kind: 'reindeer', feed: ['open'], shelter: ['crags', 'open'], odds: 0.4, n: [4, 6] },
@@ -59,6 +77,20 @@ export const countries: RegionDef[] = [
     ground: { open: ['ash', 'cinders'], crags: ['cinders', 'ash'], deadwood: ['ash', 'cinders'], mere: ['ash'], ruin: ['cinders', 'ash'], camp: ['ash'], steading: ['ash'], shrine: ['ash'] },
     into: 'The snow is grey here, and the ground under it is warm. This is the Cinder Country.',
     greats: ['kettle', 'glassspires', 'fallenstar'],
+    names: {
+      open: {
+        first: ['The Grey', 'The Warm', 'The Cinder', 'The Ashen', 'The Smoking', 'The Sulphur', 'The Coal', 'The Breathing', 'The Burnt', 'The Scorched', 'The Black', 'The Sooty', 'The Ember', 'The Bitter'],
+        second: ['Flat', 'Hearth', 'Grate', 'Pan', 'Apron', 'Plain', 'Drift', 'Bed', 'Floor', 'Waste', 'Field', 'Barrens'],
+      },
+      crags: {
+        first: ['The Black', 'The Stacked', 'The Six-Sided', 'The Clinker', 'The Slag', 'The Charred', 'The Basalt', 'The Steaming', 'The Cooled', 'The Iron', 'The Chimney', 'The Kiln'],
+        second: ['Posts', 'Pillars', 'Columns', 'Stacks', 'Steps', 'Organ', 'Palings', 'Fence', 'Bars', 'Cliff'],
+      },
+      deadwood: {
+        first: ['The Charcoal', 'The Black', 'The Burnt', 'The Soot', 'The Cindered', 'The Smouldered', 'The Match', 'The Ember', 'The Scorched', 'The Singed'],
+        second: ['Poles', 'Wood', 'Stumps', 'Spars', 'Copse', 'Trunks', 'Holt', 'Grove', 'Spindles', 'Uprights'],
+      },
+    },
     // The ground is warm, and a good deal of what falls never gets to it.
     bite: 0.65, sky: { snow: ['overcast', 70], heavy: ['fog', 60], blizzard: ['heavy', 60], wind: ['overcast', 30] },
     live: [{ kind: 'muskox', in: { open: 0.35, crags: 0.25, mere: 0.2 }, n: [2, 4] }],
@@ -82,7 +114,7 @@ export const countries: RegionDef[] = [
 
 export const greats: Record<string, GreatDef> = {
   greatfir: {
-    names: ['The Grandfather', "Crow's Ladder", 'The Long Fir', 'The Mast', 'Old Upright', 'The Green Tower'], kind: 'pines', nouns: ['tree', 'fir'],
+    names: ['The Grandfather', "Crow's Ladder", 'The Long Fir', 'The Mast', 'Old Upright', 'The Green Tower'], kind: 'pines', nouns: ['greatfir', 'tree'],
     opens: 'One fir stands here with nothing else near it, because nothing else has had the light for a thousand years.',
     look: 'It goes up, and then it goes up again. The lowest boughs are as thick as other trees. Somebody has knocked pegs into the bark, a long time ago, all the way up.',
     far: 'a fir that stands up out of the wood like a mast', try: ['climb the great fir'],
@@ -98,7 +130,7 @@ export const greats: Record<string, GreatDef> = {
     ],
   },
   stonehead: {
-    names: ['The Sleeper', 'Stone Hob', 'The Old King', 'Heavy Head', 'The Dreamer', 'Mossbeard'], kind: 'open', nouns: ['head', 'statue'],
+    names: ['The Sleeper', 'Stone Hob', 'The Old King', 'Heavy Head', 'The Dreamer', 'Mossbeard'], kind: 'open', nouns: ['stonehead'],
     opens: 'A head as big as a barn lies here, up to its mouth in the snow, with its eyes shut.',
     look: 'It is stone, and very old. One side of the brow is worn as smooth as a doorstep, by hands.',
     far: 'a great round stone with something like a face', try: ['lay a hand on the brow'],
@@ -115,7 +147,7 @@ export const greats: Record<string, GreatDef> = {
     ],
   },
   greatfall: {
-    names: ['The White Stair', "Winter's Beard", 'The Hung River', 'Stillfall', 'The Glass Door', 'Long Silence'], kind: 'crags', nouns: ['waterfall', 'ice'],
+    names: ['The White Stair', "Winter's Beard", 'The Hung River', 'Stillfall', 'The Glass Door', 'Long Silence'], kind: 'crags', nouns: ['waterfall'],
     opens: 'A whole river has stopped here on its way over a cliff.',
     look: 'Pillars and curtains of ice, taller than the masts of a ship. At the foot there is a gap in them, and it is dark behind.',
     far: 'a cliff with a white stripe down it', try: ['go in behind the ice'],
@@ -131,7 +163,7 @@ export const greats: Record<string, GreatDef> = {
     ],
   },
   iceship: {
-    names: ['The Wave Horse', 'The Late Ship', "Nobody's Keel", 'The Grey Goose', 'The Long Wait', 'Sea-Far'], kind: 'mere', nouns: ['ship', 'boat'],
+    names: ['The Wave Horse', 'The Late Ship', "Nobody's Keel", 'The Grey Goose', 'The Long Wait', 'Sea-Far'], kind: 'mere', nouns: ['ship'],
     opens: 'A longship stands in the ice here, a hundred miles from any sea.',
     look: 'Her sail is in ribbons and there is a hole in her side you could walk in by. The shields are still on the rail.',
     far: 'a mast, with rags on it', try: ['search the hold'],
@@ -162,7 +194,7 @@ export const greats: Record<string, GreatDef> = {
     ],
   },
   giantribs: {
-    names: ['The Ribs', "The Worm's Bed", 'Bone Hall', 'The Long Dead', 'The White Keel', 'Old Hunger'], kind: 'open', nouns: ['bones', 'skull'],
+    names: ['The Ribs', "The Worm's Bed", 'Bone Hall', 'The Long Dead', 'The White Keel', 'Old Hunger'], kind: 'open', nouns: ['skull', 'bones'],
     opens: 'Something lay down here and died, and it was longer than a hall.',
     look: 'The ribs meet over your head. The skull has teeth in it as long as your hand, and one or two of them are loose.',
     far: 'a row of white posts, bent over all one way', try: ['pull a tooth'],
@@ -172,6 +204,7 @@ export const greats: Record<string, GreatDef> = {
       after: 'The rest of them are in to stay.',
     },
     more: [
+      { on: '^(?:look|examine|inspect)\\b.*\\b(?:tooth|teeth|fangs?)\\b', say: 'As long as your hand, and yellow. Two of them move when you touch them.' },
       { on: '^(?:go|walk|look|get|crawl|climb)\\b.*\\b(?:in|into|inside|through|mouth|skull)\\b', say: 'You walk the length of it, from the tail to the teeth. It is a long walk, and you are glad to be going that way and not the other.' },
       { on: '^(?:count)\\b', say: 'Forty-one on this side. The other side is under the snow, and so are its legs, if it had them.' },
       { on: '^(?:talk|speak|greet|wake)\\b', say: 'You keep your voice down, all the same.' },
@@ -195,7 +228,7 @@ export const greats: Record<string, GreatDef> = {
     more: [{ on: '^(?:take|get|pull|tear|burn)\\b.*\\b(?:flag|banner)\\b', say: 'It is a red blanket on a stick, and it has fleas.' }],
   },
   kettle: {
-    names: ['The Kettle', 'Old Smoky', 'The Black Cook', 'Hob\'s Chimney', 'The Pot', 'Grumbler'], kind: 'open', nouns: ['hill', 'mountain'],
+    names: ['The Kettle', 'Old Smoky', 'The Black Cook', 'Hob\'s Chimney', 'The Pot', 'Grumbler'], kind: 'open', nouns: ['firehill', 'mountain', 'barrow', 'tarn'],
     opens: 'The hill here is on fire inside. It smokes at the top, and there is a hot pool at the foot of it.',
     look: 'Black rock, too warm for snow. Now and then it clears its throat.',
     far: 'a black hill with smoke coming out of it', try: ['bathe in the pool'],
@@ -211,7 +244,7 @@ export const greats: Record<string, GreatDef> = {
     ],
   },
   fallenstar: {
-    names: ['The Fallen Star', 'Hot Stone', "Heaven's Nail", 'The Dropped Coal', 'Star Pit', 'The Visitor'], kind: 'open', nouns: ['star', 'stone'],
+    names: ['The Fallen Star', 'Hot Stone', "Heaven's Nail", 'The Dropped Coal', 'Star Pit', 'The Visitor'], kind: 'open', nouns: ['fallenstar', 'sky', 'menhir'],
     opens: 'Something came down out of the sky here, and the ground has not got over it.',
     look: 'A lump of black iron as high as a house, split and still red in the cracks.',
     far: 'a glow on the ground, like a fire with no smoke to speak of', try: ['chip at the star'],
@@ -226,7 +259,7 @@ export const greats: Record<string, GreatDef> = {
     ],
   },
   glassspires: {
-    names: ['The Knives', 'Black Crown', 'The Splinters', "Night's Teeth", 'The Harp', 'Sharp Company'], kind: 'crags', nouns: ['glass', 'spires'],
+    names: ['The Knives', 'Black Crown', 'The Splinters', "Night's Teeth", 'The Harp', 'Sharp Company'], kind: 'crags', nouns: ['spires', 'blackglass', 'pane'],
     opens: 'Blades of black glass stand up out of the ground here, higher than a house, and they hum.',
     look: 'You can see yourself in the flat of them, small and a long way in. The ground is all splinters.',
     far: 'something black and sharp, all points', try: ['take a splinter of glass'],
@@ -240,4 +273,16 @@ export const greats: Record<string, GreatDef> = {
       { on: '^climb\\b', say: 'You would arrive in slices.' },
     ],
   },
+};
+
+/** Words for what stands there. */
+export const greatNouns: Record<string, string[]> = {
+  greatfir: ['great fir', 'fir', 'firs', 'giant fir'],
+  stonehead: ['stone head', 'giant head', 'head', 'statue', 'forehead', 'face'],
+  ship: ['longship', 'boat', 'mast', 'sail', 'sails', 'oar', 'hull', 'shields'],
+  skull: ['skulls', 'jaw', 'jaws', 'ribs', 'rib', 'worm', 'dragon'],
+  fort: ['ruined fort', 'fortress', 'castle', 'broken tower'],
+  firehill: ['volcano', 'fire hill', 'smoking hill', 'smoking mountain', 'hot pool', 'hot spring', 'crater'],
+  fallenstar: ['fallen star', 'lump of iron', 'black iron', 'meteor'],
+  spires: ['spire', 'glass spires', 'black spires', 'blades of glass', 'glass blades'],
 };

@@ -66,10 +66,11 @@ function namesFor(c: Content, X: number, Y: number): string[] {
   const biome = kindAt(c, X, Y)!;
   const text = f.text[biome as Biome] ?? f.text.crags;
   const hold = biome === 'pass' ? holdAt(c, X, Y) : null;
-  const firsts = hold ? hold.first : text.first;
+  const own = hold ? undefined : countryAt(c, X, Y)?.names?.[biome];
+  const firsts = hold ? hold.first : own?.first ?? text.first;
   const out: string[] = [];
   for (const first of firsts)
-    for (const second of text.second) {
+    for (const second of own?.second ?? text.second) {
       if (first.toLowerCase().includes(second.toLowerCase())) continue;
       out.push(`${first} ${second}`);
     }
@@ -1066,7 +1067,9 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
   if (!walls.includes('n') && !valley)
     for (const g of greatsNear(c, X, Y, AFAR)) {
       const d = Y - g.Y;
-      if (d >= 1 && Math.abs(g.X - X) <= d && !great && bandOf(c, g.X, g.Y) === bandOf(c, X, Y)) sighted.push({ prop: { t: 'far', x: Math.round(160 + ((g.X - X) / d) * 120), y: hz + 4, v: g.id, r: d, seed: mix(X, Y, 7) % 900 }, at: wildId(g.X, g.Y) });
+      if (d < 1 || Math.abs(g.X - X) > d || great || bandOf(c, g.X, g.Y) !== bandOf(c, X, Y)) continue;
+      const seen = `${g.def.far[0].toUpperCase()}${g.def.far.slice(1)}, ${d > 1 ? 'some way off ' : ''}${g.X === X ? 'to the north' : g.X < X ? 'to the north-west' : 'to the north-east'}.`;
+      sighted.push({ prop: { t: 'far', x: Math.round(160 + ((g.X - X) / d) * 120), y: hz + 4, v: g.id, r: d, seed: mix(X, Y, 7) % 900 }, nouns: [g.def.nouns[0]], seen, at: wildId(g.X, g.Y) });
     }
   const clear = (x: number, y: number, r: number): boolean => x - r > 14 && x + r < 306 && Math.abs(x - 160) > 16 + r && (y < 124 || y > 150);
   // The way down into a vault is placed first, so that nothing else is put where it must stand.
@@ -1141,7 +1144,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
     } else props.push(it);
     things.push({
       id: GREAT, nouns: great.def.nouns, x: gx, y: gy + 8, reach: 400, look: great.def.look, try: held ? [] : great.def.try,
-      tryWhen: [...(great.def.use.every || great.def.use.view ? [] : [{ if: [{ flag: `great.${id}` }], try: [] }]), ...(held ? [{ if: [gone], try: great.def.try }] : [])],
+      tryWhen: [...(great.def.use.view || great.def.use.every === 1 ? [] : [{ if: [great.def.use.every ? { not: { due: `great.${id}` } } : { flag: `great.${id}` }], try: [] }]), ...(held ? [{ if: [gone], try: great.def.try }] : [])],
     });
     for (let k = 0; k < 3 && !bare; k++) {
       const x = gx < 160 ? 306 - k * 34 - Math.floor(roll() * 16) : 14 + k * 34 + Math.floor(roll() * 16);
@@ -1407,6 +1410,8 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
       // Paid, or led off with meat, they are gone until this comes round.
       if (c.enemies[sp.kind]?.leaves) sp.if = [...(sp.if ?? []), { due: `left.${id}` }];
     });
+    // Beyond the wall, no loose rock is left where whoever goes round them would have to squeeze by it.
+    if (countryAt(c, X, Y)) for (const p of props.filter((q) => q.t === 'boulder' && q.y > cy + 12 && Math.abs(q.x - cx) < 60)) props.splice(props.indexOf(p), 1);
     // Some who had only been out here because of the winter go home when it ends.
     if (!beasts && f.gone && !held && !sight?.life && kr() < f.gone.odds) {
       left = true;
