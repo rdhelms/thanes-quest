@@ -121,6 +121,7 @@ function carry(sim: Sim, effects: Effect[]): void {
     if ('say' in e) sim.say(e.say, undefined, e.held);
     else if ('note' in e) e.note.startsWith('Tip:') ? sim.tip(e.note) : sim.note(e.note);
     else if ('big' in e) sim.emit({ t: 'big' });
+    else if ('veil' in e) sim.emit({ t: 'veil' });
     else if ('set' in e) s.flags[e.set] = e.to ?? true;
     else if ('add' in e) s.flags[e.add] = Number(s.flags[e.add] ?? 0) + e.n;
     else if ('give' in e) sim.give(e.give, e.n ?? 1, e.took);

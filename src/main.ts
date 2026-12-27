@@ -282,6 +282,14 @@ function ink(to: Uint32Array, was: Int32Array, at: number, now: Int32Array, from
 /** The points of the picture as they were last put on the page, and in which colours. */
 let was = new Int32Array(0);
 let inked: Uint32Array | null = null;
+/** The colours of the hour as the picture goes dark, from one place to another. */
+function dimmed(pal: Uint32Array, dark: number): Uint32Array {
+  if (!dark) return pal;
+  const k = 256 * (1 - dark);
+  return pal.map((c) => (0xff000000 | ((((c >> 16) & 255) * k) & 0xff00) << 8 | (((c >> 8) & 255) * k) & 0xff00 | (((c & 255) * k) >> 8)) >>> 0);
+}
+/** The picture as it was last drawn. */
+let sheet: Uint8Array | undefined;
 function paint(fb: Uint8Array): void {
   // Only the columns in view are put on the canvas; and on a phone, only the place, without the
   // lines over and under it (the page shows what they would say).
@@ -301,7 +309,7 @@ function paint(fb: Uint8Array): void {
     inked = null;
   }
   // The picture takes on the hour; the status line, typing line and any message box do not.
-  const dusk = nightPal[Math.round(renderer.night * NIGHTS)];
+  const dusk = dimmed(nightPal[Math.round(renderer.night * NIGHTS)], shell.veil);
   if (touch) {
     if (inked !== dusk) was.fill(-1), (inked = dusk);
     // Three sheets one over another: the sky, the picture, and the ground under it.
@@ -314,9 +322,9 @@ function paint(fb: Uint8Array): void {
     return ctx.putImageData(image, -vx, 0, vx, 0, vw, rows);
   }
   inked = dusk;
-  const over = renderer.overlay;
+  const over = shell.leaving ? null : renderer.overlay;
   for (let y = 0; y < rows; y++) {
-    const inPic = y >= PIC_TOP && y < PIC_BOTTOM && renderer.night > 0 && !(renderer.band >= 0 && y >= renderer.band);
+    const inPic = y >= PIC_TOP && y < PIC_BOTTOM && (renderer.night > 0 || shell.veil > 0) && !(renderer.band >= 0 && y >= renderer.band);
     const pal = inPic ? dusk : pal32;
     for (let i = y * SW + vx, end = i + vw; i < end; i++) rgba[i] = pal[fb[i]];
     // A box over the picture is not in the dusk.
@@ -345,7 +353,7 @@ function frame(now: number): void {
     music.rests = shell.settings.sound;
     music.cue(shell.musicCue());
   }
-  paint(renderer.draw(shell));
+  paint((sheet = shell.leaving && sheet ? sheet : renderer.draw(shell)));
   phone?.frame();
 }
 everyFrame(frame);

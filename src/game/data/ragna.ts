@@ -29,10 +29,10 @@ const NOW = (now: string): Cond => ({ flag: 'ragna.now', is: now });
 
 /** She is brought over, as the Thane stands there: over the bridge, and up to the barrow with everybody, and under the stones. */
 const bury = (how: string): Effect[] => [
-  { big: true }, { run: 'fullLight' }, { set: 'ragna.now', to: 'over' }, { goto: 'ford', x: 196, y: 150, dir: 'left' }, { sound: 'quest' },
+  { big: true }, { veil: true }, { run: 'fullLight' }, { set: 'ragna.now', to: 'over' }, { goto: 'ford', x: 196, y: 150, dir: 'left' }, { sound: 'quest' },
   { say: `${how} The old man cries, and does not wipe it.` },
   { set: 'ragna.now', to: 'stones' }, { goto: 'barrow', x: 150, y: 158, dir: 'left' },
-  { say: 'There are stones to carry, up to the barrow. Marta carries one, and Odd two at a time, and then doors open, and half the village is carrying them. Nobody asked it to.' },
+  { say: 'You walk up to the barrow with them, behind the sledge, and there are stones to carry. Marta carries one, and Odd two at a time, and then doors open, and half the village is carrying them. Nobody asked it to.' },
   { set: 'bier.buried' }, { set: 'bier.seen' }, { run: 'bierHome' }, { set: 'bounty.news', to: NEWS },
   { say: 'When it is done the old man takes the key from round his neck, and hangs it on the cairn. Then they go back over the bridge, the way they came.' },
   { set: 'ragna.now', to: false }, { muster: true },

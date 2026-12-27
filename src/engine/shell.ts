@@ -41,7 +41,7 @@ export interface Store {
  */
 export type Modal = { at?: GameState; cues?: (() => void)[]; face?: Look } & (
   /** `any`: goes away on any key at all, not only the usual ones. `stays`: goes away on none, but by itself. `late`: ticks it holds back, while the picture behind it shows something. */
-  | { k: 'msg'; text: string; more?: boolean; who?: string; any?: boolean; stays?: boolean; late?: number }
+  | { k: 'msg'; text: string; more?: boolean; who?: string; any?: boolean; stays?: boolean; late?: number; veil?: boolean }
   /** `heads`: which of these lines head a section. */
   | { k: 'page'; title: string; lines: string[]; more?: boolean; heads?: number[]; board?: Board }
   /**
@@ -141,6 +141,17 @@ export function boxed(text: string, rows: number, cols = 32): string[] {
 export const TICK_MS = 50;
 /** How many ticks a fire that will not take is seen for, from the spark to the dark. */
 const FLARE = 46;
+/**
+ * Where a telling takes the player off to somewhere else, the picture goes dark on the one place and
+ * comes up on the other: how many ticks it takes to go, when it starts to come back, and when it is back.
+ */
+const VEIL = { gone: 8, back: 11, over: 21 };
+/** How far the hero can be put from where they stood, in the same place, and be taken to have walked it. */
+const STRIDE = 96;
+/** Where the hero was at some moment. */
+type Stood = { room: string; player: { x: number; y: number } };
+/** Has a telling put the hero somewhere that nobody saw them walk to? */
+const apart = (a: Stood, b: Stood): boolean => a.room !== b.room || Math.hypot(a.player.x - b.player.x, (a.player.y - b.player.y) * 2) > STRIDE;
 /** What can be asked in a fight that waits, without its costing a moment. */
 const FREE = ['look', 'map', 'score', 'inventory', 'examine', 'read', 'help', 'status', 'skills', 'journal', 'quests'];
 /** How often, in ticks, a game with nothing hunting in it keeps itself. */
@@ -543,7 +554,8 @@ export class Shell {
   private cueUp(): void {
     const m = this.modal;
     const cues = m ? m.cues : this.afterBoxes;
-    if (!cues?.length) return;
+    // (What is heard, or named, as somewhere else is come to waits until it can be seen.)
+    if (!cues?.length || this.leaving) return;
     if (m) m.cues = undefined;
     else this.afterBoxes = [];
     for (const f of cues) f();
@@ -565,6 +577,24 @@ export class Shell {
   get late(): boolean {
     const m = this.modal;
     return m?.k === 'msg' && !!m.late && (m !== this.shown || this.uiTick - this.shownAt < m.late);
+  }
+
+  /** When the last box was put away, if it left the hero somewhere other than where it was read. */
+  private lifting = -99;
+  /** Ticks since the picture began to go dark, or -1. */
+  private get dimming(): number {
+    const m = this.modal;
+    const t = !m ? this.uiTick - this.lifting : m.k !== 'msg' || !m.veil ? -1 : m === this.shown ? this.uiTick - this.shownAt : 0;
+    return t < VEIL.over ? t : -1;
+  }
+  /** Is the picture still of the place being left? It is kept as it was last drawn, and only goes dark. */
+  get leaving(): boolean {
+    return this.dimming >= 0 && this.dimming < VEIL.gone;
+  }
+  /** How dark the picture is, from one place to another: 0 is not at all. */
+  get veil(): number {
+    const t = this.dimming;
+    return t < 0 ? 0 : Math.min(1, (t + 1) / VEIL.gone, (VEIL.over - t) / (VEIL.over - VEIL.back));
   }
 
   /** The box showing, and when it came up. */
@@ -726,7 +756,9 @@ export class Shell {
   private spot: { room: string; x: number; y: number } | null = null;
 
   /** A box or a menu is put away: when, and where the player stood. */
-  private putAway(): void {
+  private putAway(m?: Modal): void {
+    // The last of a telling, that left the player somewhere else: the picture goes dark on the way there.
+    if (!this.modal && m?.k === 'msg' && m.at && apart(m.at, this.sim.state)) this.lifting = this.uiTick;
     this.closed = this.uiTick;
     this.spot = { room: this.sim.state.room, x: this.sim.p.x, y: this.sim.p.y };
   }
@@ -849,6 +881,7 @@ export class Shell {
     if (this.modal !== this.shown) [this.shown, this.shownAt] = [this.modal, this.uiTick];
     this.cueUp();
     if ((this.waiting || !this.modal) && this.settle()) return;
+    if (!this.modal && this.dimming >= 0) return;
     if (this.back && !this.modal) {
       // Once the story is over, the country has gone on while the player was away from it.
       const told = countryOf(this.sim)?.back(this.sim, this.back.night);
@@ -1393,6 +1426,9 @@ export class Shell {
     if (k === 'hurt') this.beat = 0;
   }
 
+  /** Where the hero was when last looked at. */
+  private stood: Stood | null = null;
+
   /** Turn simulation events into boxes and sounds. */
   private absorb(): void {
     let ended = false;
@@ -1409,6 +1445,7 @@ export class Shell {
     let last: Modal | undefined;
     let moved = false;
     let flared = false;
+    let veiled = false;
     const cue = (f: () => void): void => void (boxed ? cues.push(f) : f());
     for (const [i, e] of events.entries()) {
       const at = this.sim.momentOf(e);
@@ -1447,6 +1484,7 @@ export class Shell {
         cue(() => void (this.flare = { ...e, at: this.uiTick }));
         flared = true;
       }
+      else if (e.t === 'veil') veiled = true;
       else if (e.t === 'sound') cue(() => void (this.settings.sound && this.sounds.push({ s: e.id, vol: e.vol ?? 1, pan: e.pan ?? 0, k: e.k ?? 1 })));
       else if (e.t === 'impact') this.feel(e.k);
       else if (e.t === 'placed') this.bound = this.errand = null;
@@ -1469,8 +1507,11 @@ export class Shell {
           if (!this.sim.rs.actors.some((a) => threat(this.sim, a))) this.save('safe', true);
         }
         const name = this.sim.placeName();
+        const here = e.id === this.sim.state.room;
         moved = true;
         cue(() => {
+          // (A place only passed through in the telling is not named as the one it ended in.)
+          if (!here) return;
           if (said) return this.showNote(said, READ);
           this.noteText = name;
           this.noteUntil = this.uiTick + 60;
@@ -1520,6 +1561,9 @@ export class Shell {
       // Every box this made shows the moment it was said at; the first of them is what was waited for.
       const made = at ? this.modals.slice(open) : [];
       if (made.length) {
+        const [box, was] = [made[0], this.modals[open - 1]?.at ?? (this.stood?.room === at!.room ? this.stood : undefined)];
+        if (box.k === 'msg' && !box.late && (veiled || (was && apart(was, at!)))) [box.veil, box.late] = [true, VEIL.over];
+        veiled = false;
         for (const m of made) m.at = at;
         made[0].cues = cues;
         [cues, last, moved] = [[], made[0], false];
@@ -1529,6 +1573,7 @@ export class Shell {
     else if (last) this.afterBoxes.push(...cues);
     else for (const f of cues) f();
     this.cueUp();
+    this.stood = { room: this.sim.state.room, player: { x: this.sim.p.x, y: this.sim.p.y } };
     const marked = events.some((e) => e.t === 'big');
     if (marked || events.filter((e) => e.t === 'say' || e.t === 'won').length >= 3) this.big = { room: this.sim.state.room, lull: marked ? MARKED : 200, until: this.uiTick + (marked ? MARKED : 200) };
     // The end of the story: after its last words, the saga as a skald would sing it (what this
@@ -1663,7 +1708,7 @@ export class Shell {
         // A line typed while the box was up is sent, and carried out once any boxes still to come are read.
         if (key === 'Enter' && this.input) this.submit(this.input);
       }
-      if (this.modals.length < open) this.putAway();
+      if (this.modals.length < open) this.putAway(m);
       // The last box closed: back to the menu or the bag it was opened from, if it was, and nothing is still to come.
       if (!this.modal) this.resume();
       return true;
@@ -1739,6 +1784,7 @@ export class Shell {
     const m = this.modal;
     if (m?.k !== 'msg' || !this.late) return false;
     m.late = 0;
+    m.veil = false;
     return true;
   }
 
@@ -1751,7 +1797,7 @@ export class Shell {
     if (to) return this.askJourney(to);
     this.modals.shift();
     if (m.k === 'list') m.pick(m.sel);
-    this.putAway();
+    this.putAway(m);
     if (!this.modal) this.resume();
   }
 
