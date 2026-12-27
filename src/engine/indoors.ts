@@ -22,7 +22,7 @@ const rampOf = (p: P, d: number): number => (p.ramp && isRamp(p.ramp) ? R[p.ramp
  * Rounded stones set in mortar, for hearths: a jittered grid of stones, each lit from the upper
  * left. Returns the shade for (x, y), or -1 where there is mortar.
  */
-function cobble(x: number, y: number, seed: number, cw = 9, ch = 7): number {
+export function cobble(x: number, y: number, seed: number, cw = 9, ch = 7): number {
   const gx = Math.floor(x / cw);
   const gy = Math.floor(y / ch);
   let d1 = 1e9;
@@ -1200,13 +1200,14 @@ function arms(sc: Scene, p: P): void {
   const v = p.v ?? 'sword';
   const b = 96;
   if (v === 'spear') {
-    line(sc, x - 16, y + 4, x + 16, y - 2, R.wood, 0.45, b, 1.2);
+    line(sc, x - 16, y + 5, x + 16, y - 1, R.ink, 0.1, b, 1);
+    line(sc, x - 16, y + 4, x + 16, y - 2, R.wood, 0.92, b, 1.2);
     line(sc, x + 16, y - 2, x + 23, y - 4, R.metal, 0.75, b, 1.6);
   } else if (v === 'bow') {
-    for (let k = -12; k <= 12; k++) sc.put(x + Math.round(5 * Math.cos((k / 12) * (Math.PI / 2))), y + 12 + k, R.wood, 0.5, b);
+    for (let k = -12; k <= 12; k++) sc.put(x + Math.round(5 * Math.cos((k / 12) * (Math.PI / 2))), y + 12 + k, R.wood, 0.92, b);
     line(sc, x, y, x, y + 24, R.cream, 0.6, b, 1);
   } else if (v === 'hatchet') {
-    line(sc, x, y, x, y + 14, R.wood, 0.45, b, 1.3);
+    line(sc, x, y, x, y + 14, R.wood, 0.92, b, 1.3);
     for (let py = y; py < y + 5; py++) for (let px = x - 5; px < x; px++) sc.put(px, py, R.metal, 0.5 + 0.08 * (px - x), b);
   } else {
     const long = v === 'longsword' ? 26 : 20;

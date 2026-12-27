@@ -11,7 +11,7 @@ import { canReach, reachable } from './walk';
 import { frontierProblems, roomOf } from './frontier';
 import { landHears } from './outlook';
 import { validateTune } from './tune';
-import type { Cond, Content, Effect, RoomDef, Rule, Topic } from './types';
+import type { Cond, Content, DoorDef, Effect, RoomDef, Rule, Topic } from './types';
 
 /**
  * Check a whole game's content; or, given `only`, one room against it. The second is the gate a
@@ -185,8 +185,13 @@ export function validate(c: Content, only?: RoomDef): string[] {
     if (r.exits?.s && !row(PH - 3)) errs.push(`${w}: south edge cannot be reached`);
     for (const t of r.things ?? []) if (!canReach(seen, t.x, t.y, t.reach ?? 30)) errs.push(`${w}: thing "${t.id}" cannot be reached`);
     for (const n of r.npcs ?? []) if (!canReach(seen, n.x, n.y, 48)) errs.push(`${w}: character "${n.char}" cannot be reached`);
+    // (A door that is only there once it has been made is come to through the wall as it is then.)
+    const then = (d: DoorDef): Uint8Array => {
+      const open = (def.when ?? []).filter((w) => d.if && w.if.every((q) => d.if!.some((k) => JSON.stringify(k) === JSON.stringify(q))));
+      return open.length ? reachable(buildScene(def, open), from[0], from[1]) : seen;
+    };
     for (const d of r.doors ?? [])
-      if (!canReach(seen, (d.x0 + d.x1) / 2, (d.y0 + d.y1) / 2, 6)) errs.push(`${w}: door to "${d.to}" cannot be reached`);
+      if (!canReach(then(d), (d.x0 + d.x1) / 2, (d.y0 + d.y1) / 2, 6)) errs.push(`${w}: door to "${d.to}" cannot be reached`);
   };
   if (only) checkRoom(only);
   // With any gates onto the frontier added, as the game will see it.

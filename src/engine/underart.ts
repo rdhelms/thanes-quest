@@ -1,8 +1,9 @@
-// What a player makes of a house, as it is drawn: what goes on its walls and floor, the ways
-// through to the rooms built on to it, the bench in the workshop; and from the yard, those rooms,
-// the beasts on the gable, and the name over the door.
+// What a player makes of a house, as it is drawn: what goes on its walls and floor, the walls at its
+// two ends and the ways through them to the rooms built on to it, the bench in the workshop; and
+// from the yard, those rooms, the beasts on the gable, and the name over the door.
 
 import { ICONS } from './icons';
+import { cobble } from './indoors';
 import { LAYERS } from './layers';
 import { clamp, hash2, vnoise } from './noise';
 import { isRamp, R } from './palette';
@@ -61,37 +62,120 @@ function twigs(sc: Scene, fl: number): void {
   }
 }
 
-/** A way through a log wall to a room beyond it: 'marked', where it will be; and with 'lit', somebody's fire at the far end of it. */
-function inway(sc: Scene, p: P): void {
-  const { x, y } = p;
-  if (p.v === 'marked') {
-    // Chalk on the logs, and the first cuts of a saw.
-    for (let py = y - 37; py < y - 2; py++) for (const px of [x - 11, x + 11]) if (hash2(px, py, 421) > 0.25) sc.put(px, py, R.white, 0.75, y);
-    for (let px = x - 11; px <= x + 11; px++) if (hash2(px, 0, 422) > 0.2) sc.put(px, y - 37, R.white, 0.75, y);
-    for (let k = 0; k < 6; k++) sc.put(x - 10, y - 36 + k, R.ink, 0.1, y), sc.put(x + 10, y - 36 + k, R.ink, 0.1, y);
-    return;
+/**
+ * The walls at the two ends of a room are seen going away, from the corner at the back (`x`) out
+ * toward the eye: `lit` which way (-1 the left one, 1 the right), and `w` how far across the
+ * picture. Past the near edge of it is the dark. Of a point `k` columns out: how far along it that
+ * is, and where the top and the foot of the wall are there.
+ */
+const along = (p: P, k: number): { t: number; top: number; foot: number } => {
+  const t = k / (p.w ?? 46);
+  return { t, top: 21 - t * 30, foot: p.y + t * (PH - p.y) };
+};
+const outward = (p: P): -1 | 1 => ((p.lit ?? 1) < 0 ? -1 : 1);
+/** Every point of an end wall: `v` how far down it, from 0 to 1, and `far` the same for how far along, evened out for being seen aslant. */
+function eachOn(p: P, f: (x: number, y: number, at: { k: number; t: number; v: number; far: number; dim: number; foot: number }) => void): void {
+  const s = outward(p);
+  for (let k = 0; k <= (p.w ?? 46); k++) {
+    const { t, top, foot } = along(p, k);
+    const dim = (s < 0 ? 0.66 : 0.78) * (0.95 - 0.25 * t) * (k < 2 ? 0.55 : 1);
+    for (let y = Math.max(0, Math.ceil(top)); y < Math.min(PH, foot); y++) f(p.x + s * k, y, { k, t, v: (y - top) / (foot - top), far: Math.log(1 + 1.4 * t) / Math.log(2.4), dim, foot: Math.min(253, Math.round(foot)) });
   }
-  for (let py = y - 40; py < y + 1; py++)
-    for (let px = x - 13; px <= x + 13; px++) {
-      const dx = Math.abs(px - x);
-      const top = py < y - 36;
-      if (dx > 10 || top) {
-        // New wood, paler than what it was cut through.
-        sc.put(px, py, R.wood, (top ? (py === y - 40 ? 0.96 : 0.8) : px < x ? 0.88 : 0.68) - 0.1 * vnoise(px * 0.3, py * 0.2, 423), y);
-        continue;
-      }
-      // Through it: the floor going back, and the wall of the room beyond.
-      const floor = py > y - 7;
-      // (A log wall with firelight on it, brighter low down, and the hearth's own glow at the foot of it.)
-      const near = clamp(1 - Math.hypot((px - x - 2) / 9, (py - y + 11) / 16));
-      if (p.v === 'lit') sc.put(px, py, floor ? R.earth : near > 0.62 ? R.fire : R.wood, floor ? 0.62 : near > 0.62 ? near * 0.8 : 0.34 + 0.4 * near - ((py - y + 200) % 5 === 0 ? 0.12 : 0), y);
-      else sc.put(px, py, floor ? R.earth : R.wood, floor ? 0.5 - 0.03 * (y - py) : 0.24 - 0.012 * dx + (Math.floor((px - x + 40) / 6) & 1 ? 0.03 : 0), y);
-      if (dx > 8 && !floor) sc.put(px, py, R.ink, 0.12, y);
-    }
-  // The door itself, back against the wall on the far side, on a leather hinge.
-  for (let py = y - 34; py < y - 3; py++) for (let k = 0; k < 4; k++) sc.put(x - 10 + k, py, R.wood, k === 3 ? 0.2 : 0.46, y);
-  for (const py of [y - 28, y - 10]) for (let k = 0; k < 5; k++) sc.put(x - 11 + k, py, R.leather, 0.5, y);
 }
+
+/** An end wall, of logs, or of stone. */
+function endwall(sc: Scene, p: P): void {
+  const s = outward(p);
+  const w = p.w ?? 46;
+  const LOG = [0.52, 0.46, 0.38, 0.3, 0.22, 0.1];
+  eachOn(p, (x, y, { k, v, far, dim, foot }) => {
+    if (p.ramp === 'stone') {
+      const c = cobble(Math.round(far * 60), Math.round(v * 76), 303, 11, 8);
+      return sc.put(x, y, R.stone, (c < 0 ? 0.12 : c * 0.85) * dim, foot);
+    }
+    const u = v * 12.6;
+    sc.put(x, y, R.wood, (LOG[Math.floor((u - Math.floor(u)) * 6)] + (vnoise(k * 0.5, Math.floor(u) * 5.3, 71) - 0.5) * 0.12) * dim, foot);
+  });
+  for (let k = 0; k < PW; k++) {
+    const x = p.x + s * k;
+    if (x < 0 || x >= PW) break;
+    const { t, top, foot } = along(p, k);
+    if (k > w) for (let y = 0; y < PH; y++) sc.put(x, y, R.ink, 0, 255);
+    // The beam along the top of it.
+    else for (let j = 0; j < 4; j++) sc.put(x, Math.round(top) - 4 + j, R.wood, (j === 0 ? 0.5 : 0.25) * (1 - 0.3 * t), 253);
+    sc.blockRect(x, 0, x + 1, k > w ? PH : foot + 1);
+  }
+}
+
+/** What an end wall is covered with: a band of dyed wool (`ramp` its colour), or boards. */
+function endcover(sc: Scene, p: P): void {
+  const cloth = p.ramp && isRamp(p.ramp) ? R[p.ramp] : null;
+  eachOn(p, (x, y, { k, v, far, dim, foot }) => {
+    if (cloth !== null) {
+      const u = (v - 0.18) / 0.38;
+      if (u < 0 || u > 1.1) return;
+      if (u > 1) return void (sc.shade[y * PW + x] *= 0.75);
+      const lozenge = Math.abs(((far * 4.5) % 1) - 0.5) * 1.6 + Math.abs(u - 0.5) * 2;
+      const pat = Math.abs(u - 0.12) < 0.03 || Math.abs(u - 0.88) < 0.03 || (lozenge < 0.5 && lozenge > 0.26);
+      return sc.put(x, y, pat ? R.cream : cloth, (0.52 + 0.1 * Math.sin(k * 0.7) + (pat ? 0.1 : 0)) * dim, foot);
+    }
+    const low = v > 0.6;
+    const b = far * (low ? 6 : 9);
+    const seam = b - Math.floor(b) < (low ? 0.16 : 0.22);
+    let shade = (low ? 0.46 : 0.6) + 0.12 * (hash2(Math.floor(b), low ? 1 : 0, 221) - 0.5) + (vnoise(k * 0.6, y * 0.05, 222) - 0.5) * 0.1;
+    if (seam) shade = 0.18;
+    if (v > 0.575 && v < 0.625) shade = v < 0.59 ? 0.78 : v < 0.612 ? 0.5 : 0.14;
+    if (v > 0.965) shade = v < 0.975 ? 0.66 : 0.3;
+    sc.put(x, y, R.wood, shade * dim, foot);
+  });
+}
+
+/** From where to where along an end wall the way through it is, and the rows it can be walked through in. */
+const WAY = { from: 0.2, to: 0.62, y0: 114, y1: 140 };
+/** The ground that is the way through an end wall. */
+export function throughWall(x: number, side: number): { x0: number; y0: number; x1: number; y1: number } {
+  return { x0: Math.min(x + side * 17, x + side * 27), y0: WAY.y0, x1: Math.max(x + side * 17, x + side * 27), y1: WAY.y1 };
+}
+
+/** The way through an end wall to the room beyond it: 'marked', where it will be; and with 'lit', somebody's fire on the far side. */
+function endway(sc: Scene, p: P): void {
+  const s = outward(p);
+  const marked = p.v === 'marked';
+  eachOn(p, (x, y, { k, t, foot: base }) => {
+    if (t < WAY.from || t > WAY.to) return;
+    const { top, foot } = along(p, k);
+    const h = (foot - top) * 0.56;
+    const up = foot - y;
+    if (up > h) return;
+    const edge = t < WAY.from + 0.06 || t > WAY.to - 0.06;
+    if (marked) {
+      // Chalk on the logs.
+      if ((t < WAY.from + 0.03 || t > WAY.to - 0.03 || up > h - 1.5) && hash2(k, y, 421) > 0.25) sc.put(x, y, R.white, 0.7, base);
+      return;
+    }
+    // New wood round it, paler than what it was cut through.
+    if (edge || up > h - 4) return sc.put(x, y, R.wood, (edge ? (t < 0.4 ? 0.62 : 0.84) : 0.92) * (s < 0 ? 0.92 : 1) - 0.1 * vnoise(k * 0.6, y * 0.2, 423), base);
+    // Through it: the floor going on, and the wall of the room beyond.
+    const floor = up < 5 + 9 * t;
+    const near = clamp(1 - Math.hypot((t - 0.44) / 0.2, (up - 20) / 30));
+    if (p.v === 'lit') sc.put(x, y, floor ? R.earth : R.wood, floor ? 0.62 : 0.34 + 0.4 * near - ((y + 200) % 6 === 0 ? 0.12 : 0), 97);
+    else sc.put(x, y, floor ? R.earth : R.wood, floor ? 0.44 : 0.16 + 0.06 * near + ((y + 200) % 6 === 0 ? -0.06 : 0), 97);
+  });
+  if (marked) return;
+  const out = p.x + s * 32;
+  sc.unblockRect(Math.min(p.x, out), WAY.y0 - 1, Math.max(p.x, out) + 1, WAY.y1 + 2);
+}
+
+/** The same thing hung on an end wall, seen aslant. */
+const aslant = (t: string) => (sc: Scene, p: P, def: Parameters<(typeof PROPS)[string]['draw']>[2]): void => {
+  const { put } = sc;
+  sc.put = (x, y, ramp, shade, base) => put.call(sc, Math.round(p.x + (x - p.x) * 0.5), y, ramp, shade * 0.85, base);
+  try {
+    PROPS[t].draw(sc, { ...p, t }, def);
+  } finally {
+    sc.put = put;
+  }
+};
 
 /** One good board pegged to the wall. */
 function wallshelf(sc: Scene, p: P): void {
@@ -298,7 +382,11 @@ Object.assign(LAYERS, {
 
 const draw = (fn: (sc: Scene, p: P) => void) => ({ draw: fn });
 Object.assign(PROPS, {
-  inway: draw(inway),
+  endwall: draw(endwall),
+  endcover: draw(endcover),
+  endway: draw(endway),
+  shield_end: { draw: aslant('shield') },
+  arms_end: { draw: aslant('arms') },
   wallshelf: draw(wallshelf),
   onshelf: draw(onshelf),
   workbench: draw(workbench),

@@ -40,8 +40,10 @@ export function* above(sc: Scene, def: SceneDef, out: Uint8Array, grey: boolean)
   const white = def.layers.some((l) => l.t === 'whiteout');
   // Whatever stands right up through the top of the picture: how far in from its nearer side each column of it is.
   const inside = new Int16Array(PW);
+  // (The walls at the ends of a room, that are seen going away, go on up as the one between them does.)
+  const ends = def.props.filter((p) => p.t === 'endwall');
   for (let x = 0; x < PW; x++) {
-    if (!sc.pri[x]) continue;
+    if (!sc.pri[x] || ends.some((p) => (x - p.x) * p.lit! >= 0 && (x - p.x) * p.lit! <= p.w!)) continue;
     let k = 0;
     while (k < 60 && x - k >= 0 && x + k < PW && sc.pri[x - k] && sc.pri[x + k]) k++;
     inside[x] = k;
@@ -114,6 +116,11 @@ export function below(sc: Scene, def: SceneDef, out: Uint8Array, from: number, t
     clods.along(earths, 0, 0.16, Y * 0.32);
     for (let x = 0; x < PW; x++) {
       const i = y * PW + x;
+      // (Past the walls of a room there is nothing, however far down.)
+      if (indoors && sc.pri[last + x] === 255) {
+        out[i] = pixel(sc, last + x, x, Y);
+        continue;
+      }
       // The skirts of a tree cut off by the foot of the picture, down to where it stands.
       if (sc.pri[last + x] > Y && y < 8) {
         out[i] = pixel(sc, last + x, x, Y);

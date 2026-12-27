@@ -6,9 +6,9 @@
 
 import { warm } from './cold';
 import { threat } from './combat';
-import { kindAt, roomOf, saidAt, wildId } from './frontier';
+import { kindAt, parseWild, roomOf, saidAt, wildId } from './frontier';
 import { gainSkill } from './growth';
-import { claimRule, FL, flipped, goInside, homeEntry, homeId, houseFlag, houseIn, houseKey, houseLit, houses, owned, parseHome, partOf, setIndoors, yardOf, type HousePart } from './home';
+import { claimRule, DOOR_X, FL, flipped, goInside, homeId, houseFlag, houseIn, houseKey, houseLit, houses, owned, parseHome, partOf, setIndoors, turned, yardOf, type HousePart } from './home';
 import { about, parts as stuffOf, smokeSettle, spend, takes, wanting } from './make';
 import { mix, stream } from './noise';
 import { full } from './pack';
@@ -16,7 +16,7 @@ import { all, run, test } from './rules';
 import { houseAt, lodgers, needs, settleDo, settleSleep } from './settle';
 import { DAY_LENGTH, iconOf, type Sim } from './sim';
 import type { ChoiceRow, Cond, Content, DoorDef, HomeFixture, HouseDef, HouseSpot, HouseUp, LayerDef, LightDef, MakeRecipe, NpcDef, PropDef, RoomDef, Rule, ThingDef } from './types';
-import './underart';
+import { throughWall } from './underart';
 
 const H = (house: string, more: { min?: number; is?: string | true } = {}): Cond => ({ house, ...more });
 const not = (c: Cond): Cond => ({ not: c });
@@ -29,11 +29,20 @@ const done = (work: string): Cond => (work === 'roof' ? H('roof') : H(`done.${wo
 const BACK = H('back', { min: 2 });
 const SHOP = H('shop', { min: 2 });
 
-/** Where the doors through to the rooms built on are, in the wall with the hearth. */
-const BACK_X = 98;
-const SHOP_X = 206;
+/**
+ * Where the two back corners of each room are, and how far across the picture an end wall comes
+ * from there. The bedroom is past the left end of the room with the hearth, and the workshop past
+ * the right (or the other way about: see `flipped`).
+ */
+const CORNERS: Record<HousePart, [left: number, right: number]> = { '': [74, 246], back: [104, 216], shop: [96, 224] };
+const DEEP = 46;
+/** The ways through: which end of the room with the hearth each is at, and of the room beyond it, and where somebody coming through stands. */
+const WAYS = {
+  back: { x: CORNERS[''][0], side: -1, from: CORNERS.back[1] },
+  shop: { x: CORNERS[''][1], side: 1, from: CORNERS.shop[0] },
+} as const;
 /** How far the shelf's three places are apart, and where they are. */
-const SHELF = { x: 206, y: 51, places: [-11, 0, 11] };
+const SHELF = { x: 122, y: 45, places: [-13, 0, 13] };
 
 /** Where in a hut a thing can be put up: on the wall, the pegs, the floor, the bed, the hearth, the roof. */
 const PLACES = ['inscription', 'pegs', 'ground', 'bed', 'hearth', 'roof', 'hall', 'door', 'window'];
@@ -47,7 +56,22 @@ const listed = (parts: string[], and = 'and'): string => (parts.length < 2 ? par
 // The rooms
 
 function room(c: Content, X: number, Y: number, part: HousePart, out: [number, number]): RoomDef | undefined {
-  return part ? builtOn(c, X, Y, part) : hearthRoom(c, X, Y, out);
+  return part ? builtOn(c, X, Y, part, turned(out[0])) : hearthRoom(c, X, Y, out);
+}
+
+/** The walls at the two ends of a room. */
+const ends = (part: HousePart, ramp?: 'stone'): PropDef[] => CORNERS[part].map((x, k) => ({ t: 'endwall', x, y: FL, w: DEEP, z: 1, lit: k ? 1 : -1, ...(ramp ? { ramp } : {}) }));
+/** What they are covered with. */
+const cover = (part: HousePart, ramp?: PropDef['ramp']): PropDef[] => CORNERS[part].map((x, k) => ({ t: 'endcover', x, y: FL, w: DEEP, z: 2, lit: k ? 1 : -1, ...(ramp ? { ramp } : {}) }));
+/** A way through the wall at one end. */
+const way = (x: number, side: number, v?: string): PropDef => ({ t: 'endway', x, y: FL, w: DEEP, z: 3, lit: side, ...(v ? { v } : {}) });
+
+/** Through to a room built on, or back from it: the door, and where one comes out of it. */
+function through(id: string, part: 'back' | 'shop', back: boolean, flip: boolean): DoorDef {
+  const w = WAYS[part];
+  const [x, side, other] = back ? [w.from, -w.side, w.x] : [w.x, w.side, w.from];
+  const fx = (n: number): number => (flip ? 320 - n : n);
+  return { ...throughWall(fx(x), flip ? -side : side), to: id, x: fx(other - side * 8), y: 128, dir: (side < 0) !== flip ? 'left' : 'right' };
 }
 
 /** The room with the hearth in it: its door goes out to the yard at `out`. */
@@ -58,10 +82,10 @@ function hearthRoom(c: Content, X: number, Y: number, out: [number, number]): Ro
   const id = homeId(X, Y);
   const roll = stream(mix(X, Y, c.frontier!.seed, 1213));
   // Huts differ: which way round they are, and what colour the bed-curtain is.
-  const flip = flipped(c, X, Y);
+  const flip = turned(out[0]);
   const fx = (x: number): number => (flip ? 320 - x : x);
   const at = (p: PropDef): PropDef => mirrored(p, flip);
-  const door = fx(278);
+  const door = fx(DOOR_X);
   const stone = !!houseAt(c, outside)?.stone;
   /** (A hut the player built, or put a roof on, was nobody's before.) */
   const built = kindAt(c, X, Y) !== 'steading';
@@ -72,35 +96,35 @@ function hearthRoom(c: Content, X: number, Y: number, out: [number, number]): Ro
   // Three cloaks left on the pegs, until the one worth having is taken: in the first house there was, and nowhere else.
   const cloak: Cond[] = [{ flag: 'home.at', is: outside }, not(H('cloak'))];
 
-  const bed = (ramp: string): PropDef => at({ t: 'boxbed', x: 40, y: FL, w: 58, h: 66, ramp } as PropDef);
+  const bed = (ramp: string): PropDef => at({ t: 'boxbed', x: 221, y: FL, w: 48, h: 66, ramp } as PropDef);
   const when: NonNullable<RoomDef['scene']['when']> = [
     // The walls and the floor.
     { if: [H('floor', { is: 'boards' })], layers: [{ t: 'planks', floor: FL }] },
     { if: [H('floor', { is: 'twigs' })], layers: [{ t: 'twigs', floor: FL }] },
-    { if: [H('walls', { is: 'boards' })], layers: [{ t: 'boards', from: 24, floor: FL }] },
-    ...h.colours.map((k) => ({ if: [H('walls', { is: k.id })], layers: [{ t: 'hangings', floor: FL, ramp: k.ramp }] as LayerDef[] })),
+    { if: [H('walls', { is: 'boards' })], layers: [{ t: 'boards', from: 24, floor: FL }], props: cover('') },
+    ...h.colours.map((k) => ({ if: [H('walls', { is: k.id })], layers: [{ t: 'hangings', floor: FL, ramp: k.ramp }] as LayerDef[], props: cover('', k.ramp) })),
     { if: h.colours.map((k) => not(H('curtain', { is: k.id }))), props: [bed(curtain)] },
     ...h.colours.map((k) => ({ if: [H('curtain', { is: k.id })], props: [bed(k.ramp)] })),
-    { if: [{ night: false }], props: [at({ t: 'hutwindow', x: 232, y: 60, w: 22, h: 24 })] },
-    { if: [{ night: true }], props: [at({ t: 'hutwindow', x: 232, y: 60, w: 22, h: 24, v: 'night' })] },
-    { if: [...cloak, not(BACK)], props: [at({ t: 'pegs', x: 96, y: 46, w: 34 })] },
-    { if: [not(BACK), { any: cloak.map(not) }], props: [at({ t: 'pegs', x: 96, y: 46, w: 34, v: 'two' })] },
-    { if: [COLD], props: [at({ t: 'fireplace', x: 160, y: FL, w: 54, v: 'hut', lit: -1 }), at({ t: 'rime', x: 0, y: 1, w: FL, h: 22 })] },
-    { if: [LIT], props: [at({ t: 'fireplace', x: 160, y: FL, w: 54, v: 'hut', lit: 2 })], lights: [{ x: fx(160), y: 100, r: 100, i: 1.2, kind: 'warm' }] },
+    { if: [{ night: false }], props: [at({ t: 'hutwindow', x: 112, y: 74, w: 18, h: 20 })] },
+    { if: [{ night: true }], props: [at({ t: 'hutwindow', x: 112, y: 74, w: 18, h: 20, v: 'night' })] },
+    { if: cloak, props: [at({ t: 'pegs', x: 134, y: 53, w: 22 })] },
+    { if: [{ any: cloak.map(not) }], props: [at({ t: 'pegs', x: 134, y: 53, w: 22, v: 'two' })] },
+    { if: [COLD], props: [at({ t: 'fireplace', x: 170, y: FL, w: 44, v: 'hut', lit: -1 }), at({ t: 'rime', x: 0, y: 0, w: FL, h: 22 })] },
+    { if: [LIT], props: [at({ t: 'fireplace', x: 170, y: FL, w: 44, v: 'hut', lit: 2 })], lights: [{ x: fx(170), y: 100, r: 100, i: 1.2, kind: 'warm' }] },
     // The wood stacked by the hearth, more of it the more there is; until there is somewhere better for it.
-    { if: [not(THEIRS), H('wood', { min: 1 }), not(SHOP)], props: [at({ t: 'woodpile', x: 196, y: FL + 10, seed: 3, v: 'dry' })] },
-    { if: [not(THEIRS), H('wood', { min: 4 }), not(SHOP), not(BACK)], props: [at({ t: 'woodpile', x: 98, y: FL + 10, seed: 5, v: 'dry' })] },
+    { if: [not(THEIRS), H('wood', { min: 1 }), not(SHOP)], props: [at({ t: 'woodpile', x: 110, y: FL + 9, seed: 3, v: 'dry' })] },
+    { if: [not(THEIRS), H('wood', { min: 4 }), not(SHOP)], props: [at({ t: 'woodpile', x: 113, y: FL + 18, seed: 5, v: 'dry' })] },
     // The ways through.
-    { if: [H('back', { min: 1 }), not(BACK)], props: [at({ t: 'inway', x: BACK_X, y: FL, v: 'marked' })] },
-    { if: [H('shop', { min: 1 }), not(SHOP)], props: [at({ t: 'inway', x: SHOP_X, y: FL, v: 'marked' })] },
-    { if: [BACK], props: [at({ t: 'inway', x: BACK_X, y: FL })] },
-    { if: [SHOP], props: [at({ t: 'inway', x: SHOP_X, y: FL })] },
+    ...(['back', 'shop'] as const).flatMap((k) => [
+      { if: [H(k, { min: 1 }), not(H(k, { min: 2 }))], props: [at(way(WAYS[k].x, WAYS[k].side, 'marked'))] },
+      { if: [H(k, { min: 2 })], props: [at(way(WAYS[k].x, WAYS[k].side))] },
+    ]),
     // What has been made for it.
-    { if: [H('table')], props: [at({ t: 'table', x: 212, y: 146, w: 46 }), at({ t: 'bench', x: 212, y: 161, w: 40 })] },
-    { if: [H('rug')], props: [at({ t: 'rug', x: 112, y: 142, w: 26, h: 7 })] },
-    { if: [H('shelf')], props: [at({ t: 'wallshelf', x: SHELF.x, y: SHELF.y, w: 36 })] },
+    { if: [H('table')], props: [at({ t: 'table', x: 118, y: 147, w: 44 }), at({ t: 'bench', x: 118, y: 161, w: 38 })] },
+    { if: [H('rug')], props: [at({ t: 'rug', x: 200, y: 148, w: 26, h: 7 })] },
+    { if: [H('shelf')], props: [at({ t: 'wallshelf', x: SHELF.x, y: SHELF.y, w: 42 })] },
     // Whoever lives here, and what they do for a living.
-    ...(trade ? [{ if: [THEIRS], props: [{ t: 'table', x: 212, y: 146, w: 46 }, { t: 'woodpile', x: 196, y: FL + 10, seed: 3, v: 'dry' }, ...trade.props].map((p) => at(p as PropDef)) }, { if: [H('grown')], props: [at({ t: 'bench', x: 56, y: 150, w: 48, v: 'bed' })] }] : []),
+    ...(trade ? [{ if: [THEIRS], props: [{ t: 'table', x: 118, y: 147, w: 44 }, { t: 'woodpile', x: 110, y: FL + 9, seed: 3, v: 'dry' }, ...trade.props].map((p) => at(p as PropDef)) }, { if: [H('grown')], props: [at({ t: 'bench', x: 240, y: 154, w: 44, v: 'bed' })] }] : []),
   ];
   for (const w of h.works) {
     if (w.before?.length) when.push({ if: [not(done(w.id)), not(THEIRS)], props: w.before.map(at) });
@@ -109,22 +133,22 @@ function hearthRoom(c: Content, X: number, Y: number, out: [number, number]): Ro
 
   const things: ThingDef[] = [
     {
-      id: 'hearth', nouns: ['hearth', 'ash'], x: fx(160), y: FL + 8, reach: 44, try: ['light the fire'], look: t.hearthCold,
+      id: 'hearth', nouns: ['hearth', 'ash'], x: fx(170), y: FL + 8, reach: 44, try: ['light the fire'], look: t.hearthCold,
       tryWhen: [{ if: [MINE, LIT], try: ['put wood on the fire', 'sit by the fire'] }, { if: [LIT], try: ['sit by the fire'] }],
       lookWhen: [{ if: [THEIRS], look: t.fireLived }, { if: [LIT], look: t.hearthLit }],
     },
-    { id: 'bed', nouns: ['bed'], x: fx(40), y: FL + 10, reach: 40, try: ['sleep'], look: t.bed, lookWhen: [{ if: [THEIRS], look: t.bedTheirs }] },
-    { id: 'chest', nouns: ['chest'], x: fx(74), y: FL + 22, reach: 30, store: true, try: ['open chest'], look: t.chest, if: [MINE] },
-    { id: 'chestleft', nouns: ['chest'], x: fx(74), y: FL + 22, reach: 400, look: t.chestEmpty, lookWhen: [{ if: [THEIRS], look: t.chestTheirs }], if: [not(MINE)] },
-    { id: 'woodstack', nouns: ['woodpile'], x: fx(196), y: FL + 12, reach: 400, look: t.stackNone, lookWhen: [{ if: [H('wood', { min: 2 })], look: t.stackMany }, { if: [H('wood', { min: 1 })], look: t.stackOne }], if: [not(THEIRS)] },
-    { id: 'cloaks', nouns: ['bearcloak', 'pegs'], x: fx(96), y: FL + 10, reach: 44, try: [], tryWhen: [{ if: cloak, try: ['take a cloak'] }], look: t.cloaksEmpty, lookWhen: [{ if: cloak, look: t.cloaks }, { if: [MINE], look: t.cloaksLeft }], if: [not(BACK)] },
-    { id: 'window', nouns: ['window'], x: fx(232), y: 72, reach: 400, look: t.window },
+    { id: 'bed', nouns: ['bed'], x: fx(234), y: FL + 12, reach: 40, try: ['sleep'], look: t.bed, lookWhen: [{ if: [THEIRS], look: t.bedTheirs }] },
+    { id: 'chest', nouns: ['chest'], x: fx(209), y: FL + 22, reach: 30, store: true, try: ['open chest'], look: t.chest, if: [MINE] },
+    { id: 'chestleft', nouns: ['chest'], x: fx(209), y: FL + 22, reach: 400, look: t.chestEmpty, lookWhen: [{ if: [THEIRS], look: t.chestTheirs }], if: [not(MINE)] },
+    { id: 'woodstack', nouns: ['woodpile'], x: fx(128), y: FL + 10, reach: 400, look: t.stackNone, lookWhen: [{ if: [H('wood', { min: 2 })], look: t.stackMany }, { if: [H('wood', { min: 1 })], look: t.stackOne }], if: [not(THEIRS)] },
+    { id: 'cloaks', nouns: ['bearcloak', 'pegs'], x: fx(134), y: FL + 10, reach: 44, try: [], tryWhen: [{ if: cloak, try: ['take a cloak'] }], look: t.cloaksEmpty, lookWhen: [{ if: cloak, look: t.cloaks }, { if: [MINE], look: t.cloaksLeft }] },
+    { id: 'window', nouns: ['window'], x: fx(112), y: 74, reach: 400, look: t.window },
     { id: 'door', nouns: ['door'], x: door, y: FL + 8, reach: 400, look: t.door },
     { id: 'roof', nouns: ['roof'], x: 160, y: 20, reach: 400, look: t.roof, lookWhen: [{ if: [done('roof')], look: t.roofDone }] },
-    { id: 'backdoor', nouns: ['bedroom'], x: fx(BACK_X), y: FL + 8, reach: 400, look: t.backDoor, try: ['go into the bedroom'], if: [BACK] },
-    { id: 'shopdoor', nouns: ['workshop'], x: fx(SHOP_X), y: FL + 8, reach: 400, look: t.shopDoor, try: ['go into the workshop'], if: [SHOP] },
-    { id: 'shelf', nouns: ['shelf'], x: fx(SHELF.x), y: 66, reach: 400, look: t.shelfEmpty, try: ['put something on the shelf'], if: [MINE, H('shelf')] },
-    { id: 'table', nouns: ['table', 'bench'], x: fx(212), y: 146, reach: 60, look: t.table, if: [{ any: [H('table'), THEIRS] }] },
+    { id: 'backdoor', nouns: ['bedroom'], x: fx(WAYS.back.x - 14), y: 116, reach: 44, look: t.backDoor, try: ['go into the bedroom'], if: [BACK] },
+    { id: 'shopdoor', nouns: ['workshop'], x: fx(WAYS.shop.x + 14), y: 116, reach: 44, look: t.shopDoor, try: ['go into the workshop'], if: [SHOP] },
+    { id: 'shelf', nouns: ['shelf'], x: fx(SHELF.x), y: 46, reach: 150, look: t.shelfEmpty, try: ['put something on the shelf'], if: [MINE, H('shelf')] },
+    { id: 'table', nouns: ['table', 'bench'], x: fx(118), y: 146, reach: 60, look: t.table, if: [{ any: [H('table'), THEIRS] }] },
     ...(trade ? [{ id: 'trade', nouns: trade.nouns, x: fx(trade.x), y: trade.y, reach: 400, look: trade.look, if: [THEIRS] } as ThingDef] : []),
   ];
   // What is to be done about the place is offered by whatever it is done to, until it is done.
@@ -142,9 +166,8 @@ function hearthRoom(c: Content, X: number, Y: number, out: [number, number]): Ro
       });
   }
 
-  const back = homeId(X, Y, 'back');
-  const shop = homeId(X, Y, 'shop');
-  const [ex, ey] = homeEntry(c, X, Y);
+  const [back, shop] = (['back', 'shop'] as const).map((k): DoorDef => ({ ...through(homeId(X, Y, k), k, false, flip), if: ofHouse(outside, [H(k, { min: 2 })]) }));
+  const going = (d: DoorDef): Rule['do'] => [{ goto: d.to, x: d.x, y: d.y, dir: d.dir }];
   const rules: Rule[] = [
     // The first time in, what there is to be seen of whoever had it.
     ...(built ? [] : [{ enter: true, if: [...NOBODYS, not({ flag: `seen.${id}` })], do: [{ set: `seen.${id}` }, { say: left }] } as Rule]),
@@ -158,28 +181,27 @@ function hearthRoom(c: Content, X: number, Y: number, out: [number, number]): Ro
     ...(h.works.some((w) => w.id === 'sweep') && t.sweepVeth ? [{ on: 'veth', if: [not(done('sweep')), not(THEIRS)], do: [{ run: 'house', arg: 'did:sweep' }, { say: t.sweepVeth }] } as Rule] : []),
     ...rack(c),
     ...works(c, h),
-    { on: ['enter bedroom', 'open bedroom'], if: [BACK], do: [{ goto: back, x: ex, y: ey, dir: 'left' }] },
-    { on: ['enter workshop', 'open workshop'], if: [SHOP], do: [{ goto: shop, x: ex, y: ey, dir: 'left' }] },
+    { on: ['enter bedroom', 'open bedroom'], if: [BACK], do: going(back) },
+    { on: ['enter workshop', 'open workshop'], if: [SHOP], do: going(shop) },
     { on: ['leave', 'enter door', 'open door'], do: [{ goto: outside, x: out[0], y: out[1], dir: 'down' }] },
   ];
 
-  const through = (x: number, to: string, on: Cond): DoorDef => ({ x0: fx(x) - 9, y0: FL + 9, x1: fx(x) + 9, y1: FL + 11, to, x: ex, y: ey, dir: flip ? 'right' : 'left', if: [on] });
   const smoke = c.make?.smoke;
   if (smoke) {
     const up = done(smoke.work);
     things.push({
-      id: 'rack', nouns: ['rack'], x: fx(124), y: 46, reach: 400, look: t.rackNone, if: [MINE],
+      id: 'rack', nouns: ['rack'], x: fx(DOOR_X), y: 40, reach: 400, look: t.rackNone, if: [MINE],
       lookWhen: [{ if: [not(up)], look: t.rackNone }, { if: [{ make: 'smoked' }], look: t.rackDone }, { if: [{ make: 'hung' }], look: t.rackHung }, { if: [up], look: t.rackEmpty }],
       try: [], tryWhen: [{ if: [up, { make: 'smoked' }], try: ['take the smoked meat'] }, { if: [up, { make: 'meat' }], try: ['hang the meat on the rack'] }],
     });
-    when.push({ if: [up, { make: 'hung' }], props: [at({ t: 'hang', x: 116, y: 40, h: 1, v: 'meat' }), at({ t: 'hang', x: 132, y: 40, h: 1, v: 'meat' })] });
+    when.push({ if: [up, { make: 'hung' }], props: [at({ t: 'hang', x: 80, y: 41, h: 1, v: 'meat' }), at({ t: 'hang', x: 96, y: 41, h: 1, v: 'meat' })] });
   }
 
   // Whoever lives here is in when the player is: they come in after them.
   const folk: NpcDef[] = theirs
     ? [
-        { char: theirs.site.who, x: fx(150), y: 126, wander: flip ? [136, 120, 200, 134] : [120, 120, 184, 134], if: [THEIRS, not({ country: `out:${theirs.site.who}` })] },
-        ...(theirs.site.kin ? [{ char: theirs.site.kin, x: fx(246), y: 126, wander: (flip ? [60, 120, 96, 134] : [224, 120, 260, 134]) as [number, number, number, number], if: [H('grown')] }] : []),
+        { char: theirs.site.who, x: fx(160), y: 126, wander: flip ? [136, 120, 200, 132] : [120, 120, 184, 132], if: [THEIRS, not({ country: `out:${theirs.site.who}` })] },
+        ...(theirs.site.kin ? [{ char: theirs.site.kin, x: fx(98), y: 126, wander: (flip ? [206, 120, 236, 132] : [84, 120, 114, 132]) as [number, number, number, number], if: [H('grown')] }] : []),
       ]
     : [];
   const tidy = (e: { if: Cond[]; look: string }) => ({ ...e, if: [not(THEIRS), ...e.if] });
@@ -207,14 +229,14 @@ function hearthRoom(c: Content, X: number, Y: number, out: [number, number]): Ro
     scene: {
       kind: 'indoor', walkTop: 104, ambient: 0.42,
       layers: [{ t: 'interior', floor: FL, wall: stone ? 'stone' : 'log' }, ...(stone ? [] : [{ t: 'earthfloor', floor: FL }]), { t: 'thatchroof', y: 20 }],
-      props: [at({ t: 'doorway', x: 278, y: FL }), at({ t: 'threshold', x: 278, y: FL + 5, w: 30 }), at({ t: 'plankchest', x: 74, y: FL + 14 })],
+      props: [...ends('', stone ? 'stone' : undefined), { t: 'doorway', x: DOOR_X, y: FL }, { t: 'threshold', x: DOOR_X, y: FL + 5, w: 22 }, { t: 'plankchest', x: 209, y: FL + 14 }].map((p) => at(p as PropDef)),
       when: drawnFor(outside, when),
-      lights: [{ x: fx(232), y: 60, r: 22, i: 0.35, kind: 'glow' }],
+      lights: [{ x: fx(112), y: 74, r: 22, i: 0.35, kind: 'glow' }],
     },
     doors: [
       { x0: door - 8, y0: FL + 9, x1: door + 8, y1: FL + 11, to: outside, x: out[0], y: out[1], dir: 'down', out: true },
-      through(BACK_X, back, BACK),
-      through(SHOP_X, shop, SHOP),
+      back,
+      shop,
     ],
     things,
     ...(folk.length ? { npcs: folk } : {}),
@@ -225,7 +247,8 @@ function hearthRoom(c: Content, X: number, Y: number, out: [number, number]): Ro
 /** What a house nobody has named is called under the picture: the place it is at. */
 const roomNamed = (c: Content, X: number, Y: number): string => roomOf(c, wildId(X, Y))?.name ?? c.frontier!.home!.name;
 
-const mirrored = (p: PropDef, flip: boolean): PropDef => (flip ? { ...p, x: 320 - p.x - (p.t === 'woodpile' ? 34 : 0), ...(p.x1 !== undefined ? { x1: 320 - p.x1 } : {}) } : p);
+const mirrored = (p: PropDef, flip: boolean): PropDef =>
+  flip ? { ...p, x: 320 - p.x - (p.t === 'woodpile' ? 34 : 0), ...(p.x1 !== undefined ? { x1: 320 - p.x1 } : {}), ...(/^end/.test(p.t) ? { lit: -p.lit! } : {}), ...(p.t === 'drift' ? { v: p.v === 'left' ? undefined : 'left' } : {}) } : p;
 
 /** The same conditions, asked of this house wherever the player is: its picture may be made ready before they come in (see src/ahead.ts). */
 function ofHouse(wild: string, conds: Cond[]): Cond[] {
@@ -247,34 +270,31 @@ const told = (c: Content, part: string): { if: Cond[]; look: string }[] =>
     return [...first, ...spots.map((s) => ({ if: [H(`has.${f.item}`, { is: s.id })], look: `${/^[aeiou]/.test(name) ? 'An' : 'A'} ${name} ${isWall(f) ? 'hangs' : 'lies'} ${at_(s)}.` }))];
   });
 /** Where a spot is, said in the room it is in. */
-const at_ = (s: HouseSpot): string => put_(s).replace(/, \w+ side$/, '');
-/** The same, with which side of the hearth it is: said of where a thing has just been moved to. */
-const put_ = (s: HouseSpot): string => s.label.replace(/^in the \w+, /, '');
+const at_ = (s: HouseSpot): string => s.label.replace(/^in the \w+, /, '');
 
 /** A bedroom, or a workshop, built on to the room with the hearth. */
-function builtOn(c: Content, X: number, Y: number, part: 'back' | 'shop'): RoomDef {
+function builtOn(c: Content, X: number, Y: number, part: 'back' | 'shop', flip: boolean): RoomDef {
   const h = inside(c);
   const t = h.text;
-  const flip = flipped(c, X, Y);
   const fx = (x: number): number => (flip ? 320 - x : x);
   const at = (p: PropDef): PropDef => mirrored(p, flip);
-  const door = fx(278);
-  const main = homeId(X, Y);
   const back = part === 'back';
-  const to = { goto: main, x: fx(back ? BACK_X : SHOP_X), y: FL + 20, dir: 'down' as const };
+  const door = through(homeId(X, Y), part, true, flip);
+  const [x, side] = [WAYS[part].from, -WAYS[part].side];
+  const pane = back ? 150 : 198;
   const things: ThingDef[] = [
-    { id: 'door', nouns: ['door', 'hearth'], x: door, y: FL + 8, reach: 400, look: t.mainDoor },
-    { id: 'window', nouns: ['window'], x: fx(232), y: 72, reach: 400, look: t.window },
+    { id: 'door', nouns: ['door', 'hearth'], x: fx(x + side * 14), y: 116, reach: 400, look: t.mainDoor },
+    { id: 'window', nouns: ['window'], x: fx(pane), y: 60, reach: 400, look: t.window },
     { id: 'roof', nouns: ['roof'], x: 160, y: 20, reach: 400, look: t.roof },
     ...(back
       ? [
-          { id: 'bed', nouns: ['bed'], x: fx(74), y: 122, reach: 50, try: ['sleep'], look: t.backBed },
-          { id: 'chest', nouns: ['chest'], x: fx(232), y: FL + 20, reach: 34, store: true, try: ['open chest'], look: t.backChest },
-          { id: 'cloaks', nouns: ['pegs'], x: fx(164), y: FL + 10, reach: 400, look: t.cloaksLeft },
+          { id: 'bed', nouns: ['bed'], x: fx(126), y: 120, reach: 50, try: ['sleep'], look: t.backBed },
+          { id: 'chest', nouns: ['chest'], x: fx(196), y: FL + 20, reach: 34, store: true, try: ['open chest'], look: t.backChest },
+          { id: 'cloaks', nouns: ['pegs'], x: fx(190), y: FL + 10, reach: 400, look: t.cloaksLeft },
         ]
       : [
-          { id: 'bench', nouns: ['bench', 'table', 'making'], x: fx(118), y: 112, reach: 60, try: ['make something'], look: t.shopBench },
-          { id: 'woodstack', nouns: ['woodpile'], x: fx(214), y: FL + 12, reach: 400, look: t.shopNoWood, lookWhen: [{ if: [H('wood', { min: 1 })], look: t.shopWood }] },
+          { id: 'bench', nouns: ['bench', 'table', 'making'], x: fx(140), y: 112, reach: 60, try: ['make something'], look: t.shopBench },
+          { id: 'woodstack', nouns: ['woodpile'], x: fx(204), y: FL + 14, reach: 400, look: t.shopNoWood, lookWhen: [{ if: [H('wood', { min: 1 })], look: t.shopWood }] },
         ]),
   ];
   const wood = (n: number, x: number, y: number, seed: number) => ({ if: [H('wood', { min: n })], props: [at({ t: 'woodpile', x, y, seed, v: 'dry' })] });
@@ -289,22 +309,22 @@ function builtOn(c: Content, X: number, Y: number, part: 'back' | 'shop'): RoomD
       kind: 'indoor', walkTop: 104, ambient: back ? 0.46 : 0.5,
       layers: [{ t: 'interior', floor: FL, wall: 'log' }, { t: 'boards', from: 24, floor: FL }, ...(back ? [] : [{ t: 'earthfloor', floor: FL }]), { t: 'thatchroof', y: 20 }],
       props: [
+        ...[...ends(part), ...cover(part), way(x, side)].map(at),
         ...(back
-          ? [at({ t: 'plankchest', x: 232, y: FL + 12 }), at({ t: 'bed', x: 74, y: 122, ramp: 'blue' }), at({ t: 'pegs', x: 164, y: 46, w: 34, v: 'two' }), at({ t: 'rug', x: 78, y: 138, w: 30, h: 7 })]
-          : [at({ t: 'workbench', x: 118, y: FL + 8, w: 84 }), at({ t: 'stool', x: 128, y: 126 })]),
+          ? [at({ t: 'plankchest', x: 196, y: FL + 12 }), at({ t: 'bed', x: 126, y: 120, ramp: 'blue' }), at({ t: 'pegs', x: 190, y: 46, w: 28, v: 'two' }), at({ t: 'rug', x: 148, y: 142, w: 28, h: 7 })]
+          : [at({ t: 'workbench', x: 140, y: FL + 8, w: 84 }), at({ t: 'stool', x: 150, y: 128 })]),
       ],
       when: drawnFor(wildId(X, Y), [
-        { if: [{ night: false }], props: [at({ t: 'hutwindow', x: 232, y: 60, w: 22, h: 24 })], lights: [{ x: fx(222), y: 112, r: 80, i: 0.5, kind: 'glow' }] },
-        { if: [{ night: true }], props: [at({ t: 'hutwindow', x: 232, y: 60, w: 22, h: 24, v: 'night' })] },
-        { if: [COLD], props: [at({ t: 'inway', x: 278, y: FL })] },
-        { if: [LIT], props: [at({ t: 'inway', x: 278, y: FL, v: 'lit' })], lights: [{ x: fx(272), y: 108, r: 96, i: 1, kind: 'warm' }] },
-        ...(back ? [] : [wood(1, 196, FL + 10, 3), wood(4, 212, FL + 18, 5), wood(7, 178, FL + 18, 7)]),
+        { if: [{ night: false }], props: [at({ t: 'hutwindow', x: pane, y: 60, w: 20, h: 22 })], lights: [{ x: fx(pane), y: 112, r: 80, i: 0.5, kind: 'glow' }] },
+        { if: [{ night: true }], props: [at({ t: 'hutwindow', x: pane, y: 60, w: 20, h: 22, v: 'night' })] },
+        { if: [LIT], props: [at(way(x, side, 'lit'))], lights: [{ x: fx(x + side * 12), y: 112, r: 96, i: 1, kind: 'warm' }] },
+        ...(back ? [] : [wood(1, 186, FL + 9, 3), wood(4, 194, FL + 18, 5), wood(7, 202, FL + 27, 7)]),
       ]),
-      lights: [{ x: fx(back ? 110 : 118), y: 92, r: 84, i: 0.55, kind: 'warm' }],
+      lights: [{ x: fx(back ? 130 : 140), y: 92, r: 84, i: 0.55, kind: 'warm' }],
     },
-    doors: [{ x0: door - 8, y0: FL + 9, x1: door + 8, y1: FL + 11, to: main, x: to.x, y: to.y, dir: 'down', out: true }],
+    doors: [{ ...door, out: true }],
     things,
-    rules: [...household(c, [], []), ...works(c, h), { on: ['leave', 'enter door', 'open door', 'enter hearth'], do: [to] }],
+    rules: [...household(c, [], []), ...works(c, h), { on: ['leave', 'enter door', 'open door', 'enter hearth'], do: [{ goto: door.to, x: door.x, y: door.y, dir: door.dir }] }],
   };
 }
 
@@ -412,7 +432,7 @@ function bag(c: Content, h: HouseDef, hearth: boolean): NonNullable<RoomDef['ite
 // ---------------------------------------------------------------------------------------------
 // Where things are put up
 
-const isWall = (f: HomeFixture): boolean => ['shield', 'arms'].includes(f.props[0].t);
+const isWall = (f: HomeFixture): boolean => /^(?:shield|arms)/.test(f.props[0].t);
 const isFloor = (f: HomeFixture): boolean => ['bearskin', 'pelts'].includes(f.props[0].t);
 /** What of the things put up can be moved. */
 const moves = (f: HomeFixture): boolean => isWall(f) || isFloor(f);
@@ -425,14 +445,14 @@ const spotOf = (h: HouseDef, v: unknown): HouseSpot | null => h.spots.find((s) =
 /** Where it is drawn, as a room and the middle of it. */
 function whereIs(h: HouseDef, f: HomeFixture, v: unknown): { part: string; x: number; y: number } {
   const s = spotOf(h, v);
-  return s ? { part: s.part ?? '', x: s.x, y: s.y } : { part: '', x: f.props[0].x, y: f.props[0].y + (f.props[0].t === 'arms' ? 10 : 0) };
+  return s ? { part: s.part ?? '', x: s.x, y: s.y } : { part: '', x: f.props[0].x, y: f.props[0].y + (/^arms/.test(f.props[0].t) ? 10 : 0) };
 }
 /** Its picture there. */
 function drawnAt(h: HouseDef, f: HomeFixture, v: unknown): PropDef[] {
   const s = spotOf(h, v);
   if (!s) return f.props;
   const drop: Record<string, number> = { spear: 0, hatchet: 7, bow: 12 };
-  return f.props.map((p) => ({ ...p, x: s.x, y: s.y - (p.t === 'arms' ? drop[p.v ?? ''] ?? 11 : 0) }));
+  return f.props.map((p) => ({ ...p, t: `${p.t.replace(/_end$/, '')}${s.end ? '_end' : ''}`, x: s.x, y: s.y - (/^arms/.test(p.t) ? drop[p.v ?? ''] ?? 11 : 0) }));
 }
 
 /** The spots a thing could go to now: of its kind, there, and with nothing at them. */
@@ -445,10 +465,9 @@ function free(sim: Sim, wild: string, f: HomeFixture): HouseSpot[] {
 
 /** Whether a thing can be where it is first put, as the house is now. */
 function openWall(sim: Sim, wild: string, f: HomeFixture): boolean {
-  if (!isWall(f)) return true;
-  const { x } = f.props[0];
-  if (x > 80 && x < 136) return Number(get(sim, wild, 'back') ?? 0) < 2;
-  return x < 184 || x > 228 || (!get(sim, wild, 'shelf') && Number(get(sim, wild, 'shop') ?? 0) < 2);
+  const h = inside(sim.content);
+  const s = isWall(f) && h.spots.find((q) => q.on === 'wall' && near({ part: q.part ?? '', x: q.x, y: q.y }, whereIs(h, f, true)));
+  return !s || all(sim, s.if);
 }
 
 function put(sim: Sim, wild: string, f: HomeFixture): void {
@@ -792,11 +811,10 @@ function line(sim: Sim, typed: string): boolean {
     const part: HousePart = /^(?:bed)/.test(to) ? 'back' : /^(?:work|lean)/.test(to) ? 'shop' : '';
     if (part === partOf(sim.state.room)) return false;
     if (part && Number(get(sim, own, part) ?? 0) < 2) return sim.say(part === 'back' ? t.noBack : t.noShop), true;
+    // (From one end of the house to the other is by way of the hearth.)
     const [X, Y] = parseHome(sim.state.room)!;
-    const flip = flipped(sim.content, X, Y);
-    const from = partOf(sim.state.room);
-    if (part) sim.enterRoom(homeId(X, Y, part), ...homeEntry(sim.content, X, Y), flip ? 'right' : 'left');
-    else sim.enterRoom(homeId(X, Y), flip ? 320 - (from === 'back' ? BACK_X : SHOP_X) : from === 'back' ? BACK_X : SHOP_X, FL + 20, 'down');
+    const d = through(homeId(X, Y, part), part || (partOf(sim.state.room) as 'back' | 'shop'), !part, flipped(sim.content, X, Y));
+    sim.enterRoom(d.to, d.x, d.y, d.dir);
     return true;
   }
   // The shelf.
@@ -845,7 +863,7 @@ function line(sim: Sim, typed: string): boolean {
       if (!s || !spots.includes(s)) return sim.say(s ? t.moveTaken : t.moveWhere.replace('%s', listed(spots.map((q) => q.label), 'or'))), true;
       set(sim, own, `has.${x.item}`, s.id);
       sim.sound('take');
-      return sim.say((isWall(x) ? t.moved : t.movedFloor).replace('%s', name).replace('%s', (s.part ?? '') === partOf(sim.state.room) ? put_(s) : s.label)), true;
+      return sim.say((isWall(x) ? t.moved : t.movedFloor).replace('%s', name).replace('%s', (s.part ?? '') === partOf(sim.state.room) ? at_(s) : s.label)), true;
     }
     if (/^(?:move|shift)/.test(l) && x) return sim.say(t.moveNone), true;
   }
@@ -881,10 +899,12 @@ interface Built { x: number; w: number; stage: number; side: -1 | 1; what: 'back
 function builtBy(sim: Sim, wild: string): Built[] {
   const at = houseAt(sim.content, wild);
   if (!at || at.stone || !owned(sim.state.flags, wild)) return [];
+  const [X, Y] = parseWild(wild)!;
+  const flip = flipped(sim.content, X, Y);
   const out: Built[] = [];
   for (const what of ['back', 'shop'] as const) {
     const stage = Number(get(sim, wild, what) ?? 0);
-    const side = (what === 'back' ? -at.out : at.out) as -1 | 1;
+    const side = (what === 'back') === flip ? 1 : -1;
     const w = what === 'back' ? 36 : 28;
     if (stage) out.push({ what, stage, side, w, x: side < 0 ? at.x - w : at.x + at.w });
   }
@@ -921,9 +941,10 @@ function parts(sim: Sim, id: string): { props?: PropDef[]; layers?: LayerDef[]; 
   const part = partOf(id);
   const flip = flipped(c, at[0], at[1]);
   const props: PropDef[] = [];
+  // (What hangs on a wall is in front of whatever is built against it: the hearth, most of all.)
   for (const x of h.fixtures) {
     const v = get(sim, wild, `has.${x.item}`);
-    if (v && whereIs(h, x, v).part === part) props.push(...drawnAt(h, x, v));
+    if (v && whereIs(h, x, v).part === part) props.push(...drawnAt(h, x, v).map((p) => (isWall(x) ? { ...p, z: FL + 1 } : p)));
   }
   if (!part && get(sim, wild, 'shelf')) for (const [k, x] of shelved(sim, wild).entries()) if (x) props.push({ t: 'onshelf', x: SHELF.x + SHELF.places[k], y: SHELF.y, v: iconOf(c.items[x]) });
   return props.length ? [{ props: props.map((p) => mirrored(p, flip)) }] : [];

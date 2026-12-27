@@ -54,6 +54,9 @@ export const FAIR: Judged[] = [
   // Out in the yard, and the player indoors (as the testers could not be), or the other way about.
   ['on the other side of the door', /^look at barrel$/, /^home_/],
   ['on the other side of the door', /^sit on the stool$/, /^wild_1_3$/],
+  // The chest is at the other end of the room since, and nobody here walks over to it.
+  ['the chest has been moved', /^(?:put the shield in the chest|take the shield)$/, /^home_1_3$/],
+  ['the chest has been moved', /^wield sword$/, /^wild_1_3$/],
   ['nothing written', /^read (?:flag|cairn|stone|their mail)$/],
   ['says enough', /^(?:open horn|take bucket|take cloak|dance|wait|wait \w+|pet the dog|shout|talk to guard|show ring to guards|hang smoked meat under eaves|ask about flame|use coals|dig up mound|read stone|push coffin lid)$/],
   // Somebody else's hut wants building first: the one there was not built in this saga.

@@ -228,6 +228,35 @@ describe('a home in the wild', () => {
     expect(sim.state.room).toBe(HOME);
   });
 
+  it('is one room to a picture, shut in by its own walls, with each room built on at the end of it that it is seen at from the yard', () => {
+    /** Walk toward one end of the room for as long as that goes anywhere. */
+    const toward = (sim: Sim, dir: 'left' | 'right') => {
+      const { room } = sim.state;
+      for (let i = 0; i < 200 && sim.state.room === room; i++) sim.step([{ t: 'move', dx: dir === 'left' ? -1 : 1, dy: 0 }]);
+      sim.step([{ t: 'move', dx: 0, dy: 0 }]);
+    };
+    for (const part of ['back', 'shop'] as const) {
+      const sim = inside();
+      sim.enterRoom(HOME, 160, 128);
+      sim.state.flags['home.done.sweep'] = true;
+      toward(sim, 'left');
+      expect(sim.state.room).toBe(HOME);
+      expect(sim.p.x).toBeGreaterThan(30);
+      sim.state.flags[`home.${part}`] = 2;
+      sim.enterRoom(WILD, 160, 160);
+      const annexe = drawn(sim).find((p) => p.t === 'annexe')!;
+      const door = drawn(sim).find((p) => p.t === 'hall')!;
+      const dir = annexe.x < door.x ? 'left' : 'right';
+      sim.enterRoom(HOME, 160, 128);
+      toward(sim, dir);
+      expect(sim.state.room, part).toBe(homeId(...AT, part));
+      // Facing the way they were going; and back the way they came.
+      expect(sim.p.dir).toBe(dir);
+      toward(sim, dir === 'left' ? 'right' : 'left');
+      expect(sim.state.room).toBe(HOME);
+    }
+  });
+
   it('has a workshop, where things take less of what they are made of, and no fire', () => {
     const sim = stocked();
     sim.state.flags['home.shop'] = 2;
@@ -244,17 +273,15 @@ describe('a home in the wild', () => {
   it('has its things moved about, and set out on a shelf, and never two in one place', () => {
     const sim = stocked();
     type(sim, 'hang the shield');
-    expect(type(sim, 'move the shield over the pegs').join()).toMatch(/over the pegs/);
+    expect(type(sim, 'move the shield over the window').join()).toMatch(/over the window/);
     expect(sim.state.flags['home.has.shield']).toBe('pegs');
     sim.p.inv.sword = 1;
     type(sim, 'hang the sword');
-    expect(type(sim, 'move the sword over the pegs').join()).toMatch(/something there already/);
-    // A door cut through where it hung: it is hung somewhere else.
-    type(sim, 'build a bedroom');
-    type(sim, 'build a bedroom');
+    expect(type(sim, 'move the sword over the window').join()).toMatch(/something there already/);
+    // A shelf put up where it hung: it is hung somewhere else.
+    type(sim, 'make a shelf');
     expect(sim.state.flags['home.has.shield']).not.toBe('pegs');
     expect(type(sim, 'look').join()).toMatch(/round shield hangs/);
-    type(sim, 'make a shelf');
     const potions = sim.p.inv.potion;
     type(sim, 'put the red draught on the shelf');
     expect(sim.p.inv.potion ?? 0).toBe(potions - 1);
