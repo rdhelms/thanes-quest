@@ -8,7 +8,7 @@ import { coldBlow, coldBreath, warm } from './cold';
 import { placed } from './heard';
 import { auroraUp } from './rare';
 import { keepStill, letGo } from './magic';
-import { parseWild } from './frontier';
+import { bandOf, parseWild } from './frontier';
 import { all, run } from './rules';
 import { PW, footOf } from './scene';
 import { routeTo } from './walk';
@@ -108,13 +108,16 @@ const might = (a: ActorState): number => 1 + 0.25 * (a.ai.lv ?? 0);
 /**
  * How tough a foe out in the open country is: as its place makes it, and never so soft that somebody
  * well armed and well hardened has nothing to fear from it. Only the wary and the desperate still
- * come at a mail coat. The fights set by hand are what they are, and so is everything when fights are gentle.
+ * come at a mail coat. Near home that only goes so far: there, somebody who has grown strong is meant to feel it.
+ * The fights set by hand are what they are, and so is everything when fights are gentle.
  */
 export function keepsUp(sim: Sim, def: EnemyDef, level: number): number {
   if (sim.state.flags.gentle || def.ai === 'prey' || (def.alone && !def.firm) || sim.content.rooms[sim.state.room]) return level;
   const p = sim.p;
   const arms = Math.max(0, ...Object.keys(p.inv).map((id) => (sim.content.items[id]?.kind === 'weapon' ? sim.content.items[id].power ?? 0 : 0)));
-  return Math.max(level, Math.min(6, Math.floor((p.maxHp - 40) / 25 + armourOf(sim) / 25 + Math.max(0, arms - 7) / 4)));
+  const at = parseWild(sim.state.room);
+  const most = at ? Math.min(6, 2 + 2 * bandOf(sim.content, ...at)) : 6;
+  return Math.max(level, Math.min(most, Math.floor((p.maxHp - 40) / 25 + armourOf(sim) / 25 + Math.max(0, arms - 7) / 4)));
 }
 
 function knock(sim: Sim, a: ActorState, dx: number, dy: number): void {

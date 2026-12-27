@@ -3,9 +3,9 @@ import { hitEnemy } from '../src/engine/combat';
 import { crossingAt, edgeOf, findNear, homes, isPass, kindAt, nameAt, parseWild, passBetween, roomOf, wildId } from '../src/engine/frontier';
 import { tellings } from '../src/engine/glimpse';
 import { planUnder } from '../src/engine/vaults';
-import { setJob, wantsDoing } from '../src/game/behaviours';
+import { behaviours, setJob, wantsDoing } from '../src/game/behaviours';
 import { toward } from '../src/engine/frontier';
-import { DAY_LENGTH, type Sim } from '../src/engine/sim';
+import { DAY_LENGTH, Sim } from '../src/engine/sim';
 import { content } from '../src/game/content';
 import { game, type, walk } from './helpers';
 
@@ -449,5 +449,78 @@ describe('the country further out', () => {
     const far = country(11, 14);
     expect(far.again).toBeLessThan(near.again);
     expect(far.same).toBeLessThan(near.same + 0.05);
+  });
+});
+
+describe('the edges of the map', () => {
+  const passes = (r: number): [number, number][] => cells(r).filter(([x, y]) => kindAt(content, x, y) === 'pass');
+  const hunted = (from: number, to: number): { id: string; share: number } => {
+    let id = '';
+    let n = 0;
+    let all = 0;
+    for (let r = from; r <= to; r++)
+      for (const [x, y] of cells(r)) {
+        all++;
+        if (!roomOf(content, wildId(x, y))?.spawns?.some((s) => s.hunts)) continue;
+        n++;
+        id ||= wildId(x, y);
+      }
+    return { id, share: n / all };
+  };
+
+  it('has nothing come hunting inside the first wall, a little past it, and more further out', () => {
+    const [first, second, third] = f.marches!.rings;
+    expect(hunted(1, first).share).toBe(0);
+    const past = hunted(first + 1, second).share;
+    const far = hunted(third + 1, third + 4).share;
+    expect(past).toBeGreaterThan(0.01);
+    expect(far).toBeGreaterThan(past);
+    expect(far).toBeLessThan(0.3);
+  });
+
+  it('has beasts that hunt keep to their ground for somebody too strong for them, or when fighting is gentle', () => {
+    const { id } = hunted(f.marches!.rings[0] + 1, f.marches!.rings[1]);
+    const posts = (level: number, gentle = false): boolean[] => {
+      const sim = new Sim(content, { seed: 3, behaviours });
+      sim.p.level = level;
+      if (gentle) sim.state.flags.gentle = true;
+      sim.enterRoom(id, 12, 150, 'right');
+      return sim.rs.actors.filter((a) => roomOf(content, id)!.spawns!.some((s) => s.id === a.id && s.hunts)).map((a) => a.ai.post > 0);
+    };
+    expect(posts(1).length).toBeGreaterThan(0);
+    expect(posts(1).every((p) => !p)).toBe(true);
+    expect(posts(30).every((p) => p)).toBe(true);
+    expect(posts(1, true).every((p) => p)).toBe(true);
+  });
+
+  it('tells somebody not up to the country past a wall so, at the pass, once at each level; and nobody who is', () => {
+    const [x, y] = passes(f.marches!.rings[1])[0];
+    const told = (sim: Sim): boolean => sim.drain().some((e) => JSON.stringify(e).includes('nearer level'));
+    const sim = new Sim(content, { seed: 3, behaviours });
+    sim.p.level = 4;
+    sim.enterRoom(wildId(x, y), 160, 160);
+    expect(told(sim)).toBe(true);
+    sim.enterRoom(wildId(x, y), 160, 160);
+    expect(told(sim)).toBe(false);
+    sim.p.level = 5;
+    sim.enterRoom(wildId(x, y), 160, 160);
+    expect(told(sim)).toBe(true);
+    sim.p.level = 20;
+    sim.enterRoom(wildId(x, y), 160, 160);
+    expect(told(sim)).toBe(false);
+  });
+
+  it('tells somebody who falls out past what they are up to that this was why', () => {
+    const fall = (level: number, room: string): string => {
+      const sim = new Sim(content, { seed: 3, behaviours });
+      sim.p.level = level;
+      sim.enterRoom(room, 160, 160);
+      sim.drain();
+      sim.die('Down.');
+      return sim.drain().map((e) => (e.t === 'died' ? e.text : '')).join('');
+    };
+    expect(fall(3, 'wild_12_3')).toContain('level 3');
+    expect(fall(15, 'wild_12_3')).toBe('Down.');
+    expect(fall(1, 'wild_4_3')).toBe('Down.');
   });
 });

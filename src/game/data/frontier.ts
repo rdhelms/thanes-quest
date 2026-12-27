@@ -673,6 +673,10 @@ export const frontier: FrontierDef = {
     // frost comes out only at the Giant's Table by night); beyond the second, anything.
     within: [1, 1],
     crowd: [2, 3],
+    // The level somebody with the gear to go with it holds their own at, inside each wall and past the last.
+    fit: [1, 7, 13, 17, 21, 25, 32, 38],
+    // Inside the first wall every beast lets by whoever goes round it. Past it, a few come hunting; far out, most.
+    hunts: [0, 0.3, 0.4, 0.5, 0.6, 0.65],
     crossings,
     holds: [
       {
@@ -1030,6 +1034,8 @@ export const frontier: FrontierDef = {
       'Big old pines, with no axe-marks on any of them.',
       'Dark boughs, white loads, and now and then the thump of one letting go.',
     ],
+    unfit: 'The country past this wall is for somebody nearer level %n. You are level %l.',
+    fellUnfit: 'That far out is country for level %n, and you are level %l. Come back stronger.',
     deep: [
       'The tracks in the snow on this side of the wall are bigger.',
       'There is less to hear on this side of the wall.',

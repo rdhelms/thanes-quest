@@ -477,6 +477,11 @@ export interface SpawnDef {
    * it, or once it has been struck, and goes no further from it than this until then.
    */
   post?: number;
+  /**
+   * It does not wait to be come near, but comes for anybody it sees, unless they are this level or
+   * more: then it knows better, and keeps to its post. When fighting is gentle, it always does.
+   */
+  hunts?: number;
   /** A beast asleep at its post: it lies there, and does not turn to face anybody until it is roused. */
   lies?: true;
   /** Said under the picture when the player comes near it at its post: in place of its kind's own warning. */
@@ -1462,6 +1467,13 @@ export interface FrontierDef {
     within?: number[];
     /** The most that live in one place inside each wall, counted as `within` is. Four beyond. */
     crowd?: number[];
+    /** The hero's level that the country is fit for, counted as `within` is; the last is for past the last wall. */
+    fit?: number[];
+    /**
+     * How often beasts that live there come hunting, where nearer home they would keep to their
+     * ground: counted as `within` is, the last serving for all beyond.
+     */
+    hunts?: number[];
     /**
      * Who may be holding a pass: what stands in it at each march (the last list serves for all
      * beyond), and what is said, `far` being what can be seen or heard of them from along the wall
@@ -1582,6 +1594,9 @@ export interface FrontierDef {
     trees: string[];
     /** Added to the description of the first place through a pass, where the country gets harder. */
     deep: Told;
+    /** Said at a way through a wall to somebody not up to what is past it, and to one who fell out there: %n the level it is fit for, %l theirs. */
+    unfit?: string;
+    fellUnfit?: string;
     /** How a description ends: when every side can be walked out of, and when not all can. */
     // Descriptions of the things generated country can hold. %s is filled in where it appears.
     pond: string;

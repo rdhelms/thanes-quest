@@ -34,7 +34,9 @@ with somewhere to go go there, and those with nowhere go as far as the first wal
 gaps in it. Every one of them wears on a thong round the neck the iron key of a door a long way off.
 Some drink at the inn, and say Hollowmere as if it were a long word. Most of
 the wild is empty country, and what is killed out there stays dead a while before something else
-moves in. Nothing hunts on the valley's own roads. Out there the ground is frozen too deep for a spade, so nobody buries anybody, and the dead do
+moves in. Nothing hunts on the valley's own roads, and as far as the first wall a beast lets by whoever
+goes round it. Past that wall some of them come hunting, more of them and worse ones the further out
+anybody goes, and there is no end to the country. Out there the ground is frozen too deep for a spade, so nobody buries anybody, and the dead do
 not stay where they are put. They walk, with frost in their beards, at the pace of people who have
 been going somewhere a long time and are no nearer. They all go one way: north. They turn off it
 only for something warm that comes close, follow it a little way, and then go back to their road.

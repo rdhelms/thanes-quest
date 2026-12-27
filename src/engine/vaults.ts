@@ -3,7 +3,7 @@
 // vault every time, and no two quite alike. Where one stands, and everything about it, comes from
 // its cell's position alone, so nothing of it is stored but what the player has done there.
 
-import { cellOf, cryptId, depthOf, edgeOf, homes, keeperAt, kindAt, lair, onDeadRoad, roomOf, sights, wildId, withArticle } from './frontier';
+import { TOUGHEST, cellOf, cryptId, depthOf, edgeOf, homes, keeperAt, kindAt, lair, onDeadRoad, roomOf, sights, wildId, withArticle } from './frontier';
 import { mix, stream } from './noise';
 import { dealt } from './glimpse';
 import { plantLook } from './brew';
@@ -147,7 +147,7 @@ function laidOut(c: Content, X: number, Y: number, how: 'way' | 'tower'): VaultP
     const f = c.frontier!;
     const roll = stream(mix(X, Y, f.seed, 7723));
     const pick = <T>(list: readonly T[]): T => list[Math.floor(roll() * list.length)];
-    const level = Math.max(0, Math.min(40, depthOf(c, X, Y) - 1));
+    const level = Math.max(0, Math.min(TOUGHEST, depthOf(c, X, Y) - 1));
     const rooms: string[] = [];
     for (const step of def.steps) {
       const take = step.chance === undefined || roll() < step.chance;

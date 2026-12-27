@@ -264,7 +264,9 @@ living in it by day (the quieter music says so); further out, less and less does
 stays dead for two days and nights. What lives out in the wild keeps to its own ground (a kill, a
 den, a camp, a roof): it warns you once in words when you come near (which stops a walk that would
 take you onto its ground), lets you by if you go round, comes only if you come on or strike it, and
-never follows you off its ground. Nobody is ever come upon inside it by walking into a screen, and
+never follows you off its ground. Past the first wall some of the beasts do come hunting, more of
+them the further out (`marches.hunts`), until you are well past the level their country is fit for,
+or when fighting is gentle; then they keep to their ground like the rest. Nobody is ever come upon inside it by walking into a screen, and
 nothing living keeps ground along the foot of a march's wall. A walk made for you (a typed `go to`, or over to
 somebody pointed at) goes round all of it, and wide of anything that has not seen you yet; where one of the dead is in the way, it stops and
 lets it go by. Anything else keeps to its own business until you come near it
@@ -300,7 +302,9 @@ through; they go on holding it. The first march's eight passes are each a place 
 (`marches.crossings` in `src/game/data/crossings.ts`), each with a way past for somebody who will
 neither fight nor pay: lighting the drovers' fires, breaking the ice off a stag, sitting up with a
 fire, working a ferry passage, carrying an apology back to Halla. There are more marches further out (rings 10, 15, 21, 28, 36 and 45), each
-tougher. On its north side the second is the last: it runs on east and west without end, and has
+tougher. Each stretch of country between walls is fit for a hero of about some level (`marches.fit`: 7 past the first
+wall, 13 past the second, up to 38 past the last), and somebody not up to it is told so at the pass, and again if they fall out there.
+There is no edge to the east, west or south. On its north side the second is the last: it runs on east and west without end, and has
 no passes, only a gate. `map` shows everywhere you have been, drawn in ink and wash on a sheet of vellum over the
 whole window: the places that have names of their own by name, a red pin where you stand, a gold pennant
 anywhere you have been sent, the walls of the marches as mountains with the gaps where passes go
