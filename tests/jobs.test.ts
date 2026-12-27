@@ -2,7 +2,7 @@
 
 import { describe, expect, it } from 'vitest';
 import './whole';
-import { hostile, hitEnemy } from '../src/engine/combat';
+import { hostile, hitEnemy, pierces } from '../src/engine/combat';
 import { bandOf, fitFor, parseWild, roomOf, wildId } from '../src/engine/frontier';
 import { feats, newFeats, tasks } from '../src/engine/goals';
 import { greatHands } from '../src/engine/greats';
@@ -12,7 +12,9 @@ import { DAY_LENGTH, Sim } from '../src/engine/sim';
 import { WAY } from '../src/engine/trails';
 import type { SimEvent } from '../src/engine/types';
 import { blockedEdges, canReach, reachable } from '../src/engine/walk';
+import { behaviours } from '../src/game/behaviours';
 import { content } from '../src/game/content';
+import { SURE, brawl } from '../tools/brawl';
 import { game, offered, type } from './helpers';
 
 const D = content.frontier!.jobs!;
@@ -53,6 +55,30 @@ const say = (sim: Sim, line: string): string => {
 const job = (sim: Sim, id: string) => tasks(sim).open.find((t) => t.id.startsWith(id));
 
 describe('great beasts', () => {
+  it('a dragon is not for a beginner: no blade, bow or magic of theirs brings one down, and a fire does not keep it off', () => {
+    for (const kind of ['wyrm', 'redwyrm', 'palewyrm']) for (const arms of ['longsword', 'bow']) for (const seed of [1, 2]) {
+      const sim = new Sim(content, { behaviours, seed });
+      for (const it of ['bow', 'longsword', 'shield', 'mail']) sim.give(it);
+      sim.give('potion', 4);
+      sim.state.flags.light = 1e9;
+      const h = of(kind);
+      sim.enterRoom(cell(h, h.den), 20, 150, 'right');
+      sim.p.weapon = arms;
+      expect([sim.p.level, sim.p.maxHp]).toEqual([1, 40]);
+      const it = sim.rs.actors.find((a) => a.ref === kind)!;
+      brawl(sim, SURE, 1200);
+      expect(it.hp / it.ai.max, `${kind}, ${arms}`).toBeGreaterThan(arms === 'bow' ? 0.999 : 0.8);
+    }
+    const [sim, def] = [game(), content.enemies.wyrm];
+    expect(def.fearless).toBe(true);
+    for (const skill of ['archery', 'sorcery'] as const) {
+      const got = [5, 22, 50].map((lv) => ((sim.p.skills[skill].lv = lv), pierces(sim, def, skill === 'sorcery')));
+      expect(got[0]).toBe(0);
+      expect(got[1]).toBeGreaterThan(0);
+      expect(got[2]).toBeGreaterThan(got[1] * 2);
+    }
+  });
+
   it('there is a good number of every kind, each in its own country and with room to lie', () => {
     for (const kind of Object.keys(D.beasts)) expect(hunts.filter((h) => h.kind === kind).length, kind).toBeGreaterThan(2);
     for (const h of hunts) {

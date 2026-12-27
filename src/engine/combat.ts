@@ -223,6 +223,16 @@ export function hitEnemy(sim: Sim, a: ActorState, dmg: number, skill: string, kx
   cleared(sim);
 }
 
+/** The skill it takes to drive an arrow or a bolt into scales at all, and as far in as it will go. */
+const DRIVEN = [16, 40];
+/** How much of a shot gets through the hide of something: with scales on it, that is a matter of who loosed it. */
+export function pierces(sim: Sim, def: EnemyDef, spell: boolean): number {
+  const most = spell ? 1 : def.scales ?? 1;
+  if (def.scales === undefined || sim.state.flags.gentle) return most;
+  const { lv } = sim.p.skills[spell ? 'sorcery' : 'archery'];
+  return lv < DRIVEN[0] ? 0 : most * Math.min(1, lv / DRIVEN[1]) ** 2;
+}
+
 /** Brought low enough for something to come of it (EnemyDef.phases). */
 function lowered(sim: Sim, a: ActorState, def: EnemyDef): void {
   for (const [k, ph] of (def.phases ?? []).entries()) {
@@ -902,7 +912,7 @@ function enemyAI(sim: Sim, a: ActorState, def: EnemyDef): void {
 
   // A beast will not come into the firelight after anybody, whatever it wants: it keeps off, at
   // the edge of the light, and waits. Struck by a bolt of fire, it bolts.
-  if (beast && ((ai.scared ?? 0) > 0 || byFire(sim, p.x, p.y))) {
+  if (beast && !def.fearless && ((ai.scared ?? 0) > 0 || byFire(sim, p.x, p.y))) {
     if ((ai.scared ?? 0) > 0) ai.scared--;
     else if (!(ai.toldFire > 0)) (ai.toldFire = 1), sim.note(sim.text('fireKept', def.name.replace(/^the /, '')));
     ai.atk = 0;
@@ -1056,6 +1066,14 @@ function updateShots(sim: Sim): void {
       for (const a of caught) {
         const def = sim.content.enemies[a.ref];
         const what = (def?.name ?? 'foe').replace(/^the /, '');
+        const bites = def ? pierces(sim, def, spell) : 1;
+        // One that skids off does nothing, and teaches nothing, but whatever it struck knows about it.
+        if (!bites) {
+          a.ai.post = 0;
+          sim.sound('parry', placed(sim, a.x, a.y, 200));
+          if (def?.glances) sim.note(def.glances[spell ? 1 : 0]);
+          continue;
+        }
         // What a spell did is said, the first time each foe feels it: a bolt that does nothing visible might as well not have been cast.
         if (s.kind === 'frost') {
           if (!(a.ai.slow > 0) && a === hit) sim.note(sim.text('frosted', what));
@@ -1064,14 +1082,14 @@ function updateShots(sim: Sim): void {
         }
         // Fire, a beast will not stand: it bolts, and comes back when it has thought better of it.
         const burns = s.kind === 'flame' || (!!s.tip && !!sim.content.items[s.tip]?.arrow?.burns);
-        if (burns && def?.spec.body && def.spec.body !== 'human' && def.ai !== 'prey' && a.hp - s.dmg > 0) {
+        if (burns && def?.spec.body && !def.fearless && def.spec.body !== 'human' && def.ai !== 'prey' && a.hp - s.dmg > 0) {
           if (!(a.ai.scared > 0) && a === hit) sim.note(sim.text('scorched', what));
           a.ai.scared = 50;
           a.ai.atk = 0;
           if (s.kind === 'flame') learnUse(sim, 'flame.beast');
         }
         const push = !spell && hasPerk(sim, 'heavyshot') ? 14 : 4;
-        hitEnemy(sim, a, s.dmg * (a === hit ? 1 : 0.6) * (spell ? 1 : def?.scales ?? 1), spell ? 'sorcery' : 'archery', Math.sign(s.dx) * push, 0);
+        hitEnemy(sim, a, s.dmg * (a === hit ? 1 : 0.6) * bites, spell ? 'sorcery' : 'archery', Math.sign(s.dx) * push, 0);
       }
       return false;
     }

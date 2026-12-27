@@ -133,7 +133,7 @@ export const jobEnemies: Record<string, EnemyDef> = {
     kills: 'The lion carries you up to a ledge, where nobody will disturb either of you.',
   },
   wyrm: {
-    ...beast, death: [...beast.death], id: 'wyrm', name: 'black dragon', nouns: ['wyrm'], ai: 'melee', temper: 'wyrm', reach: 74, girth: 40, scales: 0.6, hp: 130, dmg: 10, speed: 1, run: 2.8,
+    ...beast, death: [...beast.death], id: 'wyrm', name: 'black dragon', nouns: ['wyrm'], ai: 'melee', temper: 'wyrm', reach: 74, girth: 40, scales: 0.6, fearless: true, glances: ['The arrow skids off its scales. It would take a better archer to drive one in.', 'It breaks on the scales, and runs off them. It would take stronger magic than yours.'], hp: 130, dmg: 10, speed: 1, run: 2.8,
     spec: { body: 'wyrm', size: 4.4, skin: 'stone', hair: 'stone', tunic: 'stone', ...hide },
     look: 'Black, winged, and as long as a barn. There is a fire in it: you can see it, between the scales, and all the way up its throat.',
     notice: 'What you took for a ridge of black rock breathes in.',

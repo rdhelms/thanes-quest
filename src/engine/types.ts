@@ -786,8 +786,12 @@ export interface EnemyDef {
   reach?: number;
   /** For something really big: how far out from the middle of it its hide is, for a blade or an arrow. */
   girth?: number;
-  /** How much of an arrow gets through the hide of it, if not all. */
+  /** How much of an arrow gets through the hide of it, if not all; and what is said when an arrow, or a bolt of somebody's
+   *  magic, comes from somebody too new to it to drive it in. */
   scales?: number;
+  glances?: [arrow: string, bolt: string];
+  /** A beast that is no more afraid of fire than of anything else. */
+  fearless?: boolean;
   /** One of the walking dead: there is a word that such things cannot abide. */
   undead?: boolean;
   /** What it hurls at anyone who keeps their distance, if anything. */
