@@ -617,7 +617,8 @@ crash reports or Sentry sessions).
   without IP addresses or other personal data. A game that could not be saved or loaded is reported
   too, tagged `trouble`. An error whose words begin "Test error" is put in the environment `test`, to
   see that errors arrive without taking them for a player's; anything from a browser driven by a
-  program is tagged `driven`. Source maps are published with the build
+  program is tagged `driven`, and the project's alert sends no email for it. Source maps are
+  published with the build
   (`vite.config.ts`), so the reports show the game's own code. Each build is tagged with its
   commit as the release.
 - **Feedback** is only what a player writes and chooses to send. It goes to the same Sentry

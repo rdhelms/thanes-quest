@@ -137,6 +137,26 @@ describe('games saved in the past', () => {
 describe('a saved game that is not as it should be', () => {
   const now = fits[fits.length - 1].file;
 
+  it('with nothing told of the place it was left in goes on there, as if just walked into', () => {
+    for (const { name, file: { ...file } } of fits)
+      for (const room of [file.state.room, 'wild_-7_-6', 'village']) {
+        file.state = structuredClone(file.state);
+        file.state.room = room;
+        delete file.state.rooms[room];
+        const shell = open(new Map([[AUTO, JSON.stringify(file)]]));
+        let wrong: unknown;
+        shell.trouble = (_, e) => (wrong = e);
+        choose(shell, 'Continue');
+        expect(wrong, `${name} in ${room}`).toBeUndefined();
+        expect(shell.sim.state.room).toBe(room);
+        expect(shell.sim.rs, `${name} in ${room}`).toBeDefined();
+        // (Somebody there may give them something, as they would anyone who came in; nothing is taken.)
+        for (const [item, n] of Object.entries(file.state.player.inv)) expect(shell.sim.p.inv[item], `${name} in ${room}: ${item}`).toBeGreaterThanOrEqual(n);
+        playOn(shell, 60);
+        expect(goodNumbers(shell.sim.state)).toBe(true);
+      }
+  });
+
   it('from a place that is no more goes on from over it, and what was left there with it', () => {
     const file = structuredClone(now);
     const cellar = 'crypt_0_3';
