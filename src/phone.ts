@@ -166,7 +166,9 @@ export function setupPhone(shell: Shell, renderer: Renderer, refit: () => void):
   const [sp, spFill] = gauge('sp', 'Stamina');
   const [mp, mpFill] = gauge('mp', 'Mana');
   const boons = el('div', 'boons');
-  const vitals = el('div', 'vitals', hp, sp, mp, boons);
+  // (First of all their level: whoever is shown the game sees at once how far it has got.)
+  const level = el('div', 'level');
+  const vitals = el('div', 'vitals', level, hp, sp, mp, boons);
   const tool = (g: Glyph, label: string, act: () => void): HTMLButtonElement => {
     const b = button('tool', act, glyph(g));
     b.setAttribute('aria-label', label);
@@ -830,6 +832,8 @@ export function setupPhone(shell: Shell, renderer: Renderer, refit: () => void):
       stage.dataset.kind = m ? kind.split(' ')[0] : '';
       if (m !== lay) (lay = m), lift();
       const p = shell.view.p;
+      text(level, `Level ${shell.levelShown}`);
+      level.classList.toggle('lit', shell.uiTick < shell.levelLit);
       width(hpFill, p.hp, p.maxHp);
       width(spFill, p.sp, p.maxSp);
       width(mpFill, p.mp, p.maxMp);
