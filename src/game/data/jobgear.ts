@@ -15,6 +15,18 @@ export const jobItems: Record<string, ItemDef> = {
   sledge: { id: 'sledge', weight: 0, icon: 'chest', name: 'loaded sledge', nouns: ['loadsledge'], kind: 'misc', keep: 'It is not yours to give away.', look: 'Somebody else\'s goods, on a rope.', follows: { body: 'sledge', size: 1, skin: 'leather', hair: 'brown', hairStyle: 'short', tunic: 'leather', legs: 'leather', boots: 'leather' }, offer: { label: 'Drop the rope', say: 'drop the rope', if: [{ calm: false }] } },
 };
 
+// What comes off what lives in one far country and no other (natives.ts), and what is made of it.
+Object.assign(jobItems, {
+  trollknuckle: { id: 'trollknuckle', weight: 2, icon: 'lump', name: "troll's knuckle", nouns: ['trollknuckle'], kind: 'misc', look: 'Grey stone, with a wart on it. It would fetch 14 silver at a stall of the carriers\', or go on the back of a glove.' },
+  pikejaw: { id: 'pikejaw', weight: 3, icon: 'antler', name: "black pike's jaw", nouns: ['pikejaw'], kind: 'misc', look: 'As long as your arm, with two hundred teeth in it, all pointing inward. It would fetch 12 silver at a stall of the carriers\'.' },
+  pinion: { id: 'pinion', weight: 1, icon: 'feather', name: "eagle's pinion", nouns: ['pinion'], kind: 'misc', look: 'A brown feather as long as your arm, with a pale bar across it.' },
+  cinderheart: { id: 'cinderheart', weight: 1, icon: 'lump', name: 'live coal', nouns: ['cinderheart'], kind: 'misc', look: 'It is out of a cinderback, and it has not gone out. You carry it in the snow you found it in, which keeps melting.' },
+  trollgloves: { id: 'trollgloves', weight: 4, icon: 'mittens', name: 'pair of troll gauntlets', plural: 'pairs of troll gauntlets', nouns: ['trollgloves', 'mittens'], kind: 'gear', slot: 'hands', warm: 10, keeps: ['hands'], mods: { dmg: 15, armor: 5 }, wear: { mitts: 'rock' }, look: 'Hide gauntlets, with a troll across the back of them. Whatever you hit, the troll hits it too.' },
+  jawclub: { id: 'jawclub', weight: 6, icon: 'hatchet', name: 'pike-jaw club', nouns: ['jawclub'], kind: 'weapon', power: 12, mods: { open: 60 }, look: 'The jaw of a black pike on an ash pole. It does its best work on something that is not ready for it.' },
+  eaglecloak: { id: 'eaglecloak', weight: 2, icon: 'pelt', name: 'eagle-feather cloak', nouns: ['eaglecloak'], kind: 'wrap', warm: 28, mods: { stamina: 45 }, wear: { cloak: 'chestnut', mantle: 'chestnut' }, look: 'Brown feathers, laid like slates. It weighs nothing at all, and your breath comes easier in it. You have tried jumping off things.' },
+  coalcharm: { id: 'coalcharm', weight: 1, icon: 'amulet', name: 'coal in a cage', plural: 'coals in cages', nouns: ['coalcharm', 'trinket'], kind: 'trinket', warm: 30, mods: { regen: 10 }, look: 'A live coal in a little iron cage, on a thong. Worn under your shirt, it is as good as another coat, and small hurts mend sooner.' },
+} satisfies Record<string, ItemDef>);
+
 // The dragons: what each is called, what its head is like, and what a shield of its scales is.
 const DRAGONS = [
   ['', 'black', 'It is still warm, and may always be.', 'It is warm to the hand, and hisses if it is snowed on.'],
@@ -27,6 +39,9 @@ for (const [k, colour, head, shield] of DRAGONS) {
 }
 
 export const jobNouns: Record<string, string[]> = {
+  troll: ['trolls', 'ogre', 'giant troll'], trollrock: ['mossy rock', 'troll rock'], trollheap: ['troll heap', 'trolls heap', "troll's heap", 'heap of things', 'cartwheel'], pike: ['black pike', 'giant pike', 'big fish'], eagle: ['fell eagle', 'giant eagle', 'great eagle', 'big bird'], cinderback: ['cinder back', 'cinder beast', 'slag beast'],
+  trollknuckle: ['trolls knuckle', "troll's knuckle", 'troll knuckle', 'knuckle'], pikejaw: ['pikes jaw', "pike's jaw", 'pike jaw', 'black pikes jaw', "black pike's jaw"], pinion: ['eagles pinion', "eagle's pinion", 'eagle feather', 'eagle feathers', 'pinions', 'eagles feather'], cinderheart: ['live coal', 'cinder heart', 'cinderback coal'],
+  trollgloves: ['troll gauntlets', 'pair of troll gauntlets', 'troll gloves', 'gauntlets'], jawclub: ['pike jaw club', 'pike-jaw club', 'jaw club'], eaglecloak: ['eagle feather cloak', 'eagle-feather cloak', 'eagle cloak', 'feather cloak'], coalcharm: ['coal in a cage', 'caged coal', 'coal charm'],
   loadsledge: ['loaded sledge', 'loaded sled', 'laden sledge'],
   boar: ['great boar', 'pig', 'hog'], icebear: ['white bear', 'ice bear', 'polar bear'], redwyrm: ['red dragon'], palewyrm: ['white dragon', 'pale dragon'], lion: ['snow lion', 'cat', 'big cat', 'snow leopard', 'leopard'], wyrm: ['dragon', 'black dragon', 'great wyrm', 'drake'],
   boarhead: ['boars head', "boar's head", 'great boars head', 'tusks', 'tusk'], icebearhead: ['bears head', "bear's head", 'white bears head', 'white bear hide'], lionhead: ['lions head', "lion's head", 'snow lions head', 'lion skin', 'lion hide'], redwyrmhead: ['red dragons head', "red dragon's head", 'red dragon head'], palewyrmhead: ['white dragons head', "white dragon's head", 'white dragon head', 'pale dragon head'], wyrmhead: ['black dragons head', "black dragon's head", 'wyrms head', "wyrm's head", 'dragons head', 'dragon head'],
@@ -37,5 +52,9 @@ export const jobRecipes: MakeDef['recipes'] = [
   { id: 'tuskhelm', label: 'A boar-tusk helmet', names: ['boar tusk helmet', 'tusk helmet', 'tusk helm', 'helmet', 'helm'], of: { boarhead: 1, deerhide: 1 }, why: 'It turns more than iron does, it is warm, and your breath comes back sooner in it.', done: 'You split the tusks into plates and sew them on, row over row. It takes both of them.' },
   { id: 'icecloak', label: 'A white bear cloak', names: ['white bear cloak', 'white cloak', 'cloak'], of: { icebearhead: 1, cloth: 1 }, why: 'Nothing is warmer, and bears do not know you from one of their own.', done: 'You line the hide with the cloth, and leave the paws on, for fastening.' },
   { id: 'lionboots', label: 'Lion-foot boots', names: ['lion foot boots', 'lion boots', 'boots'], of: { lionhead: 1, deerhide: 1 }, why: 'They do all that hide boots and snowshoes do, together.', done: 'You use the feet as they are. They were good feet.' },
+  { id: 'trollgloves', label: 'Troll gauntlets', names: ['troll gauntlets', 'troll gloves', 'gauntlets', 'gloves'], of: { trollknuckle: 1, deerhide: 1 }, why: 'You hit harder in them, and they turn a blow.', done: 'You split the knuckle into four, and rivet it across the backs.' },
+  { id: 'jawclub', label: 'A pike-jaw club', names: ['pike jaw club', 'pike-jaw club', 'jaw club', 'club'], of: { pikejaw: 1, firewood: 1 }, why: 'It strikes a good deal harder at anything staggered.', done: 'You lash the jaw to the best stick of the bundle, teeth outward. You check that they are outward.' },
+  { id: 'eaglecloak', label: 'An eagle-feather cloak', names: ['eagle feather cloak', 'eagle-feather cloak', 'eagle cloak', 'feather cloak', 'cloak'], of: { pinion: 2, cloth: 1 }, why: 'It weighs next to nothing, and your breath comes easier in it.', done: 'You split the feathers down the quill, and split them again, and sew them on in rows.' },
+  { id: 'coalcharm', label: 'A coal in a cage', names: ['coal in a cage', 'caged coal', 'coal charm', 'charm', 'amulet'], of: { cinderheart: 1, nails: 2 }, why: 'Worn, it is as warm as another coat, and hurts mend sooner.', done: 'You bend the nails round it while it is still telling you not to.' },
   ...DRAGONS.map(([k, colour]) => ({ id: `${k}scaleshield`, label: `A ${colour} scale shield`, names: [`${colour} dragon scale shield`, `${colour} scale shield`, `${colour} dragon shield`, 'dragon scale shield', 'scale shield', 'dragon shield', 'shield'], of: { [`${k}wyrmhead`]: 1, firewood: 1 }, why: 'No other shield turns as much.', done: 'You lay the scales like slates, from the bottom up.' })),
 ];

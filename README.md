@@ -151,7 +151,7 @@ A fight waits for you: nothing moves until you do (a setting turns that off, for
 fight in real time). Before a foe does anything it shows a `!`, and a line says what its body is
 doing. A quick blow is met with a guard. A heavy one (a leap, a charge, an overhead swing, the hands
 of the dead) goes through a guard, so step aside. A bear that rears and roars is bluffing: stand.
-Answered right, a foe is left OPEN and the next blow counts for more; but some come straight back with
+Answered right, a foe is "Staggered!" and the next blow counts for more; but some come straight back with
 a second blow of another kind, the hardened ones oftener. A move that has caught you out is pointed
 out, its mark red if it is heavy and the button that meets it lit, until you have met it rightly once:
 after that the sign is yours to read (gentle fights always say). Out in the open country foes are never much softer
@@ -386,11 +386,15 @@ the game:
 - **Countries past the first wall.** The country between each wall and the next is one of its own, with its
   own ground, weather, animals and place names, and a stuff found nowhere nearer home: the Tall Woods (elk,
   heartwood), the Thousand Meres (eider, eiderdown), the Bare Fells (reindeer, shed antler) and the Cinder
-  Country (musk oxen, black glass). Past the fourth wall it is all of them mixed. In them stand the great
+  Country (musk oxen, black glass). Past the fourth wall they come round again, in stretches of each. In them stand the great
   landmarks: a giant fir, a stone head, a frozen waterfall, a ship in the ice, a rock arch, a row of ribs, a
   held fort, a burning hill, a fallen star, spires of glass. Each is seen on the skyline from a few screens
   off, is drawn and named on the map, and gives something to whoever reaches it: a view of all the country round,
   a cure, stuff to make things of, silver, arms. They are in `src/game/data/countries.ts`.
+- **What lives there.** Each of the four has one great creature of its own, in place of some of the wolves, bears and
+  dead: a troll that is a rock until dark, a pike under the ice, an eagle, and a cinderback with a fire in it. Each is
+  fought in its own way, or let be, and leaves something worth making into arms. They are in
+  `src/game/data/natives.ts` and `src/engine/natives.ts`.
 - **Outposts.** A reaver camp out past the first ring, once it is cleared, can be claimed (`claim the camp`), and so
   can a held fort. It gets a flag, a name (`call it Farhold`) and a place on the map. Build there, a piece at a
   time and from what that country gives: a house to sleep in, a wall that keeps hunters out, a lookout that marks
@@ -577,6 +581,7 @@ src/engine/          the engine; nothing in here knows about this particular gam
   greats.ts greatuse.ts greatart.ts   the great landmarks: where they stand, what they give, how they are drawn
   farland.ts         how the countries past the first wall are painted
   outposts.ts postart.ts   camps claimed and built up: what can be done there, and how the pieces are drawn
+  natives.ts nativeart.ts   what lives in one far country and no other: where, how it behaves, and how it is drawn
   jobs.ts jobart.ts greatbeasts.ts dragon.ts   the jobs out there, and how what is in them is drawn; the dragons
   matter.ts          how things answer the plain verbs and the runewords by what they are made of
   growth.ts price.ts leave.ts   skills and what practice builds; what things cost; paying reavers to go

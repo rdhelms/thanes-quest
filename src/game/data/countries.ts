@@ -114,7 +114,8 @@ export const countries: RegionDef[] = [
 
 export const greats: Record<string, GreatDef> = {
   greatfir: {
-    names: ['The Grandfather', "Crow's Ladder", 'The Long Fir', 'The Mast', 'Old Upright', 'The Green Tower'], kind: 'pines', nouns: ['greatfir', 'tree'],
+    names: ['The Grandfather', "Crow's Ladder", 'The Long Fir', 'The Mast', 'Old Upright', 'The Green Tower'],
+    afar: ['The Lookout', 'High Needle', 'The Only Child', 'Rook Tree', 'The Unfelled', 'Squirrel Road', 'The Long Climb', 'Stand Alone', 'The Flagpole', 'Old Resin'], kind: 'pines', nouns: ['greatfir', 'tree'],
     opens: 'One fir stands here with nothing else near it, because nothing else has had the light for a thousand years.',
     look: 'It goes up, and then it goes up again. The lowest boughs are as thick as other trees. Somebody has knocked pegs into the bark, a long time ago, all the way up.',
     far: 'a fir that stands up out of the wood like a mast', try: ['climb the great fir'],
@@ -130,7 +131,8 @@ export const greats: Record<string, GreatDef> = {
     ],
   },
   stonehead: {
-    names: ['The Sleeper', 'Stone Hob', 'The Old King', 'Heavy Head', 'The Dreamer', 'Mossbeard'], kind: 'open', nouns: ['stonehead'],
+    names: ['The Sleeper', 'Stone Hob', 'The Old King', 'Heavy Head', 'The Dreamer', 'Mossbeard'],
+    afar: ['Low Brow', 'The Listener', 'Cold Chin', 'The Heavy Sleeper', 'Grandmother Stone', 'The Unmoved', 'Snow Lashes', 'The Face', 'Old Patience', 'Half a King'], kind: 'open', nouns: ['stonehead'],
     opens: 'A head as big as a barn lies here, up to its mouth in the snow, with its eyes shut.',
     look: 'It is stone, and very old. One side of the brow is worn as smooth as a doorstep, by hands.',
     far: 'a great round stone with something like a face', try: ['lay a hand on the brow'],
@@ -147,7 +149,8 @@ export const greats: Record<string, GreatDef> = {
     ],
   },
   greatfall: {
-    names: ['The White Stair', "Winter's Beard", 'The Hung River', 'Stillfall', 'The Glass Door', 'Long Silence'], kind: 'crags', nouns: ['waterfall'],
+    names: ['The White Stair', "Winter's Beard", 'The Hung River', 'Stillfall', 'The Glass Door', 'Long Silence'],
+    afar: ['The Stopped River', 'White Curtain', 'The Cold Harp', 'Candle Cliff', 'The Held Breath', 'Never Lands', 'The Frozen Shout', 'Glass Hair', 'The Slow Water', 'Hanging Winter'], kind: 'crags', nouns: ['waterfall'],
     opens: 'A whole river has stopped here on its way over a cliff.',
     look: 'Pillars and curtains of ice, taller than the masts of a ship. At the foot there is a gap in them, and it is dark behind.',
     far: 'a cliff with a white stripe down it', try: ['go in behind the ice'],
@@ -163,7 +166,8 @@ export const greats: Record<string, GreatDef> = {
     ],
   },
   iceship: {
-    names: ['The Wave Horse', 'The Late Ship', "Nobody's Keel", 'The Grey Goose', 'The Long Wait', 'Sea-Far'], kind: 'mere', nouns: ['ship'],
+    names: ['The Wave Horse', 'The Late Ship', "Nobody's Keel", 'The Grey Goose', 'The Long Wait', 'Sea-Far'],
+    afar: ['The Lost Oar', 'High and Dry', 'The Patient Sail', 'No Harbour', 'The Wrong Turn', 'Salt Memory', 'The Iced Prow', 'Forty Shields', 'The Stuck Swan', 'Come Spring'], kind: 'mere', nouns: ['ship'],
     opens: 'A longship stands in the ice here, a hundred miles from any sea.',
     look: 'Her sail is in ribbons and there is a hole in her side you could walk in by. The shields are still on the rail.',
     far: 'a mast, with rags on it', try: ['search the hold'],
@@ -179,7 +183,8 @@ export const greats: Record<string, GreatDef> = {
     ],
   },
   rockarch: {
-    names: ['The Eye', "Wind's Door", 'The Bent Back', 'The Needle', 'Sky Gate', 'The Yoke'], kind: 'open', nouns: ['arch', 'crag'],
+    names: ['The Eye', "Wind's Door", 'The Bent Back', 'The Needle', 'Sky Gate', 'The Yoke'],
+    afar: ['The Open Door', 'Stone Rainbow', 'The Handle', 'Wind Harp', 'The Giant\'s Knee', 'Daylight Hole', 'The Crooked Lintel', 'Through and Through', 'The Keyhole', 'Bow of Rock'], kind: 'open', nouns: ['arch', 'crag'],
     opens: 'The rock goes up here, and over, and comes down again on the other side, with nothing under it but wind.',
     look: 'Nobody built it. There are ledges up the near leg that a goat would call a staircase.',
     far: 'an arch of rock, with the sky in it', try: ['climb the arch'],
@@ -194,7 +199,8 @@ export const greats: Record<string, GreatDef> = {
     ],
   },
   giantribs: {
-    names: ['The Ribs', "The Worm's Bed", 'Bone Hall', 'The Long Dead', 'The White Keel', 'Old Hunger'], kind: 'open', nouns: ['skull', 'bones', 'wyrm'],
+    names: ['The Ribs', "The Worm's Bed", 'Bone Hall', 'The Long Dead', 'The White Keel', 'Old Hunger'],
+    afar: ['The Basket', 'Long Supper', 'The Empty Hull', 'Rib Road', 'The Pale Fence', 'Something\'s Grandfather', 'The Stave House', 'Tooth and Tail', 'The Picked Bones', 'Wind Flute'], kind: 'open', nouns: ['skull', 'bones', 'wyrm'],
     opens: 'Something lay down here and died, and it was longer than a hall.',
     look: 'The ribs meet over your head. The skull has teeth in it as long as your hand, and one or two of them are loose.',
     far: 'a row of white posts, bent over all one way', try: ['pull a tooth'],
@@ -211,7 +217,8 @@ export const greats: Record<string, GreatDef> = {
     ],
   },
   ruinfort: {
-    names: ['Hold Hard', 'Greywatch', 'The Broken Tooth', 'Crow Hold', 'Last Muster', 'Cold Hearths'], kind: 'open', nouns: ['fort', 'tower'],
+    names: ['Hold Hard', 'Greywatch', 'The Broken Tooth', 'Crow Hold', 'Last Muster', 'Cold Hearths'],
+    afar: ['Nobody\'s Wall', 'Stand Fast', 'The Shut Gate', 'Rook Tower', 'The Long Watch', 'Half a Roof', 'Grim Corner', 'The Late Relief', 'Hungry Keep', 'Three Chimneys'], kind: 'open', nouns: ['fort', 'tower'],
     opens: 'A fort stood here once, and most of it still does.',
     look: 'One tower, a gate with half a door in it, and a wall coming down a stone at a time.',
     far: 'a broken tower', try: ['go in at the gate'],
@@ -228,7 +235,8 @@ export const greats: Record<string, GreatDef> = {
     more: [{ on: '^(?:take|get|pull|tear|burn)\\b.*\\b(?:flag|banner)\\b', say: 'It is a red blanket on a stick, and it has fleas.' }],
   },
   kettle: {
-    names: ['The Kettle', 'Old Smoky', 'The Black Cook', 'Hob\'s Chimney', 'The Pot', 'Grumbler'], kind: 'open', nouns: ['firehill', 'mountain', 'barrow', 'tarn'],
+    names: ['The Kettle', 'Old Smoky', 'The Black Cook', 'Hob\'s Chimney', 'The Pot', 'Grumbler'],
+    afar: ['The Copper', 'Uncle Soot', 'The Slow Boil', 'The Lid', 'Hot Head', 'Mother Clinker', 'The Porridge Pot', 'Bad Temper', 'The Smoking Hat', 'Simmer'], kind: 'open', nouns: ['firehill', 'mountain', 'barrow', 'tarn'],
     opens: 'The hill here is on fire inside. It smokes at the top, and there is a hot pool at the foot of it.',
     look: 'Black rock, too warm for snow. Now and then it clears its throat.',
     far: 'a black hill with smoke coming out of it', try: ['bathe in the pool'],
@@ -244,7 +252,8 @@ export const greats: Record<string, GreatDef> = {
     ],
   },
   fallenstar: {
-    names: ['The Fallen Star', 'Hot Stone', "Heaven's Nail", 'The Dropped Coal', 'Star Pit', 'The Visitor'], kind: 'open', nouns: ['fallenstar', 'sky', 'menhir'],
+    names: ['The Fallen Star', 'Hot Stone', "Heaven's Nail", 'The Dropped Coal', 'Star Pit', 'The Visitor'],
+    afar: ['The Long Drop', 'Cinder Egg', 'The Uninvited', 'Sky Iron', 'The Dent', 'Warm Stone', 'Lost Lantern', 'The Thump', 'Moon\'s Tooth', 'The Late Arrival'], kind: 'open', nouns: ['fallenstar', 'sky', 'menhir'],
     opens: 'Something came down out of the sky here, and the ground has not got over it.',
     look: 'A lump of black iron as high as a house, split and still red in the cracks.',
     far: 'a glow on the ground, like a fire with no smoke to speak of', try: ['chip at the star'],
@@ -260,7 +269,8 @@ export const greats: Record<string, GreatDef> = {
     ],
   },
   glassspires: {
-    names: ['The Knives', 'Black Crown', 'The Splinters', "Night's Teeth", 'The Harp', 'Sharp Company'], kind: 'crags', nouns: ['spires', 'blackglass', 'pane'],
+    names: ['The Knives', 'Black Crown', 'The Splinters', "Night's Teeth", 'The Harp', 'Sharp Company'],
+    afar: ['The Black Comb', 'Razor Wood', 'The Organ', 'Mind Your Hands', 'The Broken Panes', 'Dark Icicles', 'The Quills', 'Long Shadows', 'The Glass Thicket', 'Hush Your Boots'], kind: 'crags', nouns: ['spires', 'blackglass', 'pane'],
     opens: 'Blades of black glass stand up out of the ground here, higher than a house, and they hum.',
     look: 'You can see yourself in the flat of them, small and a long way in. The ground is all splinters.',
     far: 'something black and sharp, all points', try: ['take a splinter of glass'],

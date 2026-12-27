@@ -821,7 +821,7 @@ describe('the frontier', () => {
     // Further out is harder.
     const near = [0, 1, -1, 2, -2, 3, -3].flatMap((x) => roomOf(content, wildId(x, 3))?.spawns ?? []).find((sp) => sp.level !== undefined);
     expect(near?.level).toBe(0);
-    const far = [9, 10, 11, 12].flatMap((y) => roomOf(content, wildId(1, y))?.spawns ?? []).find((sp) => sp.level !== undefined);
+    const far = [9, 10, 11, 12].flatMap((y) => roomOf(content, wildId(1, y))?.spawns ?? []).find((sp) => sp.level !== undefined && !sp.id.endsWith(':n0'));
     expect(far?.level).toBeGreaterThan(4);
     // Cells that hold a hand-made room are not generated over.
     expect(roomOf(content, wildId(0, 0))).toBeUndefined();

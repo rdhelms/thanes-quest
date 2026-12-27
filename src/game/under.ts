@@ -14,12 +14,15 @@ import '../engine/outposts';
 import '../engine/greatbeasts';
 import '../engine/jobart';
 import '../engine/jobs';
+import '../engine/nativeart';
+import '../engine/natives';
 import { forget } from '../engine/frontier';
 import type { Content } from '../engine/types';
 import { below } from './data/below';
 import { depthEnemies, depths, depthTempers, uneasy } from './data/depths';
 import { house } from './data/house';
 import { headPrices, jobEnemies, jobFeats, jobFixtures, jobs, jobTempers } from './data/jobs';
+import { nativeEnemies, nativeFeats, nativePrices, natives, nativeTempers } from './data/natives';
 import { outpostFeats, outpostOffers, outposts } from './data/outposts';
 import { undercroft } from './data/tower';
 
@@ -29,15 +32,16 @@ export function dig(content: Content): void {
   content.frontier!.home!.inside = { ...house, fixtures: [...house.fixtures, ...jobFixtures] };
   content.frontier!.posts = outposts;
   content.offers!.push(...outpostOffers);
-  content.feats!.push(...outpostFeats, ...jobFeats);
+  content.feats!.push(...outpostFeats, ...jobFeats, ...nativeFeats);
   content.frontier!.jobs = jobs;
-  Object.assign(outposts.sells, headPrices);
+  content.frontier!.natives = natives;
+  Object.assign(outposts.sells, headPrices, nativePrices);
   for (const v of content.frontier!.vaults!) {
     const under = v.id === 'undercroft' ? undercroft : below[v.id];
     // Where there is somebody to be heard, what is heard is them.
     const held = Object.fromEntries(Object.entries(depths[v.id] ?? {}).map(([k, piece]) => [k, { ...piece, rules: [...(piece.rules ?? []), { on: ['listen', 'listen *'], do: [{ run: 'listen' }] }] }]));
     v.below = { ...under, rooms: { ...under.rooms, ...held }, rules: [...(uneasy[v.id] ? [uneasy[v.id]] : []), ...(under.rules ?? [])] };
   }
-  Object.assign(content.enemies, depthEnemies, jobEnemies);
-  Object.assign(content.fight!.tempers, depthTempers, jobTempers);
+  Object.assign(content.enemies, depthEnemies, jobEnemies, nativeEnemies);
+  Object.assign(content.fight!.tempers, depthTempers, jobTempers, nativeTempers);
 }

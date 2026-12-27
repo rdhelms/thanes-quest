@@ -3,7 +3,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { bearing, Ear, ground, heard, wolvesAbout, type Cue } from '../src/engine/heard';
-import { keeperAt, parseWild, roomOf, wildId } from '../src/engine/frontier';
+import { keptAt, parseWild, roomOf, wildId } from '../src/engine/frontier';
 import { DAY_LENGTH, type Sim } from '../src/engine/sim';
 import { content } from '../src/game/content';
 import { loop, LOOPS, render, variants, VOICES, voiceNamed } from '../src/voices';
@@ -171,7 +171,7 @@ describe('wolves, a long way off', () => {
     let n = 0;
     for (let x = -9; x <= 9; x++)
       for (let y = -9; y <= 9; y++) {
-        if (keeperAt(content, x, y) !== 'wolf') continue;
+        if (keptAt(content, x, y) !== 'wolf') continue;
         const id = wildId(x, y);
         if (!parseWild(id) || Object.values(content.frontier!.grid).some(([a, b]) => a === x && b === y)) continue;
         n++;
@@ -195,7 +195,7 @@ describe('wolves, a long way off', () => {
     const s = out(wildId(x, y));
     if (!s.afield()) return false;
     const [w] = parseWild(s.state.room) ? wolvesAbout(s, 4) : [];
-    return !!w && Math.abs(w[0]) > 0 && keeperAt(content, x, y) !== 'wolf' && !!roomOf(content, wildId(x, y));
+    return !!w && Math.abs(w[0]) > 0 && keptAt(content, x, y) !== 'wolf' && !!roomOf(content, wildId(x, y));
   });
 
   it('lets them be heard at night from where they are, and never by day', () => {
@@ -214,7 +214,7 @@ describe('wolves, a long way off', () => {
       const id = wildId(X + dx, Y + dy);
       sim.state.flags[`road.${id}`] = true;
     }
-    expect(wolvesAbout(sim, 5).filter(([dx, dy]) => keeperAt(content, X + dx, Y + dy) === 'wolf')).toEqual([]);
+    expect(wolvesAbout(sim, 5).filter(([dx, dy]) => keptAt(content, X + dx, Y + dy) === 'wolf')).toEqual([]);
   });
 
   it('says it in words too, once in a night', () => {
@@ -241,7 +241,7 @@ describe('LISTEN', () => {
 
   it('hears what keeps the place next door, and which way it is, unless the wind has it', () => {
     // A place with wolves to the west of it.
-    const [x, y] = find((a, b) => keeperAt(content, a - 1, b) === 'wolf' && roomOf(content, wildId(a, b))?.exits?.w === wildId(a - 1, b) && !keeperAt(content, a, b));
+    const [x, y] = find((a, b) => keptAt(content, a - 1, b) === 'wolf' && roomOf(content, wildId(a, b))?.exits?.w === wildId(a - 1, b) && !keptAt(content, a, b));
     const sim = out(wildId(x, y));
     expect(type(sim, 'listen').join(' ')).toContain('To the west, wolves');
     sim.state.flags[`road.${wildId(x - 1, y)}`] = true;

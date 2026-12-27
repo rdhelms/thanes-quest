@@ -518,7 +518,6 @@ export class Sim {
     const fit = Math.min(n, (slot ? 1 : 0) + this.space(item));
     if (fit > 0) {
       p.inv[item] = (p.inv[item] ?? 0) + fit;
-      makeGiven(this, item);
       if (slot === 'weapon') {
         if (p.weapon) p.other = p.weapon;
         p.weapon = item;
@@ -540,6 +539,7 @@ export class Sim {
       this.putDown(item, n - fit, at.x, at.y);
       this.note(this.text(n - fit > 1 ? 'leftBehindMany' : 'leftBehind', this.named(item, n - fit, true)));
     } else if (took) this.note(took);
+    if (fit > 0) makeGiven(this, item);
     return fit;
   }
 

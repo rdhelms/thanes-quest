@@ -9,7 +9,7 @@
 // how a sound is made: that is the browser's business (see soundscape.ts).
 
 import { heightAt, inLand } from './land';
-import { cellOf, keeperAt, made, parseCrypt, parseWild, roomOf, wildId, type Side } from './frontier';
+import { cellOf, keptAt, made, parseCrypt, parseWild, roomOf, wildId, type Side } from './frontier';
 import { coming, hostile, hushed, keeping } from './combat';
 import { mix, stream } from './noise';
 import { parseVaultRoom } from './vaults';
@@ -307,7 +307,7 @@ function keeps(sim: Sim, kind: string, x: number, y: number): boolean {
   const hand = Object.keys(c.frontier!.grid).find((k) => c.frontier!.grid[k][0] === x && c.frontier!.grid[k][1] === y);
   if (hand) return (c.rooms[hand]?.spawns ?? []).some((s) => s.kind === kind && !sim.state.rooms[hand]?.dead.includes(s.id) && all(sim, s.if));
   if (tamed(sim, id)) return false;
-  return made(c, id) ? sim.kept(id) && !!roomOf(c, id)?.spawns?.some((s) => s.kind === kind) : keeperAt(c, x, y) === kind;
+  return made(c, id) ? sim.kept(id) && !!roomOf(c, id)?.spawns?.some((s) => s.kind === kind) : keptAt(c, x, y) === kind;
 }
 
 /** Where wolves are, about here, the nearest first: how many places east and south of the player each is. */
@@ -371,7 +371,7 @@ function next(sim: Sim, to: string): string | null {
   // Under the ground, through a door: whatever walks there.
   if (!at && underground(to)) return alive(roomOf(c, to)) ?? null;
   if (!at || made(c, to)) return at && !sim.kept(to) ? null : alive(roomOf(c, to)) ?? null;
-  const kind = tamed(sim, to) ? null : keeperAt(c, at[0], at[1]);
+  const kind = tamed(sim, to) ? null : keptAt(c, at[0], at[1]);
   return kind && hears(kind) ? kind : null;
 }
 

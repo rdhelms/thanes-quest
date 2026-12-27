@@ -91,7 +91,7 @@ export interface Faces {
 export type Held = 'bow' | 'spear' | 'axe' | 'rake' | 'buckets' | 'knife' | 'cup' | 'pen' | 'lamb' | 'shield';
 
 export interface CharSpec {
-  body?: 'human' | 'wolf' | 'bear' | 'deer' | 'sheep' | 'hare' | 'fox' | 'bird' | 'rat' | 'boar' | 'icebear' | 'lion' | 'wyrm' | 'redwyrm' | 'palewyrm' | 'sledge';
+  body?: 'human' | 'wolf' | 'bear' | 'deer' | 'sheep' | 'hare' | 'fox' | 'bird' | 'rat' | 'boar' | 'icebear' | 'lion' | 'wyrm' | 'redwyrm' | 'palewyrm' | 'sledge' | 'troll' | 'pike' | 'eagle' | 'cinderback';
   /** Drawn this many times life size (1 if absent). For beasts, `skin` is the colour of the coat. */
   size?: number;
   skin: RampName;
@@ -1399,6 +1399,8 @@ export interface RegionDef {
 export interface GreatDef {
   /** What each of its kind is called, in turn. */
   names: string[];
+  /** And of those past the last of the four countries. */
+  afar: string[];
   /** The kind of country it makes of the place it stands in. */
   kind: string;
   nouns: string[];
@@ -1459,6 +1461,17 @@ export interface OutpostPiece {
 }
 
 /** The jobs that are come upon in the far country (jobs.ts), and what is said of them. */
+/** What lives in one far country and nowhere else. */
+export interface NativesDef {
+  /** Each by its kind: whose country it is (RegionDef.look), on what sort of ground, and how often it is where nothing else would have been. */
+  kinds: Record<string, { land: string; in: string[]; none: number }>;
+  /** How often it has a place that beasts would have had, or the dead. */
+  odds: { beasts: number; dead: number };
+  /** How often beasts that would have had one are gone, and nothing is there in their stead. */
+  fewer: number;
+  words: Record<string, string>;
+}
+
 export interface JobsDef {
   /** The great beasts, by their kind: which country's each is, and what it leaves. (`side`: only the ones out that way from the valley. `post`: how near it lets anybody come, if it is one of the biggest.) */
   beasts: Record<string, { land: string; side?: 'n' | 'e' | 's' | 'w'; post?: number; name: string; prints: string; head: string; sign: string }>;
@@ -1529,6 +1542,8 @@ export interface FrontierDef {
   /** What can be made of a camp out past the first wall, by somebody who claims it (outposts.ts). */
   posts?: OutpostDef;
   jobs?: JobsDef;
+  /** What lives in one far country and in no other (natives.ts). */
+  natives?: NativesDef;
   /** Cells whose kind of country is settled by hand, not by the dice: "x,y" to a kind (a steading somebody is to live at, say). */
   kinds?: Record<string, string>;
   /**
