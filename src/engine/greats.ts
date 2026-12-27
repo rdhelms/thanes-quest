@@ -6,7 +6,7 @@
 import { bandOf, edgeOf, onDeadRoad, onlyCountry, homes } from './frontier';
 import { mix } from './noise';
 import type { Sim } from './sim';
-import type { Content, GreatDef } from './types';
+import type { Content, GreatDef, RoomDef } from './types';
 
 /** How far across a block of country with one landmark in it is, in cells. */
 const BLOCK = 7;
@@ -107,6 +107,9 @@ export const greatHands: {
   line?: (sim: Sim, line: string, afoot: boolean) => boolean;
   spy?: (sim: Sim, X: number, Y: number) => string;
   seen?: (c: Content, X: number, Y: number, reach: number) => [number, number][];
+  /** What an outpost could make of a place (outposts.ts); and is one with a wall to it near enough by that nothing hunts here? */
+  room?: (c: Content, X: number, Y: number, def: RoomDef) => RoomDef;
+  calm?: (sim: Sim) => boolean;
 } = {};
 
 /** Is this something that can be said to one of them? */

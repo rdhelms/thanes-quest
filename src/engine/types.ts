@@ -1420,6 +1420,42 @@ export interface GreatUse {
   note?: string;
 }
 
+/** One piece of an outpost, which is put up in whatever order the player likes. */
+export interface OutpostPiece {
+  id: 'hall' | 'wall' | 'tower' | 'stall' | 'work';
+  label: string;
+  /** "the house"; and every other way of asking for it, as part of a pattern. */
+  named: string;
+  on: string;
+  of: Record<string, number>;
+  silver?: number;
+  /** Ticks of work, once everything for it is there. */
+  long: number;
+  why: string;
+  done: string;
+  note?: string;
+  look: string;
+  /** What is to be had of it, every so often, by whoever asks. */
+  use?: { on: string; try: string; every: number; time: number; say: string; after: string; gives?: [item: string, n: number]; mends?: true; warms?: number; boon?: [flag: string, ticks: number]; note?: string };
+}
+
+/** Outposts (outposts.ts): what they are called, what they are made of, and what is said about them. */
+export interface OutpostDef {
+  names: Record<string, string[]>;
+  claim: { takes: number; gives: [item: string, n: number][] };
+  pieces: OutpostPiece[];
+  /** The piece that is only to be had in one of the countries, by its look. */
+  works: Record<string, OutpostPiece>;
+  buys: Record<string, number>;
+  sells: Record<string, number>;
+  /** The most silver the carriers leave in the box at a stall, and how much of it each day. */
+  box: { holds: number; day: number };
+  /** Silver for a ride: so much, and so much more a cell; and how many ticks each cell takes. */
+  ride: { base: number; each: number; pace: number };
+  raid: string[][];
+  words: Record<string, string>;
+}
+
 export interface FrontierDef {
   seed: number;
   /**
@@ -1461,6 +1497,8 @@ export interface FrontierDef {
   countries?: RegionDef[];
   /** The great landmarks (see greats.ts), by the prop each is drawn as. */
   greats?: Record<string, GreatDef>;
+  /** What can be made of a camp out past the first wall, by somebody who claims it (outposts.ts). */
+  posts?: OutpostDef;
   /** Cells whose kind of country is settled by hand, not by the dice: "x,y" to a kind (a steading somebody is to live at, say). */
   kinds?: Record<string, string>;
   /**

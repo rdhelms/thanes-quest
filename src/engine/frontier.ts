@@ -6,7 +6,7 @@
 import { buildGround } from './build';
 import { mix, stream } from './noise';
 import { dealt } from './glimpse';
-import { GREAT, greatAt, greatSpot, greatsNear, type Great } from './greats';
+import { GREAT, greatAt, greatHands, greatSpot, greatsNear, type Great } from './greats';
 import type { Cond, Content, CrossingDef, DoorDef, Effect, FindDef, LayerDef, LookWhen, NpcDef, PropDef, RegionDef, RoomDef, Rule, SightDef, SpawnDef, StoodDown, ThingDef, Told, TollDef, TrailWords } from './types';
 import { landPass } from './land';
 import { spied } from './outlook';
@@ -14,7 +14,7 @@ import { crossing, fillTrail, legAt, type Leg } from './trails';
 import { blockedEdges, canReach, reachable } from './walk';
 import { plantLook } from './brew';
 import { parseVaultRoom, planOf, vaultAt, vaultRoom, vaultRoomId, towerPlan, ARRIVE, type VaultPlan } from './vaults';
-import { claimRule, GO_IN, homeId, homeRoom, houseDoor, houseName, houses, indoorsOf, mine, parseHome } from './home';
+import { claimRule, GO_IN, holds, homeId, homeRoom, houseDoor, houseName, indoorsOf, mine, parseHome } from './home';
 import { lieAbout } from './make';
 import { populate } from './wildlife';
 import { weatherPass } from './weather';
@@ -370,11 +370,11 @@ export function chart(c: Content, flags: Record<string, unknown>, here: string):
     }
   }
   spied(c, flags, cells);
-  // The player's own hut, under the name they gave it.
-  for (const id of houses(flags)) {
+  // The player's own hut, under the name they gave it; and their outposts.
+  for (const id of holds(flags)) {
     const at = parseWild(id);
     const home = at && cells.get(key(at[0], at[1]));
-    if (home) Object.assign(home, { mark: 'home', named: true, name: houseName(c, flags, id) || home.name });
+    if (home) Object.assign(home, { mark: flags[`post.${id}`] ? 'post' : 'home', named: true, name: houseName(c, flags, id) || home.name });
   }
   // The empty places the player has seen could be lived in, by name; and wherever there is smoke at a roof again.
   for (const at of Object.keys(c.settle?.sites ?? {})) {
@@ -829,7 +829,8 @@ function generate(c: Content, X: number, Y: number): RoomDef {
     const doors = (def.doors ?? []).every((d) => canReach(seen, (d.x0 + d.x1) / 2, (d.y0 + d.y1) / 2, 4));
     if (seen.some((v) => v) && !blockedEdges(seen, def.scene.walkTop, sides).length && things && folk && doors) {
       const reach = (x: number, y: number): boolean => canReach(seen, x, y, 22);
-      return showPass(c, X, Y, landPass(c, X, Y, settlePass(c, X, Y, weatherPass(c, populate(c, X, Y, grow(c, X, Y, def, reach), reach)))));
+      const made = showPass(c, X, Y, landPass(c, X, Y, settlePass(c, X, Y, weatherPass(c, populate(c, X, Y, grow(c, X, Y, def, reach), reach)))));
+      return greatHands.room?.(c, X, Y, made) ?? made;
     }
   }
   throw new Error(`frontier: could not generate ${id} (seed ${f.seed})`);

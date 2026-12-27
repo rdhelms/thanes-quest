@@ -158,7 +158,7 @@ const items: Record<string, ItemDef> = {
   },
   shield: { id: 'shield', weight: 6, name: 'round shield', nouns: ['shield'], kind: 'shield', look: 'Limewood and hide, with an iron boss. It has no paint on it yet. Earn some.' },
   torch: {
-    id: 'torch', weight: 1, icon: 'torch', name: 'pitch torch', nouns: ['torch'], kind: 'misc',
+    id: 'torch', weight: 1, icon: 'torch', name: 'pitch torch', plural: 'pitch torches', nouns: ['torch'], kind: 'misc',
     look: 'A stick wound with pitch-soaked rag, waiting for a spark.',
     use: [{ run: 'lightTorch' }],
   },

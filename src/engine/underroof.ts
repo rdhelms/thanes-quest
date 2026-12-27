@@ -13,6 +13,7 @@ import { about, parts as stuffOf, smokeSettle, spend, takes, wanting } from './m
 import { mix, stream } from './noise';
 import { full } from './pack';
 import { all, run, test } from './rules';
+import { cleared, morningAt, nightAt } from './outposts';
 import { houseAt, lodgers, needs, settleDo, settleSleep } from './settle';
 import { DAY_LENGTH, iconOf, type Sim } from './sim';
 import type { ChoiceRow, Cond, Content, DoorDef, HomeFixture, HouseDef, HouseSpot, HouseUp, LayerDef, LightDef, MakeRecipe, NpcDef, PropDef, RoomDef, Rule, ThingDef } from './types';
@@ -616,6 +617,7 @@ function sleep(sim: Sim, wild: string): void {
   if (!own && f[`back.${wild}.lit`]) return settleSleep(sim);
   if (!houseLit(sim, wild)) return sim.say(t.sleepCold);
   smokeSettle(sim);
+  if (nightAt(sim, wild)) return;
   run(sim, [{ run: 'pass', arg: 'dawn' }, { run: 'rest' }]);
   warm(sim, 100);
   // Banked for the night, it is down to embers by morning, but in.
@@ -627,6 +629,8 @@ function sleep(sim: Sim, wild: string): void {
   if (furs || back) f.rested = sim.state.tick + Math.round(DAY_LENGTH * (back ? 1 : 0.75));
   if (own) sim.award('home.slept', 3);
   const night = back ? t.sleepBack : !own ? t.sleepRough : test(sim, { house: 'roof', of: wild }) ? t.sleep : t.sleepDraught;
+  const came = morningAt(sim, wild);
+  if (came) sim.note(came);
   sim.say(night + (back ? ` ${t.sleepBest}` : furs ? ` ${c.make!.words.rested}` : ''));
 }
 
@@ -912,6 +916,7 @@ function builtBy(sim: Sim, wild: string): Built[] {
 }
 
 function gone(sim: Sim, id: string, p: PropDef): boolean {
+  if (cleared(sim, id, p)) return true;
   if (!parseWildish(id) || !['pine', 'deadtree', 'boulder'].includes(p.t) || p.y < 100 || p.y > 150) return false;
   return builtBy(sim, id).some((b) => p.x > b.x - 8 && p.x < b.x + b.w + 8);
 }

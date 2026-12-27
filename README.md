@@ -391,6 +391,11 @@ the game:
   held fort, a burning hill, a fallen star, spires of glass. Each is seen on the skyline from a few screens
   off, is drawn and named on the map, and gives something to whoever reaches it: a view of all the country round,
   a cure, stuff to make things of, silver, arms. They are in `src/game/data/countries.ts`.
+- **Outposts.** A reaver camp out past the first ring, once it is cleared, can be claimed (`claim the camp`), and so
+  can a held fort. It gets a flag, a name (`call it Farhold`) and a place on the map. Build there, a piece at a
+  time and from what that country gives: a house to sleep in, a wall that keeps hunters out, a lookout that marks
+  the country round, a stall that buys and sells, and one piece of the country's own. With stalls at two, a carrier
+  takes you between them. Without a wall, somebody may come in the night. `outposts` lists yours.
 - **Making things.** What the country gives can be made into things that change how you play. By a
   fire, Make something (or `what can i make`, `make mittens`, `what could the hide become`) lists
   what there is stuff for: mittens, a fur hood and hide boots, each of which stops one thing the cold does to
@@ -566,6 +571,7 @@ src/engine/          the engine; nothing in here knows about this particular gam
   frontier.ts walk.ts generates country beyond the hand-made map, on demand; what can be walked
   greats.ts greatuse.ts greatart.ts   the great landmarks: where they stand, what they give, how they are drawn
   farland.ts         how the countries past the first wall are painted
+  outposts.ts postart.ts   camps claimed and built up: what can be done there, and how the pieces are drawn
   matter.ts          how things answer the plain verbs and the runewords by what they are made of
   growth.ts price.ts leave.ts   skills and what practice builds; what things cost; paying reavers to go
   spellwork.ts       what each spell does to things and weather: targets, buttons, costs, typed wording
@@ -600,6 +606,7 @@ src/game/            the game itself, as data
   data/land.ts       how high each kind of country lies, and the words for hills, rivers, trees and ground
   data/wildlife.ts   the animals, their habits and words, snares, fishing, and who buys what
   data/countries.ts  the countries past the first wall, and the landmarks in them
+  data/outposts.ts   what can be built at an outpost, what it costs, and what a stall buys and sells
   data/answers.ts    what people and places say to the plain verbs a typist tries in a story
                      scene (hold her hand, give him the boy, sit by the fire)
   data/frontier.ts   where the hand-made places stand, settings and wording for generated country
@@ -708,6 +715,9 @@ Both are entries in `src/game/data/countries.ts`: a country says what its land r
 (`RegionDef`), and a landmark how it is told, what it gives and to which words (`GreatDef`). A landmark is
 drawn by a prop of its own name in `src/engine/greatart.ts`, on the skyline by `SKYLINE` there, and on the map by a case
 in `src/inks.ts`. `tests/greats.test.ts` goes to every one and uses it.
+
+An outpost's pieces are in `src/game/data/outposts.ts`, one entry each: what it costs in each country, its words and
+what it does. `src/engine/postart.ts` draws them. `tests/posts.test.ts` claims, builds and uses one.
 
 ### Adding something to find in the wild
 

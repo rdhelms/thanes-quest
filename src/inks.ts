@@ -559,6 +559,15 @@ function place(g: Ctx, s: Spot, a: Atlas, put: (y: number, draw: () => void) => 
         shape(g, [[cx + 28, cy - 20], [cx + 42, cy - 17.5], [cx + 37, cy - 13.5], [cx + 42, cy - 9.5], [cx + 28, cy - 8]], '#a92f27', 0.8);
       });
       return open(6, 44);
+    case 'post':
+      // An outpost: a wall of stakes, a roof behind it, and a green flag over the gate.
+      here(8, () => house(g, cx + 2, cy + 5, 15, own, { w: 1.3, smoke: true, thaw: T }));
+      here(16, () => {
+        for (let k = -5; k <= 5; k++) if (k) shape(g, [[cx + k * 5 - 2.2, cy + 14], [cx + k * 5 + 2.2, cy + 14], [cx + k * 5 + 2.2, cy + 2], [cx + k * 5, cy - 1.5], [cx + k * 5 - 2.2, cy + 2]], '#a98257', 0.7);
+        line(g, [[cx - 24, cy + 12], [cx - 24, cy - 24]], 1.1);
+        shape(g, [[cx - 24, cy - 24], [cx - 8, cy - 21.5], [cx - 13, cy - 17.5], [cx - 8, cy - 13.5], [cx - 24, cy - 12]], '#3f7d3a', 0.8);
+      });
+      return open(6, 44);
     case 'gate':
       here(14, () => {
         shape(g, [[cx - 20, cy + 12], [cx + 20, cy + 12], [cx + 20, cy - 14], [cx - 20, cy - 14]], '#b9b4a6', 1);
@@ -875,7 +884,7 @@ function winds(g: Ctx): void {
 
 /** The names, each set by its place where there is room for it: those that matter most are set first. */
 function names(g: Ctx, a: Atlas, z: number, part: { x: number; y: number; w: number; h: number }): void {
-  const rank = (s: Spot): number => (s.goal ? 0 : s.mark === 'village' || s.mark === 'home' ? 1 : s.folk ? 3 : 2);
+  const rank = (s: Spot): number => (s.goal ? 0 : s.mark === 'village' || s.mark === 'home' || s.mark === 'post' ? 1 : s.folk ? 3 : 2);
   const set: { x: number; y: number; w: number; h: number }[] = [];
   g.textAlign = 'center';
   g.textBaseline = 'middle';
@@ -897,7 +906,7 @@ function names(g: Ctx, a: Atlas, z: number, part: { x: number; y: number; w: num
   for (const s of a.spots.filter((c) => (c.named || c.goal) && c.name).sort((p, q) => rank(p) - rank(q))) {
     const [cx, cy] = middle(s.x, s.y);
     if (cx < part.x - 100 || cx > part.x + part.w + 100 || cy < part.y - 100 || cy > part.y + part.h + 100) continue;
-    const great = s.mark === 'village' || s.mark === 'home';
+    const great = s.mark === 'village' || s.mark === 'home' || s.mark === 'post';
     // In the screen's own pixels, so that a name can be read however far off the map is held.
     const px = (great ? 17 : 13.5) * clamp(z / 0.85, 0.74, 1.3);
     const size = px / z;
