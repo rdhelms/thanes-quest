@@ -1,6 +1,7 @@
 // The simulation. Headless and deterministic: no DOM, no clock, no Math.random. It takes intent
 // messages, advances one fixed tick, and emits events. Everything it remembers is in `state`.
 
+import { houseIn, houseName, indoorsOf } from './home';
 import { notice } from './tidings';
 import { building } from './build';
 import { ENTER_CALM, hostile, inTheWay, keeping, keepsUp, mend, playerAttack, raiseGuard, swingHit, threat, updateCombat } from './combat';
@@ -249,7 +250,7 @@ export class Sim {
     // Whatever was made of snow is gone by the summer.
     const stands = (ps?: PropDef[]): PropDef[] => (ps ?? []).flatMap((p) => inSeason(p, thaw, roofed) ?? []).filter((p) => thaw < 3 || !this.content.year!.gone.includes(p.t)).flatMap((p) => { const c = countryOf(this); return c ? c.drawn(this, id, p) ?? [] : p; });
     const sharp = (ls?: LayerDef[]): LayerDef[] | undefined => (plain ? ls?.map((l) => (l.t === 'prints' ? { ...l, plain: 1 } : l)) : ls);
-    const sc = yield* building({ ...def, layers: sharp(def.layers)!, props: stands(unbroken(this, id, def.props)) }, [...(def.when ?? []).filter((w) => all(this, w.if)).map((w) => (plain && w.layers ? { ...w, layers: sharp(w.layers) } : w)).map((w) => (w.props ? { ...w, props: stands(w.props) } : w)), ...(fire.length ? [{ props: fire }] : []), ...roadParts(this, id), ...(countryOf(this)?.parts(this, id) ?? [])]);
+    const sc = yield* building({ ...def, layers: sharp(def.layers)!, props: stands(unbroken(this, id, def.props)).filter((q) => !indoorsOf(this.content)?.gone(this, id, q)) }, [...(def.when ?? []).filter((w) => all(this, w.if)).map((w) => (plain && w.layers ? { ...w, layers: sharp(w.layers) } : w)).map((w) => (w.props ? { ...w, props: stands(w.props) } : w)), ...(fire.length ? [{ props: fire }] : []), ...roadParts(this, id), ...(indoorsOf(this.content)?.parts(this, id) ?? []).map((w) => (w.props ? { ...w, props: stands(w.props) } : w)), ...(countryOf(this)?.parts(this, id) ?? [])]);
     if (!roofed) thawScene(sc, thaw, [...id].reduce((n, ch) => (n * 31 + ch.charCodeAt(0)) % 9973, 7), def.horizon);
     this.scenes.set(key, sc);
     this.drawing.delete(key);
@@ -260,7 +261,13 @@ export class Sim {
   sceneKey(id = this.state.room): string {
     const { when, kind } = roomOf(this.content, id)!.scene;
     const thaw = thawDrawn(this, id);
-    return (when ? `${id}#${when.map((w) => (all(this, w.if) ? 1 : 0)).join('')}` : id) + campKey(this, id) + brokenKey(this, id) + roadKey(this, id) + (countryOf(this)?.key(this, id) ?? '') + (thaw ? `*${thaw}` : '') + (sharpEyed(this) && kind === 'outdoor' ? '^' : '');
+    return (when ? `${id}#${when.map((w) => (all(this, w.if) ? 1 : 0)).join('')}` : id) + campKey(this, id) + brokenKey(this, id) + roadKey(this, id) + (indoorsOf(this.content)?.key(this, id) ?? '') + (countryOf(this)?.key(this, id) ?? '') + (thaw ? `*${thaw}` : '') + (sharpEyed(this) && kind === 'outdoor' ? '^' : '');
+  }
+
+  /** What the place is called, on the screen: a house of the player's by the name they gave it. */
+  placeName(): string {
+    const wild = houseIn(this);
+    return (wild && houseName(this.content, this.state.flags, wild)) || this.room.name;
   }
 
   /** Seeded random number in [0, 1). */
@@ -1142,7 +1149,7 @@ export class Sim {
     // walking with a thumb held down goes straight on through it without noticing.
     const sent = this.sentTo(id);
     const place = sent || named(this, id);
-    this.out.push({ t: 'room', id, ...(place ? { place: thawed(this, def.name), halt: first || sent } : {}) });
+    this.out.push({ t: 'room', id, ...(place ? { place: thawed(this, this.placeName()), halt: first || sent } : {}) });
     if (said) this.say(said);
     // Arriving somewhere one was sent is worth saying.
     if (sent) this.note(this.text('atGoal', def.name));

@@ -13,7 +13,7 @@ import { crossing, fillTrail, legAt, type Leg } from './trails';
 import { blockedEdges, canReach, reachable } from './walk';
 import { plantLook } from './brew';
 import { parseVaultRoom, planOf, vaultAt, vaultRoom, vaultRoomId, towerPlan, ARRIVE, type VaultPlan } from './vaults';
-import { homeId, homeLit, homeOutside, homeRoom, mine, parseHome } from './home';
+import { claimRule, GO_IN, homeId, homeRoom, houseDoor, houseName, houses, indoorsOf, mine, parseHome } from './home';
 import { lieAbout } from './make';
 import { populate } from './wildlife';
 import { weatherPass } from './weather';
@@ -265,8 +265,10 @@ export function roomOf(c: Content, id: string): RoomDef | undefined {
     else if (hut) {
       // Out by the door it came in at.
       const outside = wildId(hut[0], hut[1]);
-      const door = roomOf(c, outside)?.doors?.find((d) => d.to === id);
-      if (door) def = homeRoom(c, hut[0], hut[1], outside, [Math.round((door.x0 + door.x1) / 2), door.y1 + 7]);
+      const door = roomOf(c, outside)?.doors?.find((d) => d.to === homeId(hut[0], hut[1]));
+      if (door) def = homeRoom(c, id, [Math.round((door.x0 + door.x1) / 2), door.y1 + 7]);
+      // (What it was before the inside had come is not what it will be.)
+      if (!indoorsOf(c)) return def;
     }
     else if (deep) def = vaultRoom(c, deep[0], deep[1], deep[2]);
   }
@@ -334,8 +336,11 @@ export function chart(c: Content, flags: Record<string, unknown>, here: string):
   }
   spied(c, flags, cells);
   // The player's own hut, under the name they gave it.
-  const home = typeof flags['home.at'] === 'string' ? cells.get(key(...((parseWild(flags['home.at'] as string) ?? [NaN, NaN]) as [number, number]))) : undefined;
-  if (home) Object.assign(home, { mark: 'home', named: true, name: String(flags['home.name'] ?? c.frontier?.home?.name ?? home.name) });
+  for (const id of houses(flags)) {
+    const at = parseWild(id);
+    const home = at && cells.get(key(at[0], at[1]));
+    if (home) Object.assign(home, { mark: 'home', named: true, name: houseName(c, flags, id) || home.name });
+  }
   // The empty places the player has seen could be lived in, by name; and wherever there is smoke at a roof again.
   for (const at of Object.keys(c.settle?.sites ?? {})) {
     const [x, y] = at.split(',').map(Number);
@@ -1138,12 +1143,14 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
       const who = Object.entries(homes(c)).find(([, at]) => at[0] === X && at[1] === Y)?.[0] ?? null;
       // Smoke only where somebody lives to make it: or where the player has made it theirs, and keeps a fire.
       const hutAt = { x: cx - (w >> 1), y, w };
-      const home = who ? null : homeOutside(c, X, Y, id, hutAt);
+      const home = !who && !!f.home;
+      const lit: Cond = { house: 'burns', of: id };
       if (home) {
-        const lit: Cond[] = [mine(id), homeLit];
-        when.push({ if: [{ any: [{ not: mine(id) }, { not: homeLit }] }], props: [{ t: 'hall', ...hutAt, v: 'cold' }] }, { if: lit, props: [{ t: 'hall', ...hutAt }] });
-        rules.push(...home.rules);
-        doors.push(home.door);
+        when.push({ if: [{ not: lit }], props: [{ t: 'hall', ...hutAt, v: 'cold' }] }, { if: [lit], props: [{ t: 'hall', ...hutAt }] });
+        // The hole in its roof, and how it was mended, if it is the player's.
+        when.push({ if: [mine(id), { not: { house: 'roof', of: id } }], props: [{ t: 'roofgap', ...hutAt }] }, { if: [mine(id), { house: 'roof', of: id }], props: [{ t: 'roofpatch', ...hutAt }] });
+        rules.push({ on: GO_IN, if: [{ quiet: true }], do: [{ run: 'house', arg: 'in' }] }, claimRule);
+        doors.push(houseDoor(c, X, Y, hutAt.x + Math.round(w * 0.42) + 8, y, { if: [{ quiet: true }], locked: f.home!.text.enterBusy }));
       } else props.push({ t: 'hall', ...hutAt, ...(who ? {} : { v: 'cold' }) });
       props.push({ t: 'woodpile', x: cx + (side < 0 ? -(w >> 1) - 40 : (w >> 1) + 4), y: y + 1 });
       props.push({ t: 'barrel', x: cx + (side < 0 ? (w >> 1) + 6 : -(w >> 1) - 8), y: y + 3 });
@@ -1155,12 +1162,12 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
       things.push({
         id: 'hut', nouns: ['hut', 'hall', 'door', 'roof', 'smoke'], x: cx, y: y + 4, reach: 400, look: who ? f.text.hutLived : [f.text.hutEmpty].flat()[mix(X, Y, c.frontier!.seed, 1219) % [f.text.hutEmpty].flat().length],
         ...(home && hw ? {
-          lookWhen: [{ if: [mine(id), homeLit], look: hw.hutLit }, { if: [mine(id)], look: hw.hutCold }],
-          try: ['claim the hut'], tryWhen: [{ if: [mine(id)], try: ['go inside'] }, { if: [{ flag: 'home.at' }], try: [] }],
+          lookWhen: [{ if: [mine(id), lit], look: hw.hutLit }, { if: [mine(id)], look: hw.hutCold }],
+          try: ['go inside', 'claim the hut'], tryWhen: [{ if: [mine(id)], try: ['go inside'] }],
         } : {}),
       });
       if (!who) rules.push({ on: ['knock door', 'knock hut', 'knock hall', 'knock'], do: [{ say: f.text.hutKnock }] });
-      rules.push({ on: ['open door', 'knock door', 'enter hut', 'enter hall', 'enter door'], do: [{ say: who ? f.text.hutDoorLived : saidAt(f.text.hutDoorEmpty, X, Y) }] });
+      rules.push({ on: ['open door', 'knock door', 'enter hut', 'enter hall', 'enter door'], do: [{ say: who ? f.text.hutDoorLived : home && hw ? hw.enterBusy : saidAt(f.text.hutDoorEmpty, X, Y) }] });
       pines(2 + Math.floor(roll() * 3));
     }
   }

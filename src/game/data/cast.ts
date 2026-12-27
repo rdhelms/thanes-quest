@@ -993,6 +993,7 @@ export const chars: Record<string, CharDef> = {
       { label: 'A red draught ({cost:halla.potion} silver)', say: 'buy potion' },
       { label: 'A pitch torch ({cost:halla.torch} silver)', say: 'buy torch', if: [{ not: { has: 'torch' } }] },
       { label: 'A pane of window glass ({cost:halla.pane} silver)', say: 'buy glass', if: [{ settle: 'n:1' }, { not: { has: 'pane' } }] },
+      { label: 'A length of cloth ({cost:halla.cloth} silver)', say: 'buy cloth', if: [{ house: 'any' }] },
       { label: 'The bed for a night (4 silver)', say: 'sleep bed' },
       ask('halla', 'The fire', 'hearth'),
       ask('halla', "Odd's girl", 'tova', [COLD]),

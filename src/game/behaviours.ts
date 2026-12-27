@@ -8,6 +8,7 @@ import { goodBed, regarded } from '../engine/goals';
 import { listen } from '../engine/heard';
 import { depart, goHome, lure, payOff, smokedOut, spare, tollTaken } from '../engine/leave';
 import { pay, soldFor } from '../engine/price';
+import { claim, goInside, indoorsOf, placeNow } from '../engine/home';
 import { cellOf, depthOf, findNear, holdAt, homes, lair, parseWild, passBetween, roomOf, sights, toward, wayTo, wildId } from '../engine/frontier';
 import { pointOut } from '../engine/asked';
 import { toldAt } from '../engine/glimpse';
@@ -16,7 +17,7 @@ import { DAY_LENGTH, type Behaviour, type Sim } from '../engine/sim';
 import { pileHere, takePile } from '../engine/matter';
 import { burns, camp, coldOn, deadwood, douse, drift, feed, fireNear, inLee, kindle, stage, treesHere, useDeadwood, warm, wornWarmth } from '../engine/cold';
 import { makeById, smokeHang, smokeSettle, smokeTake } from '../engine/make';
-import { carrierSays, listed, needs, settleAsk, settled, settleDo, settleGive, settleKeep, settleMark, settlePane, settlePay, settleSleep, settleTalk, settleTest, settleWait, tamed, type Step } from '../engine/settle';
+import { carrierSays, listed, needs, settleAsk, settled, settleDo, settleGive, settleMark, settlePane, settlePay, settleSleep, settleTalk, settleTest, settleWait, tamed, type Step } from '../engine/settle';
 import type { ActorState, Want } from '../engine/types';
 import { FEASTING } from './data/big';
 import { nearestGround } from '../engine/walk';
@@ -666,78 +667,13 @@ export const behaviours: Record<string, Behaviour> = {
     }
   },
 
-  // A home of the player's own (see HomeDef): its fire, its wood, its bed, its name, and what is put up in it.
-
-  /** Light the fire at home, or feed it if it is burning. */
-  homeFire: (sim, arg) => {
-    const h = sim.content.frontier!.home!;
-    const t = h.text;
-    const f = sim.state.flags;
-    const p = sim.p;
-    const fuel = sim.content.cold?.fuel ?? 'firewood';
-    const stack = Number(f['home.wood'] ?? 0);
-    const carried = p.inv[fuel] ?? 0;
-    const burns = Number(f['home.burns'] ?? 0);
-    const take = (): void => void (carried ? sim.lose(fuel) : (f['home.wood'] = stack - 1));
-    // With a hide over the door, the same wood lasts longer.
-    const longer = sim.content.make?.home.longer;
-    const lasts = Math.round(h.burns * (longer && f[`home.done.${longer}`] ? 1.5 : 1));
-    smokeSettle(sim);
-    if (burns > sim.state.tick) {
-      if (!carried && !stack) return sim.say(t.feedNone);
-      take();
-      // Fed, it burns a while longer: no more than three armfuls ahead, or it smothers.
-      f['home.burns'] = Math.min(burns + lasts, sim.state.tick + lasts * 3);
-      return sim.say(t.feed);
-    }
-    if (!carried && !stack) return sim.say(t.lightNoWood);
-    let how = arg === 'flame' ? 'spell' : p.inv.flint ? 'flint' : p.inv.torch ? 'torch' : p.spells.includes('flame') ? 'spell' : '';
-    if (how === 'spell') {
-      const cost = sim.content.spells.flame?.cost ?? 6;
-      if (p.mp < cost) return sim.say(t.lightTired);
-      p.mp -= cost;
-    }
-    if (!how) return sim.say(t.lightNoSpark);
-    if (how === 'torch') sim.lose('torch');
-    take();
-    f['home.burns'] = sim.state.tick + lasts;
-    warm(sim, 20);
-    sim.award('home.fire', 3);
-    sim.sound('take');
-    sim.say(how === 'spell' ? t.lightSpell : how === 'torch' ? t.lightTorch : t.light);
-  },
-
-  /** Stack the wood carried by the hearth at home, for later. */
-  homeStack: (sim) => {
-    const t = sim.content.frontier!.home!.text;
-    const fuel = sim.content.cold?.fuel ?? 'firewood';
-    const n = sim.p.inv[fuel] ?? 0;
-    if (!n) return sim.say(t.stackNone);
-    sim.lose(fuel, n);
-    sim.state.flags['home.wood'] = Number(sim.state.flags['home.wood'] ?? 0) + n;
-    sim.sound('take');
-    sim.say(n > 1 ? t.stackPutMany.replace('%s', String(n)) : t.stackPut);
-  },
-
-  /** A night in the bed at home: warm, if the fire is in. */
-  homeSleep: (sim) => {
-    const h = sim.content.frontier!.home!;
-    const t = h.text;
-    const f = sim.state.flags;
-    if (sim.rs.actors.some((a) => threat(sim, a))) return sim.say('Not with that about.');
-    if (Number(f['home.burns'] ?? 0) <= sim.state.tick) return sim.say(t.sleepCold);
-    smokeSettle(sim);
-    behaviours.pass(sim, 'dawn');
-    behaviours.rest(sim);
-    warm(sim, 100);
-    // Banked for the night, it is down to embers by morning, but in.
-    f['home.burns'] = Math.max(Number(f['home.burns'] ?? 0), sim.state.tick + 600);
-    // Slept under furs, a body wakes readier than it lay down, and learns the quicker for it.
-    const under = sim.content.make?.home.rested;
-    const rested = !!under && !!f[`home.done.${under}`];
-    if (rested) f.rested = sim.state.tick + Math.round(DAY_LENGTH * 0.75);
-    sim.award('home.slept', 3);
-    sim.say((f['home.done.roof'] ? t.sleep : t.sleepDraught) + (rested ? ` ${sim.content.make!.words.rested}` : ''));
+  // Houses with an inside (see engine/home.ts and engine/underroof.ts): made the player's own, and whatever is done in one.
+  claim: (sim) => claim(sim),
+  house: (sim, arg) => {
+    const [what, ...of] = String(arg).split(':');
+    // (The way in is there before what is behind the door has come.)
+    if (what === 'in') return void (parseWild(sim.state.room) && goInside(sim, sim.state.room));
+    indoorsOf(sim.content)?.do(sim, what, of.length ? of.join(':') : undefined);
   },
 
   /** What can be made, asked for by a rule: one recipe, by its id (see make.ts). */
@@ -746,33 +682,6 @@ export const behaviours: Record<string, Behaviour> = {
   smokeHang: (sim, arg) => smokeHang(sim, arg === undefined ? undefined : String(arg)),
   smokeTake: (sim) => smokeTake(sim),
   smokeSettle: (sim) => smokeSettle(sim),
-
-  /** What the player calls the place. */
-  homeName: (sim) => {
-    const t = sim.content.frontier!.home!.text;
-    const name = String(sim.state.flags['said.name'] ?? '');
-    if (!name) return;
-    sim.state.flags['home.name'] = name;
-    sim.say(t.named.replace('%s', name));
-  },
-
-  /** Something put up about the place, out of the pack. */
-  homePut: (sim, arg) => {
-    const id = String(arg);
-    sim.lose(id);
-    sim.state.flags[`home.has.${id}`] = true;
-    sim.award(`home.has.${id}`, 1);
-    sim.sound('take');
-  },
-
-  /** Asked to make a second hut home: one fire is all anybody can keep. */
-  homeElsewhere: (sim) => {
-    const t = sim.content.frontier!.home!.text;
-    const at = parseWild(String(sim.state.flags['home.at']));
-    const here = cellOf(sim.content, sim.state.room);
-    const way = at && here ? wayTo(at[0] - here[0], at[1] - here[1]) : 'a long way off';
-    sim.say(t.claimHave.replace('%w', way));
-  },
 
   /** Kick snow over the player's own fire. */
   douseFire: (sim) => {
@@ -874,8 +783,7 @@ export const behaviours: Record<string, Behaviour> = {
     else if (what === 'ask') settleAsk(sim);
     else if (what === 'sleep') settleSleep(sim);
     else if (what === 'wait') settleWait(sim);
-    else if (what === 'keep') settleKeep(sim);
-    else if (what === 'taken') sim.say(sim.content.settle!.words[settled(sim, sim.state.room) ? 'theirs' : 'taken']);
+    else if (what === 'taken') sim.say(sim.content.settle!.words[settled(sim, placeNow(sim)) ? 'theirs' : 'taken']);
     else if (what === 'need') needs(sim);
     // Charcoal down the road makes Odd's work cheaper: the prices he has given are given again.
     else if (what === 'charcoal') for (const k of ['weapon', 'armor'] as const) sim.state.flags[`temper.${k}Cost`] = temperCost(sim, sim.p.temper?.[k] ?? 0);

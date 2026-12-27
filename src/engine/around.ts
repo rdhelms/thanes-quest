@@ -5,6 +5,7 @@
 // Content.voices). What they have words of their own for (their topics) comes before any of this.
 
 import { cellOf, parseWild, roomOf, toward } from './frontier';
+import { placeNow } from './home';
 import { drawnThings } from './sim';
 import { kindOf } from './matter';
 import { all } from './rules';
@@ -28,7 +29,7 @@ function spot(sim: Sim, room: string): Spot {
 
 /** Where somebody lives: a house they came to, or the one they always had. '' for those with none. */
 export function homeOf(sim: Sim, who: string): string {
-  const here = placeOn(sim, sim.state.room);
+  const here = placeOn(sim, placeNow(sim));
   if (here && settled(sim, here.id) && [here.who, here.kin].includes(who)) return here.id;
   return places(sim).find((p) => p.who === who && settled(sim, p.id))?.id ?? sim.content.around?.homes[who]?.at ?? '';
 }
@@ -64,7 +65,7 @@ export function aroundSays(sim: Sim, def: CharDef, word: string, phrase = word, 
     return from.length ? from[(tally(def.id) + tally(word)) % from.length] : null;
   };
 
-  const here = spot(sim, sim.state.room);
+  const here = spot(sim, placeNow(sim));
   const home = homeOf(sim, def.id);
   // Something being built, or built: whoever is at it, or has been, has words for it.
   const work = any ? null : countryOf(sim)?.saysOfWork(sim, def.id, `${phrase} ${word}`);

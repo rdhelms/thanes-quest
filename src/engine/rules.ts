@@ -11,6 +11,7 @@ import { ledOff, wouldLeave } from './leave';
 import { brewable, brewKit, drinkBrew, knownOf, learn } from './brew';
 import { lifeHere, wildTest } from './wildlife';
 import { makeTest } from './make';
+import { houseTest } from './home';
 import { settleTest } from './settle';
 import { newsFor } from './tidings';
 import { thawAt } from './thaw';
@@ -41,6 +42,7 @@ const TESTS: { [K in Kind]?: (sim: Sim, c: Extract<Cond, Record<K, unknown>>) =>
   thaw: (sim, c) => thawAt(sim) >= c.thaw,
   make: (sim, c) => makeTest(sim, c.make),
   settle: (sim, c) => settleTest(sim, c.settle),
+  house: (sim, c) => houseTest(sim, c),
   country: (sim, c) => countryOf(sim)?.test(sim, c.country) ?? false,
   tidings: (sim, c) => newsFor(sim, c.tidings),
   has: (sim, c) => {

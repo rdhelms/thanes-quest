@@ -211,7 +211,7 @@ const said: PlainLine[] = [
   { like: /^(?:take|hold|lead) (?:the )?(.+?) by the (?:hand|arm)$/, as: 'hold hands with $1' },
   { like: /^(?:take|hold) (\w+)'s hand$/, as: 'hold hands with $1' },
   { like: /^(go|walk|head|run) to (?:the )?town$/, if: [not(at('windend', 'hanging', 'hollow', 'farroad'))], as: '$1 to hollowmere' },
-  { like: /^(go|walk|head) (?:back )?home$/, if: [at('farroad', 'fartown'), not({ flag: 'home.at' })], as: '$1 to hollowmere' },
+  { like: /^(go|walk|head) (?:back )?home$/, if: [at('farroad', 'fartown'), not({ house: 'any' })], as: '$1 to hollowmere' },
   { like: /^claim (?:the )?toll-?house$/, as: 'mend roof' },
   { like: /^catch (.+)$/, as: 'take $1' },
   // Names and cutting them.
@@ -256,7 +256,6 @@ const said: PlainLine[] = [
   { like: /^throw (?:the |my |a |some )?(?:rock|stone|pebble)s? (?:at|on|onto|across|over) .+$/, if: [CALM], say: 'You throw it. It lands a little short, and the snow closes over it.' },
   { like: /^throw (?:the |my |a |an )?(?!snow|(?:.*\b(?:meat|venison|hare|fish|char|food|haunch|bird)\b))(.+?) at (?:the )?(.+)$/, if: [CALM], say: 'You think about throwing it, and then about going to look for it in the snow afterwards, and you keep it in your hand.' },
   { like: /^(?:read|take|open|look at) (?:a |another |some |the |one of the )?books?(?: (?:from|off|on|out of) (?:the |a |his )?(?:shelf|shelves|bookcase))$/, if: [at('hut')], as: 'look at shelves' },
-  { like: /^put (.+) on (?:the |a |my )?shel(?:f|ves)$/, if: [at('home_*'), here('chest')], as: 'put $1 in the chest' },
   { like: /^drop (?:the |my |all my |some )?(?:silver|money|coins?)$/, say: 'You have your hand on the purse, and think of the price of things, and leave it where it is.' },
   // Toke's dog, called anything but her name: it has to be known, and said.
   { like: /^(?:call|whistle|shout|call out|whistle for|call for|call to|shout to|shout at|sing to) (?:to |for |at )?(?:the |a |that )?(?:grey |collared )?(?:dog|wolf|bitch|hound|girl|animal|beast)$/, if: [at('pinewood'), not({ flag: 'ash.called' }), not({ flag: 'ash.dead' }), not({ flag: 'pinewood.clear' })], do: [{ set: 'ash.tried' }, { say: 'The grey dog\'s ears come up at the sound of you. Then they go back down. Whatever she answers to, it is not that.' }] },

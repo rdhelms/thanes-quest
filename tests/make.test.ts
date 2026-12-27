@@ -59,7 +59,7 @@ describe('the recipes', () => {
         expect(content.items[id], `${r.id}: ${id}`).toBeTruthy();
         expect(make.words.from[id], `where ${id} comes from`).toBeTruthy();
       }
-      if (r.work) expect(content.frontier!.home!.works.some((w) => w.id === r.id), r.id).toBe(true);
+      if (r.work) expect(content.frontier!.home!.inside!.works.some((w) => w.id === r.id), r.id).toBe(true);
       else if (!r.edge) expect(content.items[r.id], r.id).toBeTruthy();
       expect(r.label.length + (r.by ? r.by.who.length + 3 : 0) + 2, r.label).toBeLessThanOrEqual(35);
     }

@@ -1,238 +1,199 @@
-// A home to claim. Any steading out in the wild that nobody lives in can be made the player's own,
-// once nothing keeps it: one at a time. Its inside is made from the cell, as the vaults are, and
-// how it looks is what the player has brought there and done to it: a fire that burns as long as it
-// is fed, a stack of wood that grows and shrinks, snow swept out, a roof patched, a shield on the
-// wall. Nothing about it is told; it is all there to be seen.
+// Houses out in the wild that have an inside. Any empty steading there can be gone into, and so can
+// a hut the player has built or a roof they have put on for somebody else; and one that nobody wants
+// can be made the player's own, and more than one. This file is what the rest of the game has to
+// know of them: whose a house is, what has been done to it, and its door. What is behind the door
+// (engine/underroof.ts) is fetched with what is under the ground, and is asked for here.
+//
+// The first steading claimed is home, and its flags are under `home.`; those of every other house
+// are under `house.<the room outside it>.`. Which it is is only known as the game is played, so a
+// rule asks after a house with { house: … } and not with a flag (see houseTest).
+//
+//   burns        the tick its fire burns until          wood     armfuls stacked by the hearth
+//   done.<work>  work done to it                        has.<item>   put up: true, or the spot it was moved to
+//   walls, floor, curtain, …   how it is done up (see HouseUp)       back, shop   rooms built on: 1 framed, 2 done
+//   shelf.<n>    what stands on the shelf               name, cloak, smoke.*, mine
 
-import { saidAt } from './frontier';
-import { mix, stream } from './noise';
-import type { Cond, Content, HomeDef, PropDef, RoomDef, Rule, ThingDef } from './types';
+import { kindAt, parseWild, saidAt } from './frontier';
+import { mix } from './noise';
+import { all } from './rules';
+import { settleKeep } from './settle';
+import type { Sim } from './sim';
+import type { Cond, Content, DoorDef, LayerDef, LightDef, PropDef, RoomDef, Rule, Value } from './types';
 
-export const homeId = (x: number, y: number): string => `home_${x}_${y}`;
+type Flags = Record<string, unknown>;
+/** The rooms a house can have: the one with the hearth, and those built on to it. */
+export type HousePart = '' | 'back' | 'shop';
+
+export const homeId = (x: number, y: number, part: HousePart = ''): string => `home_${x}_${y}${part ? `_${part}` : ''}`;
 
 export function parseHome(id: string): [number, number] | null {
-  const m = /^home_(-?\d+)_(-?\d+)$/.exec(id);
+  const m = /^home_(-?\d+)_(-?\d+)(?:_(?:back|shop))?$/.exec(id);
   return m ? [Number(m[1]), Number(m[2])] : null;
 }
+export const partOf = (id: string): HousePart => (/_(back|shop)$/.exec(id)?.[1] ?? '') as HousePart;
 
-/** The room outside the player's home, if they have one. */
-export const homeAt = (flags: Record<string, unknown>): string | null => (typeof flags['home.at'] === 'string' ? (flags['home.at'] as string) : null);
+/** The room outside the house a room is in, or null for a room that is in none. */
+export function yardOf(id: string): string | null {
+  const at = parseHome(id);
+  return at && `wild_${at[0]}_${at[1]}`;
+}
 
-/** Is this room, out in the wild, the one the player has made their own? */
-export const mine = (wild: string): Cond => ({ flag: 'home.at', is: wild });
-/** Is the fire at home burning? */
-export const homeLit: Cond = { not: { due: 'home.burns' } };
+/** The room outside the player's home, if they have one: the first steading they claimed. */
+export const homeAt = (flags: Flags): string | null => (typeof flags['home.at'] === 'string' ? (flags['home.at'] as string) : null);
 
-const has = (item: string): Cond => ({ flag: `home.has.${item}` });
-const done = (work: string): Cond => ({ flag: `home.done.${work}` });
+/** Every house that is the player's, by the room outside it, the first of them first. */
+export function houses(flags: Flags): string[] {
+  const first = homeAt(flags);
+  return [...(first ? [first] : []), ...Object.keys(flags).flatMap((k) => (k.startsWith('house.') && k.endsWith('.mine') && flags[k] ? [k.slice(6, -5)] : []))];
+}
+export const owned = (flags: Flags, wild: string): boolean => flags['home.at'] === wild || !!flags[`house.${wild}.mine`];
 
-/** Where in a hut a thing can be put up: on the wall, the pegs, the floor, the bed, the hearth, the roof. */
-const PLACES = ['inscription', 'pegs', 'ground', 'bed', 'hearth', 'roof', 'hall', 'door', 'window'];
+/** Where something about a house is kept in the flags. */
+export const houseKey = (flags: Flags, wild: string, what: string): string => `${flags['home.at'] === wild ? 'home' : `house.${wild}`}.${what}`;
+export const houseFlag = (flags: Flags, wild: string, what: string): Value | undefined => flags[houseKey(flags, wild, what)] as Value | undefined;
+
+/** What the player calls a house of theirs: by the name they gave it, or what any hut of theirs is called. */
+export const houseName = (c: Content, flags: Flags, wild: string): string => String(houseFlag(flags, wild, 'name') ?? c.frontier?.home?.name ?? '');
+
+/** The house of the player's own that they are standing in, or null. */
+export function houseIn(sim: Sim): string | null {
+  const wild = yardOf(sim.state.room);
+  return wild && owned(sim.state.flags, wild) ? wild : null;
+}
+/** The one that is meant by "home": the one they are in, or else the first of them. */
+export const hearthOf = (sim: Sim): string | null => houseIn(sim) ?? houses(sim.state.flags)[0] ?? null;
+
+/**
+ * The place the player is at, as far as whoever lives at it goes: out of doors, the room; and inside
+ * somebody else's house, or one that is nobody's yet, the room outside it. Inside a house of their
+ * own there is nobody else to think of, so it is the room itself.
+ */
+export function placeNow(sim: Sim): string {
+  const wild = sim.state.room.startsWith('home_') && yardOf(sim.state.room);
+  return wild && !owned(sim.state.flags, wild) ? wild : sim.state.room;
+}
+
+/** Is the fire in, in a house? Its own hearth's, or the one lit there for whoever would come to live in it. */
+export function houseLit(sim: Sim, wild: string): boolean {
+  const f = sim.state.flags;
+  return Number(houseFlag(f, wild, 'burns') ?? 0) > sim.state.tick || (!owned(f, wild) && !!f[`back.${wild}.lit`]);
+}
+/** Is the roof whole? */
+export const houseRoofed = (flags: Flags, wild: string): boolean => !!houseFlag(flags, wild, 'done.roof') || (!owned(flags, wild) && !!flags[`back.${wild}.roof`]);
+
+/** Is this room, out in the wild, outside a house that is the player's own? */
+export const mine = (wild: string): Cond => ({ house: 'mine', of: wild });
+
+/** The questions the rule language can ask of a house ({ house: … }): of the one the player is in or outside, or `of` any. */
+export function houseTest(sim: Sim, c: { house: string; of?: string; min?: number; is?: Value }): boolean {
+  const f = sim.state.flags;
+  const wild = c.of ?? yardOf(sim.state.room) ?? sim.state.room;
+  switch (c.house) {
+    case 'any': return houses(f).length > 0;
+    case 'mine': return owned(f, wild);
+    // Somebody else's, who has come to live in it.
+    case 'theirs': return !owned(f, wild) && !!f[`back.${wild}.come`];
+    case 'grown': return !owned(f, wild) && !!f[`back.${wild}.grown`];
+    case 'lit': return houseLit(sim, wild);
+    // Its own hearth burning, whoever lit it, and not one lit to be seen by somebody.
+    case 'burns': return Number(houseFlag(f, wild, 'burns') ?? 0) > sim.state.tick;
+    case 'roof': return houseRoofed(f, wild);
+  }
+  const v = houseFlag(f, wild, c.house);
+  return c.min !== undefined ? Number(v ?? 0) >= c.min : c.is !== undefined ? v === c.is : !!v;
+}
+
+// ---------------------------------------------------------------------------------------------
+// The inside, once it has come
+
+/** What is behind the doors (engine/underroof.ts). */
+export interface Indoors {
+  room: (c: Content, X: number, Y: number, part: HousePart, out: [number, number]) => RoomDef | undefined;
+  /** What the player has made of a house, added to the picture of it: inside, and from outside. */
+  parts: (sim: Sim, id: string) => { props?: PropDef[]; layers?: LayerDef[]; lights?: LightDef[] }[];
+  key: (sim: Sim, id: string) => string;
+  /** Is this thing standing in a yard gone, for something built where it stood? */
+  gone: (sim: Sim, id: string, p: PropDef) => boolean;
+  do: (sim: Sim, what: string, arg: string | undefined) => void;
+  line: (sim: Sim, line: string) => boolean;
+}
+let inside: Indoors | undefined;
+export const setIndoors = (i: Indoors): void => void (inside = i);
+export const indoorsOf = (c: Content): Indoors | undefined => (c.frontier?.home?.inside ? inside : undefined);
 
 /** The floor line inside. */
-const FL = 96;
+export const FL = 96;
 
 /** Which way round the inside of a hut is. */
-const flipped = (c: Content, X: number, Y: number): boolean => mix(X, Y, c.frontier!.seed, 1217) % 2 === 1;
+export const flipped = (c: Content, X: number, Y: number): boolean => mix(X, Y, c.frontier!.seed, 1217) % 2 === 1;
 
 /** Where somebody coming in at the door stands, inside. */
 export function homeEntry(c: Content, X: number, Y: number): [number, number] {
   return [flipped(c, X, Y) ? 320 - 278 : 278, FL + 18];
 }
 
-/**
- * The inside of the hut on a cell: its door goes out to `outside` at `out`. Whatever the player
- * has put up or done is drawn while it holds, so the same room looks as lived in as it is.
- */
-export function homeRoom(c: Content, X: number, Y: number, outside: string, out: [number, number]): RoomDef | undefined {
+/** A room of a house: `out`, where its door comes out. Before the inside has come it is four walls, and the way out of them. */
+export function homeRoom(c: Content, id: string, out: [number, number]): RoomDef | undefined {
+  const at = parseHome(id);
   const h = c.frontier?.home;
-  if (!h) return undefined;
-  const id = homeId(X, Y);
-  const roll = stream(mix(X, Y, c.frontier!.seed, 1213));
-  // Huts differ: which way round they are, and what colour the bed-curtain is.
-  const flip = flipped(c, X, Y);
-  const fx = (x: number): number => (flip ? 320 - x : x);
-  const at = (p: PropDef): PropDef => ({ ...p, x: fx(p.x), ...(p.x1 !== undefined ? { x1: fx(p.x1) } : {}) });
-  const door = fx(278);
-  const t = h.text;
-  const fuel = c.cold?.fuel ?? 'firewood';
-  const lit = homeLit;
-  const cold: Cond = { due: 'home.burns' };
-
-  const props: PropDef[] = ([
-    { t: 'boxbed', x: 40, y: FL, w: 58, h: 66, ramp: roll() < 0.5 ? 'blue' : 'red' },
-    { t: 'doorway', x: 278, y: FL },
-    { t: 'threshold', x: 278, y: FL + 5, w: 30 },
-  ] as PropDef[]).map(at);
-  const when: NonNullable<RoomDef['scene']['when']> = [
-    { if: [{ night: false }], props: [at({ t: 'hutwindow', x: 232, y: 60, w: 22, h: 24 })] },
-    { if: [{ night: true }], props: [at({ t: 'hutwindow', x: 232, y: 60, w: 22, h: 24, v: 'night' })] },
-    // Three cloaks left on the pegs, until the one worth having is taken.
-    { if: [{ not: { flag: 'home.cloak' } }], props: [at({ t: 'pegs', x: 96, y: 46, w: 34 })] },
-    { if: [{ flag: 'home.cloak' }], props: [at({ t: 'pegs', x: 96, y: 46, w: 34, v: 'two' })] },
-    { if: [cold], props: [at({ t: 'fireplace', x: 160, y: FL, w: 54, v: 'hut', lit: -1 }), at({ t: 'rime', x: 0, y: 1, w: FL, h: 22 })] },
-    { if: [lit], props: [at({ t: 'fireplace', x: 160, y: FL, w: 54, v: 'hut', lit: 2 })], lights: [{ x: fx(160), y: 100, r: 100, i: 1.2, kind: 'warm' }] },
-    // The wood stacked by the hearth, more of it the more there is.
-    { if: [{ flag: 'home.wood', min: 1 }], props: [at({ t: 'woodpile', x: 196, y: FL + 10, seed: 3, v: 'dry' })] },
-    { if: [{ flag: 'home.wood', min: 4 }], props: [at({ t: 'woodpile', x: 98, y: FL + 10, seed: 5, v: 'dry' })] },
-  ];
-  for (const f of h.fixtures) when.push({ if: [has(f.item)], props: f.props.map(at) });
-  for (const w of h.works) {
-    if (w.before?.length) when.push({ if: [{ not: done(w.id) }], props: w.before.map(at) });
-    if (w.after?.length) when.push({ if: [done(w.id)], props: w.after.map(at) });
-  }
-
-  const things: ThingDef[] = [
-    { id: 'hearth', nouns: ['hearth', 'ash'], x: fx(160), y: FL + 8, reach: 44, try: ['light the fire'], tryWhen: [{ if: [lit], try: ['put wood on the fire', 'sit by the fire'] }], look: t.hearthCold, lookWhen: [{ if: [lit], look: t.hearthLit }] },
-    { id: 'bed', nouns: ['bed'], x: fx(40), y: FL + 10, reach: 40, try: ['sleep'], look: t.bed },
-    { id: 'chest', nouns: ['chest'], x: fx(76), y: FL + 18, reach: 30, icon: 'chest', store: true, try: ['open chest'], look: t.chest },
-    { id: 'woodstack', nouns: ['woodpile'], x: fx(196), y: FL + 12, reach: 400, look: t.stackNone, lookWhen: [{ if: [{ flag: 'home.wood', min: 2 }], look: t.stackMany }, { if: [{ flag: 'home.wood', min: 1 }], look: t.stackOne }] },
-    { id: 'cloaks', nouns: ['bearcloak', 'pegs'], x: fx(96), y: FL + 10, reach: 44, try: [], tryWhen: [{ if: [{ not: { flag: 'home.cloak' } }], try: ['take a cloak'] }], look: t.cloaks, lookWhen: [{ if: [{ flag: 'home.cloak' }], look: t.cloaksLeft }] },
-    { id: 'window', nouns: ['window'], x: fx(232), y: 72, reach: 400, look: t.window },
-    { id: 'door', nouns: ['door'], x: door, y: FL + 8, reach: 400, look: t.door },
-    { id: 'roof', nouns: ['roof'], x: 160, y: 20, reach: 400, look: t.roof, lookWhen: [{ if: [done('roof')], look: t.roofDone }] },
-  ];
-
-  // What is to be done about the place is offered by whatever it is done to, until it is done.
-  for (const w of h.works) {
-    if (!w.tap) continue;
-    const offer = { if: [{ not: done(w.id) }], try: [w.tap.line] };
-    const same = things.find((th) => th.nouns[0] === w.tap!.nouns[0]);
-    if (same) same.tryWhen = [offer, ...(same.tryWhen ?? [])];
-    else
-      things.push({
-        id: `work_${w.id}`, nouns: w.tap.nouns, x: fx(w.tap.x), y: w.tap.y, reach: 400, look: w.look ?? t.workWant,
-        ...(w.lookDone ? { lookWhen: [{ if: [done(w.id)], look: w.lookDone }] } : {}), try: [], tryWhen: [offer],
-      });
-  }
-
-  const rules: Rule[] = [
-    { enter: true, if: [{ not: { flag: `seen.${id}` } }], do: [{ set: `seen.${id}` }] },
-    // The fire: lit, fed, put out.
-    { on: ['light hearth', 'light', 'light woodpile', 'light hearth woodpile', 'light hearth flint', 'light hearth torch', 'use flint', 'use flint hearth', 'use torch hearth', 'use woodpile hearth', 'give woodpile hearth', 'use woodpile', 'camp', 'warm hearth', 'feed hearth', 'feed hearth woodpile', 'feed woodpile hearth', 'feed'], do: [{ run: 'homeFire' }] },
-    { on: ['douse hearth', 'douse'], if: [lit], do: [{ run: 'smokeSettle' }, { set: 'home.burns', to: 0 }, { say: t.douse }] },
-    // Wood, stacked by the hearth, and taken back.
-    { on: ['drop woodpile', 'store woodpile', 'drop woodpile hearth', 'use woodpile woodpile', 'drop woodpile woodpile'], if: [{ has: 'firewood' }], do: [{ run: 'homeStack' }] },
-    { on: ['take woodpile'], if: [{ flag: 'home.wood', min: 1 }], do: [{ add: 'home.wood', n: -1 }, { give: 'firewood' }, { sound: 'take' }, { say: t.stackTake }] },
-    { on: ['take woodpile'], do: [{ say: t.stackNone }] },
-    // The word that throws snow clears a drift as well as a broom does.
-    ...(h.works.some((w) => w.id === 'sweep') && t.sweepVeth ? [{ on: 'veth', if: [{ not: done('sweep') }], do: [{ set: 'home.done.sweep' }, { score: 2, id: 'home.done.sweep' }, { say: t.sweepVeth }] } as Rule] : []),
-    // The cloaks left on the pegs: one of them is worth having.
-    { on: ['take bearcloak', 'equip bearcloak', 'use bearcloak', 'take pegs'], if: [{ not: { flag: 'home.cloak' } }, { not: { has: 'bearcloak' } }], do: [{ set: 'home.cloak' }, { give: 'oldcloak' }, { sound: 'take' }, { say: t.cloakTake }] },
-    { on: ['take bearcloak', 'take pegs'], if: [{ flag: 'home.cloak' }], do: [{ say: t.cloaksLeft }] },
-    // A night in the bed.
-    { on: ['sleep', 'sleep *', 'use bed', 'enter bed', 'wait', 'wait *'], do: [{ run: 'homeSleep' }] },
-    { on: ['sit', 'sit *', 'warm', 'warm *'], if: [lit], do: [{ set: 'hero.pose', to: 'sit' }, { say: t.sit }] },
-    { on: ['sit', 'sit *'], do: [{ say: t.sitCold }] },
-    { on: ['claim', 'claim *'], do: [{ say: t.claimMine }] },
-    // A name for it, in the player's own words.
-    { on: 'named', if: [{ flag: 'said.how', is: 'called' }], do: [{ run: 'homeName' }] },
-    { on: ['leave', 'enter door', 'open door'], do: [{ goto: outside, x: out[0], y: out[1], dir: 'down' }] },
-  ];
-  // The rack in the smoke, once there is one: meat goes up on it before it goes up anywhere else, and comes down smoked.
-  const smoke = c.make?.smoke;
-  if (smoke) {
-    const meat = Object.keys(smoke.meats).filter((id) => c.items[id]);
-    const up: Cond = done(smoke.work);
-    const out = c.items[smoke.into].nouns[0];
-    things.push({
-      id: 'rack', nouns: ['rack'], x: fx(124), y: 46, reach: 400, look: t.rackNone,
-      lookWhen: [{ if: [{ not: up }], look: t.rackNone }, { if: [{ make: 'smoked' }], look: t.rackDone }, { if: [{ make: 'hung' }], look: t.rackHung }, { if: [up], look: t.rackEmpty }],
-      try: [], tryWhen: [{ if: [up, { make: 'smoked' }], try: ['take the smoked meat'] }, { if: [up, { make: 'meat' }], try: ['hang the meat on the rack'] }],
-    });
-    when.push({ if: [up, { make: 'hung' }], props: [at({ t: 'hang', x: 116, y: 40, h: 1, v: 'meat' }), at({ t: 'hang', x: 132, y: 40, h: 1, v: 'meat' })] });
-    rules.push(
-      { on: [`take ${out}`, `take ${out} rack`, 'take rack', 'open rack', 'use rack', 'unequip rack'], if: [up, { make: 'hung' }], do: [{ run: 'smokeTake' }] },
-      { on: [`hang ${out}`, `hang ${out} *`, 'hang rack', 'hang', 'use rack', 'smoke', ...(meat.length ? [`hang ${c.items[meat[0]].nouns[0]} rack`] : [])], if: [up], do: [{ run: 'smokeHang' }] },
-      ...meat.flatMap((id): Rule[] => {
-        const n = c.items[id].nouns[0];
-        return [
-          { on: [`hang ${n}`, `hang ${n} *`, `smoke ${n}`, `smoke ${n} *`, `use ${n} rack`, `drop ${n} rack`, `use ${n} hearth`], if: [up, { has: id }], do: [{ run: 'smokeHang', arg: id }] },
-          { on: [`take ${n}`, `take ${n} rack`], if: [up, { make: 'hung' }], do: [{ run: 'smokeTake' }] },
-          { on: [`smoke ${n}`, `smoke ${n} *`, `hang ${n} rack`, `use ${n} rack`], if: [{ has: id }], do: [{ say: t.rackWant }] },
-        ];
-      }),
-      { on: ['smoke', 'smoke *'], do: [{ say: t.rackWant }] },
-    );
-  }
-  // Things put up about the place, and taken down again.
-  for (const f of h.fixtures) {
-    const item = c.items[f.item];
-    if (!item) continue;
-    const n = item.nouns[0];
-    rules.push(
-      // Up on the wall, the pegs, the floor, by the bed or the hearth: anywhere but into the chest, which is the chest's.
-      { on: [`use ${n}`, ...PLACES.flatMap((w) => [`use ${n} ${w}`, `drop ${n} ${w}`]), `hang ${n}`, `hang ${n} *`, ...(f.on ?? [])], if: [{ has: f.item }, { not: has(f.item) }], do: [{ run: 'homePut', arg: f.item }, { say: f.put }] },
-      { on: [`hang ${n}`, `hang ${n} *`], if: [has(f.item)], do: [{ say: t.already }] },
-      { on: [`take ${n}`, `unequip ${n}`], if: [has(f.item)], do: [{ set: `home.has.${f.item}`, to: false }, { give: f.item }, { sound: 'take' }, { say: t.takeDown.replace('%s', item.name) }] },
-    );
-  }
-  // Work done to the place.
-  for (const w of h.works) {
-    // Work that takes the stuff of several things is a thing made, like any other.
-    if (c.make?.recipes.some((r) => r.work && r.id === w.id)) {
-      rules.push({ on: w.on, do: [{ run: 'make', arg: w.id }] });
-      continue;
-    }
-    rules.push(
-      { on: w.on, if: [done(w.id)], do: [{ say: t.workDone }] },
-      ...(w.needs ? [{ on: w.on, if: [{ not: { has: w.needs } }], do: [{ say: w.want ?? t.workWant }] } as Rule] : []),
-      // What it uses comes out of the pack, or, if it is wood, off the stack by the hearth.
-      ...(w.uses ? [{ on: w.on, if: [{ not: { has: w.uses } }, ...(w.uses === fuel ? [{ not: { flag: 'home.wood', min: 1 } }] : [])], do: [{ say: w.want ?? t.workWant }] } as Rule] : []),
-      ...(w.uses === fuel ? [{ on: w.on, if: [{ not: { has: fuel } }], do: [{ set: `home.done.${w.id}` }, { add: 'home.wood', n: -1 }, { score: 2, id: `home.done.${w.id}` }, { sound: 'take' }, { say: w.done ?? '' }] } as Rule] : []),
-      { on: w.on, do: [{ set: `home.done.${w.id}` }, ...(w.uses ? [{ lose: w.uses }] : []), { score: 2, id: `home.done.${w.id}` }, { sound: 'take' }, { say: w.done ?? '' }] },
-    );
-  }
-
+  if (!at || !h) return undefined;
+  const ready = indoorsOf(c);
+  if (ready) return ready.room(c, at[0], at[1], partOf(id), out);
+  const door = homeEntry(c, at[0], at[1])[0];
   return {
-    id,
-    name: h.name,
-    music: 'hearth',
-    look: t.look,
-    // From the bag: put something up, or stack wood by the hearth.
-    itemActs: [
-      ...h.fixtures.flatMap((f) => (c.items[f.item] ? [{ item: f.item, label: f.label ?? 'Hang it up', line: `hang ${c.items[f.item].nouns[0]}`, if: [{ not: has(f.item) }, ...(c.make?.smoke.meats[f.item] ? [{ not: done(c.make.smoke.work) }] : [])] }] : [])),
-      ...Object.keys(c.make?.smoke.meats ?? {}).flatMap((id) => (c.items[id] ? [{ item: id, label: 'Hang it in the smoke', line: `hang ${c.items[id].nouns[0]}`, if: [done(c.make!.smoke.work)] }] : [])),
-      ...(c.items[fuel] ? [{ item: fuel, label: 'Stack it by the hearth', line: `stack ${c.items[fuel].nouns[0]}` }] : []),
-    ],
-    lookParts: [
-      { if: [lit], look: t.lookLit },
-      { if: [cold], look: t.lookCold },
-      ...h.works.flatMap((w) => [...(w.look ? [{ if: [{ not: done(w.id) }], look: w.look }] : []), ...(w.lookDone ? [{ if: [done(w.id)], look: w.lookDone }] : [])]),
-      ...h.fixtures.map((f) => ({ if: [has(f.item)], look: f.look })),
-    ],
-    scene: {
-      kind: 'indoor', walkTop: 104, ambient: 0.42,
-      layers: [{ t: 'interior', floor: FL, wall: 'log' }, { t: 'earthfloor', floor: FL }, { t: 'thatchroof', y: 20 }],
-      props,
-      when,
-      lights: [{ x: fx(232), y: 60, r: 22, i: 0.35, kind: 'glow' }],
-    },
-    doors: [{ x0: door - 8, y0: FL + 9, x1: door + 8, y1: FL + 11, to: outside, x: out[0], y: out[1], dir: 'down', out: true }],
-    things,
-    rules,
+    id, name: h.name, look: '', scene: { kind: 'indoor', walkTop: 104, layers: [{ t: 'interior', floor: FL, wall: 'log' }], props: [] },
+    doors: [{ x0: door - 8, y0: FL + 9, x1: door + 8, y1: FL + 11, to: yardOf(id)!, x: out[0], y: out[1], dir: 'down', out: true }],
   };
 }
 
-/** What changes outside a steading nobody lives in, for whoever makes it theirs. */
-export function homeOutside(c: Content, X: number, Y: number, wild: string, hut: { x: number; y: number; w: number }): { rules: Rule[]; door: { x0: number; y0: number; x1: number; y1: number; to: string; x: number; y: number; dir: 'up'; if: Cond[] }; at: [number, number] } | null {
-  const h = c.frontier?.home;
-  if (!h) return null;
-  const t = h.text;
-  const here = mine(wild);
-  // The hall's door, as the hall is drawn.
-  const dx = hut.x + Math.round(hut.w * 0.42) + 8;
-  const inside = homeEntry(c, X, Y);
-  const room = homeId(X, Y);
-  const rules: Rule[] = [
-    // Into it, once it is yours.
-    { on: ['enter hut', 'enter hall', 'enter door', 'open door', 'enter', 'knock door'], if: [here], do: [{ goto: room, x: inside[0], y: inside[1], dir: 'up' }] },
-    {
-      on: ['claim', 'claim hut', 'claim hall', 'claim *', 'take hut', 'take hall'], if: [here], do: [{ say: t.claimMine }],
-    },
-    { on: ['claim', 'claim hut', 'claim hall', 'claim *'], if: [{ flag: 'home.at' }], do: [{ run: 'homeElsewhere' }] },
-    { on: ['claim', 'claim hut', 'claim hall', 'claim *'], if: [{ quiet: false }], do: [{ say: t.claimBusy }] },
-    { on: ['claim', 'claim hut', 'claim hall', 'claim *'], do: [{ set: 'home.at', to: wild }, { score: 5, id: 'home.claimed' }, { sound: 'quest' }, { say: t.claim.replace('%i', saidAt(c.frontier!.text.hutDoorEmpty, X, Y)) }, { note: t.claimNote }] },
-  ];
-  return { rules, door: { x0: dx - 7, y0: hut.y + 3, x1: dx + 7, y1: hut.y + 5, to: room, x: inside[0], y: inside[1], dir: 'up', if: [here] }, at: [dx, hut.y + 12] };
+/** The way into a house from outside, where the door is drawn (`x` its middle, `y` the foot of the wall). */
+export function houseDoor(c: Content, X: number, Y: number, x: number, y: number, when: Pick<DoorDef, 'if' | 'locked'>): DoorDef {
+  const [ix, iy] = homeEntry(c, X, Y);
+  return { x0: x - 7, y0: y + 3, x1: x + 7, y1: y + 5, to: homeId(X, Y), x: ix, y: iy, dir: 'up', ...when };
+}
+
+export const GO_IN = ['enter hut', 'enter hall', 'enter door', 'open door', 'enter', 'enter newhut'];
+/** Into a house, by its door. */
+export function goInside(sim: Sim, wild: string): void {
+  const at = parseWild(wild)!;
+  const [x, y] = homeEntry(sim.content, at[0], at[1]);
+  sim.enterRoom(homeId(at[0], at[1]), x, y, 'up');
+}
+
+const CLAIM = ['claim', 'claim hut', 'claim hall', 'claim *', 'take hut', 'take hall'];
+/** What claiming a house answers to, from the yard or from inside it. */
+export const claimRule: Rule = { on: CLAIM, do: [{ run: 'claim' }] };
+
+/** Make the house here the player's own. */
+export function claim(sim: Sim): void {
+  const c = sim.content;
+  const f = sim.state.flags;
+  const t = c.frontier!.home!.text;
+  const s = c.settle;
+  const wild = yardOf(sim.state.room) ?? sim.state.room;
+  const at = parseWild(wild);
+  if (!at) return sim.say(t.claimBusy);
+  if (owned(f, wild)) return sim.say(t.claimMine);
+  if (!all(sim, [{ quiet: true }, { not: { kept: wild } }])) return sim.say(t.claimBusy);
+  if (f[`back.${wild}.come`]) return sim.say(s!.words.theirs);
+  if (f[`back.${wild}.lit`]) return sim.say(s!.words.taken);
+  // (And not a hut built where there was none, or a toll-house: there is no room by those for a neighbour's.)
+  const steading = kindAt(c, at[0], at[1]) === 'steading';
+  const first = steading && !homeAt(f);
+  // One of the few houses near enough in for the people on the floor of the inn is not to be had as a second.
+  const site = s?.sites[at.join(',')];
+  if (!first && site && s!.winter?.who.includes(site.who)) return sim.say(t.claimWanted);
+  const had = houses(f).length;
+  // Whatever was done to it while it was nobody's was done to it.
+  const was = `house.${wild}.`;
+  if (first) {
+    f['home.at'] = wild;
+    for (const k of Object.keys(f)) if (k.startsWith(was)) (f[`home.${k.slice(was.length)}`] = f[k]), delete f[k];
+  } else f[`${was}mine`] = true;
+  settleKeep(sim, wild);
+  if (!had) sim.award('home.claimed', 5);
+  sim.sound('quest');
+  const seen = steading ? `${saidAt(c.frontier!.text.hutDoorEmpty, at[0], at[1])} ` : '';
+  sim.say(sim.state.room !== wild ? t.claimIn : had ? t.claimMore : t.claim.replace('%i ', seen));
+  sim.note(t.claimNote);
 }

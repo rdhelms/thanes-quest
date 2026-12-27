@@ -345,6 +345,11 @@ function interior(sc: Scene, fl: number, wall: string): void {
       sc.put(x, y, R.wood, s * 0.8);
     }
   }
+  planks(sc, fl);
+}
+
+/** A board floor, coming toward the viewer from the foot of the wall. */
+function planks(sc: Scene, fl: number): void {
   for (let y = fl; y < PH; y++) {
     const t = (y - fl) / (PH - fl);
     const u = Math.pow(t, 0.75) * 7;
@@ -382,6 +387,7 @@ export const LAYERS: Record<string, (sc: Scene, l: LayerDef, def: SceneDef) => v
   flagstones: (sc, l) => dungeonFloor(sc, num(l, 'floor', 98)),
   ice: (sc, l) => ice(sc, num(l, 'x', 160), num(l, 'y', 130), num(l, 'rx', 80), num(l, 'ry', 22)),
   river: (sc, l) => river(sc, num(l, 'y', 120), num(l, 'w', 12), num(l, 'seed', 1)),
+  planks: (sc, l) => planks(sc, num(l, 'floor', 96)),
   interior: (sc, l) => interior(sc, num(l, 'floor', 96), typeof l.wall === 'string' ? l.wall : 'log'),
 };
 

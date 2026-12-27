@@ -16,6 +16,7 @@
 import { threat } from './combat';
 import { beaten } from './foes';
 import { cellOf, depthOf, keeperAt, roomOf, wildId } from './frontier';
+import { placeNow } from './home';
 import { roomOfWho } from './goals';
 import { gainSkill, practiseOnce } from './growth';
 import { contentWords, fits, formOf, weightOf, type Form } from './meant';
@@ -84,7 +85,7 @@ export function notice(sim: Sim): void {
 function local(sim: Sim, who: Listener): Tiding[] {
   const d = sim.content.tidings!;
   const f = sim.state.flags;
-  const here = placeOn(sim, sim.state.room);
+  const here = placeOn(sim, placeNow(sim));
   const at = here && settled(sim, here.id) ? here : null;
   const out: Tiding[] = [];
   const add = (id: string, row: string, is: string, words: string, feel: Tiding['feel']): void => {
@@ -300,7 +301,7 @@ export function sendWord(sim: Sim, from: string, to: string): void {
 
 /** Who somebody would send word to: whoever has the nearest house on the same road, or an old friend. */
 function friendOf(sim: Sim, who: Listener): string | null {
-  const here = placeOn(sim, sim.state.room);
+  const here = placeOn(sim, placeNow(sim));
   const f = sim.state.flags;
   const free = (id: string | undefined): string | null => (id && !Object.keys(f).some((k) => k.startsWith(`word.m.${who.key}|`) && (Number(f[k]) < 3 || k.endsWith(`|${id}`))) ? id : null);
   if (!here || !settled(sim, here.id)) return free(sim.content.tidings!.sends[who.id]);
@@ -347,7 +348,7 @@ export function greeted(sim: Sim, def: CharDef): boolean {
   const back = Object.entries(f).find(([k, v]) => v === 2 && k.startsWith(`word.m.${who.key}|`))?.[0];
   if (back) {
     f[back] = 3;
-    const place = placeOn(sim, sim.state.room);
+    const place = placeOn(sim, placeNow(sim));
     const gift = place && settled(sim, place.id) ? sim.content.settle!.trades[place.trade].sells?.[0]?.item : undefined;
     const fits = !!gift && sim.fits(gift);
     say(`${put(sim, who, 'back', { n: person(sim, sim.content.chars[back.slice(back.indexOf('|') + 1)]).called })}${fits ? `\n\n${d.text.gift.replace('%s', sim.named(gift, 1))}` : ''}`);

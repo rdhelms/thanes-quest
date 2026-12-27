@@ -20,11 +20,10 @@ import { pileAt, pileHere, takePile } from './matter';
 import { plural } from './combat';
 import { goodBed } from './goals';
 import { gainSkill, sparing } from './growth';
-import { parseHome } from './home';
+import { claimRule, GO_IN, goInside, houseDoor, houseFlag, houseKey, houseLit, houseName, houses, mine, owned, parseHome, placeNow } from './home';
 import { inWords, priceOf } from './price';
 import { all, run } from './rules';
 import { depthOf, edgeOf, homes, isPass, keeperAt, kindAt, lair, openingAt, parseWild, placeAt, roadOf, roomOf, sights, toward, wayTo, wildId, crossingAt } from './frontier';
-import { mine } from './home';
 import { mix } from './noise';
 import { PH, PW } from './scene';
 import type { Sim } from './sim';
@@ -87,7 +86,8 @@ export function placeOn(sim: Sim, id: string): Place | null {
   if (!s || !at) return null;
   const site = s.sites[at.join(',')];
   if (sim.state.flags['home.at'] === id) return { ...beside(s, site), id, x: at[0], y: at[1], kind: 'home' };
-  return site ? { ...site, id, x: at[0], y: at[1], kind: kindOf(sim.content, at[0], at[1]) } : null;
+  // (A second house of the player's is theirs, and nobody is wanted in it.)
+  return site && !owned(sim.state.flags, id) ? { ...site, id, x: at[0], y: at[1], kind: kindOf(sim.content, at[0], at[1]) } : null;
 }
 
 /** Who lives in the second hut at the player's own: one of the few at the inn, if it is the house they wanted. */
@@ -102,11 +102,25 @@ function kindOf(c: Content, x: number, y: number): Kind {
 export function places(sim: Sim): Place[] {
   const s = def(sim);
   if (!s) return [];
-  const home = sim.state.flags['home.at'];
-  const ids = Object.keys(s.sites).map((k) => wildId(...(k.split(',').map(Number) as [number, number])));
-  if (typeof home === 'string' && !ids.includes(home)) ids.push(home);
-  return ids.map((id) => placeOn(sim, id)!);
+  const f = sim.state.flags;
+  const sites = sitesOf(sim.content, s);
+  const home = f['home.at'];
+  const out = sites.flatMap((p) => (p.id === home ? placeOn(sim, p.id)! : owned(f, p.id) ? [] : p));
+  if (typeof home === 'string' && !sites.some((p) => p.id === home)) out.push(placeOn(sim, home)!);
+  return out;
 }
+/** The places marked out to be lived in, worked out once: they are gone through a good deal. */
+function sitesOf(c: Content, s: SettleDef): Place[] {
+  const was = siteLists.get(s);
+  if (was) return was;
+  const list = Object.entries(s.sites).map(([k, site]): Place => {
+    const [x, y] = k.split(',').map(Number);
+    return { ...site, id: wildId(x, y), x, y, kind: kindOf(c, x, y) };
+  });
+  siteLists.set(s, list);
+  return list;
+}
+const siteLists = new WeakMap<SettleDef, Place[]>();
 
 /** The places somebody has come to live in, in the order they came. */
 export function lived(sim: Sim): Place[] {
@@ -120,7 +134,7 @@ export const marked = (sim: Sim, id: string): boolean => settling(sim) && !!plac
 
 /** What a place is called: the player's own by the name they gave it. */
 function called(sim: Sim, p: Place): string {
-  if (p.kind === 'home') return String(sim.state.flags['home.name'] ?? sim.content.frontier?.home?.name ?? '');
+  if (p.kind === 'home') return houseName(sim.content, sim.state.flags, p.id);
   return roomOf(sim.content, p.id)?.name ?? '';
 }
 /** The same, in the middle of a sentence. */
@@ -179,7 +193,7 @@ export const ready = (sim: Sim, p: Place): boolean => (['roof', 'wood', 'food', 
 /** The place here that nobody lives in yet, and nobody is on the way to, with nothing hostile in it. */
 function open(sim: Sim): Place | null {
   if (!settling(sim)) return null;
-  const p = placeOn(sim, sim.state.room);
+  const p = placeOn(sim, placeNow(sim));
   return p && !settled(sim, p.id) && fit(sim, p) && !ready(sim, p) ? p : null;
 }
 const quiet = (sim: Sim): boolean => all(sim, [{ quiet: true }]);
@@ -220,7 +234,7 @@ export function wants(sim: Sim, p: Place, spoken = false): string[] {
 /** "What does this place need?" */
 export function needs(sim: Sim): void {
   const s = def(sim);
-  const p = s && settling(sim) ? placeOn(sim, sim.state.room) : null;
+  const p = s && settling(sim) ? placeOn(sim, placeNow(sim)) : null;
   if (!s || !p) return sim.say(s?.words.nowhere ?? sim.text('nothingHere'));
   if (settled(sim, p.id)) return sim.say(state(sim, p));
   if (ready(sim, p)) return sim.say(waiting(sim, p));
@@ -246,14 +260,14 @@ function waiting(sim: Sim, p: Place): string {
 /** Do one of the things a place needs, here. `arg`: which. */
 /** Would the Mend spell put this roof right: with an armful less than by hand, no nails, and no time gone? */
 export function mendable(sim: Sim): boolean {
-  const p = placeOn(sim, sim.state.room);
+  const p = placeOn(sim, placeNow(sim));
   return !!p && wood(sim) >= Math.max(1, poles(sim, p) - 1);
 }
 
 export function settleDo(sim: Sim, step: Step, by?: 'mend' | 'flame'): void {
   const s = def(sim)!;
   const w = s.words;
-  const p = placeOn(sim, sim.state.room);
+  const p = placeOn(sim, placeNow(sim));
   if (!p) return sim.say(w.nowhere);
   if (settled(sim, p.id)) return step === 'wood' || step === 'food' ? settleGive(sim, step) : sim.say(w.theirs);
   if (ready(sim, p)) return sim.say(waiting(sim, p));
@@ -311,6 +325,8 @@ export function settleDo(sim: Sim, step: Step, by?: 'mend' | 'flame'): void {
   if (!stacked(sim, p) && !n) return sim.say(`${w.noFuel}${deadwood(sim) ? ` ${w.fuelHere}` : ''}`);
   const how = by === 'flame' ? 'spell' : spark(sim);
   if (!how) return sim.say(w.noSpark);
+  // It is lit where the hearth is.
+  if (p.kind !== 'home' && sim.state.room === p.id) goInside(sim, p.id);
   stackUp(sim, p);
   if (n) sim.lose(fuel, n), (f[flag(p.id, 'wood')] = n);
   if (how === 'torch') sim.lose('torch');
@@ -332,7 +348,7 @@ const since = (sim: Sim, p: Place): number => Math.max(num(sim, p.id, 'lit'), nu
 
 /** Is somebody on the way here, or only waiting for the light or the weather, so that they could be waited for? */
 const expected = (sim: Sim): Place | null => {
-  const p = settling(sim) ? placeOn(sim, sim.state.room) : null;
+  const p = settling(sim) ? placeOn(sim, placeNow(sim)) : null;
   return p && !settled(sim, p.id) && fit(sim, p) && ready(sim, p) && route(sim, p).path ? p : null;
 };
 
@@ -342,6 +358,7 @@ export function settleWait(sim: Sim): void {
   const p = expected(sim);
   if (!p) return sim.say(w.nobodyComing);
   if (!quiet(sim)) return sim.say(w.busy);
+  if (p.kind !== 'home' && sim.state.room === p.id) goInside(sim, p.id);
   const from = sim.state.tick;
   while (!settled(sim, p.id) && sim.state.tick - from < 4 * DAY) {
     sim.passTime(100);
@@ -360,7 +377,7 @@ export function settleWait(sim: Sim): void {
 export function settleGive(sim: Sim, what: Want): void {
   const s = def(sim)!;
   const w = s.words;
-  const p = placeOn(sim, sim.state.room);
+  const p = placeOn(sim, placeNow(sim));
   if (!p || !settled(sim, p.id)) return sim.say(w.nowhere);
   const who = sim.content.chars[p.who].name;
   if (!lacking(sim, p.id).includes(what)) return sim.say(w[`enough.${what}`], who);
@@ -382,7 +399,7 @@ export function settleGive(sim: Sim, what: Want): void {
 /** Silver for what people are short of: a load of it is sent for, and it sees them right for good. */
 export function settlePay(sim: Sim): void {
   const w = def(sim)!.words;
-  const p = placeOn(sim, sim.state.room);
+  const p = placeOn(sim, placeNow(sim));
   if (!p || !settled(sim, p.id)) return sim.say(w.nowhere);
   const who = sim.content.chars[p.who].name;
   const what = lacking(sim, p.id)[0];
@@ -402,7 +419,7 @@ export function settlePay(sim: Sim): void {
 export function settlePane(sim: Sim): void {
   const s = def(sim)!;
   const w = s.words;
-  const p = placeOn(sim, sim.state.room);
+  const p = placeOn(sim, placeNow(sim));
   if (!p || !settled(sim, p.id)) return sim.say(w.paneNowhere);
   if (num(sim, p.id, 'pane')) return sim.say(w.paneDone);
   if (!(sim.p.inv[s.pane] > 0)) return sim.say(w.paneNone);
@@ -418,21 +435,25 @@ export function settlePane(sim: Sim): void {
 export function windowNear(sim: Sim): string | null {
   const at = parseWild(sim.state.room);
   if (!at || !def(sim)) return null;
-  if (num(sim, sim.state.room, 'pane')) return 'here';
-  const side = SIDES.find((k) => num(sim, placeAt(sim.content, at[0] + STEP[k][0], at[1] + STEP[k][1]), 'pane') > 0);
+  // (One in a house of the player's own shows only while the fire is in.)
+  const shows = (id: string): boolean => num(sim, id, 'pane') > 0 || (owned(sim.state.flags, id) && !!houseFlag(sim.state.flags, id, 'pane') && houseLit(sim, id));
+  if (shows(sim.state.room)) return 'here';
+  const side = SIDES.find((k) => shows(placeAt(sim.content, at[0] + STEP[k][0], at[1] + STEP[k][1])));
   return side ? WAY[side] : null;
 }
 
-/** The player takes a hut they had begun on for others as their own: what was put into it is theirs. */
-export function settleKeep(sim: Sim): void {
+/** The player has taken a house they had begun on for others as their own: what was put into it is theirs. */
+export function settleKeep(sim: Sim, id: string): void {
   const f = sim.state.flags;
-  const p = placeOn(sim, sim.state.room);
-  if (!p || p.kind === 'home') return;
-  const n = num(sim, p.id, 'wood');
-  if (n) f['home.wood'] = Number(f['home.wood'] ?? 0) + n;
-  if (num(sim, p.id, 'roof')) f['home.done.roof'] = true;
-  if (num(sim, p.id, 'food')) sim.give(def(sim)!.food.find((id) => sim.content.items[id])!, num(sim, p.id, 'food'));
-  for (const k of ['roof', 'wood', 'food']) delete f[flag(p.id, k)];
+  const at = parseWild(id)!;
+  const n = num(sim, id, 'wood');
+  const mineOf = (what: string): string => houseKey(f, id, what);
+  if (n) f[mineOf('wood')] = Number(f[mineOf('wood')] ?? 0) + n;
+  if (num(sim, id, 'roof')) f[mineOf('done.roof')] = true;
+  if (num(sim, id, 'food')) sim.give(def(sim)!.food.find((x) => sim.content.items[x])!, num(sim, id, 'food'));
+  // (A hut built where there was none is still there because it was built.)
+  for (const k of [...(kindOf(sim.content, at[0], at[1]) === 'hut' ? ['roof'] : []), 'wood', 'food', 'hung']) delete f[flag(id, k)];
+  delete f[`goal.${id}`];
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -802,7 +823,7 @@ export function settleTick(sim: Sim): void {
     else if (!num(sim, p.id, 'well')) f[flag(p.id, 'well')] = now;
     else if (now - num(sim, p.id, 'well') >= s.grows) {
       f[flag(p.id, 'grown')] = now;
-      if (sim.state.room === p.id) {
+      if (placeNow(sim) === p.id) {
         come(sim, p, [p.kin]);
         sim.note(s.words.grewHere);
       }
@@ -862,8 +883,8 @@ function arrive(sim: Sim, p: Place, path: string[]): void {
   if (f[`shut.${p.id}`]) {
     delete f[`shut.${p.id}`];
     moveBack(sim, p.id);
-    if (sim.state.room === p.id) come(sim, p, [p.who]);
-    return sim.note(s.words[sim.state.room === p.id ? 'homeHere' : 'home'].replace('%s', nameOf(sim, p.who)).replace('%p', calledIn(sim, p)));
+    if (placeNow(sim) === p.id) come(sim, p, [p.who]);
+    return sim.note(s.words[placeNow(sim) !== p.id ? 'home' : sim.state.room === p.id ? 'homeHere' : 'homeIn'].replace('%s', nameOf(sim, p.who)).replace('%p', calledIn(sim, p)));
   }
   const trade = tradeOf(sim, p);
   const first = !f[`back.trade.${p.trade}`];
@@ -874,10 +895,11 @@ function arrive(sim: Sim, p: Place, path: string[]): void {
   sim.award(`back.${f['back.n']}`, 5);
   sim.sound('quest');
   const who = sim.content.chars[p.who].name;
-  if (sim.state.room === p.id) {
+  if (placeNow(sim) === p.id) {
     come(sim, p, [p.who]);
-    const said = s.words.arrivesHere.replace('%s', who);
-    if (Number(f['back.n']) === 1) sim.say(p.who === s.first.who ? s.words.arrivesFirst : said);
+    const within = sim.state.room === p.id ? '' : 'In';
+    const said = s.words[within ? 'arrivesIn' : 'arrivesHere'].replace('%s', who);
+    if (Number(f['back.n']) === 1) sim.say(p.who === s.first.who ? s.words[`arrivesFirst${within}`] : said);
     else sim.note(said);
   } else {
     sim.note(s.words.arrives.replace('%s', who).replace('%p', calledIn(sim, p)));
@@ -891,12 +913,14 @@ function arrive(sim: Sim, p: Place, path: string[]): void {
 function come(sim: Sim, p: Place, who: string[]): void {
   sim.muster();
   const side = roadSides(sim.state.flags, p.id)[0] ?? 'n';
+  // Inside, it is in at the door that they come.
+  const door = parseHome(sim.state.room) && sim.room.doors!.find((d) => d.out)!;
   const from: Record<Side, [number, number]> = { n: [160, sim.scene().walkTop + 4], s: [160, 160], w: [9, 138], e: [PW - 10, 138] };
   for (const id of who) {
     const a = sim.rs.actors.find((b) => b.id === `npc:${id}`);
     if (!a) continue;
     [a.tx, a.ty] = [a.x, a.y];
-    [a.x, a.y] = from[side];
+    [a.x, a.y] = door ? [(door.x0 + door.x1) / 2, door.y1 + 6] : from[side];
     a.wait = 0;
   }
 }
@@ -904,13 +928,14 @@ function come(sim: Sim, p: Place, who: string[]): void {
 /** A night under the roof of whoever lives here. */
 export function settleSleep(sim: Sim): void {
   const w = def(sim)!.words;
+  if (placeOn(sim, sim.state.room)?.kind !== 'home' && parseWild(sim.state.room)) goInside(sim, sim.state.room);
   const p = sim.p;
   const phase = ((sim.state.tick + DAY * 0.12) % DAY) / DAY;
   sim.passTime(Math.round((((0.01 - phase + 1) % 1) || 1) * DAY));
   [p.hp, p.mp, p.sp] = [p.maxHp, p.maxMp, p.maxSp];
   warm(sim, 100);
-  if (settled(sim, sim.state.room)) goodBed(sim);
-  sim.say(settled(sim, sim.state.room) || sim.state.flags['home.at'] === sim.state.room ? w.slept : w.sleptAlone);
+  if (settled(sim, placeNow(sim))) goodBed(sim);
+  sim.say(settled(sim, placeNow(sim)) || sim.state.flags['home.at'] === sim.state.room ? w.slept : w.sleptAlone);
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -1056,7 +1081,7 @@ export function settleWants(sim: Sim, who: string): void {
 
 function markOne(sim: Sim, p: Place | undefined): void {
   if (!p || sim.state.flags[`goal.${p.id}`]) return;
-  if (sim.state.room !== p.id) sim.state.flags[`goal.${p.id}`] = p.id;
+  if (placeNow(sim) !== p.id) sim.state.flags[`goal.${p.id}`] = p.id;
   sim.note(def(sim)!.words.marked.replace('%s', called(sim, p)));
 }
 
@@ -1070,9 +1095,9 @@ export function settleLine(sim: Sim, line: string): boolean {
     return true;
   }
   // The player's own roof is mended from inside; "mend" on its own is a word for healing.
-  if (/^(?:mend|rethatch|re-thatch|fix|repair|patch)\s+(?:up\s+)?(?:the\s+|my\s+)?(?:roof|thatch|hole)\b/.test(l) && (parseHome(sim.state.room) || sim.state.flags['home.at'] === sim.state.room)) {
+  if (/^(?:mend|rethatch|re-thatch|fix|repair|patch)\s+(?:up\s+)?(?:the\s+|my\s+)?(?:roof|thatch|hole)\b/.test(l) && (parseHome(placeNow(sim)) || owned(sim.state.flags, sim.state.room))) {
     if (parseHome(sim.state.room)) run(sim, [{ cmd: 'close roof' }]);
-    else sim.say(def(sim)!.words[sim.state.flags['home.done.roof'] ? 'done.roof' : 'mendInside']);
+    else sim.say(def(sim)!.words[houseFlag(sim.state.flags, sim.state.room, 'done.roof') ? 'done.roof' : 'mendInside']);
     return true;
   }
   if (!settling(sim)) return false;
@@ -1080,7 +1105,7 @@ export function settleLine(sim: Sim, line: string): boolean {
     follow(sim);
     return true;
   }
-  const p = placeOn(sim, sim.state.room);
+  const p = placeOn(sim, placeNow(sim));
   if (!p) return false;
   // "Pay Hild for what they need": silver sent for it.
   if (settled(sim, p.id) && /^(?:pay|buy|give silver)\b.*\b(?:need|needs|lack|lacks|want|wants|short of|missing)$/.test(l)) {
@@ -1113,7 +1138,7 @@ export function settleTest(sim: Sim, what: string): boolean {
   const s = def(sim);
   if (!s || !settling(sim)) return false;
   const [key, arg] = what.split(':');
-  const id = sim.state.room;
+  const id = placeNow(sim);
   switch (key) {
     case 'on': return true;
     case 'winter': return wintry(sim);
@@ -1307,7 +1332,7 @@ function bring(c: Content, X: number, Y: number, room: RoomDef, site: SettleSite
       ...hut,
       lookWhen: [...looks, ...(hut.lookWhen ?? []), ...(ruin ? [{ if: on, look: ruin }] : [])],
       // Once people are on their way, or here, it is not to be had.
-      ...(hut.tryWhen ? { tryWhen: [{ if: lit, try: [] }, { if: [{ settle: 'sought' }], try: [] }, ...hut.tryWhen] } : {}),
+      ...(hut.tryWhen ? { tryWhen: [{ if: lit, try: ['go inside'] }, { if: [{ settle: 'sought' }], try: ['go inside'] }, ...hut.tryWhen] } : {}),
     };
   }
   // What was killed here is cleared away, with whatever came to eat it and the prints of whatever did it.
@@ -1332,7 +1357,7 @@ function bring(c: Content, X: number, Y: number, room: RoomDef, site: SettleSite
   ];
 
   // --- What can be done.
-  const foodNouns = [...new Set(s.food.flatMap((i) => (c.items[i] ? [c.items[i].nouns[0]] : [])))];
+  const foodNouns = foodsOf(c);
   const near: Cond = { near: site.who, d: 90 };
   const does = (step: Step): Rule['do'] => [{ run: 'settle', arg: step }];
   const rules: Rule[] = [
@@ -1342,33 +1367,22 @@ function bring(c: Content, X: number, Y: number, room: RoomDef, site: SettleSite
     { on: ['light hearth hut', 'light hut hearth', 'light hearth hall', 'light hall hearth'], if: [...on, { settle: 'want' }, { not: conj(roof) }], do: does('fire') },
     // A fire here is for the hearth inside, once there is a roof over it.
     { on: ['light hearth', 'light hearth flint', 'light hearth torch', 'light', 'use flint', 'use flint hearth', 'use torch hearth', 'light hearth hut', 'light hut hearth', 'light hearth hall', 'light hall hearth', 'light newhut', 'light hearth newhut', 'light newhut hearth', 'cast flame hut', 'cast flame newhut'], if: [...on, { settle: 'want' }, is('roof')], do: does('fire') },
-    // The player's own, if they would rather: whatever was put into it goes with it.
-    ...(home || kind !== 'hut' ? [] : [
-      { on: ['claim', 'claim hut', 'claim hall', 'claim *'], if: lit, do: [{ run: 'settle', arg: 'taken' }] },
-      { on: ['claim', 'claim hut', 'claim hall', 'claim *'], if: [...roof, { not: { flag: 'home.at' } }, { quiet: true }], do: [{ run: 'settle', arg: 'keep' }, { cmd: 'claim hut' }] },
-    ] as Rule[]),
     ...(home ? [] : [
-      { on: ['enter hut', 'enter hall', 'enter door', 'open door', 'enter', 'knock door', 'knock hut', 'knock'], if: came, do: [{ say: w.inside }] },
-      // Mended, with nobody in it yet: it is not as it was found.
-      { on: ['enter hut', 'enter hall', 'enter door', 'open door', 'enter', 'knock door', 'knock hut', 'knock', 'warm', 'warm *', 'sit hearth'], if: [...lit, { not: conj(came) }], do: [{ run: 'pass', arg: 300 }, { warm: 100 }, { say: w.insideLit }] },
-      { on: ['enter hut', 'enter hall', 'enter door', 'open door', 'enter'], if: [...roof, { not: conj(lit) }], do: [{ say: w.insideMended }] },
-      { on: ['warm', 'warm *', 'sit hearth'], if: came, do: [{ run: 'pass', arg: 300 }, { warm: 100 }, { say: w.warmed }] },
+      { on: ['warm', 'warm *', 'sit hearth'], if: [...lit, { quiet: true }], do: [{ run: 'house', arg: 'in' }, { run: 'pass', arg: 300 }, { warm: 100 }, { run: 'house', arg: 'warmed' }] },
+      // A hut that was built has the way in that any other has, and may be kept like one.
+      ...(kind === 'hut' ? [] : [{ on: GO_IN, if: [...s.if, is('roof'), { quiet: true }], do: [{ run: 'house', arg: 'in' }] }, { ...claimRule, if: [...s.if, is('roof')] }]),
     ] as Rule[]),
     { on: ['wait person', `wait ${site.who}`, 'wait'], if: [{ settle: 'due' }], do: [{ run: 'settle', arg: 'wait' }] },
     { on: ['sleep', 'sleep *'], if: home ? [...came, near, { night: true }] : [...lit, { quiet: true }], do: [{ run: 'settle', arg: 'sleep' }] },
-    { on: ['thank', 'thank *'], if: [...came, near], do: [{ say: ways(c, site.who, 'thanked')[0] ?? '' }] },
-    ...(site.kin ? [{ on: ['thank', 'thank *'], if: [...grown, { near: site.kin }], do: [{ say: ways(c, site.kin, 'thanked')[0] ?? '' }] }] : []),
-    { on: ['give woodpile', `give woodpile *`, 'give * woodpile'], if: [...came, near], do: [{ run: 'settle', arg: 'give:wood' }] },
-    { on: ['give food', 'give food *', ...foodNouns.flatMap((n) => [`give ${n}`, `give ${n} *`, `give * ${n}`])], if: [...came, near], do: [{ run: 'settle', arg: 'give:food' }] },
-    { on: ['give work', 'give work *', 'give * work', 'buy woodpile *', 'buy food *'], if: [...came, near], do: [{ run: 'settle', arg: 'pay' }] },
-    { on: ['give pane', 'give pane *', 'give * pane', 'use pane', 'use pane *', 'hang pane', 'hang pane *', 'drop pane *', 'store pane *', 'close pane *'], if: came, do: [{ run: 'settle', arg: 'pane' }] },
+    ...household(c, site, came, grown),
     { on: ['take venison'], if: [...on, is('wood'), { near: home ? 'annexpile' : 'putby', d: 40 }], do: [{ say: w.leaveIt }] },
-    // What they have to sell.
-    ...(trade.sells ?? []).flatMap((t): Rule[] => [
-      { on: t.on, if: [...came, near, ...(t.silver ? [{ gold: t.silver }] : [])], do: [...(t.silver ? [{ gold: -t.silver }] : []), { give: t.item, ...(t.n ? { n: t.n } : {}) }, { sound: 'take' }, { say: t.say }] },
-      { on: t.on, if: [...came, near], do: [{ say: t.poor }] },
-    ]),
   ];
+
+  const doors = [...(room.doors ?? [])];
+  if (!home && kind !== 'hut' && c.frontier?.home) {
+    const [dx, dy] = kind === 'stone' ? [h.x + 21, h.y] : [h.x + Math.round(h.w * 0.42) + 8, h.y];
+    doors.push(houseDoor(c, X, Y, dx, dy, { if: [...s.if, is('roof'), { quiet: true }] }));
+  }
 
   // --- How it is told. What was said of the place as it was gives way to what is there now; what lies round it is still said.
   const opening = crossingAt(c, X, Y)?.opening ?? openingAt(c, X, Y);
@@ -1389,7 +1403,43 @@ function bring(c: Content, X: number, Y: number, room: RoomDef, site: SettleSite
     ...(room.lookParts ?? []),
     ...(home ? [{ if: [...came, { not: is('grown') }], look: w['place.lived.home'].replace('%w', who(c, site)) }, { if: grown, look: w['place.grown.home'].replace('%w', who(c, site)) }, { if: [...lit, { not: is('come') }], look: w['place.lit.home'] }, { if: [...roof, { not: is('lit') }], look: w['place.mended.home'] }] : []),
   ];
-  return { ...room, scene: { ...room.scene, props, when }, things, npcs, ...(spawns ? { spawns } : {}), rules: [...rules, ...(room.rules ?? [])], ...(lookWhen.length ? { lookWhen } : {}), ...(lookParts.length ? { lookParts } : {}) };
+  return { ...room, scene: { ...room.scene, props, when }, things, npcs, doors, ...(spawns ? { spawns } : {}), rules: [...rules, ...(room.rules ?? [])], ...(lookWhen.length ? { lookWhen } : {}), ...(lookParts.length ? { lookParts } : {}) };
+}
+
+/** What can be said to those who live at a place, given to them and bought of them: in the yard, or in the house. */
+function household(c: Content, site: SettleSite, came: Cond[], grown: Cond[]): Rule[] {
+  const trade = c.settle!.trades[site.trade];
+  const near: Cond = { near: site.who, d: 90 };
+  const foodNouns = foodsOf(c);
+  return [
+    { on: ['thank', 'thank *'], if: [...came, near], do: [{ say: ways(c, site.who, 'thanked')[0] ?? '' }] },
+    ...(site.kin ? [{ on: ['thank', 'thank *'], if: [...grown, { near: site.kin }], do: [{ say: ways(c, site.kin, 'thanked')[0] ?? '' }] }] : []),
+    { on: ['give woodpile', `give woodpile *`, 'give * woodpile'], if: [...came, near], do: [{ run: 'settle', arg: 'give:wood' }] },
+    { on: ['give food', 'give food *', ...foodNouns.flatMap((n) => [`give ${n}`, `give ${n} *`, `give * ${n}`])], if: [...came, near], do: [{ run: 'settle', arg: 'give:food' }] },
+    { on: ['give work', 'give work *', 'give * work', 'buy woodpile *', 'buy food *'], if: [...came, near], do: [{ run: 'settle', arg: 'pay' }] },
+    { on: ['give pane', 'give pane *', 'give * pane', 'use pane', 'use pane *', 'hang pane', 'hang pane *', 'drop pane *', 'store pane *', 'close pane *'], if: came, do: [{ run: 'settle', arg: 'pane' }] },
+    // What they have to sell.
+    ...(trade.sells ?? []).flatMap((t): Rule[] => [
+      { on: t.on, if: [...came, near, ...(t.silver ? [{ gold: t.silver }] : [])], do: [...(t.silver ? [{ gold: -t.silver }] : []), { give: t.item, ...(t.n ? { n: t.n } : {}) }, { sound: 'take' }, { say: t.say }] },
+      { on: t.on, if: [...came, near], do: [{ say: t.poor }] },
+    ]),
+  ];
+}
+const foodsOf = (c: Content): string[] => [...new Set(c.settle!.food.flatMap((i) => (c.items[i] ? [c.items[i].nouns[0]] : [])))];
+
+/** The same, for the inside of the house at a place, with who is in it and what each does for a living; or null where nobody would live. */
+export function lodgers(c: Content, X: number, Y: number): { site: SettleSite; rules: Rule[]; foods: string[] } | null {
+  const site = c.settle?.sites[`${X},${Y}`];
+  return site ? { site, rules: household(c, site, [{ house: 'theirs' }], [{ house: 'grown' }]), foods: foodsOf(c) } : null;
+}
+
+/** The house at a place as it is drawn from outside: a steading, a hut that was built, or a toll-house. */
+export function houseAt(c: Content, id: string): (House & { stone: boolean; out: -1 | 1 }) | null {
+  const at = parseWild(id);
+  const room = at && roomOf(c, id);
+  const l = room && lay(c, at[0], at[1], room);
+  // (The far side of it is the side away from the middle of the picture.)
+  return l ? { ...l.house, stone: kindOf(c, at[0], at[1]) === 'stone', out: l.house.x + l.house.w / 2 < 160 ? -1 : 1 } : null;
 }
 
 const who = (c: Content, site: SettleSite): string => c.chars[site.who]?.name.replace(/ the .*$/, '') ?? site.who;

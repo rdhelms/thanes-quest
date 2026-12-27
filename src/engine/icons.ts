@@ -313,6 +313,16 @@ const ART: Record<string, string[]> = {
     '.krsssrk.',
     '..kkkkk..',
   ],
+  cloth: [
+    '.kkkkkkk.',
+    'kCCCCCCck',
+    'kcccccckk',
+    'kRRRRRRrk',
+    'kCCCCCCck',
+    'kBBBBBBbk',
+    'kCCCCCCck',
+    '.kkkkkkk.',
+  ],
   pane: [
     'kkkkkkkkk',
     'kHhkHhhhk',

@@ -807,8 +807,10 @@ it brings a word of power back sooner.
 Not every steading in the wild has somebody in it. Some stand empty, with snow drifted in under the
 door, a cold hearth, a box bed, a broken stool and sky showing through the roof: whoever lived there
 took what they could carry. Where nothing else keeps the ground, the hero can put a shoulder to the
-door and make one of them theirs, and only one. What it becomes after that is the hero's doing: a
-fire kept in, the drift swept out, the roof patched, things hung on the walls, a name.
+door and make it theirs, and need not stop at one. What it becomes after that is the hero's doing: a
+fire kept in, the drift swept out, the roof patched, a name over the door; boards or dyed wool on the
+walls, a table, a shelf with three things on it; and in time a bedroom and a workshop built on. The
+houses nearest Hollowmere are left for the people asleep on the floor of the inn there.
 
 ## The country lived in again
 

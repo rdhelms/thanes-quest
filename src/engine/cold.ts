@@ -6,6 +6,7 @@
 import { hostile as hostileNow } from './combat';
 import { all, run } from './rules';
 import { cellOf, depthOf, kindAt, parseWild, roomOf } from './frontier';
+import { houseLit, owned } from './home';
 import { growthTick, hasPerk, perkTells, practiseOnce } from './growth';
 import { pileHere, unbroken } from './matter';
 import { mix } from './noise';
@@ -198,7 +199,7 @@ function grove(sim: Sim, id: string): { trees: PropDef[]; lies: PropDef | null }
   const trees = unbroken(sim, id, [...sc.props, ...showing.flatMap((w) => w.props!)]).filter((p) => c.wood[p.t]);
   // Clear of whatever else is, or may come to be, standing here; and as near the middle as may be.
   // (Not what is only here once somebody lives here, the player or anybody else: there is nothing left lying about by then.)
-  const yard = (w: { if: Cond[] }): boolean => w.if.some((q) => 'flag' in q && (q.flag === `back.${id}.come` || q.flag === 'home.at'));
+  const yard = (w: { if: Cond[] }): boolean => w.if.some((q) => ('flag' in q && q.flag === `back.${id}.come`) || ('house' in q && q.house === 'mine'));
   const other = [...sc.props, ...(sc.when ?? []).flatMap((w) => (yard(w) ? [] : w.props ?? []))].filter((p) => !c.wood[p.t]);
   const wide = (p: PropDef): [number, number] => (p.t === 'hall' ? [p.x - 12, p.x + (p.w ?? 60) + 12] : p.t === 'woodpile' ? [p.x - 6, p.x + 36] : [p.x - (p.w ?? 20) / 2 - 6, p.x + (p.w ?? 20) / 2 + 6]);
   const clear = (x: number, y: number): boolean => x > 24 && x < PW - 24 && y > sc.walkTop + 4 && y < 166 && !other.some((p) => p.y > y - 12 && p.y < y + 14 && x + 11 > wide(p)[0] && x - 11 < wide(p)[1]) && !trees.some((p) => p.y > y && p.y < y + 24 && Math.abs(p.x - x) < 14);
@@ -233,7 +234,7 @@ export function useDeadwood(sim: Sim, n = 1): void {
 /** What has come down, as it is drawn: a good deal, or the last of it. Out in the country only: at home it is picked up as it falls. */
 function windfall(sim: Sim, id: string): PropDef[] {
   const at = cellOf(sim.content, id);
-  if (!sim.content.cold || !at || depthOf(sim.content, at[0], at[1]) <= 0 || settled(sim, id) || sim.state.flags['home.at'] === id) return [];
+  if (!sim.content.cold || !at || depthOf(sim.content, at[0], at[1]) <= 0 || settled(sim, id) || owned(sim.state.flags, id)) return [];
   const { lies } = grove(sim, id);
   const n = lies ? deadwood(sim, id, false) : 0;
   return n ? [{ ...lies!, v: n > 1 ? 'much' : 'some' }] : [];
@@ -294,7 +295,7 @@ export function drift(sim: Sim): number {
   if (!sim.afield()) return c.home;
   if (c.warmAt?.includes(sim.state.room)) return c.roof;
   // Where somebody lives there is a fire, and a door that opens; and so there is where one has been lit for whoever will come.
-  if (settled(sim, sim.state.room) || num(sim, sim.state.room, 'lit')) return c.home;
+  if (settled(sim, sim.state.room) || num(sim, sim.state.room, 'lit') || (owned(sim.state.flags, sim.state.room) && houseLit(sim, sim.state.room))) return c.home;
   // Warmed through by something drunk, it goes on warming, slowly, for as long as that lasts: the frost can be seen to go.
   if (Number(sim.state.flags['warm.until'] ?? 0) > sim.state.tick) return WARMING;
   return -bite(sim);

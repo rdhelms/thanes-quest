@@ -34,6 +34,7 @@ import { knownOf, learn } from './brew';
 import { deadwood, warm } from './cold';
 import { threat } from './combat';
 import { cellOf, depthOf, keeperAt, parseWild, placeAt, roomOf, wildId } from './frontier';
+import { placeNow } from './home';
 import { regarded } from './goals';
 import { gainSkill, sparing } from './growth';
 import { hash2, mix } from './noise';
@@ -193,7 +194,7 @@ function townFolk(sim: Sim, t: CountryDef['town'][number]): Hold | null {
 }
 /** Those of the village that want something now. */
 const inTown = (sim: Sim): Hold[] => D.town.filter((t) => flagOf(sim, `need.${t.id}`) === t.need).flatMap((t) => townFolk(sim, t) ?? []);
-const holdAt = (sim: Sim, id = sim.state.room): Hold | undefined => holds(sim).find((h) => h.id === id) ?? inTown(sim).find((h) => h.id === id);
+const holdAt = (sim: Sim, id = placeNow(sim)): Hold | undefined => holds(sim).find((h) => h.id === id) ?? inTown(sim).find((h) => h.id === id);
 /** What is to be seen of it, and what is told, there. */
 const lookOf = (sim: Sim, h: Hold, need: Need): string => `${h.town?.look ?? D.needs[need].look}${flagOf(sim, `need.${h.id}.eased`) ? ` ${D.words.easedLook}` : ''}`;
 /** Troubles that go from one house to the next; and those a house that has been dosed well is safe from, for a while. */
@@ -401,7 +402,7 @@ function dawn(sim: Sim, d: number): void {
       }
       f[`short.${h.id}`] ??= d;
       const days = d - num(sim, `short.${h.id}`);
-      if (days >= 3 && sim.state.room !== h.id) {
+      if (days >= 3 && placeNow(sim) !== h.id) {
         end(sim, h.id);
         moveOut(sim, h.id);
         f[`shut.${h.id}`] = d;
@@ -639,7 +640,7 @@ const spark = (sim: Sim): boolean => !!sim.p.inv.flint || !!sim.p.inv.torch || s
 function can(sim: Sim, need: Need, how: How): boolean {
   if (!D.needs[need].did[how] || !all(sim, [{ quiet: true }])) return false;
   // A ewe that is out is not to be got back from here.
-  if (FETCHED.includes(need)) return flagOf(sim, `need.${sim.state.room}.den`) === 'home';
+  if (FETCHED.includes(need)) return flagOf(sim, `need.${placeNow(sim)}.den`) === 'home';
   if (how === 'goods') return useful(sim, need).length > 0;
   if (how === 'hand') return carried(sim) >= costs(sim, need) && (need !== 'wolves' || spark(sim));
   if (how === 'draught') return !!draught(sim, need);
@@ -803,7 +804,7 @@ function cure(sim: Sim, what: Wanting): void {
 function heardOf(sim: Sim, h: Hold): void {
   const f = sim.state.flags;
   f[`need.${h.id}.told`] = true;
-  if (h.id !== sim.state.room) h.town ? (f[`goal.${h.id}`] = h.id) : mark(sim, h.id);
+  if (h.id !== placeNow(sim)) h.town ? (f[`goal.${h.id}`] = h.id) : mark(sim, h.id);
 }
 
 /** A thing that has happened, in words, or nothing if it is not so any more. */
@@ -847,7 +848,7 @@ function word(sim: Sim, def: CharDef): string | null {
   const frames = ways(sim.content, who, 'news');
   if (!frames.length) return null;
   // Word of a place takes a day to get about, and nobody brings somebody word of their own house.
-  const want = wanted(sim).find(({ h, from }) => h.who !== who && h.id !== sim.state.room && !f[`need.${h.id}.told`] && from < day && hasWord(sim, who, h));
+  const want = wanted(sim).find(({ h, from }) => h.who !== who && h.id !== placeNow(sim) && !f[`need.${h.id}.told`] && from < day && hasWord(sim, who, h));
   const put = (t: string, F: string): string => t.replaceAll('%F', F).replaceAll('%w', def.name.replace(/ the .*$/, ''));
   if (want) {
     f[`said.${who}`] = day;
@@ -1260,7 +1261,7 @@ export function works(content: Content, def: CountryDef, stores: StoresDef, rais
       if (going(sim)) news(sim, 'thin', { id: sim.state.room }, num(sim, 'year.day'));
     },
     thin,
-    shakes: (sim, who) => ['chill', 'ill'].includes(needOf(sim, sim.state.room) ?? '') && holdAt(sim)?.who === who && !holdAt(sim)?.town,
+    shakes: (sim, who) => ['chill', 'ill'].includes(needOf(sim, placeNow(sim)) ?? '') && holdAt(sim)?.who === who && !holdAt(sim)?.town,
     built: raiseJournal,
     chores: (sim) => {
       if (!going(sim)) return [];

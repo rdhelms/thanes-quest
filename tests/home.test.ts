@@ -1,6 +1,9 @@
 import { describe, expect, it } from 'vitest';
 import { chart, roomOf, wildId } from '../src/engine/frontier';
-import { homeId } from '../src/engine/home';
+import { homeId, houses, indoorsOf } from '../src/engine/home';
+import { all } from '../src/engine/rules';
+import type { Sim } from '../src/engine/sim';
+import type { PropDef } from '../src/engine/types';
 import { content } from '../src/game/content';
 import { validate } from '../src/engine/validate';
 import { game, offered, played, type } from './helpers';
@@ -27,6 +30,12 @@ const inside = () => {
   return sim;
 };
 
+/** What is in the picture of where the player is. */
+const drawn = (sim: Sim): PropDef[] => {
+  const { scene } = roomOf(content, sim.state.room)!;
+  return [...(scene.props ?? []), ...(scene.when ?? []).filter((w) => all(sim, w.if)).flatMap((w) => w.props ?? []), ...indoorsOf(content)!.parts(sim, sim.state.room).flatMap((p) => p.props ?? [])];
+};
+
 describe('a home in the wild', () => {
   it('is offered at an empty hut and claimed with a tap, and goes on the map under its own name', () => {
     const sim = game(WILD, 160, 160);
@@ -39,13 +48,35 @@ describe('a home in the wild', () => {
     expect(cell?.mark).toBe('home');
   });
 
-  it('is one hut only: another cannot be claimed while the first is home', () => {
+  it('is not one hut only: each keeps its own fire, its own things and its own name, and the first is still home', () => {
     const sim = claimed();
-    const other = roomOf(content, wildId(-3, 7))!;
-    expect(other.doors?.some((d) => d.to === homeId(-3, 7))).toBe(true);
-    sim.enterRoom(other.id, 160, 160);
-    type(sim, 'claim the hut');
+    const [other, within] = [wildId(-3, 7), homeId(-3, 7)];
+    sim.state.flags['home.burns'] = sim.state.tick + 9600;
+    sim.enterRoom(other, 160, 160);
+    // What is done to one before it is anybody's is still done when it is.
+    type(sim, 'go inside');
+    type(sim, 'sweep the snow out');
+    type(sim, 'claim the house');
+    expect(houses(sim.state.flags)).toEqual([WILD, other]);
     expect(sim.state.flags['home.at']).toBe(WILD);
+    expect(type(sim, 'look').join()).toMatch(/hearth is cold.*floor is swept/);
+    sim.give('shield');
+    type(sim, 'hang the shield');
+    type(sim, 'call it Farhold');
+    expect(sim.state.flags['home.has.shield']).toBeUndefined();
+    expect(chart(content, sim.state.flags, within).filter((c) => c.mark === 'home')).toHaveLength(2);
+    sim.enterRoom('ford', 160, 160);
+    expect(type(sim, 'where is Farhold').join()).toMatch(/Farhold/);
+  });
+
+  it('leaves the few houses near enough in for the people at the inn to them, once there is one', () => {
+    const sim = claimed();
+    sim.state.flags['hearth.lit'] = true;
+    sim.enterRoom(wildId(1, 3), 160, 160);
+    for (const a of sim.rs.actors) a.hp = 0, sim.rs.dead.push(a.id);
+    sim.rs.actors = [];
+    expect(type(sim, 'claim the hut').join()).toMatch(/floor of the inn/);
+    expect(houses(sim.state.flags)).toEqual([WILD]);
   });
 
   it('cannot be claimed while something else keeps it', () => {
@@ -137,5 +168,129 @@ describe('a home in the wild', () => {
     expect(cell?.name).toBe('Wolfhold');
     sim.enterRoom('ford', 160, 160);
     expect(type(sim, 'where is home').join(' ')).toMatch(/Wolfhold|ridge|east|west|north|south/);
+  });
+
+  /** Inside one with a fire in, and the pockets full. */
+  const stocked = () => {
+    const sim = inside();
+    Object.assign(sim.p.inv, { firewood: 30, nails: 4, cloth: 8, pane: 1, shield: 1, pelt: 1, potion: 1, flint: 1 });
+    type(sim, 'light the fire');
+    return sim;
+  };
+
+  it('is done up with what was come by, and nothing else, one thing in place of another', () => {
+    const sim = inside();
+    for (const line of ['make a table', 'hang red cloth on the walls', 'build a bedroom', 'carve the gables']) expect(type(sim, line).join(), line).toMatch(/You still want/);
+    expect(Object.keys(sim.state.flags).filter((k) => /^home\.(?:table|walls|back|gable)$/.test(k))).toEqual([]);
+    Object.assign(sim.p.inv, { cloth: 3, firewood: 6, nails: 1 });
+    type(sim, 'hang red cloth on the walls');
+    expect(sim.p.inv.cloth).toBe(1);
+    expect(type(sim, 'look').join()).toMatch(/red wool/);
+    type(sim, 'board the walls');
+    expect(sim.p.inv).toMatchObject({ firewood: 3 });
+    expect(sim.p.inv.nails ?? 0).toBe(0);
+    expect(type(sim, 'look').join()).not.toMatch(/red wool/);
+  });
+
+  it('is all to be had from the list, by buttons: every row of it is a line that does it', () => {
+    const sim = stocked();
+    type(sim, 'call it Farhold');
+    const done = new Set<string>();
+    for (let go = 0; go < 40; go++) {
+      sim.drain();
+      sim.step([{ t: 'say', line: 'do up the house' }]);
+      Object.assign(sim.p.inv, { firewood: 30, nails: 4, cloth: 8, pane: 1, deerhide: 4, pelt: 4, hareskin: 4 });
+      const list = sim.drain().find((e) => e.t === 'choose')!;
+      const lines = list.rows.flatMap((g) => (g.rows ?? []).flatMap((u) => (u.rows ?? []).flatMap((x) => (x.line ? [x.line] : []))));
+      const next = lines.find((l) => !done.has(l) || l.startsWith('build a'));
+      if (!next) break;
+      done.add(next);
+      expect(type(sim, next).join(), next).toMatch(/^You (?!still)/);
+    }
+    expect(sim.state.flags).toMatchObject({ 'home.back': 2, 'home.shop': 2, 'home.table': true, 'home.shelf': true, 'home.rug': true, 'home.pane': true, 'home.gable': true, 'home.board': true, 'home.done.smokerack': true, 'home.done.doorhide': true });
+    for (const r of [HOME, homeId(...AT, 'back'), homeId(...AT, 'shop')]) expect(validate(content, roomOf(content, r)!), r).toEqual([]);
+  });
+
+  it('has a bedroom built on to it, seen from the yard, that gives a better night than the bed by the fire', () => {
+    const sim = stocked();
+    sim.enterRoom(WILD, 160, 160);
+    type(sim, 'build a bedroom');
+    expect(sim.state.room).toBe(HOME);
+    type(sim, 'go out');
+    expect(drawn(sim).some((p) => p.t === 'annexe' && p.v === 'frame')).toBe(true);
+    type(sim, 'go inside');
+    type(sim, 'build a bedroom');
+    type(sim, 'go into the bedroom');
+    expect(sim.state.room).toBe(homeId(...AT, 'back'));
+    type(sim, 'sleep');
+    expect(Number(sim.state.flags.rested)).toBeGreaterThan(sim.state.tick + 9000);
+    type(sim, 'leave');
+    expect(sim.state.room).toBe(HOME);
+  });
+
+  it('has a workshop, where things take less of what they are made of, and no fire', () => {
+    const sim = stocked();
+    sim.state.flags['home.shop'] = 2;
+    sim.state.flags['home.burns'] = 0;
+    type(sim, 'go into the workshop');
+    sim.p.inv.hareskin = 9;
+    const r = content.make!.recipes.find((x) => !x.work && !x.by && !x.edge && Object.entries(x.of).some(([, n]) => n >= 2))!;
+    for (const id of Object.keys(r.of)) sim.p.inv[id] = 9;
+    const had = { ...sim.p.inv };
+    type(sim, `make ${r.names[0]}`);
+    for (const [id, n] of Object.entries(r.of)) expect(had[id] - (sim.p.inv[id] ?? 0), `${r.id}: ${id}`).toBe(n >= 2 ? n - 1 : n);
+  });
+
+  it('has its things moved about, and set out on a shelf, and never two in one place', () => {
+    const sim = stocked();
+    type(sim, 'hang the shield');
+    expect(type(sim, 'move the shield over the pegs').join()).toMatch(/over the pegs/);
+    expect(sim.state.flags['home.has.shield']).toBe('pegs');
+    sim.p.inv.sword = 1;
+    type(sim, 'hang the sword');
+    expect(type(sim, 'move the sword over the pegs').join()).toMatch(/something there already/);
+    // A door cut through where it hung: it is hung somewhere else.
+    type(sim, 'build a bedroom');
+    type(sim, 'build a bedroom');
+    expect(sim.state.flags['home.has.shield']).not.toBe('pegs');
+    expect(type(sim, 'look').join()).toMatch(/round shield hangs/);
+    type(sim, 'make a shelf');
+    const potions = sim.p.inv.potion;
+    type(sim, 'put the red draught on the shelf');
+    expect(sim.p.inv.potion ?? 0).toBe(potions - 1);
+    expect(drawn(sim).some((p) => p.t === 'onshelf')).toBe(true);
+    sim.p.inv = { potion: 0 };
+    type(sim, 'take the red draught off the shelf');
+    expect(sim.p.inv.potion).toBe(1);
+  });
+});
+
+describe('a house somebody else lives in', () => {
+  const CROFT = wildId(1, 3);
+  const lived = () => {
+    const sim = game(CROFT, 160, 160);
+    sim.rs.actors = [];
+    Object.assign(sim.state.flags, { 'hearth.lit': true, 'back.n': 1, ...Object.fromEntries([['roof', 1], ['lit', 1], ['come', 1], ['wood', 3], ['food', 2]].map(([k, v]) => [`back.${CROFT}.${k}`, v])) });
+    sim.enterRoom(CROFT, 160, 160);
+    sim.drain();
+    return sim;
+  };
+
+  it('can be gone into: they are in, with their work about them, and it is theirs', () => {
+    const sim = lived();
+    type(sim, 'go inside');
+    expect(sim.state.room).toBe(homeId(1, 3));
+    expect(sim.rs.actors.some((a) => a.ref === 'hild')).toBe(true);
+    expect(drawn(sim).some((p) => p.t === 'sheep')).toBe(true);
+    expect(drawn(sim).some((p) => p.t === 'drift')).toBe(false);
+    for (const line of ['claim the house', 'do up the house', 'light the fire', 'open chest', 'build a bedroom']) expect(type(sim, line).join(), line).toMatch(/theirs|their house|not yours|somebody else's/);
+    sim.p.warm = 10;
+    type(sim, 'sit by the fire');
+    expect(sim.p.warm).toBeGreaterThan(80);
+    const t0 = sim.state.tick;
+    type(sim, 'sleep');
+    expect(sim.state.tick).toBeGreaterThan(t0);
+    type(sim, 'go out');
+    expect(sim.state.room).toBe(CROFT);
   });
 });

@@ -411,14 +411,14 @@ export class Shell {
     this.keptAt = sim.state.tick;
     this.keptScore = sim.state.score;
     // Whatever was said under the picture belonged to the game just left: name where this one is.
-    this.noteText = sim.room.name;
+    this.noteText = sim.placeName();
     this.noteUntil = this.uiTick + 60;
     // A game taken up again, perhaps a day later: one line of where the story had got to.
     const story = saved && Object.values(this.content.quests).find((q) => q.main && Number(sim.state.flags[questKey(q.id)] ?? 0) > 0 && Number(sim.state.flags[questKey(q.id)]) < q.done);
     if (story) {
       const all = sim.fill(story.stages[Number(sim.state.flags[questKey(story.id)])]);
       // (Where there is a board of quests to hand, with the rest of it, the first sentence is enough.)
-      this.showNote(`${sim.room.name}. ${story.name}: ${this.boards ? all.replace(/([.!?])\s.*$/s, '$1') : all}`, 440);
+      this.showNote(`${sim.placeName()}. ${story.name}: ${this.boards ? all.replace(/([.!?])\s.*$/s, '$1') : all}`, 440);
     }
     if (!saved) this.message(this.content.intro);
     this.absorb();
@@ -1467,7 +1467,7 @@ export class Shell {
           // fight that was lost before it began.
           if (!this.sim.rs.actors.some((a) => threat(this.sim, a))) this.save('safe', true);
         }
-        const name = this.sim.room.name;
+        const name = this.sim.placeName();
         moved = true;
         cue(() => {
           if (said) return this.showNote(said, READ);
@@ -1599,7 +1599,7 @@ export class Shell {
     const story = sim.state.tick === 0 ? 'title' : open ? `${open.id} ${open.stage}` : mains.length ? `${mains[mains.length - 1].id} done` : 'none';
     return {
       room: sim.state.room,
-      place: sim.room.name,
+      place: sim.placeName(),
       story,
       quests,
       score: this.renown,
@@ -2499,7 +2499,7 @@ export class Shell {
   save(slot: string, quiet = false): void {
     const st = this.sim.state;
     if (st.player.dead) return;
-    const label = `${this.sim.room.name}, ${renown(this.sim).points} renown`;
+    const label = `${this.sim.placeName()}, ${renown(this.sim).points} renown`;
     const told = this.unkept;
     const kept = this.put(slot, JSON.stringify({ v: 1, content: this.content.saveVersion, label, state: st, ...(this.clock ? { at: this.clock() } : {}), ...(this.waitingTurn.length ? { owed: this.waitingTurn } : {}) } satisfies SaveFile));
     // Whoever asks for a save is told how it went every time.
