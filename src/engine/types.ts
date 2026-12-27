@@ -1961,8 +1961,8 @@ export interface Content {
   /** What each new morning brings (see DawnDef). */
   dawn?: DawnDef;
   /** Things worth doing anywhere their conditions hold, offered as buttons with what is here. */
-  /** `knot`: it is the answer to something, and kept back (see knots.ts) until this is so: with nothing in it, until it has been thought over. `seen`: or until this thing here, which says so, has been looked at. `begun`: it is part of what has been taken up here, and goes first. */
-  offers?: { label: string; say: string; if?: Cond[]; knot?: Cond[]; seen?: string; begun?: true }[];
+  /** `knot`: it is the answer to something, and kept back (see knots.ts) until this is so: with nothing in it, until it has been thought over. `seen`: or until this thing here, which says so, has been looked at. `begun`: it is part of what has been taken up here, and goes first. `fore`: it goes next to the way out. */
+  offers?: { label: string; say: string; if?: Cond[]; knot?: Cond[]; seen?: string; begun?: true; fore?: true }[];
   /** World flags as they stand before anything has happened. */
   flags?: Record<string, Value>;
   start: { room: string; x: number; y: number; dir: Dir };

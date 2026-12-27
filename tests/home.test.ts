@@ -265,6 +265,19 @@ describe('a home in the wild', () => {
   });
 });
 
+describe('its walls, said another way', () => {
+  it('takes painting or dyeing them for hanging them, and asks which when no colour is said', () => {
+    for (const line of ['paint the walls red', 'hang the walls with red', 'dye the walls red', 'cover the walls in red cloth']) {
+      const sim = inside();
+      sim.p.inv = { cloth: 2 };
+      type(sim, line);
+      expect(sim.state.flags['home.walls'], line).toBe('red');
+    }
+    const sim = inside();
+    expect(type(sim, 'paint the walls').join()).not.toMatch(/does not know/);
+  });
+});
+
 describe('a house somebody else lives in', () => {
   const CROFT = wildId(1, 3);
   const lived = () => {

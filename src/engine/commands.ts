@@ -300,7 +300,7 @@ export function itemActions(sim: Sim, id: string): { label: string; line: string
     }
     // Somebody who lives out here would see it down to the chest at the inn.
     const by = countryOf(sim)?.sends(sim);
-    if (by && !sim.onPerson(id)) out.push({ label: `Send ${many ? 'them' : 'it'} down to the inn${by.silver ? ` (${by.silver} silver)` : ''}`, line: `send all ${noun} to the inn` });
+    if (by && !sim.onPerson(id)) out.push({ label: `Send ${many ? 'them' : 'it'} to the inn${by.silver ? ` (${by.silver} silver)` : ''}`, line: `send all ${noun} to the inn` });
     out.push({ label: 'Drop', line: `drop ${noun}` });
     if (many) out.push({ label: 'Drop them all', line: `drop all ${noun}` });
   }

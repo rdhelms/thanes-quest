@@ -558,7 +558,7 @@ export const settleRules: Rule[] = [
 ];
 
 /** The buttons for it, out in the country. */
-export const settleOffers: { label: string; say: string; if?: Cond[] }[] = [
+export const settleOffers: { label: string; say: string; if?: Cond[]; fore?: true }[] = [
   { label: 'Set the glass in the wall', say: 'put the glass in the wall', if: [on('pane'), { has: 'pane' }] },
   { label: 'Mend the roof (1 wood)', say: 'mend the roof', if: [on('kind:hut'), on('do:roof')] },
   { label: 'Build a hut here (wood, nails)', say: 'build a hut', if: [on('kind:camp'), on('do:roof')] },
@@ -573,8 +573,8 @@ export const settleOffers: { label: string; say: string; if?: Cond[] }[] = [
   { label: 'Sleep in the hut', say: 'sleep', if: [on('lit'), { not: on('settled') }, { night: true }, { not: on('kind:home') }] },
   { label: 'What does this place need?', say: 'what does this place need', if: [on('want')] },
   // Under a roof: the player's own, done up as they like; and one that could be theirs.
-  { label: 'Do up the house', say: 'do up the house', if: [{ at: ['home_*'] }, { house: 'mine' }, { calm: true }] },
-  { label: 'Make this house your own', say: 'claim the house', if: [{ at: ['home_*'] }, { not: { house: 'mine' } }, { not: { house: 'theirs' } }, { not: on('lit') }, { calm: true }] },
+  { label: 'Do up the house', say: 'do up the house', fore: true, if: [{ at: ['home_*'] }, { house: 'mine' }, { calm: true }] },
+  { label: 'Claim this house', say: 'claim the house', fore: true, if: [{ at: ['home_*'] }, { not: { house: 'mine' } }, { not: { house: 'theirs' } }, { not: on('lit') }, { calm: true }] },
 ];
 
 export const settleItems: Record<string, ItemDef> = {

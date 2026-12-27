@@ -990,15 +990,16 @@ export class Shell {
     let off = side ?? this.edgeAt(x, y);
     // Pointing anywhere on a door means its threshold.
     const doors = this.sim.room.doors ?? [];
-    // Indoors, the edge of the picture is a wall: pointing at it means the way out, by the nearest door.
-    if (off && !side && doorAt === undefined && this.sim.room.scene.kind === 'indoor' && !this.sim.room.exits?.[off] && doors.length) {
-      const near = doors.map((d, i) => ({ i, d: Math.hypot((d.x0 + d.x1) / 2 - p.x, (d.y0 + d.y1) / 2 - p.y) })).sort((a, b) => a.d - b.d)[0];
+    const onDoor = doors.findIndex((d) => x >= d.x0 - 6 && x <= d.x1 + 6 && y >= d.y0 - 40 && y <= d.y1 + 4);
+    // Indoors, the edge of the picture is a wall: pointing at it means the way out, by the nearest door (or the one pointed at).
+    if (onDoor < 0 && off && !side && doorAt === undefined && this.sim.room.scene.kind === 'indoor' && !this.sim.room.exits?.[off] && doors.length) {
+      const near = doors.map((d, i) => ({ i, d: all(this.sim, d.if) ? Math.hypot((d.x0 + d.x1) / 2 - p.x, (d.y0 + d.y1) / 2 - p.y) : 999 })).sort((a, b) => a.d - b.d)[0];
       doorAt = near.i;
       off = null;
     }
     const on: [number, number] | null = off ? ways[off] : null;
     // (A walk off one side, though, goes by the doors and not into them.)
-    const at = doorAt ?? (side ? -1 : doors.findIndex((d) => x >= d.x0 - 6 && x <= d.x1 + 6 && y >= d.y0 - 40 && y <= d.y1 + 4));
+    const at = doorAt ?? (side ? -1 : onDoor);
     const door = doors[at];
     if (door) [x, y] = [Math.round((door.x0 + door.x1) / 2), Math.round((door.y0 + door.y1) / 2)];
     const from = !!door && p.x >= door.x0 && p.x <= door.x1 && p.y >= door.y0 && p.y <= door.y1;
@@ -2029,13 +2030,17 @@ export class Shell {
       if (!all(sim, o.if) || doing.has(same(sim.parser.parse(o.say)))) continue;
       if (!offerHeld(sim, o)) (o.begun ? begun : here).push({ label: offerLabel(sim, o.label), line: o.say, ...(o.begun ? { begun: true as const } : {}) });
     }
+    // (What can be made of a house of one's own is offered next to the way out of it, before each thing there is to do in it.)
+    const fore = here.findIndex((o) => c.offers?.some((x) => x.fore && x.say === o.line));
+    if (fore > 0) here.splice(here.findIndex((o) => o.line === 'leave') + 1, 0, ...here.splice(fore, 1));
     here.unshift(...begun);
     if (muse.lines.length) here.push({ label: 'Think it over', line: 'think' });
 
     const seen = new Set<string>();
     const once = (list: Offer[]): Offer[] => list.filter((o) => !seen.has(o.line) && seen.add(o.line));
     const fixed = once(belt);
-    const free = once(here);
+    // (One way in at a door is enough.)
+    const free = once(here.some((o) => o.line === 'go inside') ? here.filter((o) => o.line !== 'go in') : here);
     // The numbers: the belt's first, in its own order; then what is here, in the order shown.
     [...fixed, ...free].forEach((o, i) => {
       const n = slot.get(o.line) ?? (i < first ? i : i + unused);

@@ -333,7 +333,7 @@ the game:
   something in the way that the place explains and more than one way past it, and something at the
   bottom.
 - **Houses to live in.** Every empty steading in the wild can be gone into, and one that nothing
-  keeps can be claimed (Make this house your own, or `claim the hut`), and more than one: so can a hut
+  keeps can be claimed (Claim this house, or `claim the hut`), and more than one: so can a hut
   you built or a roof you put on. Each goes on the map, `call it <name>` names it, and `go home` finds
   the way back. Inside are a chest, a hearth that burns two days on an armful of wood, a bed while the
   fire is lit, and a stack for wood. Do up the house (or `make a table`, `hang blue cloth on the walls`,

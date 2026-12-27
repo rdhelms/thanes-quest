@@ -247,7 +247,9 @@ const told = (c: Content, part: string): { if: Cond[]; look: string }[] =>
     return [...first, ...spots.map((s) => ({ if: [H(`has.${f.item}`, { is: s.id })], look: `${/^[aeiou]/.test(name) ? 'An' : 'A'} ${name} ${isWall(f) ? 'hangs' : 'lies'} ${at_(s)}.` }))];
   });
 /** Where a spot is, said in the room it is in. */
-const at_ = (s: HouseSpot): string => s.label.replace(/^in the \w+, /, '').replace(/, \w+ side$/, '');
+const at_ = (s: HouseSpot): string => put_(s).replace(/, \w+ side$/, '');
+/** The same, with which side of the hearth it is: said of where a thing has just been moved to. */
+const put_ = (s: HouseSpot): string => s.label.replace(/^in the \w+, /, '');
 
 /** A bedroom, or a workshop, built on to the room with the hearth. */
 function builtOn(c: Content, X: number, Y: number, part: 'back' | 'shop'): RoomDef {
@@ -495,7 +497,7 @@ function upRow(sim: Sim, u: MakeRecipe & { say?: string }): ChoiceRow {
 }
 
 /** Everything that could be done to the house, a kind at a time. */
-function menu(sim: Sim, wild: string): void {
+function menu(sim: Sim, wild: string, only?: string): void {
   const h = inside(sim.content);
   const t = h.text;
   const made: MakeRecipe[] = (sim.content.make?.recipes ?? []).filter((r) => r.work && !get(sim, wild, `done.${r.id}`));
@@ -505,7 +507,9 @@ function menu(sim: Sim, wild: string): void {
     if (!list.length) continue;
     const sub = list.map((u) => upRow(sim, u));
     const some = sub.some((r) => r.label.endsWith(' *'));
-    rows.push({ label: `${g.label}${some ? ' *' : ''}`, title: `${g.title} ${some ? t.upStar : t.upWant}`, rows: sub });
+    const title = `${g.title} ${some ? t.upStar : t.upWant}`;
+    if (only === g.id) return void sim.emit({ t: 'choose', title, rows: sub });
+    rows.push({ label: `${g.label}${some ? ' *' : ''}`, title, rows: sub });
   }
   if (h.fixtures.some((f) => moves(f) && get(sim, wild, `has.${f.item}`))) rows.push({ label: t.moveLabel, line: 'move something' });
   if (get(sim, wild, 'shelf')) rows.push({ label: t.shelfLabel, line: 'put something on the shelf' });
@@ -734,7 +738,9 @@ function upNamed(sim: Sim, wild: string | null, l: string): HouseUp | null {
   const said = h.ups.filter((u) => plain(u.say) === l);
   if (said.length) return best(said);
   const cloth = /^(?:hang|put)(?: up)? (?:the |some |my |a )?(?:(red|blue|green) )?(?:wool(?:len)? )?(?:cloth|wool|hangings?)(?: (?:on|round|over|up on) (?:the |my )?walls?)?$/.exec(l);
-  if (cloth) return cloth[1] ? h.ups.find((u) => u.id === `walls.${cloth[1]}`)! : null;
+  const hue = cloth?.[1] ?? /^(?:paint|dye|colou?r|hang|cover|drape|do|make) (?:the |my )?walls? (?:(?:in|with) )?(?:the |some |my )?(red|blue|green)(?: (?:wool |woollen )?(?:cloth|wool|hangings?))?$/.exec(l)?.[1];
+  if (hue) return h.ups.find((u) => u.id === `walls.${hue}`)!;
+  if (cloth) return null;
   const what = DOES.exec(l)?.[1].replace(LEAD, '').replace(/\s+(?:(?:on to|onto|for|in|on|to|inside|at) (?:the |my )?(?:house|hut|home|walls?|floor|bed|place|room|ground)|here|please|now)$/, '');
   const named = what ? h.ups.filter((u) => u.names.includes(what)) : [];
   return best(named);
@@ -764,6 +770,8 @@ function line(sim: Sim, typed: string): boolean {
     // (A line that is about something else out here is left for it: a bench at the inn, a name for somebody.)
     return u.group === 'rooms' || u.id === 'rug' || u.id === 'shelf' ? (sim.say(t.upWhere), true) : false;
   }
+  const side = /^(?:do up|decorate|improve|change|redecorate|work on|paint|dye|colou?r|cover|do) (?:the |my )?(wall|floor|outside)s?(?: up)?$/.exec(l)?.[1];
+  if (side) return menu(sim, own, side === 'wall' ? 'walls' : side), true;
   if (/^(?:name|call) (?:the |my |this )?(?:house|hut|home|place|it)$|^give (?:it|the (?:house|hut|place)) a name$/.test(l)) return sim.say(t.nameHow), true;
   // From one room of it to another.
   const to = /^(?:go|walk|head|enter|go back|get|step|return)(?: (?:in|on|out|over|through|back))*(?: ?(?:to|into))? (?:the |my )?(hearth|fire|hearth room|main room|hall|bedroom|bed room|workshop|lean to|workroom)$/.exec(l)?.[1];
@@ -824,7 +832,7 @@ function line(sim: Sim, typed: string): boolean {
       if (!s || !spots.includes(s)) return sim.say(s ? t.moveTaken : t.moveWhere.replace('%s', listed(spots.map((q) => q.label), 'or'))), true;
       set(sim, own, `has.${x.item}`, s.id);
       sim.sound('take');
-      return sim.say((isWall(x) ? t.moved : t.movedFloor).replace('%s', name).replace('%s', (s.part ?? '') === partOf(sim.state.room) ? at_(s) : s.label)), true;
+      return sim.say((isWall(x) ? t.moved : t.movedFloor).replace('%s', name).replace('%s', (s.part ?? '') === partOf(sim.state.room) ? put_(s) : s.label)), true;
     }
     if (/^(?:move|shift)/.test(l) && x) return sim.say(t.moveNone), true;
   }
