@@ -1096,7 +1096,7 @@ export class Renderer {
         y: key.startsWith('hero') ? a.y + 0.5 : a.y,
         draw: () => {
           // Something small is not much of a shadow; and a bird high up casts none to speak of.
-          const small = spec.body === 'hare' || spec.body === 'bird' || spec.body === 'fox';
+          const small = spec.body === 'hare' || spec.body === 'bird' || spec.body === 'fox' || (spec.body === 'rat' && (spec.size ?? 1) < 2);
           if (!dark && lift < 10) this.groundShadow(sc, a.x, a.y, Math.round((small ? 5 : beast(spec) ? 12 : 7) * (spec.size ?? 1)));
           // A struck figure flashes a tone brighter.
           const tone = flash ? -1 : lightAt(a.x, a.y);
@@ -1125,12 +1125,14 @@ export class Renderer {
       // Somebody who looks different for what has happened (no muffler, now) has a drawing for each way they look.
       const who = char ?? sim.content.enemies[a.ref];
       const now = who?.specWhen?.findIndex((w) => all(sim, w.if)) ?? -1;
-      const spec = now >= 0 ? { ...who!.spec, ...who!.specWhen![now].spec } : who?.spec;
+      // And so does a great foe that has been brought low.
+      const low = a.kind === 'enemy' && a.ai.phase > 0 ? sim.content.enemies[a.ref].phases?.[a.ai.phase - 1].spec : undefined;
+      const spec = now >= 0 ? { ...who!.spec, ...who!.specWhen![now].spec } : low ? { ...who!.spec, ...low } : who?.spec;
       // Whatever is still on its way in after the player has not come into view yet.
       if (!spec || (a.ai.lag ?? 0) > 0) continue;
       // Somebody with a chill, or a cough, cannot keep still.
       const shivers = a.kind === 'npc' && shell.uiTick % 10 < 5 && countryOf(sim)?.shakes(sim, a.ref);
-      person(now >= 0 ? `${a.ref}+${now}` : a.ref, spec, shivers ? { ...a, x: a.x + (shell.uiTick & 1 ? 1 : 0) } : a, a.ai.flash > 0, hostile(sim, a), a.ai.flash >= 4, a.kind === 'enemy');
+      person(now >= 0 ? `${a.ref}+${now}` : low ? `${a.ref}-${a.ai.phase}` : a.ref, spec, shivers ? { ...a, x: a.x + (shell.uiTick & 1 ? 1 : 0) } : a, a.ai.flash > 0, hostile(sim, a), a.ai.flash >= 4, a.kind === 'enemy');
       // Somebody with something to ask that has not been heard yet.
       if (char && this.bare && !dark && !shell.modal && shell.askers.has(a.ref)) {
         mark(Math.round(a.x), Math.round(a.y) - Math.round(38 * (spec.size ?? 1)) - 7);
@@ -1425,7 +1427,7 @@ export class Renderer {
     drawText(fb, SW, 0, PIC_Y + PH + 16, line.slice(0, room), UI.dim);
 
     // Something that takes a whole fight to bring down gets its name and its health across the top.
-    const boss = dark ? undefined : sim.rs.actors.find((a) => a.kind === 'enemy' && a.act !== 'dead' && sim.content.enemies[a.ref]?.ai === 'boss');
+    const boss = dark ? undefined : sim.rs.actors.find((a) => a.kind === 'enemy' && a.act !== 'dead' && (sim.content.enemies[a.ref]?.ai === 'boss' || (a.ai.seen > 0 && !!sim.content.enemies[a.ref]?.phases)));
     if (boss) {
       const name = sim.content.enemies[boss.ref].name;
       const w = Math.min(160, this.view.w - 16);

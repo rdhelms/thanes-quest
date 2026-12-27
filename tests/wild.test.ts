@@ -2,6 +2,7 @@ import { describe, expect, it } from 'vitest';
 import { hitEnemy } from '../src/engine/combat';
 import { crossingAt, edgeOf, findNear, homes, isPass, kindAt, nameAt, parseWild, passBetween, roomOf, wildId } from '../src/engine/frontier';
 import { tellings } from '../src/engine/glimpse';
+import { planUnder } from '../src/engine/vaults';
 import { setJob, wantsDoing } from '../src/game/behaviours';
 import { toward } from '../src/engine/frontier';
 import { DAY_LENGTH, type Sim } from '../src/engine/sim';
@@ -352,7 +353,18 @@ describe('quiet country', () => {
     sim.state.flags['bounty.n'] = 3;
     sim.behaviours.bountyOffer?.(sim, 'Marta');
     const room = String(sim.state.flags['bounty.room']);
-    expect(lived(room)).toBe(true);
+    // Under the ground, this time: and whoever is worst down there is who she means.
+    const under = String(sim.state.flags['bounty.under']);
+    const [x, y] = parseWild(room)!;
+    const plan = planUnder(content, x, y)!;
+    expect(plan.id).toBe(under);
+    expect(plan.rooms.some((_, k) => roomOf(content, `${under}_${k}`)!.spawns!.some((s) => content.enemies[s.kind].phases))).toBe(true);
+    // And the time after, it is somewhere under the sky.
+    const next = game('hall', 160, 140);
+    next.state.flags['bounty.n'] = 4;
+    next.behaviours.bountyOffer?.(next, 'Marta');
+    expect(next.state.flags['bounty.under']).toBeUndefined();
+    expect(lived(String(next.state.flags['bounty.room']))).toBe(true);
   });
 
   it('keeps the dead where the Elder sent somebody to put them down, however long they are watched first', () => {
@@ -397,6 +409,10 @@ describe("the Elder's work after the thaw", () => {
       const sim = thawed();
       sim.state.flags['bounty.n'] = n;
       sim.behaviours.bountyOffer?.(sim, 'Marta');
+      // Under the ground, it is a mine or a cellar: nobody in those is dead, except by the end.
+      const under = sim.state.flags['bounty.under'];
+      if (under) expect(['mine', 'cellar']).toContain(planUnder(content, ...parseWild(String(sim.state.flags['bounty.room']))!)!.def.id);
+      if (under) continue;
       const room = roomOf(content, String(sim.state.flags['bounty.room']))!;
       expect((room.spawns ?? []).some((s) => !content.enemies[s.kind].undead && content.enemies[s.kind].ai !== 'prey'), room.name).toBe(true);
     }

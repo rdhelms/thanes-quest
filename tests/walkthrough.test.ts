@@ -1,5 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { questKey } from '../src/engine/rules';
+import { vaultRoomId, planUnder } from '../src/engine/vaults';
+import { parseWild } from '../src/engine/frontier';
 import { content } from '../src/game/content';
 import { Bot, awardsOnOffer, game, offered, played, pointsOnOffer } from './helpers';
 
@@ -346,6 +348,23 @@ describe('a Thane', () => {
       journalReads();
       bot.door('village');
       bot.travel(target);
+      const under = sim.state.flags['bounty.under'];
+      if (under) {
+        // How to get down there is vaults.test.ts's business: this is what is at the bottom.
+        const [x, y] = parseWild(target)!;
+        const plan = planUnder(content, x, y)!;
+        const deep = plan.rooms.findIndex((_, k) => roomOf(content, vaultRoomId(x, y, k))!.spawns?.some((s) => content.enemies[s.kind].phases));
+        const light = sim.state.flags.light;
+        sim.state.flags.light = 1e9;
+        const back = [sim.p.x, sim.p.y] as const;
+        sim.enterRoom(vaultRoomId(x, y, deep), 60, 150);
+        bot.fight();
+        bot.say('look');
+        expect(sim.state.flags[`${under}.slain`]).toBe(true);
+        sim.enterRoom(target, ...back);
+        if (light) sim.state.flags.light = light;
+        else delete sim.state.flags.light;
+      }
       expect(sim.state.flags['bounty.done']).toBe(true);
       elder();
       const gold = sim.p.gold;

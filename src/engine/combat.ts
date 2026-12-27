@@ -15,8 +15,8 @@ import { routeTo } from './walk';
 import type { Sim } from './sim';
 import { countryOf } from './works';
 import { beastAI } from './wildlife';
-import { AGAIN, ROOM, beaten, beatenAI, begins, chases, bereft, between, cleared, comesAgain, dashes, demands, flank, handsUp, hemmed, keptOff, leftAlone, letsGo, moveOf, read, scent, shake, shown, solid, stopped, standsOff, taught, temperOf, wasted, wounded, opened, shows, windOf } from './foes';
-import type { ActorState, Dir, EnemyDef, MoveDef, Shot } from './types';
+import { AGAIN, ROOM, answers, beaten, beatenAI, begins, chases, bereft, between, cleared, comesAgain, dashes, demands, flank, handsUp, hemmed, keptOff, leftAlone, letsGo, moveOf, read, scent, shake, shown, solid, stopped, standsOff, taught, temperOf, wasted, wounded, opened, shows, windOf } from './foes';
+import type { ActorState, Dir, EnemyDef, Mod, MoveDef, Shot } from './types';
 
 /** Beasts with something to eat again look up from less far off: the thaw has given them back their deer. */
 const tame = (sim: Sim, a: ActorState): number => (sim.content.enemies[a.ref]?.spec.body && thawAt(sim) > 0 ? 0.6 : 1);
@@ -87,8 +87,9 @@ export const threat = (sim: Sim, a: ActorState): boolean => hostile(sim, a) && !
 /** Somebody nearby who can feel a blow land, as well as see it and hear it. */
 const felt = (sim: Sim, k: 'hit' | 'kill' | 'hurt' | 'block' | 'parry'): void => sim.impact(k);
 
-/** What the trinket being worn adds, by kind. */
-export const worn = (sim: Sim, key: 'dmg' | 'armor' | 'regen' | 'mana' | 'stamina' | 'words'): number => (sim.p.trinket ? sim.content.items[sim.p.trinket]?.mods?.[key] ?? 0 : 0);
+/** What everything worn adds, by kind, and what is in hand. */
+export const worn = (sim: Sim, key: Mod): number =>
+  [...sim.wearing(), sim.p.weapon, sim.p.shield].reduce((n, id) => n + ((id && sim.content.items[id]?.mods?.[key]) || 0), 0);
 
 /** What a smith's tempering (and anything worn) adds to a weapon: an eighth again for each step. */
 export const edge = (sim: Sim): number =>
@@ -133,6 +134,14 @@ export function hitEnemy(sim: Sim, a: ActorState, dmg: number, skill: string, kx
   const def = sim.content.enemies[a.ref];
   if (!def || !alive(a)) return;
   if (def.ai !== 'prey') dmg *= measure(sim).dealt;
+  // Behind a shield, say: whoever strikes at it now is wasting their breath, and is struck back at.
+  const behind = a.ai.atk > 0 && !(a.ai.frozen! > 0) && skill !== 'lore' ? moveOf(sim, a, def) : undefined;
+  if (behind?.turns) {
+    sim.sound('parry');
+    felt(sim, 'block');
+    sim.note(behind.turns);
+    return answers(sim, a, def);
+  }
   const was = a.hp;
   const fought = hostile(sim, a);
   a.hp -= dmg;
@@ -172,6 +181,7 @@ export function hitEnemy(sim: Sim, a: ActorState, dmg: number, skill: string, kx
   gainSkill(sim, skill, 3 + Math.min(4, dmg * 0.3) + (a.ai.lv ?? 0) * 0.5);
   if (a.hp > 0) {
     if (loosed && skill !== 'lore' && def.ai !== 'prey') sim.note(sim.text('loosed', plural(def.name, 1).replace(/^An? /, 'The ')));
+    lowered(sim, a, def);
     return wounded(sim, a, was);
   }
   a.act = 'dead';
@@ -204,8 +214,18 @@ export function hitEnemy(sim: Sim, a: ActorState, dmg: number, skill: string, kx
   if (sim.p.gold > silver && sim.notes === said) sim.note(sim.text('foundSilver', String(sim.p.gold - silver)));
   if (def.ai === 'prey') countryOf(sim)?.felled(sim, a);
   if (def.ai === 'prey' || !fought) return;
+  sim.state.flags['foes.beaten'] = Number(sim.state.flags['foes.beaten'] ?? 0) + 1;
   bereft(sim, a);
   cleared(sim);
+}
+
+/** Brought low enough for something to come of it (EnemyDef.phases). */
+function lowered(sim: Sim, a: ActorState, def: EnemyDef): void {
+  for (const [k, ph] of (def.phases ?? []).entries()) {
+    if (k < (a.ai.phase ?? 0) || a.hp > (a.ai.max ?? def.hp) * ph.at) continue;
+    a.ai.phase = k + 1;
+    run(sim, ph.do.map((e) => ('spawn' in e ? { level: a.ai.lv ?? 0, ...e } : e)));
+  }
 }
 
 /** What a blow counts for on something left open. */
@@ -269,7 +289,7 @@ export function swingHit(sim: Sim): void {
   const w = p.weapon ? sim.content.items[p.weapon] : null;
   const power = (w?.kind === 'weapon' ? w.power ?? 3 : 1.5) * edge(sim);
   const tired = p.sp < 5;
-  p.sp = Math.max(0, p.sp - 5);
+  p.sp = Math.max(0, p.sp - 5 * (1 + worn(sim, 'breath') / 100));
   // Swinging on no breath does little; say so, now and then, so it is not a mystery.
   if (tired && !(p.cd.winded > 0)) {
     p.cd.winded = 240;
@@ -288,7 +308,8 @@ export function swingHit(sim: Sim): void {
       continue;
     }
     landed = true;
-    const dmg = power * (1 + p.skills.blade.lv / 40) * (0.85 + sim.rand() * 0.3) * (tired ? 0.5 : 1) * (riposte ? 2 : 1) * (a.ai.open > 0 ? OPEN : 1);
+    const dmg = power * (1 + p.skills.blade.lv / 40) * (0.85 + sim.rand() * 0.3) * (tired ? 0.5 : 1) * (riposte ? 2 : 1) * (a.ai.open > 0 ? OPEN + worn(sim, 'open') / 100 : 1)
+      * (sim.content.enemies[a.ref]?.undead ? 1 + worn(sim, 'dead') / 100 : 1);
     const k = p.dir === 'right' ? [8, 0] : p.dir === 'left' ? [-8, 0] : p.dir === 'down' ? [0, 4] : [0, -4];
     hitEnemy(sim, a, dmg, 'blade', k[0], k[1]);
     // An edge with rime worked into it slows whatever it cuts, as the cold would.
@@ -395,6 +416,7 @@ const NUMBERS = ['', 'a', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight
 /** One word made many: a wolf, two wolves; a fox, two foxes; a deer, two deer. */
 function pluralWord(w: string): string {
   if (/(deer|ptarmigan|sheep)$/.test(w)) return w;
+  if (/man$/.test(w)) return w.slice(0, -2) + 'en';
   if (/f$/.test(w)) return w.slice(0, -1) + 'ves';
   if (/(x|s|ch|sh)$/.test(w)) return w + 'es';
   return w + 's';
@@ -438,7 +460,7 @@ export function hurtPlayer(sim: Sim, dmg: number, fromX: number, fromY: number, 
     felt(sim, 'hurt');
   } else if (p.blocking && p.sp > 0 && facing) {
     const since = by?.ai.t0 ?? sim.state.tick - PARRY_WINDOW;
-    if ((p.guardT ?? -99) >= since) {
+    if ((p.guardT ?? -99) >= since - worn(sim, 'parry')) {
       // A guard raised at the last moment: the blow slides off and the attacker is left open.
       if (by) {
         by.ai.stun = Math.round((sim.content.enemies[by.ref]?.ai === 'boss' ? 12 : 26) * (hasPerk(sim, 'ironarm') ? 1.5 : 1));
@@ -459,7 +481,7 @@ export function hurtPlayer(sim: Sim, dmg: number, fromX: number, fromY: number, 
       }
       return;
     }
-    const shield = (p.shield ? 0.15 : 0) - (between(sim) ? 0.35 : 0);
+    const shield = (p.shield ? (sim.content.items[p.shield]?.power ?? 15) / 100 : 0) - (between(sim) ? 0.35 : 0);
     if (between(sim)) hemmed(sim);
     const bulwark = hasPerk(sim, 'steady');
     dmg *= 1 - Math.min(0.92, 0.6 + p.skills.block.lv * 0.003 + shield + (bulwark ? 0.1 : 0));
@@ -1057,6 +1079,7 @@ export function updateCombat(sim: Sim): void {
   for (const a of rs.actors) {
     if (a.kind !== 'enemy') continue;
     if (a.act === 'dead') {
+      if (a.ai.flash > 0) a.ai.flash--;
       a.t++;
       continue;
     }

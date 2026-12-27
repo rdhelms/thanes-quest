@@ -88,10 +88,10 @@ export interface Faces {
   draw(look: Look): Uint8Array;
 }
 
-export type Held = 'bow' | 'spear' | 'axe' | 'rake' | 'buckets' | 'knife' | 'cup' | 'pen' | 'lamb';
+export type Held = 'bow' | 'spear' | 'axe' | 'rake' | 'buckets' | 'knife' | 'cup' | 'pen' | 'lamb' | 'shield';
 
 export interface CharSpec {
-  body?: 'human' | 'wolf' | 'bear' | 'deer' | 'sheep' | 'hare' | 'fox' | 'bird';
+  body?: 'human' | 'wolf' | 'bear' | 'deer' | 'sheep' | 'hare' | 'fox' | 'bird' | 'rat';
   /** Drawn this many times life size (1 if absent). For beasts, `skin` is the colour of the coat. */
   size?: number;
   skin: RampName;
@@ -467,6 +467,9 @@ export interface SpawnDef {
   respawn?: number;
   /** How much tougher than usual: each level adds a quarter to its health and its blows. */
   level?: number;
+  /** Under the ground: only where the country over it is at least this many levels hard, or (`upTo`) at most. */
+  from?: number;
+  upTo?: number;
   /** Only abroad after dark, or only by daylight. */
   when?: 'night' | 'day';
   /**
@@ -635,6 +638,8 @@ export interface SoundsDef {
 export type GearSlot = 'hands' | 'neck' | 'head' | 'feet' | 'under';
 export type Kept = 'hands' | 'legs' | 'wind' | 'drifts';
 
+export type Mod = 'dmg' | 'armor' | 'regen' | 'mana' | 'stamina' | 'words' | 'dead' | 'open' | 'breath' | 'parry';
+
 export interface ItemDef {
   id: string;
   name: string;
@@ -663,10 +668,14 @@ export interface ItemDef {
   /**
    * What a trinket does for its wearer, in percent: harder blows (dmg), blows turned (armor),
    * faster mana (mana) or breath (stamina), runewords sooner said again (words); or health
-   * returned per hundred seconds (regen).
+   * returned per hundred seconds (regen). Of a weapon in hand: what more it does to the dead (dead)
+   * and to whatever is left open (open), and how much more or less breath a swing of it takes (breath).
+   * Of a shield: how many ticks sooner than the blow it may go up and still turn it clean away (parry).
    */
-  mods?: Partial<Record<'dmg' | 'armor' | 'regen' | 'mana' | 'stamina' | 'words', number>>;
-  /** Damage for weapons; percent of harm turned aside for armour. */
+  mods?: Partial<Record<Mod, number>>;
+  /** Worn, there is light to see by in the dark, for as long as it is worn. */
+  lights?: true;
+  /** Damage for weapons; percent of harm turned aside for armour; for a shield, what it adds to a guard, in percent (15 if absent). */
   power?: number;
   /** What happens when it is used, drunk, read or eaten. */
   use?: Effect[];
@@ -711,6 +720,8 @@ export interface EnemyDef {
   temper?: string;
   /** Its nerve never goes: it fights to the end, whatever is done. */
   firm?: true;
+  /** What comes of its being brought this low (a part of its health), each once in a fight, the highest first, and what is different to look at in it after. What it calls up is as tough as it is. */
+  phases?: { at: number; do: Effect[]; spec?: Partial<CharSpec> }[];
   /** Its nerve gone, it neither runs nor fights: it stands off, and waits to see what the player is. */
   cows?: true;
   /** What comes of throwing meat to it, for one that stops for that even when it has come at somebody: it is done with the player. */
@@ -859,9 +870,14 @@ export interface MoveDef {
   to?: number;
   /** What it does before anything else. */
   first?: true;
+  /** Done only while it has more than this part of its health left, or (`under`) no more than that. */
+  over?: number;
+  under?: number;
+  /** Until it is over, blades and arrows are turned: whoever strikes at it then is struck back at. What is said of that. */
+  turns?: string;
   /** Cold it puts into whoever it takes hold of. */
   chill?: number;
-  /** Ticks it is left open by its missing. */
+  /** Ticks it is left open by its missing (or, for a show, by being stood up to). */
   open: number;
   /** How often, against its others. */
   odds: number;
@@ -888,7 +904,7 @@ export interface FightDef {
   tempers: Record<string, TemperDef>;
   words: {
     waits: string; yours: string; quiet: string; noRoom: string; short: string; slips: string; stands: string; backs: string; letGo: string;
-    crash: string; slid: string; slidMan: string; open: string; again: string; between: string; bolts: { beast: string; man: string };
+    crash: string; crashUnder: string; slid: string; slidMan: string; open: string; again: string; between: string; bolts: { beast: string; man: string };
     yields: string; yieldsBow: string; given: string[]; gone: string; never: string; cowed: string; demand: string[]; demandKnown: string; demandSpared: string; demandNamed: string;
     gives: { all: string; none: string }; shout: string; shoutTwice: string; shoutMan: string; shoutDead: string;
     torch: string; torchDead: string; torchNone: string; torchOut: string;
@@ -1214,6 +1230,11 @@ export interface VaultDef {
   };
   /** The rooms, from the top down, by their names in `below`. One `with` another is there only where that one is. */
   steps: { chance?: number; pieces: string[]; with?: string }[];
+  /**
+   * More rooms, one of each `pieces`, let in between those of `steps`: straight before the first room
+   * named in `before`, or before the last. They are numbered after all the others, and chosen by dice of their own.
+   */
+  between?: { pieces: string[]; before?: string[] }[];
   /** The room, if the vault has it, with a second way out into the open air: where on its back wall, what has to hold for that to be open, and how it looks from outside. */
   outlet?: { piece: string; x: number; open: Cond[]; prop: PropKind; look: string };
   /** What is down there. Fetched after the rest of the game, so not there at first (see `lacksUnder` in vaults.ts). */

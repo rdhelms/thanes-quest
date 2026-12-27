@@ -32,7 +32,7 @@ export function brawl(sim: Sim, who: Skill, maxTicks = 4000): { hp: number; tick
   const start = sim.state.tick;
   // HALT=n: walks n ticks at a time, then stands n ticks looking, as somebody does who walks by
   // tapping, or plays with a slow hand.
-  const halt = Number(process.env.HALT ?? 0);
+  const halt = Number((globalThis as { process?: { env: Record<string, string | undefined> } }).process?.env.HALT ?? 0);
   const send = (it: Intent[]): void => {
     sim.step(it);
     for (const e of sim.drain())

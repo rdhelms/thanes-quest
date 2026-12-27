@@ -330,10 +330,10 @@ const CLEAR = ['open drain', 'pull drain', 'take drain', 'push drain', 'dig drai
 
 const hall: VaultPiece = {
   id: 'hall',
-  look: 'A long low hall, the lowest but one, with its floor laid to fall toward the near end, where a round grate is let into it, silted up. High in the wall by the way on is a square hole, dry.',
+  look: 'A long low hall, a long way down, with its floor laid to fall toward the near end, where a round grate is let into it, silted up. High in the wall by the way on is a square hole, dry.',
   lookWhen: [
     { if: [DRAINED, SPRING], look: 'A long low hall, with its floor laid to fall toward the near end, where a round grate is let into it. Water runs down the wall out of a square hole by the way on, and across the floor, and away down the grate as fast as it comes.' },
-    { if: [DRAINED, not(flooded)], look: 'A long low hall, the lowest but one, with its floor laid to fall toward the near end, where a round grate is let into it, clear, with a breath of cold coming up through the bars. High in the wall by the way on is a square hole, dry.' },
+    { if: [DRAINED, not(flooded)], look: 'A long low hall, a long way down, with its floor laid to fall toward the near end, where a round grate is let into it, clear, with a breath of cold coming up through the bars. High in the wall by the way on is a square hole, dry.' },
     { if: [DRAINED], look: 'A long low hall, wet to the height of your chest and drying, with its floor laid to fall toward the near end, where a round grate is let into it. The last of the water is going down it, talking.' },
     { if: rink, look: 'A long low hall, with a floor of ice. A square hole high in the wall by the way on has a beard of it. The water came in there, and stood, and there it stands.' },
     { if: lake, look: 'A long low hall, and it is drowned: black water from the foot of the stair to the far end. It has come in by a square hole high in the wall by the way on. Close in, by the stair that goes up, it turns slowly round and round over one place, like water that wants to go down and cannot.' },

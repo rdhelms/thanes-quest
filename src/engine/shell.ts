@@ -1102,7 +1102,7 @@ export class Shell {
     // One holding its ground, with something to say, is spoken to from outside it: to go for it is to go up to it.
     if (who && this.parley(who)) {
       const def = c.enemies[who.ref];
-      return { k: 'talk', label: `Talk to the ${def.name}`, line: `talk to ${def.nouns[def.nouns.length - 1]}`, x: who.x, y: who.y, d: 400 };
+      return { k: 'talk', label: `Talk to the ${def.name.replace(/^the /, '')}`, line: `talk to ${def.nouns[def.nouns.length - 1]}`, x: who.x, y: who.y, d: 400 };
     }
     // One keeping its ground that has not yet had anybody come near it is looked at, from where
     // the player stands: there is time to think before closing with it. Pointed at again, or
@@ -2031,7 +2031,7 @@ export class Shell {
     for (const a of who ? [who, ...others] : []) here.push({ label: `Talk to ${c.chars[a.ref].name.replace(/^The /, 'the ')}`, line: `talk to ${c.chars[a.ref].nouns[0]}` });
     // Somebody hostile who has words and is keeping to their own ground can be spoken to, rather than fought.
     const warden = sim.rs.actors.find((a) => a.kind === 'enemy' && this.parley(a) && dist(a.x, a.y) < 200);
-    if (warden && !who) here.push({ label: `Talk to the ${c.enemies[warden.ref].name}`, line: `talk to ${c.enemies[warden.ref].nouns[c.enemies[warden.ref].nouns.length - 1]}` });
+    if (warden && !who) here.push({ label: `Talk to the ${c.enemies[warden.ref].name.replace(/^the /, '')}`, line: `talk to ${c.enemies[warden.ref].nouns[c.enemies[warden.ref].nouns.length - 1]}` });
     const things = sim.things();
     // (Nobody searches a heap of bones with a wolf at their throat.)
     const hands = fight.length > 0 && !sim.rs.actors.some((a) => c.enemies[a.ref]?.ai === 'boss');

@@ -23,8 +23,9 @@ import { FEASTING } from './data/big';
 import { nearestGround } from '../engine/walk';
 import { awaits, waitFor } from '../engine/waiting';
 import { noFireHere, skylineLost, stormLeft } from '../engine/weather';
-import { nearestVault } from '../engine/vaults';
+import { nearestUnder, nearestVault, parseVaultRoom, planUnder, vaultId } from '../engine/vaults';
 import { countryOf } from '../engine/works';
+import { spoils } from './data/spoils';
 
 export { wayTo };
 
@@ -47,15 +48,24 @@ export function peaceable(sim: Sim, id: string): boolean {
   const rest = kinds.filter((e) => !e.undead);
   return (!sun.length || sim.p.words.includes('word:sol')) && rest.every((e) => e.leaves && e.leaves === rest[0].leaves);
 }
-/** She names it: the job is that place, and it is on the map. */
-export function setJob(sim: Sim, found: { x: number; y: number; kind: string }, who: string): void {
+/** Who is at the bottom of each kind of way down, and whether the thaw puts them to rest. */
+const LAST: Record<string, { rests: boolean }> = { barrow: { rests: true }, undercroft: { rests: true }, mine: { rests: false }, cellar: { rests: false } };
+/** The nearest way down that still has somebody at the bottom of it to be dealt with. */
+export function jobUnder(sim: Sim): { x: number; y: number; kind: string; under: string; name?: string } | null {
+  const at = nearestUnder(sim.content, (plan) => !!LAST[plan.def.id] && !sim.state.flags[`${plan.id}.slain`] && !(LAST[plan.def.id].rests && sim.atRest()));
+  return at && { x: at.x, y: at.y, kind: at.plan.def.id, under: at.plan.id, ...(at.plan.def.way ? { name: at.plan.name.replace(/^The /, 'the ') } : {}) };
+}
+/** She names it: the job is that place, or what is under it, and it is on the map. */
+export function setJob(sim: Sim, found: { x: number; y: number; kind: string; under?: string; name?: string }, who: string): void {
   const f = sim.state.flags;
   const def = roomOf(sim.content, wildId(found.x, found.y))!;
   const n = Number(f['bounty.n'] ?? 0);
   f['bounty.room'] = def.id;
   // What was news of the last of them is not news of this one.
   delete f['bounty.news'];
-  f['bounty.name'] = def.name;
+  if (found.under) f['bounty.under'] = found.under;
+  else delete f['bounty.under'];
+  f['bounty.name'] = found.name ?? def.name;
   f['bounty.way'] = wayTo(found.x, found.y);
   f['bounty.what'] = sim.text(`bounty.what.${found.kind}`);
   f['bounty.pay'] = 25 + 15 * n;
@@ -67,6 +77,20 @@ export function setJob(sim: Sim, found: { x: number; y: number; kind: string }, 
   sim.note('The place is marked on your map.');
 }
 const RUMOUR_KINDS = ['camp', 'shrine', 'ruin', 'steading', 'crags'];
+
+/** A way down within a few screens that has not been pointed out, or been to the bottom of. */
+function wayDownNear(sim: Sim, X: number, Y: number): { x: number; y: number; kind: string } | null {
+  let best: { x: number; y: number; kind: string } | null = null;
+  for (let r = 1; r <= 4 && !best; r++)
+    for (let y = Y - r; y <= Y + r; y++)
+      for (let x = X - r; x <= X + r; x++) {
+        if (best || Math.max(Math.abs(x - X), Math.abs(y - Y)) !== r) continue;
+        const plan = planUnder(sim.content, x, y);
+        const id = wildId(x, y);
+        if (plan && LAST[plan.def.id] && !sim.state.flags[`${plan.id}.slain`] && !sim.state.flags[`goal.${id}`] && !(LAST[plan.def.id].rests && sim.atRest())) best = { x, y, kind: plan.def.id };
+      }
+  return best;
+}
 
 /** The country past the north gate, where nothing burns and the coal will not wake until the word ends. */
 const STILL = ['oldroad', 'windend', 'hanging', 'hollow'];
@@ -395,8 +419,12 @@ export const behaviours: Record<string, Behaviour> = {
   /** Somebody who walks the wild says what lies nearby. `arg` is who is speaking. */
   rumour: (sim, arg) => {
     const at = parseWild(sim.state.room);
-    const found = at && findNear(sim.content, at[0], at[1], RUMOUR_KINDS, 4);
     const who = String(arg ?? '');
+    // Every other time it is a way down that nobody has been to the bottom of, if there is one near.
+    const turn = Number(sim.state.flags.rumours ?? 0);
+    sim.state.flags.rumours = turn + 1;
+    const down = at && wayDownNear(sim, at[0], at[1]);
+    const found = down ?? (at && findNear(sim.content, at[0], at[1], RUMOUR_KINDS, 4));
     // Each of them says it in their own words, where they have any: "Brekka the trapper" says rumour.kind.camp.brekka.
     const voice = who.split(' ')[0].toLowerCase();
     const said = (key: string): string => (sim.content.text[`${key}.${voice}`] ? `${key}.${voice}` : key);
@@ -405,7 +433,7 @@ export const behaviours: Record<string, Behaviour> = {
       .filter(([id, cell]) => at && sim.content.text[`rumour.${id}`] && !sim.state.flags[`seen.${id}`] && Math.max(Math.abs(cell[0] - at[0]), Math.abs(cell[1] - at[1])) <= 7)
       // The nearest; but one that somebody else has already told of comes after the rest.
       .sort((a, b) => Number(!!sim.state.flags[`goal.${a[0]}`]) - Number(!!sim.state.flags[`goal.${b[0]}`]) || Math.hypot(a[1][0] - at![0], a[1][1] - at![1]) - Math.hypot(b[1][0] - at![0], b[1][1] - at![1]));
-    if (at && marks.length) {
+    if (at && marks.length && !(down && turn % 2)) {
       const [id, cell] = marks[0];
       // With a wall between, the way through it is worth more than the way to it.
       const pass = passBetween(sim.content, at, cell);
@@ -914,6 +942,46 @@ export const behaviours: Record<string, Behaviour> = {
     f['quest:bounty'] = 2;
   },
 
+  /**
+   * Whoever kept the bottom of a way down (`arg`, an enemy's id) is done with: anybody who was with
+   * them is as well, and what they were keeping is the player's. The next of the things that kind of
+   * foe keeps, or once all of those have been had, silver and a draught.
+   */
+  keepings: (sim, arg) => {
+    const f = sim.state.flags;
+    const kind = String(arg);
+    const at = parseVaultRoom(sim.state.room);
+    const plan = at && planUnder(sim.content, at[0], at[1]);
+    if (!plan || f[`${plan.id}.slain`]) return;
+    f[`${plan.id}.slain`] = true;
+    f[`slain.${kind}`] = Number(f[`slain.${kind}`] ?? 0) + 1;
+    for (const a of sim.rs.actors) {
+      if (a.kind !== 'enemy' || a.ref === kind || a.act === 'dead') continue;
+      const undead = sim.content.enemies[a.ref]?.undead;
+      if (undead) [a.act, a.t, a.hp] = ['dead', 0, 0];
+      else a.ai.bolt = 1;
+      if (!a.id.startsWith('dyn:') && !sim.rs.dead.includes(a.id)) sim.rs.dead.push(a.id);
+    }
+    sim.sound('quest');
+    const next = spoils[kind]?.find((id) => !f[`spoil.${id}`]);
+    const silver = Math.round((next ? 20 : 45) * (1 + plan.level / 3));
+    sim.p.gold += silver;
+    if (next) {
+      f[`spoil.${next}`] = true;
+      sim.say(sim.text('spoils.found', sim.named(next, 1)).replace('%d', String(silver)));
+      sim.give(next);
+      sim.say(sim.content.items[next].look);
+    } else {
+      sim.say(sim.text('spoils.more').replace('%d', String(silver)));
+      sim.give('potion');
+    }
+    sim.award(`${plan.id}.slain`, 8);
+    if (f['bounty.under'] !== plan.id || f['bounty.done']) return;
+    f['bounty.done'] = true;
+    sim.setQuest('bounty', 2);
+    sim.note("That is the Elder's work done. She will want to hear of it.");
+  },
+
   /** The Elder names a place in the wild that wants dealing with. `arg` is who is speaking. */
   bountyOffer: (sim, arg) => {
     const f = sim.state.flags;
@@ -921,7 +989,7 @@ export const behaviours: Record<string, Behaviour> = {
     if (f['bounty.room']) {
       // Sent before the thaw to a place that only the dead kept: it has seen to itself, and she wants to be told so.
       const at = roomOf(sim.content, String(f['bounty.room']));
-      const rested = sim.atRest() && !!at?.spawns?.length && at.spawns.every((s) => s.when || sim.content.enemies[s.kind]?.undead || sim.content.enemies[s.kind]?.habit || sim.content.enemies[s.kind]?.ai === 'prey') && at.spawns.some((s) => sim.content.enemies[s.kind]?.undead);
+      const rested = !f['bounty.under'] && sim.atRest() && !!at?.spawns?.length && at.spawns.every((s) => s.when || sim.content.enemies[s.kind]?.undead || sim.content.enemies[s.kind]?.habit || sim.content.enemies[s.kind]?.ai === 'prey') && at.spawns.some((s) => sim.content.enemies[s.kind]?.undead);
       sim.say(sim.fill(sim.text(f['bounty.done'] ? 'bounty.remindDone' : rested ? 'bounty.remindRest' : 'bounty.remind')), who);
       return;
     }
@@ -933,6 +1001,9 @@ export const behaviours: Record<string, Behaviour> = {
     const edge = sim.content.frontier?.valley?.reach ?? 1;
     const ring = n < 10 ? edge + 1 + n : edge + 5 + ((n * 5) % 9);
     // The first time, it is the reavers with the sledge, who have been sitting there a fortnight.
+    // Every other time it is something under the ground: that is where the worst of it lives.
+    const deep = n % 2 === 1 && !f.gentle ? jobUnder(sim) : null;
+    if (deep) return setJob(sim, deep, who);
     const bier = n === 0 ? [...sights(sim.content)].find(([, s]) => s.id === 'bier')?.[0] : undefined;
     const at = bier && parseWild(bier);
     // Whoever has asked for gentle fights is sent first where it can be done without one.
@@ -945,7 +1016,7 @@ export const behaviours: Record<string, Behaviour> = {
   /** Called when a room is cleared: was it the one the Elder asked about? */
   bountyCheck: (sim) => {
     const f = sim.state.flags;
-    if (f['bounty.room'] !== sim.state.room || f['bounty.done'] || f['bier.owed']) return;
+    if (f['bounty.room'] !== sim.state.room || f['bounty.done'] || f['bier.owed'] || f['bounty.under']) return;
     f['bounty.done'] = true;
     sim.setQuest('bounty', 2);
     sim.note("That is the Elder's work done. She will want to hear of it.");
@@ -957,7 +1028,7 @@ export const behaviours: Record<string, Behaviour> = {
    */
   bountyGone: (sim) => {
     const f = sim.state.flags;
-    if (f['bounty.room'] !== sim.state.room || f['bounty.done']) return;
+    if (f['bounty.room'] !== sim.state.room || f['bounty.done'] || f['bounty.under']) return;
     // Led off it for a day is not gone.
     if (Number(f[`left.${sim.state.room}`] ?? 0) > sim.state.tick) return;
     // The reavers with the sledge have business of their own, and that is not done by their being elsewhere.
@@ -984,7 +1055,7 @@ export const behaviours: Record<string, Behaviour> = {
     f['bounty.n'] = n + 1;
     // What the saga says of it: nothing, where it had seen to itself, or was the reavers' mother, who is sung of by name.
     if (!f['bounty.news'] && f['bounty.what'] !== sim.text('bounty.what.bier')) [f['bounty.last'], f['bounty.far']] = [`${f['bounty.what']} ${f['bounty.name']}`, f['bounty.way']];
-    for (const k of ['bounty.room', 'bounty.done', 'bounty.news', 'bier.owed', 'goal']) delete f[k];
+    for (const k of ['bounty.room', 'bounty.under', 'bounty.done', 'bounty.news', 'bier.owed', 'goal']) delete f[k];
     f['quest:bounty'] = 0;
   },
 

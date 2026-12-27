@@ -677,10 +677,15 @@ longer there.
 
 Now and then out in the country there is a way down: never two close together, and never handed
 over. The way in has to be found first (by digging, or knocking, or ORUN) and then opened (by a
-tool and an hour or two of work, or by a word). Below are three to six rooms, dark without a light,
-each with something in the way that the place itself explains, and something at the bottom. Which
+tool and an hour or two of work, or by a word). Below are five to eight rooms, dark without a light,
+most with something in the way that the place itself explains, and something at the bottom. Which
 rooms, in what order, and whose names are on the walls differ from one to the next. GO OUT always
-leads back up.
+leads back up. One of the rooms is held, and further down is one that somebody has kept for
+themselves, along with what they took or were given. Each kind of place has its own such keeper, and
+each keeper has three things to be had, one from each of its kind that is beaten: a sword that bites
+the dead, a cap that shines, a pot-lid that is always there in time. None of it is sold anywhere.
+Marta sends the hero down to the nearest of them, every other job, and Brekka, Ivar and Runa each
+tell of the ones near them in their own way.
 
 **A barrow.** A long mound too straight for a drift, its door a slab between three great stones.
 Inside, halls of the dead laid on shelves with a flat stone on each chest, feet toward the way on,
@@ -695,6 +700,13 @@ there was nobody left to lay it; the risen dead stand against the back wall, as 
 they can get. A broom stands in the corner, and the floor has been swept. The name can be finished
 with the chisel left under it. ORUN shows a ring worn in the floor by somebody walking it round and
 round, then two marks where somebody knelt.
+
+One hall of shelves is empty, the stones thrown a good way out from the wall, and those who threw
+them are walking about in their wrappings. They answer to a king, the first who was ever buried
+there, in a round room under a sun as wide as a cartwheel. Four people's weight of stone was laid on
+him and is broken across from below. He sits in his chair with his sword over his knees, and in a
+fight he stamps on the floor, and is answered. When he falls they all lie down again. The winter's
+breaking puts him down without a blow, and what he held is on the floor before an empty chair.
 
 **Under a ruined tower.** The vault with the coffins is only the top of it: a stair goes on down.
 Whoever built the towers meant to be able to sit in one all winter. First is a cistern the width of
@@ -713,6 +725,14 @@ an alcove behind a fall of ice that no fire or word will shift. When the winter 
 by itself, the cistern runs over, the hall floods, the bear has gone out, and the alcove can be
 reached.
 
+The watch was told to hold the place until it was relieved, and is holding it: dead men in mail
+walk a beat worn a hand deep in the flagstones, with a bowman watching the wrong door. Their captain
+has a table with a dry lamp on it, a sheet of birch bark that says NOT YET over and over in one hand,
+and a view of the stair. He fights from behind a long shield, and waits for whoever strikes at it;
+half beaten, he loses it, and is quicker. ORUN shows older strokes under his on the wall. He was the
+second captain, and nobody came for the first one either. After the thaw he is gone, his arms are
+laid out clean on the floor, and there is one more word on the bark: RELIEVED.
+
 **An old mine.** In a face of rock, an adit boarded and barred from the inside, its nails bent over
 toward the outside, and warm air coming out between the boards. Inside, a tally of days cut in a
 post in rows of seven, the hand changing twice; a gallery dipped full of black water that has never
@@ -727,6 +747,13 @@ stand close together with their faces to the north rock, the smallest no taller 
 baskets of ore made ready to go up, and a seam of silver not worked out. ORUN shows their prints:
 one at a time, over years, each coming straight there and stopping.
 
+They had dogs, and nobody had the heart to put them out at the last. What has come of those is white
+and blind, sleeps in rings of trodden straw, and goes up a crack in the hill at night to hunt; ORUN
+shows, under the lowest of the straw, a child's blanket and a bowl with a name on it that is not a
+person's. The mother of them all, the White Dam, lies at the end of an old working. She goes by ear.
+Stood quite still for, she loses whoever she is after, and when she runs she does not see the
+pit-props. Behind her are the things that belonged to whoever used to feed them.
+
 **A cellar.** In the footings of a fallen house, a hatch of boards frozen into its frame under the
 snow; fire, a torch, a blade or VETH frees it, and ISKA only freezes it harder. Below, a household's
 winter stores in good order, and chalked on the beam four names, BACK AT THAW, and under that in
@@ -738,6 +765,12 @@ strongbox with their silver and the child's first shoes, and a fire laid ready, 
 IS FIRST BACK. LIGHT IT. Lit, it warms the room and whoever sleeps there, and in the morning the
 sleeper lays it again. ORUN shows it was lit once before: somebody sat in the chair one night, put
 it out carefully in the morning, swept the hearth, and laid it again.
+
+Next door had a cellar too, and the wall between has come down from the other side. Rats the size of
+cats go about on business of their own. In what was the big store sits the one they work for, the
+Cellarer, on a nest of sacking and somebody's good curtains, with its back to the door, eating. It
+charges without looking where it is going, and the casks are still standing. Under the nest is
+everything that ever shone, or smelled of dinner.
 
 ## Tracks in the snow
 

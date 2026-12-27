@@ -4,7 +4,7 @@ import type { Sim } from '../src/engine/sim';
 import { validate } from '../src/engine/validate';
 import { planOf, vaultAt, vaultRoomId, type VaultPlan } from '../src/engine/vaults';
 import { content } from '../src/game/content';
-import { game, offered, played, type } from './helpers';
+import { game, nobodyBelow, offered, played, type } from './helpers';
 
 // The vaults: now and then out in the wild, a way down into a short run of rooms, found rather
 // than handed over, each room with something in the way that the place itself explains.
@@ -43,6 +43,7 @@ function atWay(x: number, y: number, ...items: string[]): Sim {
 
 const tap = (sim: Sim, line: string): string => {
   let n = 0;
+  nobodyBelow(sim);
   return played(sim, line, () => ++n > 500);
 };
 
@@ -92,14 +93,16 @@ describe('vaults under the wild', () => {
     for (const v of placed) expect(vaultAt(content, v.x, v.y)).toBeTruthy();
   });
 
-  it('are made whole: a way down in the wild, three to six rooms that all check out, and nothing left to fill in', () => {
+  it('are made whole: a way down in the wild, five to eight rooms that all check out, and nothing left to fill in', () => {
     const shapes = new Set<string>();
     for (const { x, y, plan } of placed) {
       const wild = roomOf(content, wildId(x, y))!;
       expect(wild.doors?.some((d) => d.to === vaultRoomId(x, y, 0)), wild.id).toBe(true);
       expect(validate(content, wild), wild.id).toEqual([]);
-      expect(plan.rooms.length).toBeGreaterThanOrEqual(3);
-      expect(plan.rooms.length).toBeLessThanOrEqual(6);
+      expect(plan.rooms.length).toBeGreaterThanOrEqual(5);
+      expect(plan.rooms.length).toBeLessThanOrEqual(8);
+      // Every room has its place on the way down, once.
+      expect([...plan.order].sort((a, b) => a - b)).toEqual(plan.rooms.map((_, k) => k));
       shapes.add(`${plan.def.id}:${plan.rooms.join(',')}:${plan.name}`);
       for (let k = 0; k < plan.rooms.length; k++) {
         const room = roomOf(content, vaultRoomId(x, y, k))!;
@@ -107,7 +110,7 @@ describe('vaults under the wild', () => {
         expect(validate(content, room), room.id).toEqual([]);
         expect(JSON.stringify(room), room.id).not.toMatch(/\{\w+\}/);
         // Every room but the last has a way on down, and every one a way back up.
-        expect(room.doors!.length, room.id).toBe(k === plan.rooms.length - 1 ? 1 : 2);
+        expect(room.doors!.length, room.id).toBe(k === plan.order.at(-1) ? 1 : 2);
       }
       expect(JSON.stringify(wild), wild.id).not.toMatch(/\{(here|purse|half|rooms|room|next|prev|level|trinket\w*|p\d+|n\d|k\d|kname|kpart)\}/);
     }
@@ -120,7 +123,7 @@ describe('vaults under the wild', () => {
       for (const { x, y, plan } of ofKind(kind).slice(0, 3)) {
         const { sim, said } = tapThrough(x, y, ['hatchet']);
         expect(sim.state.flags[`${plan.id}.bottom`], said.join('\n')).toBeTruthy();
-        expect(sim.state.room).toBe(vaultRoomId(x, y, plan.rooms.length - 1));
+        expect(sim.state.room).toBe(vaultRoomId(x, y, plan.order.at(-1)!));
         // The treasure at the bottom was offered and taken.
         expect(sim.state.flags[`${plan.id}.goods`], said.join('\n')).toBeTruthy();
         // And GO OUT, again and again, brings the player back up into the snow.
@@ -171,7 +174,7 @@ describe('vaults under the wild', () => {
 
   it('reward curiosity typed in: the names finished, the hidden cache knocked for, a flagstone seen', () => {
     const [b] = ofKind('barrow');
-    const last = b.plan.rooms.length - 1;
+    const last = b.plan.order.at(-1)!;
     const sim = game(vaultRoomId(b.x, b.y, last), 100, 120);
     sim.state.flags.light = 1e9;
     expect(type(sim, 'read the names').join(' ')).toMatch(/chisel/);
