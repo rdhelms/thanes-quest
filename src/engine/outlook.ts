@@ -4,7 +4,8 @@
 
 import { threat } from './combat';
 import { warm } from './cold';
-import { edgeOf, homes, kindAt, nameAt, wayTo, wildId, type MapCell, type Side } from './frontier';
+import { countryAt, edgeOf, homes, kindAt, nameAt, wayTo, wildId, type MapCell, type Side } from './frontier';
+import { greatAt, greatHands } from './greats';
 import { practiseOnce } from './growth';
 import { SIGHT, groundOf, heightAt, inLand, isTop, lies_, partOf, riverAt, sourceOf, standOf, type River } from './land';
 import { mix } from './noise';
@@ -17,6 +18,8 @@ import { skylineLost } from './weather';
 const STEP: Record<Side, [number, number]> = { n: [0, -1], s: [0, 1], e: [1, 0], w: [-1, 0] };
 const WAY: Record<Side, string> = { n: 'north', s: 'south', e: 'east', w: 'west' };
 const SIDES = ['n', 'e', 's', 'w'] as Side[];
+/** What lies underfoot with little snow on it, or none. */
+const BARE = ['ash', 'cinders', 'moor', 'floor'];
 const COUNT = ['no', 'one ridge', 'two ridges', 'three ridges', 'four ridges', 'five ridges', 'six ridges', 'seven ridges', 'eight ridges'];
 
 /** Each place has one of a list for its own, and none of the next few along any way through it the same. */
@@ -83,7 +86,7 @@ export function landAbout(sim: Sim): string {
   const at = inLand(sim.content, sim.state.room);
   if (!at) return '';
   const r = riverAt(sim.content, ...at);
-  return [skylineLost(sim) ? '' : lieOf(sim, ...at, 'n'), r ? riverText(sim, r, ...at) : ''].filter(Boolean).join(' ');
+  return [skylineLost(sim) ? '' : lieOf(sim, ...at, 'n'), r ? riverText(sim, r, ...at) : '', greatHands.about?.(sim) ?? ''].filter(Boolean).join(' ');
 }
 
 /** The nearest cell that something is true of, counting outward. */
@@ -120,11 +123,11 @@ function hillsText(sim: Sim, X: number, Y: number): string {
 function treesText(sim: Sim, X: number, Y: number): string {
   const c = sim.content;
   const w = c.land!.words;
-  const any = sim.room.scene.props.some((p) => (p.t === 'pine' || p.t === 'deadtree') && p.y < 200);
+  const any = sim.room.scene.props.some((p) => (p.t === 'pine' || p.t === 'deadtree' || p.t === 'bole') && p.y < 200);
   const wooded = (x: number, y: number): boolean => ['pines', 'deadwood'].includes(kindAt(c, x, y) ?? '');
   const at = skylineLost(sim) ? null : nearest(X, Y, 3, wooded);
   const next = at && seenAs(sim, X + at[0], Y + at[1], 2);
-  return [one(w.trees[any ? standOf(c, X, Y) : 'none'], X, Y), next ? capital(isAre(one(w.wood, X, Y), next).replace(/\{off\}/i, wayTo(...at!)).replace('{near}', next)) : ''].filter(Boolean).join(' ');
+  return [one(w.trees[!any ? 'none' : countryAt(c, X, Y)?.look === 'tall' ? 'great' : standOf(c, X, Y)], X, Y), next ? capital(isAre(one(w.wood, X, Y), next).replace(/\{off\}/i, wayTo(...at!)).replace('{near}', next)) : ''].filter(Boolean).join(' ');
 }
 
 function snowText(sim: Sim, X: number, Y: number): string {
@@ -133,7 +136,10 @@ function snowText(sim: Sim, X: number, Y: number): string {
   const thaw = thawAt(sim);
   if (thaw) return one(thaw > 2 ? c.year!.ground[thaw > 3 ? 'autumn' : 'summer'] : w.thawed[thaw - 1], X, Y);
   const h = heightAt(c, X, Y);
-  return `${one(w.ground[groundOf(c, X, Y)], X, Y)} ${one(w.deep[h > 1.4 ? 'high' : h < -1 ? 'low' : 'mid'], X, Y)}`;
+  const under = groundOf(c, X, Y);
+  // (Ash and moor have no depth to speak of.)
+  if (BARE.includes(under)) return one(w.ground[under], X, Y);
+  return `${one(w.ground[under], X, Y)} ${one(w.deep[h > 1.4 ? 'high' : h < -1 ? 'low' : 'mid'], X, Y)}`;
 }
 
 /** What a river is, looked at: where it comes from, and where it goes. */
@@ -168,8 +174,8 @@ export function landWay(sim: Sim, side: Side): string {
 // From the top of a hill
 
 /** Every cell that can be seen from the top of one: nearer than so many cells, with nothing higher between. */
-export function overlook(c: Content, X: number, Y: number, reach = 5): [number, number][] {
-  const eye = heightAt(c, X, Y) + 2;
+export function overlook(c: Content, X: number, Y: number, reach = 5, up = 2): [number, number][] {
+  const eye = heightAt(c, X, Y) + up;
   const out: [number, number][] = [];
   for (let dx = -reach; dx <= reach; dx++)
     for (let dy = -reach; dy <= reach; dy++) {
@@ -199,12 +205,20 @@ export function spied(c: Content, flags: Record<string, unknown>, cells: Map<str
   for (const k of Object.keys(flags)) {
     const at = k.startsWith('spy.') && flags[k] ? inLand(c, k.slice(4)) : null;
     if (!at) continue;
-    for (const [x, y] of overlook(c, ...at)) {
+    const from = flags[k];
+    for (const [x, y] of typeof from === 'number' && greatHands.seen ? greatHands.seen(c, ...at, from) : overlook(c, ...at)) {
       const kind = kindAt(c, x, y);
       const was = cells.get(`${x},${y}`);
       if (!kind || kind === 'valley' || was?.mark) continue;
       cells.set(`${x},${y}`, { ...(was ?? { x, y, name: '', here: false }), mark: MARKS[kind] ?? kind, spied: true });
     }
+  }
+  // And the great landmarks, from as far off as they were made out.
+  for (const k of Object.keys(flags)) {
+    const at = k.startsWith('far.') && flags[k] ? inLand(c, k.slice(4)) : null;
+    const g = at && greatAt(c, ...at);
+    const was = g && cells.get(at.join(','));
+    if (g && (!was?.mark || was.spied)) cells.set(at.join(','), { ...(was ?? { x: at[0], y: at[1], here: false }), name: g.def.far, mark: `great.${g.id}`, spied: true });
   }
 }
 
@@ -226,12 +240,12 @@ function climb(sim: Sim, X: number, Y: number): void {
     const lit = overlook(c, X, Y).filter(([x, y]) => (kindAt(c, x, y) === 'camp' ? sim.kept(wildId(x, y)) : kindAt(c, x, y) === 'steading' && (settled(sim, wildId(x, y)) || Object.values(homes(c)).some(([a, b]) => a === x && b === y))));
     out.push(w.say.night, ...(lit.length ? lit.slice(0, 4).map(([x, y]) => w.say.fires.replace('{off}', wayTo(x - X, y - Y))) : [w.say.noFires]));
   } else {
-    out.push(w.say.view, ...SIDES.map((s) => lieOf(sim, X, Y, s)).filter(Boolean));
+    out.push(w.say.view, ...SIDES.map((s) => lieOf(sim, X, Y, s)).filter(Boolean), greatHands.spy?.(sim, X, Y) ?? '');
     if (!sim.state.flags[`spy.${id}`]) out.push(w.say.marked);
-    sim.state.flags[`spy.${id}`] = true;
+    sim.state.flags[`spy.${id}`] ??= true;
   }
   practiseOnce(sim, `climb.${id}`, 'tracking', 8);
-  sim.say(out.join(' '));
+  sim.say(out.filter(Boolean).join(' '));
 }
 /** Is one cell on the same side of the marches' walls as another? */
 const overable = (c: Content, X: number, Y: number, x: number, y: number): boolean => overlook(c, x, y).some(([a, b]) => a === X && b === Y);

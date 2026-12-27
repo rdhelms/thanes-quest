@@ -701,6 +701,8 @@ export interface ItemDef {
    * nothing. A string is what is said when somebody tries.
    */
   keep?: boolean | string;
+  /** Carrying it, a night can be slept through out in the country with no fire. */
+  bed?: true;
   /** Carrying it lets the player carry this much more: a better pack, a frame to carry it on. */
   carry?: number;
   /** The name of more than one, where adding an s will not do. */
@@ -1361,6 +1363,15 @@ export interface RegionDef {
   into: string;
   /** Which landmarks stand in it, turn and turn about. */
   greats: string[];
+  /** How a place in it opens its description, by kind of place, where the lines for any country will not do (FrontierDef.text). */
+  opens?: Record<string, string[]>;
+  /** How hard the cold bites here, against anywhere else. */
+  bite?: number;
+  /** What its own weather makes of the country's: for each kind, what it may come out as instead, and how often, out of a hundred. */
+  sky?: Partial<Record<SkyKind, [SkyKind, number]>>;
+  /** The animals nowhere else has, over and above the common ones; and what goes in herds here, if it is not the deer. */
+  live?: WildlifeDef['live'];
+  herd?: { kind: string; feed: string[]; shelter: string[]; odds: number; n: [number, number] };
 }
 
 /** One kind of great landmark: something as big as the picture will take, to be seen from a long way off and worth reaching. */
@@ -1376,8 +1387,35 @@ export interface GreatDef {
   /** What can be made out from a long way off: "a tree that stands up out of the wood like a mast". */
   far: string;
   try: string[];
-  /** Somebody has it: a band of the sort that camps in such country. */
-  held?: true;
+  /** Somebody has it: who, by how far out it is; what the one who speaks for them calls; and how it looks with them gone. */
+  held?: { bands: string[][]; warn: string; left: string };
+  use: GreatUse;
+  /** What else may be said to it by somebody typing, and what comes of that. */
+  more?: { on: string; say: string }[];
+}
+
+/** What there is to be had by going up to a landmark (greatuse.ts). */
+export interface GreatUse {
+  /** Every way of asking for it, as a pattern; how near it has to be done from; and how long it takes. */
+  on: string;
+  d?: number;
+  time?: number;
+  say: string;
+  /** What is said of it when there is nothing more to be had, for now or for good. */
+  after?: string;
+  /** How long until there is something to be had again. Without it, once is all. */
+  every?: number;
+  /** From the top of it the country is seen for so many cells round, and the other landmarks well past that. */
+  view?: number;
+  /** Things to be had, and silver, which is more the further out it is; and of these, the first that is not carried already. */
+  gives?: [item: string, n: number][];
+  silver?: number;
+  kit?: string[];
+  /** Health and mana made whole; warmth put back; and one of the hero's boons (a flag, for so many ticks). */
+  mends?: true;
+  warms?: number;
+  boon?: [flag: string, ticks: number];
+  note?: string;
 }
 
 export interface FrontierDef {
@@ -2567,6 +2605,8 @@ export interface MakeStuff {
   took: string;
   /** For LOOK: a sentence for it, seen from where one stands. */
   here: string[];
+  /** Only in one of the countries beyond the wall, by its look (RegionDef). */
+  land?: RegionDef['look'];
 }
 
 export interface MakeRecipe {

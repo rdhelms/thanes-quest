@@ -8,6 +8,7 @@ import { Near, NearFbm, clamp, fbm, hash2, vnoise } from './noise';
 import { R } from './palette';
 import { PROPS } from './props';
 import { PH, PW, Scene, line } from './scene';
+import { SKYLINE } from './still';
 import type { PropDef as P } from './types';
 
 type Skin = (px: number, py: number, lit: number, up: number) => [ramp: number, shade: number];
@@ -589,3 +590,76 @@ Object.assign(PROPS, {
   greatfir: back(greatfir, 46), stonehead: back(stonehead, 62), greatfall: back(greatfall, 74, 6), iceship: back(iceship, 74, 4), rockarch: back(rockarch, 0),
   giantribs: back(giantribs, 74, 14), ruinfort: back(ruinfort, 74), kettle: back(kettle, 0), fallenstar: back(fallenstar, 0), glassspires: back(glassspires, 62, 14),
 } satisfies typeof PROPS);
+
+// ---------------------------------------------------------------------------------------------
+// The same, from a few cells off: a shape on the skyline, no taller than the hills will bear
+
+/** A shape on the skyline from how wide it is at each height: `half` of it either side of `mid`, `u` going from 0 at the foot to 1 at the top. */
+function shape(put: (px: number, py: number, shade?: number) => void, x: number, y: number, h: number, half: (u: number) => number, mid: (u: number) => number = () => 0): void {
+  for (let k = 0; k <= h; k++) {
+    const w = half(k / h);
+    if (w > 0) for (let dx = Math.ceil(-w); dx <= w; dx++) put(Math.round(x + mid(k / h)) + dx, y - k);
+  }
+}
+const size = (big: number, d: number): number => Math.round(big / d + 5);
+
+Object.assign(SKYLINE, {
+  greatfir: (put, x, y, d) => {
+    const h = size(38, d);
+    shape(put, x, y, h, (u) => (u < 0.14 ? 0.6 : (1 - u) * h * 0.24 * (0.65 + 0.5 * ((u * 5) % 1 < 0.5 ? 1 : 0.4))));
+  },
+  stonehead: (put, x, y, d) => {
+    const h = size(15, d);
+    // A brow, a nose, and a chin gone into the snow, lying back.
+    shape(put, x, y, h, (u) => h * 0.75 * Math.sqrt(Math.max(0, 1 - u * u)));
+    put(x + Math.round(h * 0.75) + 1, y - Math.round(h * 0.35)), put(x + Math.round(h * 0.75) + 1, y - Math.round(h * 0.25));
+  },
+  greatfall: (put, x, y, d) => {
+    const h = size(24, d);
+    shape(put, x, y, h, (u) => h * (0.85 - 0.18 * u));
+    for (let k = 0; k <= h; k++) for (let dx = 0; dx < Math.max(2, h * 0.24); dx++) put(x - 1 + dx, y - k, 0.97);
+  },
+  iceship: (put, x, y, d) => {
+    const h = size(26, d);
+    const w = h * 0.62;
+    // Hull, turned up at both ends; the mast, the yard, and what is left of the sail.
+    for (let dx = Math.round(-w); dx <= w; dx++) for (let k = 0; k <= h * (0.14 + 0.26 * Math.abs(dx / w) ** 3); k++) put(x + dx, y - k);
+    for (let k = 0; k <= h; k++) put(x, y - k), d < 3 && put(x + 1, y - k);
+    for (let dx = Math.round(-h * 0.34); dx <= h * 0.34; dx++) {
+      put(x + dx, y - Math.round(h * 0.9));
+      for (let k = 0; k < h * 0.42 * vnoise(dx * 0.5, 2, 9) * 1.3; k++) put(x + dx, y - Math.round(h * 0.9) + k, 0.62);
+    }
+  },
+  rockarch: (put, x, y, d) => {
+    const h = size(24, d);
+    for (let k = 0; k <= h; k++) for (let dx = -h; dx <= h; dx++) {
+      const out = (dx / (h * 0.82)) ** 2 + (k / h) ** 2;
+      if (out <= 1 && ((dx - h * 0.06) / (h * 0.5)) ** 2 + (k / (h * 0.68)) ** 2 >= 1) put(x + dx, y - k);
+    }
+  },
+  giantribs: (put, x, y, d) => {
+    const h = size(16, d);
+    for (let n = -3; n <= 3; n++) for (let k = 0; k <= h * (1 - Math.abs(n) * 0.1); k++) put(Math.round(x + n * h * 0.34 + h * 0.3 * (k / h) ** 2), y - k);
+  },
+  ruinfort: (put, x, y, d) => {
+    const h = size(26, d);
+    const t = Math.max(2, Math.round(h * 0.18));
+    // The tower, its top broken off on the slant; and the wall going down from it, with the gate.
+    for (let dx = -t; dx <= t; dx++) for (let k = 0; k <= h * (0.94 - 0.2 * ((dx + t) / (2 * t))) + (dx & 1 ? 1 : 0); k++) if (!(dx === 0 && k > h * 0.6 && k < h * 0.7)) put(x + dx - Math.round(h * 0.4), y - k);
+    for (let dx = 0; dx <= h; dx++) for (let k = 0; k <= h * (0.42 - 0.3 * (dx / h)) - (dx % 4 < 2 ? 0 : 1.5); k++) if (Math.abs(dx - h * 0.4) > h * 0.07 || k > h * 0.2) put(Math.round(x - h * 0.4 + t + dx), y - k);
+  },
+  kettle: (put, x, y, d) => {
+    const h = size(20, d);
+    shape(put, x, y, h, (u) => h * (1.25 - 1.02 * u));
+    for (let k = 0; k < h * 1.2; k++) for (let dx = 0; dx <= 1 + k * 0.12; dx++) if (hash2(dx, k, 4) > 0.3) put(Math.round(x + k * 0.3 + Math.sin(k * 0.5) + dx), y - h - k, 0.8);
+  },
+  fallenstar: (put, x, y, d) => {
+    const h = size(13, d);
+    shape(put, x, y, h, (u) => h * 0.7 * Math.sqrt(Math.max(0, 1 - u * u)) * (u > 0.6 ? 0.8 : 1));
+    for (let k = 2; k < h * 0.8; k += 2) put(x + (k % 3) - 1, y - k, 0.95);
+  },
+  glassspires: (put, x, y, d) => {
+    const h = size(28, d);
+    for (const [at, tall, lean] of [[-0.34, 0.6, -0.12], [-0.1, 1, 0.05], [0.16, 0.72, 0.14], [0.34, 0.42, 0.2]]) shape(put, x + at * h, y, Math.round(h * tall), (u) => h * 0.09 * (1 - u) + 0.2, (u) => u * lean * h);
+  },
+} satisfies typeof SKYLINE);

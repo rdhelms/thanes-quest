@@ -77,6 +77,38 @@ export const make: MakeDef = {
       why: 'Whatever your blade cuts is slowed, as Frost would slow it. It is for good, on whatever blade you carry.',
       done: 'Odd lays new iron along the edge, brings it up to straw, and quenches it in the rime-ice, which does not melt. It screams. He holds it up and looks along it for some time. "I\'ll not do that twice," he says.',
     },
+    // Of what only the countries beyond the wall have.
+    {
+      id: 'heartbow', label: 'A heartwood bow', names: ['heartwood bow', 'bow', 'long bow', 'longbow', 'great bow'], of: { heartwood: 2, deerhide: 1 },
+      why: 'Nothing you could buy shoots as hard.',
+      done: 'You split the two staves, glue them back to back with what you boil off the hide, and scrape until it bends evenly. It takes both arms and a word or two to string it.',
+    },
+    {
+      id: 'glassarrows', n: 8, label: 'Eight glass arrows', names: ['glass arrows', 'glass arrow', 'black glass arrows', 'black arrows', 'arrows', 'arrow'], of: { blackglass: 1, feather: 1 },
+      why: 'They strike twice as hard as plain ones. Each is spent when it is shot.',
+      done: 'You knock the splinter into eight smaller ones, bind them on, and suck your thumb.',
+    },
+    {
+      id: 'quilt', label: 'An eiderdown quilt', names: ['eiderdown quilt', 'eider quilt', 'down quilt', 'quilt', 'eiderdown', 'sleeping bag', 'bedroll'], of: { eiderdown: 2, cloth: 1 },
+      why: 'In it you can sleep a night out in the country without a fire.',
+      done: 'You sew the cloth into a bag, stuff it, and sew it across in lines so that it stays stuffed. There is down in your eyebrows.',
+    },
+    {
+      id: 'handsledge', label: 'A hand-sledge', names: ['hand sledge', 'handsledge', 'sledge', 'sled', 'toboggan'], of: { shedantler: 2, deerhide: 1, firewood: 1 },
+      why: 'With it you can take a good deal more along.',
+      done: 'Antler for the runners, sticks across, and thongs to hold it all together. You pull it once round the fire, and it follows you like a dog.',
+    },
+    {
+      id: 'toothcharm', label: 'A worm\'s tooth, hung', names: ['worm tooth charm', 'worms tooth charm', 'tooth charm', 'tooth necklace', 'tooth', 'charm', 'necklace', 'pendant'], of: { wormtooth: 1, deerhide: 1 },
+      why: 'Worn, it makes you hit harder and get your breath back sooner.',
+      done: 'You drill it at the thick end, which takes most of the hour, and hang it on a thong. It weighs on you. You stand differently.',
+    },
+    {
+      id: 'starsword', label: 'A star-iron sword', names: ['star iron sword', 'star sword', 'starsword', 'star iron blade', 'star blade', 'sword', 'blade'], of: { stariron: 1, ore: 1 },
+      by: { who: 'odd', silver: 40, if: [FORGE], not: '"With what fire?" says Odd.', short: '"Forty silver," says Odd. "I\'ll burn a week\'s charcoal on it."' },
+      why: 'There is no better blade anywhere.',
+      done: 'Odd turns the lump over for a long time before he puts it in the fire. It will not go red. It goes white, and then it lets him. When it is done he does not hand it to you at once.',
+    },
     {
       id: 'smokerack', work: true, label: 'A smoke rack', names: ['smoke rack', 'rack', 'drying rack', 'meat rack', 'smokehouse', 'smoker'], of: { firewood: 2, deerhide: 1 },
       why: 'Meat hung on it, with the fire in, comes down smoked after half a day: light to carry, and good against the cold.',
@@ -111,6 +143,30 @@ export const make: MakeDef = {
       ],
       took: 'You pick the amber out of the gravel. It weighs almost nothing.',
       here: ['Something yellow lies on the scoured shore.', 'There is a piece of amber in the gravel by the ice.'],
+    },
+    {
+      item: 'heartwood', land: 'tall', in: ['pines', 'deadwood'], chance: 0.4, regrow: 28800, icon: 'firewood',
+      look: ['A long splinter, out of the middle of one of the big trees, where lightning opened it. It is dark red, and rings when you knock on it.', 'The heart of a great fir, split out clean when it fell. It bends, and comes back.'],
+      took: 'You work the splinter free. It is heavier than it ought to be.',
+      here: ['A long dark splinter of heartwood lies under the trees.', 'There is heartwood here, where a big tree split.'],
+    },
+    {
+      item: 'eiderdown', land: 'broken', in: ['mere'], chance: 0.45, regrow: 19200, icon: 'feather',
+      look: ['Grey down, blown together along the edge of the ice. A handful of it weighs nothing, and warms your hand.', 'An old eider\'s nest, all down and no eggs.'],
+      took: 'You gather up the down. Some of it stays gathered.',
+      here: ['Down has blown together at the edge of the ice.', 'There is an old nest here, lined with down.'],
+    },
+    {
+      item: 'shedantler', land: 'bare', in: ['open', 'crags'], chance: 0.35, regrow: 28800, icon: 'bones',
+      look: ['A reindeer\'s antler, dropped. It is as long as your arm, and curved like a runner.', 'A shed antler, with the tips gnawed by mice.'],
+      took: 'You pick up the antler and tie it across your pack.',
+      here: ['A shed antler lies on the moor.', 'There is a reindeer\'s antler here, dropped.'],
+    },
+    {
+      item: 'blackglass', land: 'black', in: ['open', 'crags', 'deadwood'], chance: 0.35, regrow: 19200, icon: 'lump',
+      look: ['Black glass, in a lump, with an edge on it that you find with your thumb.', 'A splinter of black glass. You can see the sky in it.'],
+      took: 'You wrap the glass in a rag before you put it away.',
+      here: ['Something black shines in the ash.', 'There is black glass here, in the cinders.'],
     },
   ],
   under: [
@@ -158,6 +214,12 @@ export const make: MakeDef = {
     first: 'That could be made into something. Look at it in your pack, by a fire.',
     from: {
       hareskin: 'A hare gives one: snared, shot, or taken by hand while ISKA holds it.',
+      heartwood: 'Heartwood lies in the Tall Woods, where one of the big trees has split.',
+      eiderdown: 'Eiders leave it along the ice in the Thousand Meres.',
+      shedantler: 'Reindeer drop their antlers on the Bare Fells.',
+      blackglass: 'Black glass lies about in the Cinder Country, and most of all under the spires of it.',
+      stariron: 'Star-iron falls out of the sky, and not often. There is some in the Cinder Country.',
+      wormtooth: 'There are old bones on the Bare Fells, with teeth in them.',
       feather: 'Ptarmigan give them. They feed in flocks on open snow, by day.',
       deerhide: 'A deer gives one, and Brekka sells them.',
       pelt: 'Wolves give them.',
@@ -199,7 +261,19 @@ export const makeItems: Record<string, ItemDef> = {
   ore: { id: 'ore', weight: 4, icon: 'lump', name: 'lump of iron-stone', plural: 'lumps of iron-stone', nouns: ['ore'], kind: 'misc', look: 'Iron-stone, dark red and heavy. There is good iron in it, for whoever has a forge.' },
   rimeice: { id: 'rimeice', weight: 1, icon: 'icicles', name: 'blade of rime-ice', plural: 'blades of rime-ice', nouns: ['rimeice'], kind: 'misc', look: 'A blade of rime-ice, blue and sharp. It is not melting, in your pack or out of it.' },
   amber: { id: 'amber', weight: 0, icon: 'bead', name: 'piece of amber', plural: 'pieces of amber', nouns: ['amber'], kind: 'misc', look: 'A piece of amber the colour of honey, with something very small shut up in it.' },
+  heartwood: { id: 'heartwood', weight: 3, icon: 'firewood', name: 'length of heartwood', plural: 'lengths of heartwood', nouns: ['heartwood'], kind: 'misc', look: 'Heartwood from a great fir, dark red and as long as you are. It bends, and comes back.' },
+  eiderdown: { id: 'eiderdown', weight: 0, icon: 'feather', name: 'bundle of eiderdown', plural: 'bundles of eiderdown', nouns: ['eiderdown'], kind: 'misc', look: 'Eiderdown. It weighs nothing at all, and your hand is warm where you are holding it.' },
+  shedantler: { id: 'shedantler', weight: 3, icon: 'bones', name: 'shed antler', nouns: ['shedantler'], kind: 'misc', look: 'A reindeer\'s antler, long and grey and curved. It would run well on snow.' },
+  blackglass: { id: 'blackglass', weight: 1, icon: 'lump', name: 'splinter of black glass', plural: 'splinters of black glass', nouns: ['blackglass'], kind: 'misc', look: 'Black glass, sharper than anything Odd ever made, and not half as patient.' },
+  stariron: { id: 'stariron', weight: 6, icon: 'lump', name: 'lump of star-iron', plural: 'lumps of star-iron', nouns: ['stariron'], kind: 'misc', look: 'Iron that fell out of the sky. It is still a little warm. A smith would want to see this.' },
+  wormtooth: { id: 'wormtooth', weight: 2, icon: 'bones', name: 'worm\'s tooth', plural: 'worm\'s teeth', nouns: ['wormtooth'], kind: 'misc', look: 'A tooth as long as your hand, yellow, and saw-edged down the back.' },
   // What is made.
+  heartbow: { id: 'heartbow', weight: 5, icon: 'bow', name: 'heartwood bow', nouns: ['heartbow', 'bow'], kind: 'bow', power: 10, look: 'A bow of red heartwood, taller than you are. It hits twice as hard as Toke\'s.' },
+  glassarrows: { id: 'glassarrows', weight: 0, icon: 'arrows', name: 'glass arrow', nouns: ['glassarrows'], kind: 'arrows', arrow: { power: 2 }, look: 'An arrow with a splinter of black glass for a head. It strikes twice as hard as a plain one, once.' },
+  quilt: { id: 'quilt', weight: 2, icon: 'cloth', name: 'eiderdown quilt', nouns: ['quilt'], kind: 'misc', bed: true, look: 'A quilt stuffed with eiderdown, rolled up small. In it you can sleep a night out in the country without a fire.', offer: { label: 'Sleep in the quilt', say: 'sleep in the quilt', if: [{ open: true }, { afield: true }, { calm: true }, { night: true }] } },
+  handsledge: { id: 'handsledge', weight: 0, icon: 'firewood', name: 'hand-sledge', nouns: ['handsledge'], kind: 'misc', carry: 30, look: 'A little sledge on antler runners. It comes along behind you, and carries what you cannot.' },
+  toothcharm: { id: 'toothcharm', weight: 1, icon: 'amulet', name: 'worm\'s-tooth charm', nouns: ['toothcharm', 'trinket'], kind: 'trinket', mods: { dmg: 15, stamina: 20 }, look: 'A worm\'s tooth on a thong. Worn, it makes you hit harder and get your breath back sooner. Wolves look at it before they look at you.' },
+  starsword: { id: 'starsword', weight: 7, icon: 'sword', name: 'star-iron sword', nouns: ['starsword', 'sword'], kind: 'weapon', power: 14, look: 'Dark iron, with a pattern in it like water going over stones. Odd made it, and has asked twice since whether you still have it.' },
   mittens: { id: 'mittens', weight: 1, icon: 'mittens', name: 'pair of fur mittens', plural: 'pairs of fur mittens', nouns: ['mittens', 'glove'], kind: 'gear', slot: 'hands', warm: 10, keeps: ['hands'], wear: { mitts: 'white' }, look: 'Hareskin mittens, fur in, cut big enough to go over anything. In them, cold hands strike as hard as warm ones.' },
   furhood: { id: 'furhood', weight: 1, icon: 'hood', name: 'fox-fur hood', nouns: ['furhood'], kind: 'gear', slot: 'head', warm: 12, keeps: ['wind'], wear: { hood: 'stoneW' }, look: 'A hood of fox fur, with the brush left on to tie it. It is warm, and keeps half the wind out.' },
   hideboots: { id: 'hideboots', weight: 2, icon: 'boots', name: 'pair of hide boots', plural: 'pairs of hide boots', nouns: ['hideboots', 'boots'], kind: 'gear', slot: 'feet', warm: 10, keeps: ['legs'], wear: { boots: 'cream' }, look: 'Deerhide boots lined with hare. However cold the rest of you gets, your legs will not slow in them.' },
@@ -213,6 +287,18 @@ export const makeItems: Record<string, ItemDef> = {
 
 /** Words for what the country gives and what is made of it. */
 export const makeNouns: Record<string, string[]> = {
+  heartwood: ['heart wood', 'splinter of heartwood', 'length of heartwood', 'lengths of heartwood'],
+  eiderdown: ['down', 'eider down', 'bundle of eiderdown', 'bundles of eiderdown', 'nest'],
+  shedantler: ['shed antler', 'shed antlers', 'reindeer antler', 'reindeer antlers', 'dropped antler'],
+  blackglass: ['black glass', 'splinter of black glass', 'splinters of black glass', 'splinter of glass', 'obsidian', 'glass splinter', 'glass splinters'],
+  stariron: ['star iron', 'lump of star iron', 'lumps of star iron', 'meteorite', 'sky iron'],
+  wormtooth: ['worms tooth', "worm's tooth", 'worm tooth', 'worms teeth', 'worm teeth', 'tooth', 'teeth'],
+  heartbow: ['heartwood bow', 'red bow', 'long bow'],
+  glassarrows: ['glass arrows', 'glass arrow', 'black arrows', 'black glass arrows'],
+  quilt: ['eiderdown quilt', 'eider quilt', 'down quilt', 'sleeping bag', 'bedroll'],
+  handsledge: ['hand sledge', 'little sledge'],
+  toothcharm: ['tooth charm', 'worms tooth charm', 'worm tooth charm', 'tooth necklace'],
+  starsword: ['star iron sword', 'star sword', 'star blade'],
   hareskin: ['hareskins', 'hare skin', 'hare skins', 'hare pelt', 'hare pelts', 'hare fur', 'rabbit skin', 'rabbit skins'],
   feather: ['feathers', 'bunch of feathers', 'ptarmigan feathers', 'fletching', 'fletchings'],
   deerhide: ['deer hide', 'deer hides', 'deerhides', 'deer skin', 'deer skins', 'deerskin', 'deerskins', 'stag hide', 'buckskin'],
@@ -268,6 +354,7 @@ export const makeTopics: Record<string, NonNullable<CharDef['topics']>> = {
     snowshoes: [{ say: '', do: [{ cmd: 'ask toke about making' }] }],
   },
   odd: {
+    stariron: '"Where did that come from?" says Odd. You point up. He looks at the roof, and then at you. "Forty silver, and a lump of iron-stone to bring it along. I have only ever heard about it."',
     ore: [
       { if: [FORGE], say: '"Iron-stone. There\'s lumps of it lying about in the old silver diggings, and nobody ever carried any home." Odd holds out a hand for it. "One lump and a bunch of feathers, four silver: a dozen arrows. If you can find me rime-ice, two blades of it, I\'ll put a cold edge on that. Twenty."' },
       { say: '"Good stone, and no fire to put it in."' },
@@ -297,6 +384,7 @@ export const makeMenus: Record<string, { label: string; say: string; if?: Cond[]
   toke: [{ label: 'Making things of hides', say: 'ask toke about making' }],
   odd: [
     { label: 'Make iron arrows (4 silver)', say: 'make iron arrows', if: [FORGE, { has: 'ore' }] },
+    { label: 'Make a star-iron sword (40 silver)', say: 'make star iron sword', if: [FORGE, { has: 'stariron' }] },
     { label: 'Put rime in my blade (20 silver)', say: 'make rime edge', if: [FORGE, { has: 'rimeice' }] },
     { label: 'Iron-stone, and what it is for', say: 'ask odd about ore', if: [FORGE] },
   ],

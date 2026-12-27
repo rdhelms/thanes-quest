@@ -5,7 +5,7 @@
 
 import { hostile as hostileNow } from './combat';
 import { all, run } from './rules';
-import { cellOf, depthOf, kindAt, parseWild, roomOf } from './frontier';
+import { cellOf, countryAt, depthOf, kindAt, parseWild, roomOf } from './frontier';
 import { houseLit, owned } from './home';
 import { growthTick, hasPerk, perkTells, practiseOnce } from './growth';
 import { pileHere, unbroken } from './matter';
@@ -302,7 +302,7 @@ export function drift(sim: Sim): number {
 }
 
 /** What stands up high enough to keep the wind off whoever is close under it. */
-const WALLS = ['hall', 'tollhouse', 'tower', 'crag'];
+const WALLS = ['hall', 'tollhouse', 'tower', 'crag', 'bole', 'columns', 'greatfir', 'stonehead', 'iceship', 'ruinfort', 'greatfall'];
 /** What was last found of it, for each game: where it was looked for, and the answer. Asked every tick. */
 const lee = new WeakMap<Sim, { at: string; is: boolean }>();
 /** Is the player close under a wall, out of the worst of the wind? */
@@ -332,7 +332,7 @@ export function bite(sim: Sim): number {
   const c = sim.content.cold!;
   const at = parseWild(sim.state.room) ?? cellOf(sim.content, sim.state.room);
   const kind = at ? kindAt(sim.content, at[0], at[1]) : null;
-  const shelter = kind ? c.shelter?.[kind] ?? 1 : 1;
+  const shelter = (kind ? c.shelter?.[kind] ?? 1 : 1) * ((at && countryAt(sim.content, at[0], at[1])?.bite) || 1);
   // Cloud keeps the night's cold in, and a clear night lets it all out; the weather has its own bite too.
   const sky = skyBite(sim);
   const night = 1 + 0.5 * (1 - sim.daylight()) * sky.night;

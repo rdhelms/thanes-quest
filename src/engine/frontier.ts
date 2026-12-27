@@ -6,7 +6,7 @@
 import { buildGround } from './build';
 import { mix, stream } from './noise';
 import { dealt } from './glimpse';
-import { greatAt, greatSpot } from './greats';
+import { greatAt, greatSpot, greatsNear, type Great } from './greats';
 import type { Cond, Content, CrossingDef, DoorDef, Effect, FindDef, LayerDef, LookWhen, NpcDef, PropDef, RegionDef, RoomDef, Rule, SightDef, SpawnDef, StoodDown, ThingDef, Told, TollDef, TrailWords } from './types';
 import { landPass } from './land';
 import { spied } from './outlook';
@@ -161,8 +161,13 @@ export function nameAt(c: Content, X: number, Y: number): string {
   return n.at.get(`${X},${Y}`)!;
 }
 
+/** Forget every place as it was made: for when a part of what they are made of has only now come. */
+export const forget = (c: Content): void => void cache.delete(c);
+
 /** How far apart two generated places of a kind must be before they may open their descriptions alike. */
 const OPEN_APART = 4;
+/** From how many cells off a great landmark is seen on the skyline. */
+export const AFAR = 4;
 /** And how far apart, if it can be helped, for somebody walking straight from one to the other. */
 const STRAIGHT = 12;
 /** One number for a cell, to look it up by. */
@@ -190,7 +195,7 @@ export function openingAt(c: Content, X: number, Y: number): string {
       const biome = kindAt(c, x, y);
       if (!biome || biome === 'valley') continue;
       const here = f.text[biome as Biome] ?? f.text.crags;
-      const all = [...here.look, ...(pastFirst(c, x, y) ? here.lookFar ?? [] : [])];
+      const all = countryAt(c, x, y)?.opens?.[biome] ?? [...here.look, ...(pastFirst(c, x, y) ? here.lookFar ?? [] : [])];
       const start = mix(x, y, f.seed, 47) % all.length;
       const round = new Map<string, number>();
       const heed = (u: number, v: number, n: number): void => {
@@ -354,7 +359,7 @@ export function chart(c: Content, flags: Record<string, unknown>, here: string):
     const def = roomOf(c, id)!;
     const [x, y] = (c.frontier?.grid[id] ?? parseWild(id))!;
     cells.set(key(x, y), { x, y, mark: def.mark ?? 'open', name: def.name, here: false });
-    if (c.frontier?.grid[id] || sights(c).has(id) || crossingAt(c, x, y)) cells.get(key(x, y))!.named = true;
+    if (c.frontier?.grid[id] || sights(c).has(id) || crossingAt(c, x, y) || greatAt(c, x, y)) cells.get(key(x, y))!.named = true;
   }
   for (const id of outdoors) {
     const [x, y] = (c.frontier?.grid[id] ?? parseWild(id))!;
@@ -684,6 +689,9 @@ function rollKind(c: Content, X: number, Y: number): string | null {
   return weighed(f.odds, mix(X, Y, f.seed));
 }
 
+/** Who has a landmark that is held. */
+const heldBy = (c: Content, g: Great): string[] => g.def.held!.bands[Math.min(g.def.held!.bands.length, Math.max(1, bandOf(c, g.X, g.Y))) - 1];
+
 /**
  * What keeps ground of its own in a cell (the first of whatever lives there, which says what kind
  * of thing they are), or null where nothing does: worked out as compose works it out, without
@@ -694,6 +702,9 @@ export function keeperAt(c: Content, X: number, Y: number, kind = kindAt): strin
   if (!f?.keep) return null;
   const biome = kind(c, X, Y);
   if (!biome || biome === 'valley' || biome === 'pass' || biome === 'shrine') return null;
+  // A great landmark has whoever holds it, or nobody. (Not asked while where they stand is being settled.)
+  const great = kind === kindAt ? greatAt(c, X, Y) : null;
+  if (great) return great.def.held ? heldBy(c, great)[0] : null;
   if (sights(c).has(wildId(X, Y)) || onDeadRoad(c, X, Y)) return null;
   // Where somebody lives, nothing else keeps ground; nor anything along the foot of a march's wall.
   if (biome === 'steading' && Object.values(homes(c)).some(([x, y]) => x === X && y === Y)) return null;
@@ -1002,6 +1013,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
   const sight = bare ? undefined : sights(c).get(id);
   // One of the great landmarks, if one stands here: it does whichever attempt this is.
   const great = greatAt(c, X, Y);
+  const held = great?.def.held;
   // A way down under the ground, if one is here: it is here whichever attempt this is.
   const vault = valley || hold ? null : planOf(c, X, Y);
   // Tracks that lead somewhere, if a trail crosses this place or ends in it (see trails.ts).
@@ -1049,6 +1061,12 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
       const looks = typeof a.look === 'string' ? [a.look] : a.look ?? [];
       const look = d <= 2 && a.near ? a.near : looks.length ? saidAt(looks, X, Y) : undefined;
       sighted.push({ prop: { t: 'far', x, y: hz + 4, v: a.v, r: d, seed: mix(X, Y, 7) % 900 }, if: a.if, look: look?.replace('{way}', way), nouns: a.nouns, seen: a.seen?.replace('{way}', way), at: a.at });
+    }
+  // And the great landmarks, which stand up over whatever is between.
+  if (!walls.includes('n') && !valley)
+    for (const g of greatsNear(c, X, Y, AFAR)) {
+      const d = Y - g.Y;
+      if (d >= 1 && Math.abs(g.X - X) <= d && !great && bandOf(c, g.X, g.Y) === bandOf(c, X, Y)) sighted.push({ prop: { t: 'far', x: Math.round(160 + ((g.X - X) / d) * 120), y: hz + 4, v: g.id, r: d, seed: mix(X, Y, 7) % 900 }, at: wildId(g.X, g.Y) });
     }
   const clear = (x: number, y: number, r: number): boolean => x - r > 14 && x + r < 306 && Math.abs(x - 160) > 16 + r && (y < 124 || y > 150);
   // The way down into a vault is placed first, so that nothing else is put where it must stand.
@@ -1112,10 +1130,19 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
     // It has one side of the picture, and hardly anything else is let near it.
     peaceful = !great.def.held;
     chest = false;
-    mark = 'great';
+    mark = `great.${great.id}`;
     const [gx, gy] = greatSpot(great);
-    props.push({ t: great.id, x: gx, y: gy, seed: mix(X, Y, 6311) % 900 });
-    things.push({ id: 'great', nouns: great.def.nouns, x: gx, y: gy + 8, reach: 400, look: great.def.look, try: great.def.try });
+    const it: PropDef = { t: great.id, x: gx, y: gy, seed: mix(X, Y, 6311) % 900 };
+    const gone: Cond = { flag: `fort.${id}` };
+    // Where somebody has it, it flies their colours until they are seen off, and there is nothing to be had until then.
+    if (held) {
+      when.push({ if: [{ not: gone }], props: [{ ...it, v: 'held' }] }, { if: [gone], props: [it] });
+      rules.push({ cleared: true, if: [{ not: gone }], do: [{ set: `fort.${id}` }, { sound: 'quest' }, { score: 5, id: `fort.${id}` }, { note: held.left }] });
+    } else props.push(it);
+    things.push({
+      id: 'great', nouns: great.def.nouns, x: gx, y: gy + 8, reach: 400, look: great.def.look, try: held ? [] : great.def.try,
+      tryWhen: [...(great.def.use.every || great.def.use.view ? [] : [{ if: [{ flag: `great.${id}` }], try: [] }]), ...(held ? [{ if: [gone], try: great.def.try }] : [])],
+    });
     for (let k = 0; k < 3 && !bare; k++) {
       const x = gx < 160 ? 306 - k * 34 - Math.floor(roll() * 16) : 14 + k * 34 + Math.floor(roll() * 16);
       if (k < 1 + roll() * 2.5) props.push({ t: 'pine', x, y: walkTop + 6 + Math.floor(roll() * 20), h: 44 + Math.floor(roll() * 40), seed: Math.floor(roll() * 900) });
@@ -1311,7 +1338,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
   // Under the last wall the dead stand at the foot of it, as far as they can go, and nothing else is there.
   const atWall = !!deadRoad && f.northWall !== undefined && deadRoad.side === 'n' && Y === -f.northWall && walls.includes('n');
   const tiers = deadRoad ? deadRoad.life : f.life[biome] ?? [[]];
-  const { kinds, most } = deadRoad ? { kinds: tiers[tier(tiers.length)], most: Infinity } : company(c, biome, X, Y, tiers[tier(tiers.length)], tier(tiers.length) === tiers.length - 1);
+  const { kinds, most } = held ? { kinds: heldBy(c, great!), most: Infinity } : deadRoad ? { kinds: tiers[tier(tiers.length)], most: Infinity } : company(c, biome, X, Y, tiers[tier(tiers.length)], tier(tiers.length) === tiers.length - 1);
   // On a valley road, by day, there is one at most, and as often nothing; by night, nothing at all.
   // The roads straight into the middle of the valley are kept clear altogether.
   const quiet = valley && Math.abs(X) + Math.abs(Y) <= (valley.quiet ?? 0);
@@ -1322,14 +1349,14 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
   const odds = deadRoad ? (atWall ? 1 : deadRoad.quiet) : !q ? 0 : (q.odds[biome] ?? 0) * (1 - (1 - q.far) * Math.min(1, Math.max(0, depth - 1) / Math.max(1, q.farDepth - 1)));
   // The country right round some places is let alone, so that the way to them is open ground.
   const round = (q?.round ?? []).some((at) => { const g = f.grid[at]; return !!g && Math.abs(g[0] - X) + Math.abs(g[1] - Y) === 1; });
-  const empty = !valley && !hold && !!q && (still() < odds || round || atWall);
+  const empty = !valley && !hold && !held && !!q && (still() < odds || round || atWall);
   // How many would live here: drawn even where none do, so the rest of the place comes out the same.
-  const might = peaceful || quiet || !kinds.length ? 0 : valley ? (roll() < 0.5 ? 1 : 0) : Math.min(4, 1 + (roll() < 0.5 ? 1 : 0) + Math.floor(level / 3));
+  const might = held ? kinds.length : peaceful || quiet || !kinds.length ? 0 : valley ? (roll() < 0.5 ? 1 : 0) : Math.min(4, 1 + (roll() < 0.5 ? 1 : 0) + Math.floor(level / 3));
   const crowd = march >= 0 ? (f.marches?.crowd?.[march] ?? Infinity) : Infinity;
-  const count = empty || hold ? 0 : Math.min(might, crowd, most, deadRoad?.most ?? Infinity);
+  const count = held ? might : empty || hold ? 0 : Math.min(might, crowd, most, deadRoad?.most ?? Infinity);
   const spawns: SpawnDef[] = [];
   for (let k = 0; k < might; k++) {
-    const s: SpawnDef = { id: `${id}:${k}`, kind: kinds[k % kinds.length], x: Math.round(70 + roll() * 180), y: Math.round(128 + roll() * 18), respawn: f.respawn ?? 3000, level, ...(valley ? { when: 'day' as const } : {}) };
+    const s: SpawnDef = { id: `${id}:${k}`, kind: kinds[k % kinds.length], x: Math.round(70 + roll() * 180), y: Math.round(128 + roll() * 18), ...(held ? { if: [{ not: { flag: `fort.${id}` } }] } : { respawn: f.respawn ?? 3000 }), level, ...(valley ? { when: 'day' as const } : {}) };
     if (k < count) spawns.push(s);
   }
   // What lives out here keeps to its own: a kill, a den, a camp, a roof. It warns anybody who
@@ -1354,7 +1381,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
   if (dwellers.length && f.keep) {
     const kr = stream(mix(X, Y, f.seed, 517));
     const fire = props.find((p) => p.t === 'campfire');
-    const [cx, cy] = fire && biome === 'camp' ? [fire.x, fire.y - 10] : [dwellers[0].x, dwellers[0].y];
+    const [cx, cy] = held ? [greatSpot(great!)[0] + (greatSpot(great!)[0] < 160 ? 44 : -44), 136] : fire && biome === 'camp' ? [fire.x, fire.y - 10] : [dwellers[0].x, dwellers[0].y];
     keptAt = [cx, cy];
     const beasts = dwellers.every((sp) => c.enemies[sp.kind]?.spec.body && c.enemies[sp.kind]!.spec.body !== 'human');
     const den = beasts && dwellers.some((sp) => sp.kind === 'bear');
@@ -1365,7 +1392,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
     // Nor is one that speaks of several, by one alone.
     const alone = fit.filter((w) => !/^Wolves|\bone of them\b/.test(w));
     const ways = dwellers.length > 1 || !alone.length ? fit : alone;
-    const warn = ways[Math.floor(kr() * ways.length)];
+    const warn = held?.warn ?? ways[Math.floor(kr() * ways.length)];
     // Further out, some beasts do not wait to be come near. (Never those with a name of their own to be sent after, nor by a sight.)
     const odds = f.marches?.hunts ?? [];
     const hunts = beasts && !sight && stream(mix(X, Y, f.seed, 523))() < (odds[Math.min(odds.length - 1, bandOf(c, X, Y))] ?? 0);
@@ -1381,7 +1408,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
       if (c.enemies[sp.kind]?.leaves) sp.if = [...(sp.if ?? []), { due: `left.${id}` }];
     });
     // Some who had only been out here because of the winter go home when it ends.
-    if (!beasts && f.gone && !sight?.life && kr() < f.gone.odds) {
+    if (!beasts && f.gone && !held && !sight?.life && kr() < f.gone.odds) {
       left = true;
       dwellers.forEach((sp) => (sp.if = [...(sp.if ?? []), ...f.gone!.if.map((x): Cond => ({ not: x }))]));
       // Their fire goes out behind them.

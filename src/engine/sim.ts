@@ -16,6 +16,7 @@ import { brewEnter, brewLook } from './brew';
 import { makeGiven, makeLook } from './make';
 import { howls } from './heard';
 import { rareTick } from './rare';
+import { greatHands } from './greats';
 import { cutHole, due, wildEnter, wildTick } from './wildlife';
 import { roadKey, roadParts, settled, settleThings, settleTick, tamed } from './settle';
 import { exposed, sharpEyed, plantShows, skylineLost, stormStep, stormy, sweep, weatherTick } from './weather';
@@ -1120,6 +1121,7 @@ export class Sim {
     }
     // A snare set here shows what is in it.
     wildEnter(this);
+    greatHands.enter?.(this);
 
     p.x = Math.max(EDGE + 1, Math.min(PW - EDGE - 2, x));
     p.y = Math.max(sc.walkTop + 1, Math.min(footOf() - 3, y));

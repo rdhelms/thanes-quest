@@ -5,6 +5,7 @@
 
 import { bandOf, edgeOf, onDeadRoad, onlyCountry, homes } from './frontier';
 import { mix } from './noise';
+import type { Sim } from './sim';
 import type { Content, GreatDef } from './types';
 
 /** How far across a block of country with one landmark in it is, in cells. */
@@ -95,6 +96,18 @@ export function greatsNear(c: Content, X: number, Y: number, reach: number): Gre
     }
   return out.sort((a, b) => Math.hypot(a.X - X, a.Y - Y) - Math.hypot(b.X - X, b.Y - Y));
 }
+
+/** What is done about them (greatuse.ts), which comes later than the rest: nobody is out where they are before it has. */
+export const greatHands: {
+  enter?: (sim: Sim) => void;
+  about?: (sim: Sim) => string;
+  line?: (sim: Sim, line: string, afoot: boolean) => boolean;
+  spy?: (sim: Sim, X: number, Y: number) => string;
+  seen?: (c: Content, X: number, Y: number, reach: number) => [number, number][];
+} = {};
+
+/** Is this something that can be said to one of them? */
+export const greatHears = (c: Content, line: string): boolean => Object.values(c.frontier?.greats ?? {}).some((g) => new RegExp(g.use.on).test(line));
 
 /** Where in its place it stands: well over to one side, with open ground before it. */
 export const greatSpot = (g: Great): [number, number] => [(g.X + g.Y) % 2 ? 236 : 84, 121];

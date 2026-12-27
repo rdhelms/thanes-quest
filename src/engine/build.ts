@@ -9,8 +9,6 @@ import './ways';
 import './passes';
 import './steads';
 import './vista';
-import './farland';
-import './greatart';
 import { Scene, lightPass } from './scene';
 import type { LayerDef, LightDef, PropDef, SceneDef } from './types';
 

@@ -7,6 +7,7 @@
 import { brewable } from './brew';
 import { feed, fireNear } from './cold';
 import { threat } from './combat';
+import { countryAt } from './frontier';
 import { gainSkill, hasPerk, sparing } from './growth';
 import { hearthOf, houseFlag, houseIn, houseKey, houses, partOf } from './home';
 import { mix, stream } from './noise';
@@ -58,7 +59,7 @@ export const wanting = (sim: Sim, r: MakeRecipe): [string, number][] =>
 export const parts = (sim: Sim, r: MakeRecipe): string => listed(Object.entries(takes(sim, r)).map(([id, n]) => sim.named(id, n)));
 
 /** Is it something to be worn and kept, and not used up? */
-const keeps = (sim: Sim, r: MakeRecipe): boolean => ['gear', 'wrap', 'trinket'].includes(sim.content.items[r.id]?.kind ?? '');
+const keeps = (sim: Sim, r: MakeRecipe): boolean => ['gear', 'wrap', 'trinket', 'bow', 'weapon'].includes(sim.content.items[r.id]?.kind ?? '') || !!sim.content.items[r.id]?.carry || !!sim.content.items[r.id]?.bed;
 
 /** Has it been made already, where one is all anybody wants? */
 function got(sim: Sim, r: MakeRecipe): boolean {
@@ -405,7 +406,8 @@ export function lieAbout(c: Content, X: number, Y: number, kind: string | null, 
   const m = c.make;
   if (!m || !kind) return [];
   const roll = stream(mix(X, Y, c.frontier!.seed, 4801));
-  return m.lie.filter((s) => s.in.includes(kind)).flatMap((s) => lay(c, s, roll, spot, `lie.${s.item}`) ?? []);
+  const land = countryAt(c, X, Y)?.look;
+  return m.lie.filter((s) => s.in.includes(kind) && (!s.land || s.land === land)).flatMap((s) => lay(c, s, roll, spot, `lie.${s.item}`) ?? []);
 }
 
 /** The same for a room under the ground: `k` how far down it is. */

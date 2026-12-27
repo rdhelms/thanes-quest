@@ -12,7 +12,8 @@
 import { full } from './pack';
 import { byFire, hushed, moveToward } from './combat';
 import { warm } from './cold';
-import { cellOf, depthOf, edgeOf, keeperAt, kindAt, nameAt, onDeadRoad, parseWild, roomOf, saidAt, sights, wayTo, wildId } from './frontier';
+import { greatAt } from './greats';
+import { cellOf, countryAt, depthOf, edgeOf, keeperAt, kindAt, nameAt, onDeadRoad, parseWild, roomOf, saidAt, sights, wayTo, wildId } from './frontier';
 import { gainSkill, hasPerk, practiseOnce } from './growth';
 import { placed } from './heard';
 import { mix, stream } from './noise';
@@ -73,6 +74,7 @@ export function due(sim: Sim, s: SpawnDef): boolean {
 // Herds
 
 export interface Herd {
+  kind: string;
   /** Where it feeds by day, and where it lies up at night. */
   feed: [number, number];
   lie: [number, number];
@@ -81,9 +83,14 @@ export interface Herd {
   n: number;
 }
 
-/** Is a cell free for a herd: nothing keeping ground there, not on the dead's road, not a place written by hand. */
+/** What goes in herds in a cell, and how it lives: the deer, but for a country that has something else. */
+const herdIn = (c: Content, X: number, Y: number): Pick<WildlifeDef['herd'], 'kind' | 'feed' | 'shelter' | 'odds' | 'n'> => countryAt(c, X, Y)?.herd ?? c.wildlife!.herd;
+/** Does this kind go in herds, that keep one place by day and another by night? */
+const inHerds = (c: Content, kind: string | undefined): boolean => !!kind && (kind === c.wildlife!.herd.kind || !!c.frontier?.countries?.some((l) => l.herd?.kind === kind));
+
+/** Is a cell free for a herd: nothing keeping ground there, no landmark, not on the dead's road, not a place written by hand. */
 function free(c: Content, x: number, y: number): boolean {
-  return !keeperAt(c, x, y) && !onDeadRoad(c, x, y) && !sights(c).has(wildId(x, y));
+  return !keeperAt(c, x, y) && !onDeadRoad(c, x, y) && !sights(c).has(wildId(x, y)) && !greatAt(c, x, y);
 }
 
 /** The herd that feeds in this cell by day, if one does, and where it goes to lie up. From the cell's position alone. */
@@ -92,20 +99,21 @@ export function herdOf(c: Content, X: number, Y: number): Herd | null {
   const f = c.frontier;
   if (!w || !f) return null;
   const biome = kindAt(c, X, Y);
-  if (!biome || !w.herd.feed.includes(biome) || depthOf(c, X, Y) < 1) return null;
+  const own = herdIn(c, X, Y);
+  if (!biome || !own.feed.includes(biome) || depthOf(c, X, Y) < 1) return null;
   const r = stream(mix(X, Y, f.seed, 5003));
-  if (r() >= w.herd.odds || !free(c, X, Y)) return null;
+  if (r() >= own.odds || !free(c, X, Y)) return null;
   const sides: Side[] = ['n', 'e', 's', 'w'];
   for (let i = sides.length - 1; i > 0; i--) {
     const j = Math.floor(r() * (i + 1));
     [sides[i], sides[j]] = [sides[j], sides[i]];
   }
-  const n = w.herd.n[0] + Math.floor(r() * (w.herd.n[1] - w.herd.n[0] + 1));
+  const n = own.n[0] + Math.floor(r() * (own.n[1] - own.n[0] + 1));
   for (const side of sides) {
     const [nx, ny] = [X + STEP[side][0], Y + STEP[side][1]];
     const k = kindAt(c, nx, ny);
-    if (!k || !w.herd.shelter.includes(k) || edgeOf(c, X, Y, side) !== 'open' || !free(c, nx, ny)) continue;
-    return { feed: [X, Y], lie: [nx, ny], side, n };
+    if (!k || !own.shelter.includes(k) || edgeOf(c, X, Y, side) !== 'open' || !free(c, nx, ny)) continue;
+    return { kind: own.kind, feed: [X, Y], lie: [nx, ny], side, n };
   }
   return null;
 }
@@ -133,6 +141,7 @@ export function populate(c: Content, X: number, Y: number, def: RoomDef, reach: 
   const biome = kindAt(c, X, Y);
   const id = wildId(X, Y);
   if (!w || !f || !biome || biome === 'pass' || sights(c).has(id) || onDeadRoad(c, X, Y)) return def;
+  const great = greatAt(c, X, Y);
   const r = stream(mix(X, Y, f.seed, 5101));
   const spawns = (def.spawns ?? []).filter((s) => !(s.id === `${id}:game` && s.kind === w.herd.kind));
   // Nothing grazes, or sits in its form, on ground that something with teeth is keeping.
@@ -177,7 +186,7 @@ export function populate(c: Content, X: number, Y: number, def: RoomDef, reach: 
   if (herd) {
     const centre = spot(herd.side === 'e' ? 60 : herd.side === 'w' ? 170 : 80, herd.side === 'e' ? 150 : herd.side === 'w' ? 260 : 240, 134, 158, 14);
     if (centre) {
-      add(w.herd.kind, herd.n, centre, 30, { hours: w.herd.day, by: herd.side, herd: wildId(...herd.lie) }, 'herd');
+      add(herd.kind, herd.n, centre, 30, { hours: w.herd.day, by: herd.side, herd: wildId(...herd.lie) }, 'herd');
       if (tracksFree) {
         trodden(centre, herd.side, mix(X, Y, 5107) % 900);
         wayBy = herd.side;
@@ -191,7 +200,7 @@ export function populate(c: Content, X: number, Y: number, def: RoomDef, reach: 
     const from = BACK[h.side];
     const centre = spot(from === 'e' ? 70 : from === 'w' ? 160 : 80, from === 'e' ? 160 : from === 'w' ? 250 : 240, 136, 160, 14);
     if (!centre) continue;
-    add(w.herd.kind, h.n, centre, 26, { hours: w.herd.night, by: from, herd: wildId(...h.feed) }, `lie${from}`);
+    add(h.kind, h.n, centre, 26, { hours: w.herd.night, by: from, herd: wildId(...h.feed) }, `lie${from}`);
     if (tracksFree && !things.some((t) => t.id === 'herdway')) {
       trodden(centre, from, mix(X, Y, 5109) % 900);
       wayBy = from;
@@ -199,11 +208,14 @@ export function populate(c: Content, X: number, Y: number, def: RoomDef, reach: 
     }
     ways.push(w.orun.herdLie.replace('%w', WAY[from]));
   }
-  // Everything else that lives here, by the kind of country.
+  // Everything else that lives here, by the kind of country; and what only one of the countries has,
+  // which is dealt first and by dice of its own, so that no more of the rest are moved for it than need be.
+  const only = kept || great ? [] : countryAt(c, X, Y)?.live ?? [];
+  const theirs = stream(mix(X, Y, f.seed, 5113));
   if (!kept)
-    for (const life of w.live) {
+    for (const life of [...only, ...w.live]) {
       const odds = life.in[biome] ?? 0;
-      const roll = r();
+      const roll = (only.includes(life) ? theirs : r)();
       if (!odds || roll >= odds || (life.with && !placed.has(life.with))) continue;
       const n = life.n[0] + Math.floor(r() * (life.n[1] - life.n[0] + 1));
       const at = spot(40, 280, 132, 166, 10);
@@ -715,7 +727,7 @@ function watch(sim: Sim, w: WildlifeDef, noun?: string): boolean {
   sim.state.flags[`wild.known.${a.ref}`] = true;
   if (first) sim.award(`wild.watched.${a.ref}`, 1);
   practiseOnce(sim, `watch.${a.ref}.${sim.state.room}`, 'tracking', first ? 10 : 4);
-  const herd = def.id === w.herd.kind ? herdTold(sim, w, a) : null;
+  const herd = inHerds(sim.content, def.id) ? herdTold(sim, w, a) : null;
   sim.say(herd ?? w.watch[a.ref] ?? w.words.watchNothing);
   return true;
 }
@@ -724,7 +736,7 @@ function watch(sim: Sim, w: WildlifeDef, noun?: string): boolean {
 function whereabouts(sim: Sim, w: WildlifeDef, noun: string): boolean {
   const kind = kindNamed(sim, noun);
   if (!kind) return sim.content.frontier?.afar?.some((x) => x.nouns?.includes(noun)) ? (sim.say(w.words.whereAfar), true) : false;
-  if (kind === w.herd.kind) {
+  if (inHerds(sim.content, kind)) {
     // Here, if they keep this place; else from the herds watched.
     const here = (sim.room.spawns ?? []).find((s) => s.herd && s.kind === kind);
     if (here && sim.state.flags[`herd.known.${here.id.includes(':herd') ? sim.state.room : here.herd}`]) {

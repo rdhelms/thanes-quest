@@ -10,7 +10,7 @@
 // in the weather it was written with; and on gentle, it is only to be looked at.
 
 import { all } from './rules';
-import { cellOf, depthOf, kindAt, parseWild } from './frontier';
+import { cellOf, countryAt, depthOf, kindAt, parseWild } from './frontier';
 import { hasPerk } from './growth';
 import { mix } from './noise';
 import { windowNear } from './settle';
@@ -51,10 +51,25 @@ function spell(c: Content, k: number, w: Table = c.weather!): SkyKind {
   return seq[k];
 }
 
-/** The weather in the country at a tick: forced, for a test or a look, by the flag `sky.is`. */
+/**
+ * What the weather of the whole country comes out as where the player is: the countries beyond the
+ * first wall each make something of their own of it (RegionDef.sky), a spell at a time.
+ */
+function madeOf(sim: Sim, k: SkyKind, slot: number): SkyKind {
+  const at = parseWild(sim.state.room);
+  const turn = at && countryAt(sim.content, ...at)?.sky?.[k];
+  return turn && mix(slot, 17, sim.content.frontier!.seed, 6011) % 100 < turn[1] ? turn[0] : k;
+}
+
+/** The weather out where the player is, at a tick: forced, for a test or a look, by the flag `sky.is`. */
 export function skyAt(sim: Sim, tick = sim.state.tick): SkyKind {
   const forced = sim.state.flags['sky.is'];
   if (typeof forced === 'string' && sim.content.weather?.kinds[forced as SkyKind]) return forced as SkyKind;
+  return madeOf(sim, skyOver(sim, tick), Math.floor(Math.max(0, tick) / sim.content.weather!.slot));
+}
+
+/** The weather of the country as a whole. */
+function skyOver(sim: Sim, tick: number): SkyKind {
   const slot = sim.content.weather!.slot;
   const now = Math.floor(Math.max(0, tick) / slot);
   if (!thawing(sim)) return spell(sim.content, now);

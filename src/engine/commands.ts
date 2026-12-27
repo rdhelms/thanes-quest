@@ -31,6 +31,7 @@ import { aimsOf, castAtThing, chooseAim, chooseSpell, glow, harden, learnUse, pa
 import { roadSays, settleJournal, settleLine } from './settle';
 import { settlerSays, settlerShrugs } from './settletalk';
 import { nearestGround, reachable } from './walk';
+import { greatHands } from './greats';
 import { landAbout, landLine, landLook, landWay } from './outlook';
 import { askedNews, greeted, tellLine, hasToSay, takenIn } from './tidings';
 import { putting, ways } from './voice';
@@ -2241,6 +2242,8 @@ function carryOut(sim: Sim, line: string, afoot = false): void {
   const told = tellLine(sim, line, afoot);
   if (told === null) return;
   line = told;
+  // "Climb the great fir", "search the hold": about a landmark, where one stands.
+  if (greatHands.line?.(sim, line, afoot)) return;
   // "Buy two draughts", "sell all the pelts".
   if (orderLine(sim, line, afoot) || tradeLine(sim, line, afoot)) return;
   // ...and said in the yard of one, or anywhere else.
