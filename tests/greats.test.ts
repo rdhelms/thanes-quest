@@ -170,6 +170,21 @@ describe('the four countries', () => {
     expect(Object.fromEntries(['heartwood', 'eiderdown', 'shedantler', 'blackglass'].map((k) => [k, [...(lying[k] ?? [])]]))).toEqual({ heartwood: ['tall'], eiderdown: ['broken'], shedantler: ['bare'], blackglass: ['black'] });
   });
 
+  it('give what their things are for: a night out in the quilt, a bigger load behind the sledge', () => {
+    const night = game(wildId(one('stonehead').X, one('stonehead').Y));
+    night.state.flags['sky.is'] = 'clear';
+    night.state.tick = Math.round(DAY_LENGTH * 3.72);
+    night.p.inv.quilt = 1;
+    night.p.hp = 5;
+    expect(does(night, 'sleep in the quilt')).toContain('It is morning');
+    expect(night.p.hp).toBe(night.p.maxHp);
+    const could = night.limit();
+    night.give('handsledge');
+    expect(night.limit()).toBe(could + 30);
+    does(night, 'drop the hand sledge');
+    expect(night.p.inv.handsledge).toBe(1);
+  });
+
   it('are named to whoever comes into them, once', () => {
     const land = countryAt(content, one('iceship').X, one('iceship').Y)!;
     const sim = game();
