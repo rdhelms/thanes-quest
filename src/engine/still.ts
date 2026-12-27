@@ -379,6 +379,9 @@ function hands(sc: Scene, p: P): void {
   sc.put(p.x - 4, p.y, R.gold, 0.95, p.y + 2);
 }
 
+/** How each of the great landmarks looks from `d` cells off, standing on the skyline at (x, y): greatart.ts has them, and comes later. */
+export const SKYLINE: Record<string, (put: (px: number, py: number, shade?: number) => void, x: number, y: number, d: number) => void> = {};
+
 /**
  * A place seen a long way off, on the horizon at (x, y): smaller and paler the more screens off it
  * is (`r`). v: 'oak' a great dead tree; 'gate' two square towers in a long wall; 'dolmen' a stone
@@ -412,7 +415,8 @@ function far(sc: Scene, p: P): void {
     if (shade >= 0.85) sc.put(px, py, R.snow, shade, 1);
     else sc.put(px, py, R.stone, shade, 1);
   };
-  if (p.v === 'oak') {
+  if (SKYLINE[p.v!]) SKYLINE[p.v!](put, x, y, d);
+  else if (p.v === 'oak') {
     // A trunk and a crown of bare limbs, each forking twice.
     const h = Math.round(36 / d + 6);
     const t = Math.max(1, Math.round(4 / d));

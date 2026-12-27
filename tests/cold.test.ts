@@ -19,7 +19,7 @@ const NIGHT = DAY_LENGTH * 3 + 0.66 * DAY_LENGTH;
 
 /** The nearest screen of a kind of country, with or without wood standing in it, and nothing living there by day. */
 function screen(kind: string, wood: boolean, min = 2): string {
-  for (let r = min; r < 9; r++)
+  for (let r = min; r < 17; r++)
     for (let x = -r; x <= r; x++)
       for (let y = -r; y <= r; y++) {
         if (Math.max(Math.abs(x), Math.abs(y)) !== r || kindAt(content, x, y) !== kind || depthOf(content, x, y) < 1) continue;
@@ -62,8 +62,8 @@ describe('the cold', () => {
     // An open fell lets more of it through than a pinewood.
     expect(bite(out(OPEN))).toBeGreaterThan(bite(out(PINES)));
     // Further out, the wind (drawn driving the snow) blows harder, and bites harder.
-    const far = screen('pines', true, 7);
-    expect(bite(out(far))).toBeGreaterThan(bite(out(PINES)));
+    const far = screen('open', false, 16);
+    expect(bite(out(far))).toBeGreaterThan(bite(out(OPEN)));
   });
 
   it('comes back at home, under a roof, by a fire, and at the warm stone under the Giant\'s Table', () => {

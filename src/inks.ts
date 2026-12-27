@@ -53,6 +53,14 @@ function flow(g: Ctx, pts: readonly Pt[], close = false): void {
   g.lineTo(pts[n - 1][0], pts[n - 1][1]);
 }
 
+/** Wash what has just been traced, and ink round it; or only ink along it. */
+function ink(g: Ctx, wash: string | null, w: number, with_ = INK): void {
+  if (wash) (g.fillStyle = wash), g.fill();
+  g.lineWidth = w;
+  g.strokeStyle = with_;
+  g.stroke();
+}
+
 // --- what grows, and what stands of itself
 
 const PINES = [['#5d7568', '#4c6358'], ['#5f7a5f', '#4c664c'], ['#62804f', '#4c6a3e']];
@@ -388,6 +396,15 @@ function place(g: Ctx, s: Spot, a: Atlas, put: (y: number, draw: () => void) => 
   };
   const own = stream(mix(seed, 991));
   const here = (dy: number, draw: () => void): void => put(cy + dy, draw);
+  /** The same for a great landmark, drawn larger than life about its foot. */
+  const great = (dy: number, draw: () => void): void => put(cy + dy, () => {
+    g.save();
+    g.translate(cx, cy + 14);
+    g.scale(1.4, 1.4);
+    g.translate(-cx, -cy - 14);
+    draw();
+    g.restore();
+  });
 
   switch (s.mark) {
     case 'wood':
@@ -590,6 +607,95 @@ function place(g: Ctx, s: Spot, a: Atlas, put: (y: number, draw: () => void) => 
         shape(g, [[cx - 31, cy - 14], [cx + 33, cy - 15], [cx + 25, cy - 11], [cx - 24, cy - 11]], '#8d887c', 0.7);
       });
       return open(5, 44);
+    case 'great.greatfir':
+      great(16, () => pine(g, cx, cy + 20, 54, T, own));
+      return about(9, 26, (x, y, r2) => pine(g, x, y, 13 + r2() * 4, T, r2));
+    case 'great.stonehead':
+      great(16, () => {
+        flow(g, [[cx - 26, cy + 18], [cx - 27, cy - 4], [cx - 12, cy - 19], [cx + 10, cy - 17], [cx + 18, cy - 6], [cx + 25, cy + 3], [cx + 19, cy + 7], [cx + 21, cy + 18]], true);
+        ink(g, '#cbc7ba', 1.3);
+        flow(g, [[cx + 1, cy - 3], [cx + 7, cy], [cx + 14, cy - 2]]);
+        ink(g, null, 1.4);
+        flow(g, [[cx - 3, cy - 8], [cx + 6, cy - 11], [cx + 16, cy - 7]]);
+        ink(g, null, 1);
+        hill(g, cx - 2, cy + 23, 66, 9, T, own);
+      });
+      return open(5, 36);
+    case 'great.greatfall':
+      great(10, () => {
+        mountain(g, cx - 24, cy + 14, 42, 46, T, own);
+        mountain(g, cx + 24, cy + 14, 42, 44, T, own);
+        shape(g, [[cx - 9, cy - 20], [cx + 9, cy - 20], [cx + 12, cy + 16], [cx - 12, cy + 16]], '#dfeaf0', 1.2);
+        for (const k of [-6, -2, 2, 6]) line(g, [[cx + k * 0.9, cy - 18], [cx + k * 1.2, cy + 8 + Math.abs(k)]], 0.8, '#6f93a8');
+      });
+      return about(4, 40, (x, y, r2) => pine(g, x, y, 12 + r2() * 4, T, r2));
+    case 'great.iceship':
+      here(-20, () => mere(g, cx, cy + 6, 42, 24, T, seed, own));
+      great(14, () => {
+        line(g, [[cx, cy + 8], [cx, cy - 30]], 1.8);
+        shape(g, [[cx - 16, cy - 27], [cx + 17, cy - 26], [cx + 15, cy - 9], [cx + 8, cy - 13], [cx + 3, cy - 5], [cx - 5, cy - 12], [cx - 14, cy - 6]], '#e4d3ac', 1);
+        for (const k of [-9, 1, 10]) line(g, [[cx + k, cy - 26], [cx + k, cy - 13]], 2.4, 'rgba(160, 50, 36, 0.7)');
+        flow(g, [[cx - 30, cy - 10], [cx - 26, cy + 4], [cx - 14, cy + 13], [cx + 14, cy + 13], [cx + 26, cy + 4], [cx + 31, cy - 12], [cx + 24, cy], [cx, cy + 4], [cx - 23, cy]], true);
+        ink(g, '#8a6238', 1.2);
+      });
+      return about(4, 44, (x, y, r2) => tuft(g, x, y, T, r2));
+    case 'great.rockarch':
+      great(16, () => {
+        flow(g, [[cx - 27, cy + 18], [cx - 24, cy - 6], [cx - 8, cy - 24], [cx + 12, cy - 22], [cx + 25, cy - 4], [cx + 28, cy + 18], [cx + 15, cy + 18], [cx + 12, cy], [cx + 2, cy - 8], [cx - 8, cy - 2], [cx - 11, cy + 18]], true);
+        ink(g, '#c9c5b7', 1.4);
+        for (const [x, y] of [[-20, 4], [-15, -10], [16, -8], [20, 6]]) line(g, [[cx + x, cy + y], [cx + x + 5, cy + y + 1]], 0.7, FAINT);
+      });
+      return open(5, 38);
+    case 'great.giantribs':
+      great(14, () => {
+        for (let k = 0; k < 6; k++) {
+          const [x, h] = [cx - 26 + k * 9, 30 - Math.abs(k - 2.2) * 3.4];
+          flow(g, [[x, cy + 14], [x - 3, cy + 14 - h * 0.6], [x + 4, cy + 14 - h * 0.95], [x + 11, cy + 16 - h]]);
+          ink(g, null, 4.4);
+          ink(g, null, 2.2, '#f1ead2');
+        }
+        flow(g, [[cx + 24, cy + 14], [cx + 25, cy + 3], [cx + 33, cy], [cx + 43, cy + 9], [cx + 42, cy + 14]], true);
+        ink(g, '#f1ead2', 1.1);
+        boulder(g, cx + 32, cy + 8, 1.5, own);
+      });
+      return open(5, 42);
+    case 'great.ruinfort':
+      great(14, () => {
+        shape(g, [[cx - 6, cy + 16], [cx - 6, cy - 2], [cx + 2, cy - 4], [cx + 9, cy], [cx + 16, cy + 1], [cx + 22, cy + 7], [cx + 32, cy + 9], [cx + 32, cy + 16]], '#cfcaba', 1);
+        shape(g, [[cx + 5, cy + 16], [cx + 5, cy + 8], [cx + 9, cy + 5], [cx + 13, cy + 8], [cx + 13, cy + 16]], '#2f2018');
+        tower(g, cx - 15, cy + 16, 19, 44, true, own);
+      });
+      return open(5, 40);
+    case 'great.kettle':
+      great(14, () => {
+        shape(g, [[cx - 38, cy + 18], [cx - 20, cy], [cx - 9, cy - 16], [cx - 3, cy - 13], [cx + 4, cy - 14], [cx + 9, cy - 17], [cx + 20, cy + 1], [cx + 38, cy + 18]], '#6b5f56', 1.4);
+        for (const [x, y] of [[-14, 0], [-4, -4], [8, 2], [18, 8], [-22, 9]]) line(g, [[cx + x, cy + y], [cx + x + (x < 0 ? -5 : 5), cy + y + 8]], 0.8);
+        line(g, [[cx, cy - 12], [cx - 2, cy - 4], [cx + 2, cy + 3]], 1.6, '#c8501c');
+        smoke(g, cx + 1, cy - 16, 24, own);
+      });
+      return about(4, 42, (x, y, r2) => bare(g, x, y, 15 + r2() * 4, r2, '#4a382b'));
+    case 'great.fallenstar':
+      great(12, () => {
+        g.beginPath();
+        g.ellipse(cx, cy + 8, 34, 14, 0, 0, Math.PI * 2);
+        ink(g, '#8f8476', 1.1);
+        for (let k = 0; k < 8; k++) {
+          const t = (k / 8) * Math.PI * 2 + 0.2;
+          line(g, [[cx + Math.cos(t) * 21, cy - 4 + Math.sin(t) * 19], [cx + Math.cos(t) * (k % 2 ? 27 : 32), cy - 4 + Math.sin(t) * (k % 2 ? 24 : 29)]], 1, '#a5401c');
+        }
+        shape(g, [[cx - 14, cy + 9], [cx - 16, cy - 5], [cx - 5, cy - 16], [cx + 9, cy - 13], [cx + 16, cy], [cx + 11, cy + 10]], '#574a43', 1.4);
+        line(g, [[cx - 6, cy - 13], [cx - 2, cy - 4], [cx - 6, cy + 5]], 1.6, '#e0702a');
+        line(g, [[cx - 2, cy - 4], [cx + 8, cy + 1]], 1.4, '#e0702a');
+      });
+      return about(4, 42, (x, y, r2) => bare(g, x, y, 15 + r2() * 4, r2, '#4a382b'));
+    case 'great.glassspires':
+      great(16, () => {
+        for (const [x, w, h, lean] of [[-22, 9, 24, -7], [20, 10, 27, 8], [-10, 11, 38, -4], [9, 11, 33, 5], [0, 13, 46, 1]]) {
+          shape(g, [[cx + x - w / 2, cy + 17], [cx + x + lean, cy + 17 - h], [cx + x + w / 2, cy + 17]], '#3c3a48', 1);
+          shape(g, [[cx + x - w / 2, cy + 17], [cx + x + lean, cy + 17 - h], [cx + x - w * 0.05, cy + 17]], '#8a8aa0');
+        }
+      });
+      return about(4, 38, (x, y, r2) => boulder(g, x, y, 2.5 + r2() * 2, r2));
     default: {
       // Open country: long low hills, and what the wind does with the snow on them.
       if (r() < 0.62) {
@@ -665,6 +771,8 @@ const WASH: Record<string, [number, number, number][]> = {
   crag: [[218, 215, 206], [209, 204, 186], [193, 189, 156]],
 };
 const WASHED: Record<string, string> = { wood: 'wood', dead: 'dead', oak: 'open', mere: 'mere', bell: 'mere', water: 'mere', crag: 'crag', stone: 'crag', gate: 'crag', camp: 'wood' };
+/** What each of the countries beyond the first wall is washed with, over its own ground. */
+const LANDS: Record<NonNullable<Spot['land']>, [number, number, number]> = { tall: [150, 160, 122], broken: [172, 200, 208], bare: [200, 164, 112], black: [142, 130, 124] };
 const HEARSAY: [number, number, number] = [236, 219, 180];
 const VELLUM: [number, number, number] = [217, 193, 145];
 const smooth = (t: number): number => clamp(t) * clamp(t) * (3 - 2 * clamp(t));
@@ -712,7 +820,9 @@ function wash(a: Atlas, x0: number, y0: number, w: number, h: number): HTMLCanva
         if (s) told += f;
         if (!s?.mark) continue;
         much += f;
-        const col = WASH[WASHED[s.mark] ?? 'open'][s.thaw];
+        const own = WASH[WASHED[s.mark] ?? 'open'][s.thaw];
+        const land = s.land && LANDS[s.land];
+        const col = land ? own.map((v, q) => lerp(v, land[q], 0.55)) : own;
         (r += col[0] * f), (gr += col[1] * f), (b += col[2] * f), (n += f);
       }
       const edge = much + (vnoise(wx * 0.09, wy * 0.09, 43) - 0.5) * 0.22;
@@ -770,6 +880,20 @@ function names(g: Ctx, a: Atlas, z: number, part: { x: number; y: number; w: num
   g.textAlign = 'center';
   g.textBaseline = 'middle';
   g.lineJoin = 'round';
+  // The countries first, in wide letters, under everything.
+  for (const l of a.lands) {
+    const [cx, cy] = middle(l.x, l.y);
+    const size = (21 * clamp(z / 0.85, 0.7, 1.4)) / z;
+    g.font = `600 ${size}px ${LETTERS}`;
+    if ('letterSpacing' in g) (g as unknown as { letterSpacing: string }).letterSpacing = `${0.32 * size}px`;
+    g.lineWidth = size * 0.3;
+    g.strokeStyle = 'rgba(243, 235, 212, 0.6)';
+    g.strokeText(l.name.toUpperCase(), cx, cy + CELL.h / 2);
+    g.fillStyle = 'rgba(112, 40, 22, 0.85)';
+    g.fillText(l.name.toUpperCase(), cx, cy + CELL.h / 2);
+    const w = g.measureText(l.name.toUpperCase()).width;
+    set.push({ x: cx - w / 2, y: cy + CELL.h / 2 - size / 2, w, h: size });
+  }
   for (const s of a.spots.filter((c) => (c.named || c.goal) && c.name).sort((p, q) => rank(p) - rank(q))) {
     const [cx, cy] = middle(s.x, s.y);
     if (cx < part.x - 100 || cx > part.x + part.w + 100 || cy < part.y - 100 || cy > part.y + part.h + 100) continue;

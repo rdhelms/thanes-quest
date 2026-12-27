@@ -1,12 +1,13 @@
 // What the map has on it: the country the player knows, and what each place is drawn as. How it is
 // drawn is the browser's affair (src/chart.ts, and the inks in src/inks.ts); nothing here needs one.
 
-import { chart, depthOf, edgeOf, placeAt, type MapCell } from './frontier';
+import { chart, countryAt, depthOf, edgeOf, placeAt, type MapCell } from './frontier';
 import { clamp } from './noise';
 import { all } from './rules';
 import { chartRoads } from './settle';
 import type { Sim } from './sim';
 import { thawAt } from './thaw';
+import type { RegionDef } from './types';
 
 export type Side = 'n' | 's' | 'e' | 'w';
 
@@ -29,6 +30,8 @@ export interface Way {
 export interface Spot extends MapCell {
   /** How far the thaw has got there: 0 not at all, 1 begun, 2 well on, and in the summer and the autumn too. */
   thaw: number;
+  /** Which of the countries beyond the first wall it is in, by its look. */
+  land?: RegionDef['look'];
 }
 
 export interface Atlas {
@@ -46,6 +49,8 @@ export interface Atlas {
   y0: number;
   x1: number;
   y1: number;
+  /** The countries come to so far, by name, and the place in each that its name is lettered over. */
+  lands: { name: string; x: number; y: number }[];
   /** Every roof of the village has a fire under it, not only the one. */
   lit: boolean;
 }
@@ -53,7 +58,7 @@ export interface Atlas {
 export function atlas(sim: Sim): Atlas {
   const c = sim.content;
   const { flags, room } = sim.state;
-  const spots: Spot[] = chart(c, flags, room).map((s) => ({ ...s, thaw: s.mark ? Math.min(2, thawAt(sim, placeAt(c, s.x, s.y))) : 0 }));
+  const spots: Spot[] = chart(c, flags, room).map((s) => ({ ...s, thaw: s.mark ? Math.min(2, thawAt(sim, placeAt(c, s.x, s.y))) : 0, land: countryAt(c, s.x, s.y)?.look }));
   const at = new Map(spots.map((s) => [`${s.x},${s.y}`, s]));
   const here = spots.find((s) => s.here);
   const walls = new Map<string, Wall>();
@@ -81,10 +86,17 @@ export function atlas(sim: Sim): Atlas {
         // (From one pond or wood to the next there is no path of its own: each runs to a place with a name.)
         if (trodden(x, y) && (s.x % 2 === 0 ? s.y % 2 === 0 || side === 's' : side === 'e') && (x % 2 === 0 || y % 2 === 0)) path(s.x, s.y, side), path(x, y, side === 'e' ? 'w' : 'n');
   }
+  // A country's name goes where most of what is known of it is.
+  const lands = (c.frontier?.countries ?? []).filter((l) => flags[`land.${l.look}`]).flatMap((l) => {
+    const mine = spots.filter((s) => s.mark && s.land === l.look);
+    const about = (s: Spot): number => mine.filter((o) => Math.max(Math.abs(o.x - s.x), Math.abs(o.y - s.y)) <= 2).length;
+    const best = mine.map((s) => ({ s, n: about(s) })).sort((p, q) => q.n - p.n)[0]?.s;
+    return best ? [{ name: l.name, x: best.x, y: best.y }] : [];
+  });
   const xs = spots.map((s) => s.x);
   const ys = spots.map((s) => s.y);
   return {
-    spots, at, walls: [...walls.values()], roads, paths: [...paths.values()],
+    spots, at, walls: [...walls.values()], lands, roads, paths: [...paths.values()],
     x: here?.x ?? 0, y: here?.y ?? 0,
     x0: Math.min(0, ...xs), y0: Math.min(0, ...ys), x1: Math.max(0, ...xs), y1: Math.max(0, ...ys),
     lit: !!c.frontier?.afar?.some((a) => a.v === 'smokes' && all(sim, a.if ?? [])),

@@ -418,7 +418,8 @@ const NUMBERS = ['', 'a', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight
 /** A foe, or a pack of them, as a sentence would begin with them: "A wolf", "Three wolves", "The Greyback". */
 /** One word made many: a wolf, two wolves; a fox, two foxes; a deer, two deer. */
 function pluralWord(w: string): string {
-  if (/(deer|ptarmigan|sheep)$/.test(w)) return w;
+  if (/(deer|elk|ptarmigan|sheep)$/.test(w)) return w;
+  if (/\box$/.test(w)) return w + 'en';
   if (/man$/.test(w)) return w.slice(0, -2) + 'en';
   if (/f$/.test(w)) return w.slice(0, -1) + 'ves';
   if (/(x|s|ch|sh)$/.test(w)) return w + 'es';

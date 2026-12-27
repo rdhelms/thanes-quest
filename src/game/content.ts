@@ -21,6 +21,7 @@ import { RAGNA_HOME, ragnaFolk } from './data/ragna';
 import { music } from './data/music';
 import { opening } from './front';
 import { fallbacks } from './data/text';
+import { greatNouns } from './data/countries';
 import { vocab } from './data/vocab';
 import { cold, coldItems, coldRules, warmthAsked, warmthTopics } from './data/cold';
 import { land } from './data/land';
@@ -1098,7 +1099,7 @@ export const content: Content = {
   vocab: {
     ...vocab,
     verbs: { ...vocab.verbs, ...makeVerbs, ...Object.fromEntries(Object.entries(wildVerbs).map(([k, v]) => [k, [...(vocab.verbs[k] ?? []), ...v]])) },
-    nouns: { ...vocab.nouns, ...brewNouns(brew), ...makeNouns, ...spoilNouns, ...settleNouns, ...Object.fromEntries(Object.entries(wildNouns).map(([k, v]) => [k, [...(vocab.nouns[k] ?? []), ...v]])), stag: [...(vocab.nouns.stag ?? []), 'herd', 'herds', 'hind', 'hinds', 'red deer'] },
+    nouns: { ...vocab.nouns, ...brewNouns(brew), ...makeNouns, ...greatNouns, ...spoilNouns, ...settleNouns, ...Object.fromEntries(Object.entries(wildNouns).map(([k, v]) => [k, [...(vocab.nouns[k] ?? []), ...v]])), stag: [...(vocab.nouns.stag ?? []), 'herd', 'herds', 'hind', 'hinds', 'red deer'] },
   },
   wildlife,
   drawn,

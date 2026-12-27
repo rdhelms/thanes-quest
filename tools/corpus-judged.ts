@@ -30,6 +30,8 @@ type Judged = [why: string, line: RegExp, room?: RegExp];
 
 /** Refusals that are true and enough: the thing is not there, or the line could be answered no better. */
 export const FAIR: Judged[] = [
+  // Past the first wall the country is another than it was when these were typed (data/countries.ts), and what they were said to is not in it.
+  ['another country now', /^(?:look at (?:the )?(?:deer|flag|ice|snowshoes)|shoot the deer|take (?:reed root|starwort)|go to (?:the wolf's-beard|fire)|eat the venison|wear snowshoes)$/, /^wild_(?:3_[789]|1_9|-5_8|8_-5)$/],
   // What the tester saw had gone, or not yet come, when the saved game was taken up again.
   ['not there', /^(?:look at|attack|search|shoot|take|open|get) (?:deer|stag|wolf|iska|chest|figure|sack|step|fish|bow|robber|man|tower|bones|grain|coin|grave-goods|doorway|boy|ring|bundle|amber|key|hook|dead|bearskin|bag|letter|bird|ruin|ruins|stonework|carcass|the carcass|cairn|door|sword|the toll-house|box|hare|lamb|garden)$/],
   ['not there', /^(?:look at|search) (?:body|frost|camp)$/, /^(?:tower|wild_2_7|hall)$/],
@@ -137,7 +139,7 @@ export const WRONG: [why: string, line: RegExp, got: RegExp, room?: RegExp][] = 
   ['wrong thing', /^put greyback cloak/, /grey wool cloak/],
   ['wrong thing', /^read book of frost/, /white bubbles/],
   ['wrong thing', /^look at red book/, /One room, mostly books/],
-  ['wrong thing', /^look at something dark|^look at dark thing under ice/, /There is no sky|^Boulders/],
+  ['wrong thing', /^look at something dark|^look at dark thing under ice/, /There is no sky|^Boulders/, /^(?!wild_-5_8$)/],
   ['wrong thing', /^ride sheep/, /low farmhouse/],
   ['wrong thing', /^who is here/, /I'm saving it/],
   ['wrong thing', /^put coals on hearth/, /spark into the hearth/, /^village$/],

@@ -415,8 +415,8 @@ function strongroom(n: number): VaultPiece {
     layers: WALL(67),
     props: [],
     when: [
-      { if: [not(SPRING)], props: [{ t: 'icefall', x: 160, y: FLOOR }] },
-      { if: [SPRING], props: [{ t: 'icefall', x: 160, y: FLOOR, v: 'gone' }] },
+      { if: [not(SPRING)], props: [{ t: 'shaftice', x: 160, y: FLOOR }] },
+      { if: [SPRING], props: [{ t: 'shaftice', x: 160, y: FLOOR, v: 'gone' }] },
       { if: [not(purse)], props: [{ t: 'strongbox', x: 98, y: 138, w: 34 }] },
       { if: [purse], props: [{ t: 'strongbox', x: 98, y: 138, w: 34, v: 'open' }] },
       { if: [SPRING, not(alcove)], props: [{ t: 'treasure', x: 160, y: 80, r: 6 }] },

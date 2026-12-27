@@ -7,6 +7,7 @@
 
 import { mix, stream } from './noise';
 import { chooseFind, depthOf, edgeOf, homes, keeperAt, kindAt, lair, onDeadRoad, parseWild, sights, wildId } from './frontier';
+import { greatAt } from './greats';
 import type { Content, TrailWords } from './types';
 
 export type Side = 'n' | 's' | 'e' | 'w';
@@ -47,7 +48,7 @@ function open(c: Content, X: number, Y: number): boolean {
   const kind = kindAt(c, X, Y);
   if (!kind || kind === 'valley' || kind === 'pass' || depthOf(c, X, Y) < 1) return false;
   const id = wildId(X, Y);
-  if (sights(c).has(id) || onDeadRoad(c, X, Y) || keeperAt(c, X, Y)) return false;
+  if (sights(c).has(id) || greatAt(c, X, Y) || onDeadRoad(c, X, Y) || keeperAt(c, X, Y)) return false;
   if (Object.values(homes(c)).some(([x, y]) => x === X && y === Y)) return false;
   if ((c.frontier?.haunts ?? []).some((h) => { const at = lair(c, h.kind); return !!at && at[0] === X && at[1] === Y; })) return false;
   return true;
@@ -56,7 +57,7 @@ function open(c: Content, X: number, Y: number): boolean {
 /** What, if anything, a trail would come to in a cell: its words' key, and who made it. */
 function endAt(c: Content, X: number, Y: number): { kind: string; by: Trail['by'] } | null {
   const t = c.frontier?.trails;
-  if (!t || depthOf(c, X, Y) < 1) return null;
+  if (!t || depthOf(c, X, Y) < 1 || greatAt(c, X, Y)) return null;
   const roll = stream(mix(X, Y, c.frontier!.seed, 9091))();
   if ((c.frontier?.haunts ?? []).some((h) => { const at = lair(c, h.kind); return !!at && at[0] === X && at[1] === Y; })) return null;
   const keeper = keeperAt(c, X, Y);

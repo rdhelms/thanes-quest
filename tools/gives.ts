@@ -30,6 +30,7 @@ const JUDGED: [RegExp, string][] = [
   [/^(?:mend the roof|build a|put a roof|put the glass|gather wood|stack wood|hang food|what does this place need|claim|do up the house|go into the (?:bedroom|workshop)|sweep the snow|patch the roof|fix the stool|put something on the shelf|go inside|enter$)/, 'work on a house, which says itself what it wants'],
   [/^(?:give (?:them|meat)|lead the ewe|help with|fill the woodstack|dig out the door|build up their fire|break a branch|light (?:a fire against|their fire)|cast (?:mend|flame|light)$)/, 'what somebody has asked for, or stands there without'],
   [/^(?:follow|go deeper|push the (?:door|slab)|pray|make (?:a wish|something)|brew$|tell them the news|pay the toll|search)/, 'what the place is for'],
+  [/^(?:lay a hand on the brow|go in at the gate|go in behind the ice)$/, 'the look of the landmark says it: the brow worn by hands, the gate, the gap in the ice'],
   [/^call Ash$/, 'only once she is named, and has been called to'],
   [/^put the bottle on the table$/, 'Marta says where to put it'],
   [/^(?:keep watch|dig the snow)$/, 'only once it has been asked for'],

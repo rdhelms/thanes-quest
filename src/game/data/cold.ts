@@ -21,7 +21,7 @@ export const cold: ColdDef = {
   roof: 0.1,
   fire: 0.45,
   stages: [60, 25, 8],
-  wood: { pine: 0.6, deadtree: 1, greatoak: 2 },
+  wood: { pine: 0.6, deadtree: 1, greatoak: 2, bole: 1.5 },
   most: 6,
   fuel: 'firewood',
   axe: 'hatchet',
@@ -113,6 +113,9 @@ export const coldRules: Rule[] = [
   { on: ['wait|sit|watch|camp|sleep nightfall'], if: [{ calm: true }, { night: true }], do: [{ say: 'It is dark already.' }] },
   { on: ['wait|sit|watch|camp|sleep nightfall'], if: [{ calm: true }], do: [{ run: 'waitTill', arg: 'night' }] },
   { on: ['wait|sit|watch|camp clearsky'], if: [{ calm: true }], do: [{ run: 'waitTill', arg: 'clear' }] },
+  // With something to sleep in, no fire is wanted.
+  { on: ['sleep', 'sleep *', 'camp', 'use quilt', 'wait|sit|watch|camp daybreak'], if: [...OUT, { has: 'quilt' }, { not: { fire: true } }, { calm: true }, { night: true }], do: [{ run: 'sleepOut', arg: 'quilt' }] },
+  { on: ['sleep quilt', 'use quilt', 'enter quilt'], if: [{ has: 'quilt' }, { not: { night: true } }], do: [{ say: 'It is for the night. In the day you would only be a warm person lying down.' }] },
   // Resting: by a fire, out here, a night can be slept through, or an hour sat out.
   { on: ['sleep', 'sleep *', 'wait', 'wait *'], if: [...OUT, { fire: true }, { calm: true }, { night: true }], do: [{ run: 'sleepOut' }] },
   { on: ['sleep', 'sleep *', 'wait', 'wait *'], if: [...OUT, { fire: true }, { calm: true }], do: [{ run: 'sitOut' }] },

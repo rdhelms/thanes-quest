@@ -16,6 +16,6 @@ describe('ORUN, where people have been', () => {
     expect(said.match(/ORUN/g)).toHaveLength(1);
   });
   it('counts the floors there are under a tower', () => {
-    expect(orunAt('wild_-10_2')[0]).toContain('eight floors of it');
+    expect(orunAt('wild_-12_4')[0]).toContain('eight floors of it');
   });
 });

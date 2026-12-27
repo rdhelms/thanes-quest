@@ -701,6 +701,8 @@ export interface ItemDef {
    * nothing. A string is what is said when somebody tries.
    */
   keep?: boolean | string;
+  /** Carrying it, a night can be slept through out in the country with no fire. */
+  bed?: true;
   /** Carrying it lets the player carry this much more: a better pack, a frame to carry it on. */
   carry?: number;
   /** The name of more than one, where adding an s will not do. */
@@ -1348,6 +1350,76 @@ export interface TrailWords {
   more?: { on: string[]; say: string }[];
 }
 
+export interface RegionDef {
+  /** What it is called, lettered across the map. */
+  name: string;
+  /** How it is drawn (land.ts, vista.ts): tall timber, broken water, bare fell, or black ground. */
+  look: 'tall' | 'broken' | 'bare' | 'black';
+  /** What its land runs to, as weights: any of pines, open, mere, crags and deadwood. */
+  odds: Record<string, number>;
+  /** What may lie underfoot, by kind of place, where that is not what it would be anywhere (LandDef.ground). */
+  ground?: Record<string, string[]>;
+  /** What the first of it to be come to says of it. */
+  into: string;
+  /** Which landmarks stand in it, turn and turn about. */
+  greats: string[];
+  /** How a place in it opens its description, by kind of place, where the lines for any country will not do (FrontierDef.text). */
+  opens?: Record<string, string[]>;
+  /** What its places are called, by kind of place, put together as any country's are (a first word and a second). */
+  names?: Record<string, { first: string[]; second: string[] }>;
+  /** How hard the cold bites here, against anywhere else. */
+  bite?: number;
+  /** What its own weather makes of the country's: for each kind, what it may come out as instead, and how often, out of a hundred. */
+  sky?: Partial<Record<SkyKind, [SkyKind, number]>>;
+  /** The animals nowhere else has, over and above the common ones; and what goes in herds here, if it is not the deer. */
+  live?: WildlifeDef['live'];
+  herd?: { kind: string; feed: string[]; shelter: string[]; odds: number; n: [number, number] };
+}
+
+/** One kind of great landmark: something as big as the picture will take, to be seen from a long way off and worth reaching. */
+export interface GreatDef {
+  /** What each of its kind is called, in turn. */
+  names: string[];
+  /** The kind of country it makes of the place it stands in. */
+  kind: string;
+  nouns: string[];
+  /** How the place opens its description, and what LOOK says of the thing itself. */
+  opens: string;
+  look: string;
+  /** What can be made out from a long way off: "a tree that stands up out of the wood like a mast". */
+  far: string;
+  try: string[];
+  /** Somebody has it: who, by how far out it is; what the one who speaks for them calls; and how it looks with them gone. */
+  held?: { bands: string[][]; warn: string; left: string };
+  use: GreatUse;
+  /** What else may be said to it by somebody typing, and what comes of that. */
+  more?: { on: string; say: string }[];
+}
+
+/** What there is to be had by going up to a landmark (greatuse.ts). */
+export interface GreatUse {
+  /** Every way of asking for it, as a pattern; how near it has to be done from; and how long it takes. */
+  on: string;
+  d?: number;
+  time?: number;
+  say: string;
+  /** What is said of it when there is nothing more to be had, for now or for good. */
+  after?: string;
+  /** How long until there is something to be had again. Without it, once is all. */
+  every?: number;
+  /** From the top of it the country is seen for so many cells round, and the other landmarks well past that. */
+  view?: number;
+  /** Things to be had, and silver, which is more the further out it is; and of these, the first that is not carried already. */
+  gives?: [item: string, n: number][];
+  silver?: number;
+  kit?: string[];
+  /** Health and mana made whole; warmth put back; and one of the hero's boons (a flag, for so many ticks). */
+  mends?: true;
+  warms?: number;
+  boon?: [flag: string, ticks: number];
+  note?: string;
+}
+
 export interface FrontierDef {
   seed: number;
   /**
@@ -1381,6 +1453,14 @@ export interface FrontierDef {
   under: string;
   /** How common each kind of country is, as weights. */
   odds: Record<string, number>;
+  /**
+   * The countries beyond the first wall, one to a march, counting out from the one behind it: what the
+   * land there runs to instead of `odds`, how it looks, and which of the great landmarks stand in it.
+   * Past the last of them every country has something of all the rest.
+   */
+  countries?: RegionDef[];
+  /** The great landmarks (see greats.ts), by the prop each is drawn as. */
+  greats?: Record<string, GreatDef>;
   /** Cells whose kind of country is settled by hand, not by the dice: "x,y" to a kind (a steading somebody is to live at, say). */
   kinds?: Record<string, string>;
   /**
@@ -2527,6 +2607,8 @@ export interface MakeStuff {
   took: string;
   /** For LOOK: a sentence for it, seen from where one stands. */
   here: string[];
+  /** Only in one of the countries beyond the wall, by its look (RegionDef). */
+  land?: RegionDef['look'];
 }
 
 export interface MakeRecipe {

@@ -3,7 +3,7 @@
 // vault every time, and no two quite alike. Where one stands, and everything about it, comes from
 // its cell's position alone, so nothing of it is stored but what the player has done there.
 
-import { TOUGHEST, cellOf, cryptId, depthOf, edgeOf, homes, keeperAt, kindAt, lair, onDeadRoad, roomOf, sights, wildId, withArticle } from './frontier';
+import { TOUGHEST, cellOf, cryptId, depthOf, edgeOf, homes, keeperAt, lair, onDeadRoad, rolledKind, roomOf, sights, wildId, withArticle } from './frontier';
 import { mix, stream } from './noise';
 import { dealt } from './glimpse';
 import { plantLook } from './brew';
@@ -78,7 +78,7 @@ function rolled(c: Content, X: number, Y: number): VaultDef | null {
   const k = `${X},${Y}`;
   if (mine.has(k)) return mine.get(k)!;
   const found = ((): VaultDef | null => {
-    const kind = kindAt(c, X, Y);
+    const kind = rolledKind(c, X, Y);
     const depth = depthOf(c, X, Y);
     const fits = f.vaults!.filter((v) => kind && v.biomes.includes(kind) && depth >= (v.minDepth ?? 1));
     if (!fits.length) return null;
@@ -87,7 +87,7 @@ function rolled(c: Content, X: number, Y: number): VaultDef | null {
     const def = fits.find((v) => (r -= v.odds) < 0);
     if (!def) return null;
     const id = wildId(X, Y);
-    if (sights(c).has(id) || onDeadRoad(c, X, Y) || keeperAt(c, X, Y)) return null;
+    if (sights(c).has(id) || onDeadRoad(c, X, Y) || keeperAt(c, X, Y, rolledKind)) return null;
     if (Object.values(homes(c)).some(([x, y]) => x === X && y === Y)) return null;
     if ((f.haunts ?? []).some((h) => { const at = lair(c, h.kind); return !!at && at[0] === X && at[1] === Y; })) return null;
     if ((['n', 's', 'e', 'w'] as const).some((w) => edgeOf(c, X, Y, w) !== 'open')) return null;

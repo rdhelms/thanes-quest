@@ -738,7 +738,15 @@ export const behaviours: Record<string, Behaviour> = {
   },
 
   /** A night slept by a fire out in the country: built up, and fed in snatches till morning. */
-  sleepOut: (sim) => {
+  sleepOut: (sim, arg) => {
+    if (arg === 'quilt') {
+      sim.state.flags['hero.pose'] = 'sit';
+      sim.say('You find what lee there is, get into the quilt with your boots on, and pull it over your head.');
+      behaviours.pass(sim, 'dawn');
+      behaviours.rest(sim);
+      warm(sim, 100);
+      return sim.say('It is morning, and there is frost on the outside of the quilt and none on the inside. You are whole, and warm through.');
+    }
     feed(sim, sim.state.tick + DAY_LENGTH);
     sim.state.flags['hero.pose'] = 'sit';
     sim.say('You build the fire up, lie down with your back to it, and sleep in snatches, waking to feed it. Something comes to the edge of the light once, and looks, and goes away again.');

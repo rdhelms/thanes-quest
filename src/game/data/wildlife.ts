@@ -116,6 +116,72 @@ export const wildEnemies: Record<string, EnemyDef> = {
       },
     },
   },
+  // What only one of the countries beyond the wall has (countries.ts).
+  elk: {
+    id: 'elk', name: 'elk', nouns: ['elk'], ai: 'prey', hp: 16, dmg: 0, speed: 2.3,
+    spec: { body: 'deer', size: 1.5, skin: 'brown', hair: 'brown', hairStyle: 'short', tunic: 'brown', legs: 'brown', boots: 'brown' },
+    look: 'An elk, as tall at the shoulder as a door, with a long sad face and moss hanging off its antlers.',
+    about: ['An elk is stripping the bark off a tree, taller than you are.', '%s are stripping the bark off the trees, taller than you are.'],
+    kills: '',
+    death: [{ give: 'venison', n: 2, took: 'More meat than you can well carry, and the hide.' }, { give: 'deerhide', n: 2 }],
+    habit: {
+      shy: 60,
+      doing: {
+        flee: ['An elk is going off through the trees at a trot, in no great hurry, over things you would have to climb.', '%s are going off through the trees at a trot, over things you would have to climb.'],
+        move: ['An elk is walking along by itself, putting its feet down like something on stilts.', '%s are walking along, putting their feet down like something on stilts.'],
+        held: ['An elk stands stopped, with a strip of bark hanging out of its mouth.', '%s stand stopped, with bark hanging out of their mouths.'],
+      },
+    },
+  },
+  eider: {
+    id: 'eider', name: 'eider', nouns: ['eider'], ai: 'prey', hp: 3, dmg: 0, speed: 1,
+    spec: { body: 'bird', size: 1.35, skin: 'white', hair: 'ink', hairStyle: 'short', tunic: 'white', legs: 'white', boots: 'white' },
+    look: 'An eider, black below and white above, as fat as a cushion, and sitting on the ice as if it were one.',
+    about: ['An eider duck is sitting on the ice, talking to itself.', '%s are sitting about on the ice, saying "oo" to each other, like people being told something.'],
+    kills: '',
+    death: [{ give: 'eiderdown', took: 'A bird, and a great deal of down.' }, { give: 'feather' }],
+    habit: {
+      shy: 44,
+      flies: true,
+      flock: true,
+      doing: {
+        fly: ['An eider is off, low and heavy, all wings.', '%s are off, low and heavy, in a line.'],
+        move: ['An eider is coming in low over the ice, with its feet out.', '%s are coming in low over the ice, with their feet out.'],
+        held: ['An eider hangs in the air with its neck stuck out.', '%s hang in the air with their necks stuck out.'],
+      },
+    },
+  },
+  reindeer: {
+    id: 'reindeer', name: 'reindeer', nouns: ['reindeer'], ai: 'prey', hp: 6, dmg: 0, speed: 2.6,
+    spec: { body: 'deer', size: 1, skin: 'grey', hair: 'grey', hairStyle: 'short', tunic: 'grey', legs: 'grey', boots: 'grey' },
+    look: 'A reindeer, grey as the weather, with feet like snowshoes. They click when it walks.',
+    about: ['A reindeer is digging through to the moss with a forefoot.', '%s are digging through to the moss with their forefeet, and clicking as they walk.'],
+    kills: '',
+    death: [{ give: 'venison' }, { give: 'deerhide', took: 'Venison, and a thick grey hide.' }],
+    habit: { ...deerHabit, shy: 70, doing: {
+      rest: ['A reindeer is lying down with its back to the wind, chewing.', '%s are lying down with their backs to the wind, chewing.'],
+      move: ['A reindeer is going by, clicking.', '%s are going by in a string, all clicking.'],
+      flee: ['A reindeer is running with its head up and its legs out sideways.', '%s are running, all as one, like a cloth being pulled off a table.'],
+      held: ['A reindeer stands stopped with one foot up.', '%s stand stopped, a whole herd of them, like something set out for a game.'],
+    } },
+  },
+  muskox: {
+    id: 'muskox', name: 'musk ox', nouns: ['muskox'], ai: 'prey', hp: 26, dmg: 0, speed: 1.7,
+    spec: { body: 'sheep', size: 1.7, skin: 'brown', hair: 'brown', hairStyle: 'short', tunic: 'brown', legs: 'brown', boots: 'brown' },
+    look: 'A musk ox: a haystack with a face. It has come here to stand on the warm ground.',
+    about: ['A musk ox is standing on the warm ground, steaming.', '%s are standing on the warm ground with their heads together, steaming.'],
+    kills: '',
+    death: [{ give: 'venison', n: 3, took: 'Meat for a week, and as much hide as you can roll up.' }, { give: 'deerhide', n: 2 }],
+    habit: {
+      shy: 40,
+      flock: true,
+      doing: {
+        flee: ['A musk ox is off, with its skirts flying.', '%s are off, shoulder to shoulder, with their skirts flying.'],
+        move: ['A musk ox is walking along, sweeping the ash with its coat.', '%s are walking along, sweeping the ash with their coats.'],
+        held: ['A musk ox stands stopped. It is not easy to tell.', '%s stand stopped. It is not easy to tell.'],
+      },
+    },
+  },
 };
 
 export const wildItems: Record<string, ItemDef> = {
@@ -206,6 +272,10 @@ export const wildlife: WildlifeDef = {
     'iska.ptarmigan': 'ISKA. The ptarmigan stop where they are, one with its wings half open, and do not move again.',
     'iska.fox': 'ISKA. The fox stops with one forefoot lifted, as still as a carving of a fox.',
     'iska.deer': 'ISKA. The deer stop in the middle of a step, every one, and their breath hangs white in front of them.',
+    'iska.elk': 'ISKA. The elk stops chewing.',
+    'iska.eider': 'ISKA. The eiders stop, every one with its beak open, and it is suddenly very quiet.',
+    'iska.reindeer': 'ISKA. The clicking stops.',
+    'iska.muskox': 'ISKA. The musk oxen stop where they are, which is where they were.',
     'iska.raven': 'ISKA. The ravens stop in the air with their wings spread, and hang there like rags on a line.',
     iskaHole: 'ISKA. The black water in the hole goes white and still, and is ice again.',
     foxCaught: 'The fox comes down on the hare before it can get going, and that is that.',
@@ -229,6 +299,10 @@ export const wildlife: WildlifeDef = {
     'catch.ptarmigan': 'You take the ptarmigan up, as you would a pear off a branch. It never knew. The rest of what the word held feels it let go.',
     'catch.fox': 'You could. But a fox held still is still a fox, and it would wake up in your arms.',
     'catch.deer': 'You put a hand on its neck. Under the frost its coat is warm, and you can feel its heart going. When the word lets go of it, it will be gone before it knows you were there.',
+    'catch.elk': 'You would need another elk.',
+    'catch.eider': 'You take one under your arm. It is all down and no bird. The rest of what the word held feels it let go, and so does this one.',
+    'catch.reindeer': 'You put a hand on its neck. The coat is so thick that you cannot find the deer.',
+    'catch.muskox': 'You get your arms about a third of the way round, and wonder what you had been going to do next.',
     'catch.raven': 'You leave it hanging there. Nobody eats raven, and nobody who has met one would care to.',
     snareNone: 'You have no snare. A hunter would: Toke, in Hollowmere, or Brekka, who makes them.',
     snareSet: 'You find a hare\'s run, a narrow way trodden into the snow from cover to cover, and set the snare across it on its peg, a fist above the snow. It wants leaving through a night.',
@@ -274,8 +348,16 @@ export const wildlife: WildlifeDef = {
     'scent.fox': 'fox',
     'scent.raven': 'carrion',
     'scent.deer': 'deer',
+    'scent.elk': 'elk',
+    'scent.eider': 'duck',
+    'scent.reindeer': 'reindeer',
+    'scent.muskox': 'musk',
   },
   watch: {
+    elk: 'You stand still, and it goes on eating. It pulls a branch down, strips it from one end to the other, and lets it go. It looks at you once, over your head.',
+    eider: 'You watch them a while. Every so often one of them pulls a beakful of down out of its own chest and tucks it under itself. There is loose down along the edge of the ice, for anybody who wants it.',
+    reindeer: 'You watch them dig for moss. Some of them have only one antler, and one has none and looks the better for it. The rest are lying about on the moor somewhere.',
+    muskox: 'You watch them stand. When the wind changes, they all turn round.',
     deer: 'You keep still and watch. They graze with their heads down, and one of them always has its head up. Deer keep two places, one to feed in by day and one to lie up in at night, and go between them by the same way.',
     hare: 'You stand stock still and watch it. It does not move a whisker. A hare sits out the day in its form, trusting its coat, and comes out at dusk to feed; and it goes the same ways every night. A snare set on its run would take it.',
     ptarmigan: 'They peck along, talking to each other in small clucks, and never stray far apart: if one goes, they all go. They trust their colour more than their wings. They feed by day; at dusk they dig themselves into the snow, and sleep under it.',
@@ -283,6 +365,9 @@ export const wildlife: WildlifeDef = {
     raven: 'They go where something has died, and they find it before anybody else. By day, wherever ravens are going round, there is a kill under them, and whatever made it is not far off.',
   },
   orun: {
+    elk: 'an elk\'s great split prints, a long stride apart',
+    eider: 'webbed feet, a great many, all going nowhere much',
+    muskox: 'round prints as big as plates, close together, and the ash swept smooth behind them',
     herdFeed: 'deer, many times over, coming and going on one trodden way to the %w',
     herdLie: 'deer coming in from the %w at dusk and lying down together, and the hollows they left',
     hare: 'a hare\'s fours, round and round, all over the night\'s snow',
@@ -291,6 +376,10 @@ export const wildlife: WildlifeDef = {
     raven: 'ravens\' feet, and the brush of their wings',
   },
   journal: {
+    elk: 'Elk: in the Tall Woods, by ones and twos. Two hides and a lot of meat, if you can bring one down.',
+    eider: 'Eiders: on the Thousand Meres, by day. They have the best down there is.',
+    reindeer: 'Reindeer: on the Bare Fells, in herds. They shed their antlers there.',
+    muskox: 'Musk oxen: in the Cinder Country, where the ground is warm. They take a good deal of killing.',
     deer: 'Red deer: feed in the open by day, lie up among the pines at night, and keep the same way between.',
     hare: 'Mountain hares: sit tight by day and feed by night, on the same runs. A snare on a run takes them.',
     ptarmigan: 'Ptarmigan: feed in flocks by day; if one goes, all go. At night they sleep under the snow.',
@@ -409,6 +498,10 @@ export const wildOffers: { label: string; say: string; if?: Cond[] }[] = [
 
 /** Words for the animals, and for what is done with them. */
 export const wildNouns: Record<string, string[]> = {
+  elk: ['elks', 'moose', 'bull elk'],
+  eider: ['eiders', 'eider duck', 'eider ducks', 'duck', 'ducks'],
+  reindeer: ['reindeers', 'caribou'],
+  muskox: ['musk ox', 'musk oxen', 'muskoxen', 'musk cow'],
   hare: ['hares', 'mountain hare', 'mountain hares', 'white hare', 'white hares', 'rabbit', 'rabbits', 'leveret'],
   fox: ['foxes', 'red fox', 'vixen', 'reynard'],
   ptarmigan: ['ptarmigans', 'grouse', 'snow grouse', 'willow grouse', 'snow bird', 'snow birds'],

@@ -294,7 +294,7 @@ Object.assign(PROPS, {
   lampflame: draw(lampFlame),
   breach: draw(breach),
   bedding: draw(bedding),
-  icefall: draw(iceFall),
+  shaftice: draw(iceFall),
   bars: draw(bars),
   strongbox: draw(strongbox),
   bunks: draw(bunks),

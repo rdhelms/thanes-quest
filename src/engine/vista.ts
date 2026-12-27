@@ -31,15 +31,17 @@ function standing(p: Prospect): Item[] {
       const [cx, cy] = [p.X + x, p.Y - y];
       const seed = Math.floor(hash2(cx, cy, p.seed + 91) * 9000);
       const river = p.river(x, y);
+      const look = p.look(x, y);
       const birch = kind !== 'valley' && vnoise(cx * 0.4 + 70, cy * 0.4 + 70, p.seed + 81);
       // The trees come in clumps, in a wood as much as out of one.
-      for (let k = 0; k < (GROWS[kind] ?? 6); k++) {
+      const grows = (GROWS[kind] ?? 6) * (look === 'bare' ? 0 : look === 'black' && kind !== 'deadwood' ? 0.4 : look === 'broken' ? 1.4 : 1);
+      for (let k = 0; k < grows; k++) {
         const [a, b] = [hash2(k, 1, seed) - 0.5, hash2(k, 2, seed) - 0.5];
         if (kind === 'mere' && Math.hypot(a, b) < 0.38) continue;
         if (kind === 'camp' && Math.hypot(a, b) < 0.24) continue;
         if (river && Math.min(Math.abs(a), Math.abs(b)) < 0.1) continue;
         const dead = kind === 'deadwood';
-        put(x + a, y + b, dead ? (birch && birch > 0.58 ? 'burnt' : 'dead') : birch && birch > 0.6 && k % 3 ? 'birch' : 'fir', seed + k);
+        put(x + a, y + b, look === 'black' ? 'burnt' : dead ? (birch && birch > 0.58 ? 'burnt' : 'dead') : birch && birch > (look === 'broken' ? 0.36 : 0.6) && k % 3 ? 'birch' : look === 'tall' && k % 3 ? 'tall' : 'fir', seed + k);
       }
       if (kind === 'crags') for (let k = 0; k < 7; k++) put(x + (hash2(k, 3, seed) - 0.5) * 0.8, y + (hash2(k, 4, seed) - 0.5) * 0.8, 'rock', seed + k);
       if (kind === 'shrine') for (let k = 0; k < 6; k++) put(x + Math.cos(k * 1.05) * 0.16, y + Math.sin(k * 1.05) * 0.12, 'stone', seed + k);
@@ -96,7 +98,7 @@ function* land(sc: Scene, p: Prospect, hz: number): Generator<void> {
     }
     return out;
   };
-  const [grain, ledge, split] = [new NearFbm(p.seed + 95, 2), new Near(p.seed + 96), new Near(p.seed + 97)];
+  const [grain, ledge, split, blow] = [new NearFbm(p.seed + 95, 2), new Near(p.seed + 96), new Near(p.seed + 97), new NearFbm(p.seed + 98, 2)];
   const highs: Float64Array[] = [];
   for (const v of rows) {
     highs.push(at(v));
@@ -138,6 +140,9 @@ function* land(sc: Scene, p: Prospect, hz: number): Generator<void> {
       const fall = above ? (above[x] - now[x]) / (rows[i - 1] - v) : 0;
       const lit = clamp(0.8 + clamp(side * 0.07, -0.34, 0.2) + clamp(fall * 0.03, -0.16, 0.08), 0.3, 1);
       const on = !rock && wet(u, v);
+      const look = p.look(Math.round(u), Math.round(v));
+      const waste = look === 'bare' ? 1 : look === 'black' ? 2 : 0;
+      const lies = waste ? blow.at((p.X + u) * 3 + 90, (p.Y - v) * 3 + 90) : 0;
       const bare = !rock && !on && p.kind(Math.round(u), Math.round(v)) === 'crags' && Math.abs(side) + Math.abs(fall) * 0.6 > 1.6;
       for (let y = Math.max(0, y0); y <= y1 && y <= sc.walkTop + 1; y++) {
         const n = grain.at(x * 0.24, y * 0.4);
@@ -146,6 +151,12 @@ function* land(sc: Scene, p: Prospect, hz: number): Generator<void> {
           // Snow along the top of it and on its ledges; the face of it split, and paler with the air between.
           if ((crest && y - y0 < 1 + n * 2) || ledge.at(x * 0.13, y * 0.42) > 0.7) put(x, y, R.snow, 0.6 + 0.35 * n, v, h);
           else put(x, y, R.rock, clamp((side > 0 ? 0.46 : 0.24) + (n - 0.5) * 0.5 - (Math.abs(split.at(x * 0.21 + y * 0.06, y * 0.05) - 0.5) < 0.05 ? 0.16 : 0) + air * 0.36), v, h);
+        } else if (waste) {
+          // Country that keeps less of its snow: brown moor, or black ground.
+          const m = lies + (n - 0.5) * 0.5;
+          const black = waste === 2;
+          if (m > (black ? 0.62 : 0.5)) put(x, y, R.snow, (black ? 0.5 : 0.76) + 0.24 * n, v, h);
+          else put(x, y, black ? R.fur : n > 0.6 ? R.chestnut : n > 0.46 ? R.leather : R.earth, clamp((black ? 0.2 : 0.3) + 0.3 * (lit - 0.6) + 0.3 * n + air * 0.34), v, h);
         } else put(x, y, R.snow, lit * (1 - air * 0.4) + 0.72 * air * 0.4 + (n - 0.5) * 0.1, v, h);
       }
     }
@@ -165,10 +176,10 @@ function* land(sc: Scene, p: Prospect, hz: number): Generator<void> {
   function tree(it: Item, x: number, y: number, h: number, air: number): void {
     const px = (DROP / it.v) * (0.75 + 0.6 * hash2(it.s, 6, 3));
     const set = (dx: number, up: number, ramp: number, shade: number): void => put(x + dx, y - up, ramp, shade, it.v, h);
-    if (it.t === 'fir') {
-      const tall = Math.max(2, px * 1.15);
+    if (it.t === 'fir' || it.t === 'tall') {
+      const tall = Math.max(2, px * (it.t === 'tall' ? 2.1 : 1.15));
       for (let up = 0; up < tall; up++) {
-        const half = (1 - up / tall) * tall * 0.3 * (0.75 + 0.4 * ((up * 0.45) % 1));
+        const half = (1 - up / tall) * tall * (it.t === 'tall' ? 0.2 : 0.3) * (0.75 + 0.4 * ((up * 0.45) % 1));
         for (let dx = -Math.round(half); dx <= half; dx++) {
           const n = hash2(dx + it.s, up, 5);
           if (n > 0.72 && dx < half * 0.5) set(dx, up, R.snow, 0.55 + 0.35 * n);

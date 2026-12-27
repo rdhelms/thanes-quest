@@ -124,7 +124,7 @@ describe('what is to be had for looking', () => {
   it('puts what can be seen from a hilltop on the map, and leaves the going there to be done', () => {
     const at = where((x, y) => isTop(content, x, y) && overlook(content, x, y).length > 12);
     const sim = out(at);
-    const marks = (): number => spiedBy(sim).filter((c) => c.spied).length;
+    const marks = (): number => spiedBy(sim).filter((c) => c.spied && !c.mark?.startsWith('great.')).length;
     expect(marks()).toBe(0);
     const been = Object.keys(sim.state.rooms).length;
     for (const line of ['climb the hill', 'climb to the top', 'go up the ridge', 'climb up to the brow', 'scramble up the slope']) expect(said(sim, line), line).toContain(content.land!.words.say.view);

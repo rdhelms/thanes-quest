@@ -383,12 +383,21 @@ the game:
   a hot spring (bathe in it) or a fall (go in behind it), runs to a mere, and can be fished. About one
   night in four, if it is clear, the green light is up, and spells come back twice as fast; now and
   then by day a great herd goes by to the north.
+- **Countries past the first wall.** The country between each wall and the next is one of its own, with its
+  own ground, weather, animals and place names, and a stuff found nowhere nearer home: the Tall Woods (elk,
+  heartwood), the Thousand Meres (eider, eiderdown), the Bare Fells (reindeer, shed antler) and the Cinder
+  Country (musk oxen, black glass). Past the fourth wall it is all of them mixed. In them stand the great
+  landmarks: a giant fir, a stone head, a frozen waterfall, a ship in the ice, a rock arch, a row of ribs, a
+  held fort, a burning hill, a fallen star, spires of glass. Each is seen on the skyline from a few screens
+  off, is drawn and named on the map, and gives something to whoever reaches it: a view of all the country round,
+  a cure, stuff to make things of, silver, arms. They are in `src/game/data/countries.ts`.
 - **Making things.** What the country gives can be made into things that change how you play. By a
   fire, Make something (or `what can i make`, `make mittens`, `what could the hide become`) lists
   what there is stuff for: mittens, a fur hood and hide boots, each of which stops one thing the cold does to
   you; snowshoes; snares; a torch; fire arrows, which send a beast running; an amber bead, which
   brings a runeword back sooner. Brekka sews a wolfskin cloak, and Odd, with his forge lit, makes
-  iron arrows and puts rime in a blade. At home a smoke rack, a hide for the door and a fur blanket
+  iron arrows and puts rime in a blade. From past the first wall come a heartwood bow, glass arrows, a quilt to
+  sleep out in with no fire, a sledge that carries more, a worm's-tooth charm and a star-iron sword. At home a smoke rack, a hide for the door and a fur blanket
   can be put in, and each does something. What is worn shows on you. Rime-ice is found only on a
   clear night, and amber only by a mere after a wind or a storm; iron-stone lies in the old mines.
   The recipes are in `src/game/data/make.ts`, and the working of them in `src/engine/make.ts`.
@@ -555,6 +564,8 @@ src/engine/          the engine; nothing in here knows about this particular gam
   land.ts vista.ts   the lie of the land: heights, rivers, what grows; and the painting of it
   outlook.ts rare.ts the same in words, and what is typed about it; green light, herds, clearings
   frontier.ts walk.ts generates country beyond the hand-made map, on demand; what can be walked
+  greats.ts greatuse.ts greatart.ts   the great landmarks: where they stand, what they give, how they are drawn
+  farland.ts         how the countries past the first wall are painted
   matter.ts          how things answer the plain verbs and the runewords by what they are made of
   growth.ts price.ts leave.ts   skills and what practice builds; what things cost; paying reavers to go
   spellwork.ts       what each spell does to things and weather: targets, buttons, costs, typed wording
@@ -588,6 +599,7 @@ src/game/            the game itself, as data
   data/brew.ts       the plants, their effects, where they grow, and Runa's and Halla's trade in them
   data/land.ts       how high each kind of country lies, and the words for hills, rivers, trees and ground
   data/wildlife.ts   the animals, their habits and words, snares, fishing, and who buys what
+  data/countries.ts  the countries past the first wall, and the landmarks in them
   data/answers.ts    what people and places say to the plain verbs a typist tries in a story
                      scene (hold her hand, give him the boy, sit by the fire)
   data/frontier.ts   where the hand-made places stand, settings and wording for generated country
@@ -689,6 +701,13 @@ and said with `{price:halla.potion}` in words or `{cost:halla.potion}` in figure
    wake, thank) in its rules, and what each person there makes of them in their `does`
    (`answers.ts`). A room's `asides` say, in its own voice, what is left over: the game's stock
    refusal is never the answer in a story scene. `npm run qa -- scenes dir` counts what is left.
+
+### Adding a landmark or a country
+
+Both are entries in `src/game/data/countries.ts`: a country says what its land runs to, its weather, animals and names
+(`RegionDef`), and a landmark how it is told, what it gives and to which words (`GreatDef`). A landmark is
+drawn by a prop of its own name in `src/engine/greatart.ts`, on the skyline by `SKYLINE` there, and on the map by a case
+in `src/inks.ts`. `tests/greats.test.ts` goes to every one and uses it.
 
 ### Adding something to find in the wild
 
