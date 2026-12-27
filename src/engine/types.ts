@@ -2445,6 +2445,8 @@ export interface HouseSpot {
   label: string;
   on: 'wall' | 'floor';
   part?: 'back' | 'shop';
+  /** On the wall at one end of the room, seen aslant. */
+  end?: true;
   x: number;
   y: number;
   /** Only free while these hold. */

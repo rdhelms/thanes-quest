@@ -13,8 +13,7 @@
 //   walls, floor, curtain, …   how it is done up (see HouseUp)       back, shop   rooms built on: 1 framed, 2 done
 //   shelf.<n>    what stands on the shelf               name, cloak, smoke.*, mine
 
-import { kindAt, parseWild, saidAt } from './frontier';
-import { mix } from './noise';
+import { kindAt, parseWild, roomOf, saidAt, wildId } from './frontier';
 import { all } from './rules';
 import { settleKeep } from './settle';
 import type { Sim } from './sim';
@@ -124,13 +123,17 @@ export const indoorsOf = (c: Content): Indoors | undefined => (c.frontier?.home?
 /** The floor line inside. */
 export const FL = 96;
 
-/** Which way round the inside of a hut is. */
-export const flipped = (c: Content, X: number, Y: number): boolean => mix(X, Y, c.frontier!.seed, 1217) % 2 === 1;
+/** Where the door out to the yard is, in the back wall of the room with the hearth. */
+export const DOOR_X = 88;
+/** Which way round the inside of a house is, by where its door is in the yard: so that what is built on at one end of it is at that end from inside as well. */
+export const turned = (doorX: number): boolean => doorX < 160;
+export function flipped(c: Content, X: number, Y: number): boolean {
+  const door = roomOf(c, wildId(X, Y))?.doors?.find((d) => d.to === homeId(X, Y));
+  return !!door && turned((door.x0 + door.x1) / 2);
+}
 
 /** Where somebody coming in at the door stands, inside. */
-export function homeEntry(c: Content, X: number, Y: number): [number, number] {
-  return [flipped(c, X, Y) ? 320 - 278 : 278, FL + 18];
-}
+export const homeEntry = (flip: boolean): [number, number] => [flip ? 320 - DOOR_X : DOOR_X, FL + 18];
 
 /** A room of a house: `out`, where its door comes out. Before the inside has come it is four walls, and the way out of them. */
 export function homeRoom(c: Content, id: string, out: [number, number]): RoomDef | undefined {
@@ -139,7 +142,7 @@ export function homeRoom(c: Content, id: string, out: [number, number]): RoomDef
   if (!at || !h) return undefined;
   const ready = indoorsOf(c);
   if (ready) return ready.room(c, at[0], at[1], partOf(id), out);
-  const door = homeEntry(c, at[0], at[1])[0];
+  const door = homeEntry(turned(out[0]))[0];
   return {
     id, name: h.name, look: '', scene: { kind: 'indoor', walkTop: 104, layers: [{ t: 'interior', floor: FL, wall: 'log' }], props: [] },
     doors: [{ x0: door - 8, y0: FL + 9, x1: door + 8, y1: FL + 11, to: yardOf(id)!, x: out[0], y: out[1], dir: 'down', out: true }],
@@ -148,7 +151,7 @@ export function homeRoom(c: Content, id: string, out: [number, number]): RoomDef
 
 /** The way into a house from outside, where the door is drawn (`x` its middle, `y` the foot of the wall). */
 export function houseDoor(c: Content, X: number, Y: number, x: number, y: number, when: Pick<DoorDef, 'if' | 'locked'>): DoorDef {
-  const [ix, iy] = homeEntry(c, X, Y);
+  const [ix, iy] = homeEntry(turned(x));
   return { x0: x - 7, y0: y + 3, x1: x + 7, y1: y + 5, to: homeId(X, Y), x: ix, y: iy, dir: 'up', ...when };
 }
 
@@ -156,7 +159,7 @@ export const GO_IN = ['enter hut', 'enter hall', 'enter door', 'open door', 'ent
 /** Into a house, by its door. */
 export function goInside(sim: Sim, wild: string): void {
   const at = parseWild(wild)!;
-  const [x, y] = homeEntry(sim.content, at[0], at[1]);
+  const [x, y] = homeEntry(flipped(sim.content, at[0], at[1]));
   sim.enterRoom(homeId(at[0], at[1]), x, y, 'up');
 }
 
