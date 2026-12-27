@@ -205,7 +205,7 @@ export const greats: Record<string, GreatDef> = {
     },
     more: [
       { on: '^(?:look|examine|inspect)\\b.*\\b(?:tooth|teeth|fangs?)\\b', say: 'As long as your hand, and yellow. Two of them move when you touch them.' },
-      { on: '^(?:go|walk|look|get|crawl|climb)\\b.*\\b(?:in|into|inside|through|mouth|skull)\\b', say: 'You walk the length of it, from the tail to the teeth. It is a long walk, and you are glad to be going that way and not the other.' },
+      { on: '^(?:go|walk|get|crawl|climb)\\b.*\\b(?:in|into|inside|through|along|mouth)\\b|^look (?:in|into|inside|through)\\b', say: 'You walk the length of it, from the tail to the teeth. It is a long walk, and you are glad to be going that way and not the other.' },
       { on: '^(?:count)\\b', say: 'Forty-one on this side. The other side is under the snow, and so are its legs, if it had them.' },
       { on: '^(?:talk|speak|greet|wake)\\b', say: 'You keep your voice down, all the same.' },
     ],
@@ -254,6 +254,7 @@ export const greats: Record<string, GreatDef> = {
       after: 'You hit it a few more times. It has given you all it is going to.',
     },
     more: [
+      { on: '^(?:look|examine|inspect)\\b.*\\b(?:star|iron|lump|cracks?)\\b', say: 'A lump of black iron as high as a house, split and still red in the cracks.' },
       { on: '^wish\\b', say: 'You are supposed to do that while it is still falling.' },
       { on: '^(?:touch|pet|feel|hold|lick|hug)\\b', say: 'You take your glove off, hold your hand near it, and put your glove back on.' },
     ],
@@ -277,9 +278,9 @@ export const greats: Record<string, GreatDef> = {
 
 /** Words for what stands there. */
 export const greatNouns: Record<string, string[]> = {
-  greatfir: ['great fir', 'fir', 'firs', 'giant fir'],
+  greatfir: ['great fir', 'fir', 'giant fir'],
   stonehead: ['stone head', 'giant head', 'head', 'statue', 'forehead', 'face'],
-  ship: ['longship', 'boat', 'mast', 'sail', 'sails', 'oar', 'hull', 'shields'],
+  ship: ['longship', 'cargo', 'trader', 'boat', 'mast', 'sail', 'sails', 'oar', 'hull', 'shields'],
   skull: ['skulls', 'jaw', 'jaws', 'ribs', 'rib', 'worm', 'dragon'],
   fort: ['ruined fort', 'fortress', 'castle', 'broken tower'],
   firehill: ['volcano', 'fire hill', 'smoking hill', 'smoking mountain', 'hot pool', 'hot spring', 'crater'],

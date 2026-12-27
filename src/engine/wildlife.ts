@@ -165,9 +165,13 @@ export function populate(c: Content, X: number, Y: number, def: RoomDef, reach: 
   const anySide = (): Side => exits[Math.floor(r() * exits.length)] ?? 'w';
   const placed = new Set<string>();
   const ways: string[] = [];
+  const big = (kind: string): boolean => c.enemies[kind]?.spec.body === 'bird' && (c.enemies[kind]?.spec.size ?? 1) > 1.3;
   const add = (kind: string, n: number, at: [number, number], spread: number, more: Partial<SpawnDef>, tag = kind): void => {
     for (let k = 0; k < n; k++) {
-      const [x, y] = spot(at[0] - spread, at[0] + spread, at[1] - spread / 3, at[1] + spread / 3) ?? at;
+      const place = (): [number, number] => spot(at[0] - spread, at[0] + spread, at[1] - spread / 3, at[1] + spread / 3) ?? at;
+      let [x, y] = place();
+      // (Big birds are not set down on top of one another.)
+      if (big(kind)) for (let go = 0; go < 6 && spawns.some((s) => s.kind === kind && Math.abs(s.x - x) < 20 && Math.abs(s.y - y) < 8); go++) [x, y] = place();
       spawns.push({ id: `${id}:${tag}${k}`, kind, x, y, respawn: 5000, ...more });
     }
     placed.add(kind);
@@ -220,7 +224,7 @@ export function populate(c: Content, X: number, Y: number, def: RoomDef, reach: 
       const n = life.n[0] + Math.floor(r() * (life.n[1] - life.n[0] + 1));
       const at = spot(40, 280, 132, 166, 10);
       if (!at) continue;
-      add(life.kind, n, at, c.enemies[life.kind]?.habit?.flock ? ((c.enemies[life.kind]?.spec.size ?? 1) > 1.2 ? 40 : 18) : 70, { ...(life.hours ? { hours: life.hours } : {}), by: anySide() });
+      add(life.kind, n, at, c.enemies[life.kind]?.habit?.flock ? (big(life.kind) ? 46 : 18) : 70, { ...(life.hours ? { hours: life.hours } : {}), by: anySide() });
       if (w.orun[life.kind]) ways.push(w.orun[life.kind]);
     }
   // Wherever something has been killed and left lying, by day, the ravens.
@@ -245,7 +249,7 @@ export function populate(c: Content, X: number, Y: number, def: RoomDef, reach: 
   // On a mere, where a hole could be cut in the ice.
   // (Not where the place has its own business with the ice: something sunk in it, say.)
   const ice = layers.find((l) => l.t === 'ice');
-  const iceTaken = rules.some((x) => [x.on ?? []].flat().some((o) => /^(fish|chop|dig)\b/.test(o)));
+  const iceTaken = rules.some((x) => [x.on ?? []].flat().some((o) => /^(?:fish\b|(?:chop|dig) (?:tarn|chest|hole))/.test(o)));
   if (ice && !iceTaken) {
     const hx = Math.round(Number(ice.x ?? 160) + (r() - 0.5) * Number(ice.rx ?? 40) * 0.6);
     const hy = Math.round(Number(ice.y ?? 156));
