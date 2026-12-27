@@ -248,6 +248,8 @@ export type Effect =
    * again. `said` is told on arriving, before anything the place has to say of itself.
    */
   | { goto: string; x: number; y: number; dir?: Dir; stay?: true; said?: string }
+  /** Time goes by, or the hero is taken off somewhere: the picture goes dark, and comes up again with the next words. (It does so by itself where one box is read in one place and the next in another.) */
+  | { veil: true }
   | { die: string }
   | { teach: string }
   | { heal: number }
@@ -2363,6 +2365,8 @@ export type SimEvent =
   | { t: 'room'; id: string; place?: string; halt?: boolean }
   /** The player has been put somewhere else in the same room, as a telling goes on: the walk they were on is over. */
   | { t: 'placed' }
+  /** The picture goes dark before the next words, and comes up with them. */
+  | { t: 'veil' }
   /** Something has warned the player off its ground: a walk that would take them onto it stops. */
   | { t: 'warned' }
   | { t: 'died'; text: string }

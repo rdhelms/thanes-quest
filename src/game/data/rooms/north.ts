@@ -558,7 +558,7 @@ export const hollow: RoomDef = {
         { set: 'hollow.now', to: false }, { set: 'boy.home' }, { set: 'marta.asked' }, { set: 'hall.wiped' }, { hide: 'boy' }, { sound: 'word' }, { run: 'emberReady' },
         { set: 'hall.now', to: 'supper' }, { goto: 'hall', x: 160, y: 118, dir: 'down' }, { place: 'marta', x: 190, y: 122, dir: 'left' },
         { say: 'Then you are standing on the Elder\'s hearthstone, in the middle of supper, with a small boy in your arms. Marta is on her feet before the bowl she dropped has stopped rolling. She looks at the boy, and at you, and asks nothing yet. Tova, in the bed on the other side of the hearth, says: "He can have my blanket."' },
-        { set: 'hall.now', to: false }, { muster: true }, { goto: 'hall', x: 160, y: 124, dir: 'right', stay: true },
+        { set: 'hall.now', to: false }, { muster: true }, { goto: 'hall', x: 160, y: 124, dir: 'right', stay: true }, { veil: true },
         { say: 'Later you tell Marta the rest: the footprints, the hollow, the hands flat on the snow, the brass ring; what you said, and how she went off into the white with her hands over her face.\n\n"A ring like that one," says Marta. She is quiet for a long time. "There\'s a place swept, up at the barrow, with nobody in it. He can have it. I\'ll go on sweeping the rest of it."' },
       ],
     },
