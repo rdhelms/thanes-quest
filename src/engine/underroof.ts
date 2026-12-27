@@ -13,7 +13,7 @@ import { about, parts as stuffOf, smokeSettle, spend, takes, wanting } from './m
 import { mix, stream } from './noise';
 import { full } from './pack';
 import { all, run, test } from './rules';
-import { houseAt, lodgers, settleDo, settleSleep } from './settle';
+import { houseAt, lodgers, needs, settleDo, settleSleep } from './settle';
 import { DAY_LENGTH, iconOf, type Sim } from './sim';
 import type { ChoiceRow, Cond, Content, DoorDef, HomeFixture, HouseDef, HouseSpot, HouseUp, LayerDef, LightDef, MakeRecipe, NpcDef, PropDef, RoomDef, Rule, ThingDef } from './types';
 import './underart';
@@ -758,6 +758,19 @@ function line(sim: Sim, typed: string): boolean {
     if (own) return menu(sim, own), true;
     if (within) return sim.say(f[`back.${within}.come`] ? t.workTheirs : t.workFirst), true;
     return houses(f).length ? (sim.say(t.upWhere), true) : false;
+  }
+  if (within) {
+    if (/^(?:enter|go in|go inside|come in|step in|step inside|walk in|get in|get inside|go indoors)(?:to)?(?: (?:the |my |this |their )?(?:house|hut|home|place|cabin))?$/.test(l)) return sim.say(t.inAlready), true;
+    // (What it is that wants mending in it is said by the place; and by whoever lives in one, that it is theirs.)
+    if (/^(?:fix|repair|mend|restore|renovate|rebuild) (?:the |my |this |up the )?(?:house|hut|home|place|cabin)$/.test(l)) {
+      if (own) return menu(sim, own), true;
+      if (f[`back.${within}.come`]) return sim.say(t.workTheirs), true;
+      return test(sim, { settle: 'want' }) ? needs(sim) : sim.say(t.workFirst), true;
+    }
+    if (!own && /^(?:fix|repair|mend|patch|thatch|cover) (?:the |my |this )?(?:roof|hole|thatch)$/.test(l)) {
+      const said = f[`back.${within}.come`] ? t.workTheirs : f[`back.${within}.roof`] ? t.workDone : test(sim, { settle: 'want' }) ? '' : t.roofFirst;
+      if (said) return sim.say(said), true;
+    }
   }
   if (!own) {
     // Work on a house from its yard is done inside it; and in one that is nobody's, it is somebody's first.

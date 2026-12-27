@@ -278,6 +278,23 @@ describe('its walls, said another way', () => {
   });
 });
 
+describe('lines said in a house as they were in its yard', () => {
+  it('are answered: going in, when in; and mending it, whoever it belongs to', () => {
+    const own = inside();
+    expect(type(own, 'enter the hut').join()).toBe('You are in it.');
+    expect(type(own, 'go in').join()).toBe('You are in it.');
+    const sim = game(wildId(1, 3), 160, 160);
+    sim.rs.actors = [];
+    Object.assign(sim.state.flags, { 'hearth.lit': true, 'back.n': 1 });
+    type(sim, 'go inside');
+    expect(sim.state.room).toBe(homeId(1, 3));
+    expect(type(sim, 'repair the hut').join()).toMatch(/It wants its roof mended/);
+    // Before there is anywhere for anybody to come from, it is nobody's.
+    sim.state.flags['hearth.lit'] = false;
+    expect(type(sim, 'mend the roof').join()).toMatch(/somebody to live here first/);
+  });
+});
+
 describe('a house somebody else lives in', () => {
   const CROFT = wildId(1, 3);
   const lived = () => {

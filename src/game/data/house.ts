@@ -76,6 +76,7 @@ export const house: HouseDef = {
     sleepBack: 'You bank the fire, and leave the door between open for the warmth. You sleep in a room of your own, with nothing over you but thatch, until it is light. You wake whole, and warm through.',
     sleepBest: 'No draught, no smoke, and nothing that wants seeing to: you will be the better for that sleep all day.',
     cloaksEmpty: 'Two old cloaks on the pegs, more hole than cloak. Whoever left them was right to.',
+    inAlready: 'You are in it.',
     workFirst: 'It is nobody\'s house. If you mean to do it up, make it yours first.',
     workTheirs: 'It is their house, and they have it as they like it.',
     roofFirst: 'The hole is over the far end. It wants somebody to live here first, before anybody goes up there.',
