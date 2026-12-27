@@ -6,7 +6,6 @@ import './scenery';
 import './still';
 import './indoors';
 import './ways';
-import './passes';
 import './steads';
 import './vista';
 import { Scene, lightPass } from './scene';

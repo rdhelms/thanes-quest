@@ -2,6 +2,7 @@
 // and what is heard. The title and the first words of a new saga are up before it comes (see
 // src/game/front.ts), and nothing in the world moves until it has.
 
+import './engine/passes';
 export { lookAhead } from './ahead';
 export { setupFeedback } from './feedback';
 export { behaviours } from './game/behaviours';

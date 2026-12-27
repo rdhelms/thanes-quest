@@ -3,6 +3,7 @@
 import { learnUse } from './spellwork';
 import { noticeIn, spelt } from './weather';
 import { thawAt } from './thaw';
+import { greatHands } from './greats';
 import { gainSkill, hasPerk, perkTells } from './growth';
 import { coldBlow, coldBreath, warm } from './cold';
 import { placed } from './heard';
@@ -244,6 +245,16 @@ function inArc(dir: Dir, dx: number, dy: number, reach: number): boolean {
     : dy < 3 && dy > -reach / 2 && Math.abs(dx) <= 15;
 }
 
+/** Whether a swing made facing `dir` gets to somebody: to the hide of them, if there is a great deal of them. */
+function within(sim: Sim, dir: Dir, a: ActorState, reach: number): boolean {
+  const g = sim.content.enemies[a.ref]?.girth ?? 0;
+  const [dx, dy] = [a.x - sim.p.x, a.y - sim.p.y];
+  return inArc(dir, dx, dy, reach) || (g > 0 && inArc(dir, Math.sign(dx) * Math.max(0, Math.abs(dx) - g), Math.sign(dy) * Math.max(0, Math.abs(dy) - g / 8), reach));
+}
+
+/** Something very big keeps far enough in from the sides, in a fight, that there is most of it to be seen. */
+const roomFor = (def: EnemyDef, x: number): number => { const g = def.girth ? def.girth + 40 : 0; return Math.max(g, Math.min(PW - g, x)); };
+
 /** The way to face something this far off: across, unless it is nearly straight above or below. */
 const towards = (dx: number, dy: number): Dir => (Math.abs(dx) >= Math.abs(dy) * 1.5 ? (dx >= 0 ? 'right' : 'left') : dy > 0 ? 'down' : 'up');
 
@@ -269,8 +280,8 @@ function turnToFoe(sim: Sim, how: 'swing' | 'guard'): void {
   if (!foes.length) return;
   if (how === 'swing') {
     const reach = swingReach(sim);
-    if (foes.some((a) => inArc(p.dir, a.x - p.x, a.y - p.y, reach))) return;
-    const near = nearest(sim, foes.filter((a) => (['left', 'right', 'up', 'down'] as const).some((d) => inArc(d, a.x - p.x, a.y - p.y, reach))));
+    if (foes.some((a) => within(sim, p.dir, a, reach))) return;
+    const near = nearest(sim, foes.filter((a) => (['left', 'right', 'up', 'down'] as const).some((d) => within(sim, d, a, reach))));
     if (near) p.dir = towards(near.x - p.x, near.y - p.y);
     return;
   }
@@ -304,7 +315,7 @@ export function swingHit(sim: Sim): void {
   let landed = false;
   for (const a of sim.rs.actors) {
     if (!alive(a) || coming(a)) continue;
-    if (!inArc(p.dir, a.x - p.x, a.y - p.y, reach)) continue;
+    if (!within(sim, p.dir, a, reach)) continue;
     // Nobody with both hands up is struck by accident.
     if (a.ai.yield > 0 || a.ai.bolt > 0) {
       if (a.ai.yield > 0 && !landed) handsUp(sim, a), (landed = true);
@@ -498,7 +509,7 @@ export function hurtPlayer(sim: Sim, dmg: number, fromX: number, fromY: number, 
   const foe = by ? sim.content.enemies[by.ref] : from ? sim.content.enemies[from] : undefined;
   if (foe && sim.state.tick - Number(sim.state.flags['told.hurt'] ?? -999) > (move ? 24 : 60)) {
     sim.state.flags['told.hurt'] = sim.state.tick;
-    sim.note(foe.strikes ?? sim.text('foeStrikes', plural(foe.name, 1).replace(/^An? /, 'The ')));
+    sim.note(move?.hits ?? foe.strikes ?? sim.text('foeStrikes', plural(foe.name, 1).replace(/^An? /, 'The ')));
   }
   if (by) shake(sim, by, -0.5);
   if (move && (move.answer !== 'guard' || p.cd.asided > 0)) taught(sim, move);
@@ -510,6 +521,7 @@ export function hurtPlayer(sim: Sim, dmg: number, fromX: number, fromY: number, 
   dmg *= 1 - armour / 100;
   p.hurtT = 10;
   sim.hurt(dmg, why);
+  greatHands.struck?.(sim);
   // The first time a fight goes badly, say that it need not be like this.
   if (!p.dead && !sim.state.flags.gentle && !sim.state.flags['hint.gentle'] && p.hp < p.maxHp * 0.4) {
     sim.state.flags['hint.gentle'] = true;
@@ -621,7 +633,7 @@ export function moveToward(sim: Sim, a: ActorState, tx: number, ty: number, spee
     } else a.ai.slide = -slide;
   }
   if (beast || Math.abs(dx) > Math.abs(dy) * 2) {
-    if (Math.abs(dx) > 1) a.dir = dx > 0 ? 'right' : 'left';
+    if (Math.abs(dx) > Math.max(1, (sim.content.enemies[a.ref]?.girth ?? 0) / 2)) a.dir = dx > 0 ? 'right' : 'left';
   } else a.dir = dy > 0 ? 'down' : 'up';
   a.act = moved ? 'walk' : 'idle';
   if (moved) a.t++;
@@ -687,6 +699,8 @@ function enemyAI(sim: Sim, a: ActorState, def: EnemyDef): void {
   const fled = !!(p.mdx || p.mdy) && p.mdx * dx + p.mdy * dy > 0 &&
     !sim.rs.actors.some((b) => b !== a && b.kind === 'enemy' && b.act !== 'dead' && b.ai.seen && !(b.ai.lag > 0) && p.mdx * (b.x - p.x) + p.mdy * (b.y - p.y) > 0 && Math.hypot(b.x - p.x, (b.y - p.y) * 2) < 140);
   const face = (): void => {
+    // (Something very big does not turn end for end for somebody who is under the middle of it.)
+    if (Math.abs(dx) < (def.girth ?? 0) / 2) return;
     a.dir = beast || Math.abs(dx) > Math.abs(dy) * 2 ? (dx >= 0 ? 'right' : 'left') : dy > 0 ? 'down' : 'up';
   };
 
@@ -907,9 +921,14 @@ function enemyAI(sim: Sim, a: ActorState, def: EnemyDef): void {
     const windup = move ? windOf(a, move) : k.windup;
     if (fled && ai.atk < windup && !move?.dash && !move?.bluff) moveToward(sim, a, p.x - Math.sign(dx || 1) * (reach - 7), p.y, speed * (def.run ? def.run / def.speed : 1), beast);
     a.act = 'swing';
-    a.frame = ai.atk < windup ? 0 : ai.atk < windup + 2 ? 1 : 2;
+    a.frame = (move?.pose ?? 0) * 3 + (ai.atk < windup ? 0 : move?.hold ? 1 + ((ai.atk >> 1) & 1) : ai.atk < windup + 2 ? 1 : 2);
     if (ai.atk < windup) {
       ai.wind = 1;
+      if (move?.back && dist < (move.gap ?? 0) + 16 && a.x === roomFor(def, a.x)) {
+        const was = [a.dir, a.frame] as const;
+        moveToward(sim, a, a.x - (a.dir === 'right' ? 40 : -40), a.y, speed * 1.8, beast);
+        [a.dir, a.frame, a.act] = [...was, 'swing'];
+      }
       return;
     }
     const strike = (): void => {
@@ -924,6 +943,17 @@ function enemyAI(sim: Sim, a: ActorState, def: EnemyDef): void {
         ai.cool = k.rest;
       })) return;
       delete ai.plan;
+      return;
+    }
+    if (move?.sound && ai.atk === windup) sim.sound(move.sound, placed(sim, a.x, a.y, 200));
+    if (move?.hold) {
+      // It goes on a while: whoever is in front of it for any of that has it, once.
+      if (!(ai.had > 0) && dx >= 0 === (a.dir === 'right') && dist <= (move.to ?? reach + 6) && dist >= (move.gap ?? 0) && Math.abs(dy) <= 9) (ai.had = 1), strike();
+      if (ai.atk < windup + move.hold) return;
+      const had = ai.had > 0;
+      ai.had = 0;
+      if (!had) return wasted(sim, a, def, move);
+      [ai.atk, ai.cool, a.act] = [0, k.rest, 'idle'];
       return;
     }
     if (ai.atk === windup) {
@@ -963,7 +993,10 @@ function enemyAI(sim: Sim, a: ActorState, def: EnemyDef): void {
     if (Math.abs(a.x - x) < 0.3) ai.barred = (ai.barred ?? 0) + 1;
   }
   // At a distance it comes on as fast as it can; close to, it fights at its own pace.
-  else moveToward(sim, a, p.x - Math.sign(dx || 1) * stand, p.y, def.run && (fled || (dist > reach + 30 && dist > stand + 12)) ? speed * (def.run / def.speed) : speed, beast);
+  else moveToward(sim, a, roomFor(def, p.x - Math.sign(dx || 1) * stand), p.y, def.run && (fled || (dist > reach + 30 && dist > stand + 12)) ? speed * (def.run / def.speed) : speed, beast);
+
+  // Something very big gives ground without turning its back.
+  if (def.girth) face();
 
   // A great foe calls the dead as he weakens.
   if (def.ai === 'boss') {
@@ -1013,7 +1046,7 @@ function updateShots(sim: Sim): void {
       return true;
     }
     if (s.from === 'player') {
-      const hit = rs.actors.find((a) => alive(a) && !coming(a) && Math.abs(a.x - s.x) < 9 && Math.abs(a.y - s.y) < 6);
+      const hit = rs.actors.find((a) => alive(a) && !coming(a) && Math.abs(a.x - s.x) < 9 + (sim.content.enemies[a.ref]?.girth ?? 0) * 0.7 && Math.abs(a.y - s.y) < 6);
       if (!hit) return true;
       const spell = s.kind !== 'arrow';
       // With the right learning a bolt bursts, catching everything near where it lands.
@@ -1038,7 +1071,7 @@ function updateShots(sim: Sim): void {
           if (s.kind === 'flame') learnUse(sim, 'flame.beast');
         }
         const push = !spell && hasPerk(sim, 'heavyshot') ? 14 : 4;
-        hitEnemy(sim, a, s.dmg * (a === hit ? 1 : 0.6), spell ? 'sorcery' : 'archery', Math.sign(s.dx) * push, 0);
+        hitEnemy(sim, a, s.dmg * (a === hit ? 1 : 0.6) * (spell ? 1 : def?.scales ?? 1), spell ? 'sorcery' : 'archery', Math.sign(s.dx) * push, 0);
       }
       return false;
     }

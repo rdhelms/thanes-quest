@@ -167,7 +167,7 @@ function endway(sc: Scene, p: P): void {
 }
 
 /** The same thing hung on an end wall, seen aslant. */
-const aslant = (t: string) => (sc: Scene, p: P, def: Parameters<(typeof PROPS)[string]['draw']>[2]): void => {
+export const aslant = (t: string) => (sc: Scene, p: P, def: Parameters<(typeof PROPS)[string]['draw']>[2]): void => {
   const { put } = sc;
   sc.put = (x, y, ramp, shade, base) => put.call(sc, Math.round(p.x + (x - p.x) * 0.5), y, ramp, shade * 0.85, base);
   try {

@@ -7,13 +7,24 @@
 
 import { LAYERS } from './layers';
 import { R } from './palette';
-import { smoke } from './passes';
 import { PROPS } from './props';
 import { PH, PW, Scene, line } from './scene';
 import { clamp, hash2, vnoise } from './noise';
 import type { PropDef } from './types';
 
 type P = PropDef;
+
+/** Smoke going up from a point, straight in the frost, thinning as it rises. */
+export function smoke(sc: Scene, x: number, y: number, n = 26, lean = 0.12, seed = 50): void {
+  for (let k = 0; k < n; k++) {
+    const cx = x + k * lean + Math.sin(k * 0.45 + seed) * 1.2;
+    const cy = y - 2 - k * 1.25;
+    const rad = 1.4 + k * 0.16;
+    for (let py = Math.floor(cy - rad); py <= cy + rad; py++)
+      for (let px = Math.floor(cx - rad); px <= cx + rad; px++)
+        if (Math.hypot(px - cx, py - cy) < rad && hash2(px, py, seed) > 0.3 + k * 0.022) sc.put(px, py, R.rock, 0.84 + 0.16 * hash2(px, py, seed + 1));
+  }
+}
 
 /** A filled box, lighter at its top edge and darker down its right side. */
 export function box(sc: Scene, x0: number, y0: number, x1: number, y1: number, ramp: number, s: number, b: number): void {

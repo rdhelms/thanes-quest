@@ -584,7 +584,7 @@ export class Shell {
   /** When the last box was put away, if it left the hero somewhere other than where it was read. */
   private lifting = -99;
   /** Ticks since the picture began to go dark, or -1. */
-  private get dimming(): number {
+  get dimming(): number {
     const m = this.modal;
     const t = !m ? this.uiTick - this.lifting : m.k !== 'msg' || !m.veil ? -1 : m === this.shown ? this.uiTick - this.shownAt : 0;
     return t < VEIL.over ? t : -1;
@@ -1480,7 +1480,7 @@ export class Shell {
         // A note that goes with something said is shown once that has been read, not in the
         // middle of it: whether it came just after the words or just before them.
         if (this.modal?.k === 'msg' || events.slice(i + 1).some((x) => x.t === 'say')) this.noteHeld = this.noteHeld ? `${this.noteHeld} ${e.text}` : e.text;
-        else this.showNote(noted && this.noteText !== e.text ? `${this.noteText} ${e.text}` : e.text);
+        else this.showNote(noted && !e.text.startsWith(this.noteText) ? `${this.noteText} ${e.text}` : e.text);
         noted = true;
       }
       else if (e.t === 'page') this.pageOut(e.title, e.lines, e.heads, e.board);

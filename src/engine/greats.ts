@@ -5,8 +5,8 @@
 
 import { bandOf, edgeOf, onDeadRoad, onlyCountry, homes } from './frontier';
 import { mix } from './noise';
-import type { Sim } from './sim';
-import type { Content, GreatDef, RoomDef } from './types';
+import type { Behaviour, Sim } from './sim';
+import type { Chore, Content, GreatDef, RoomDef } from './types';
 
 /** How far across a block of country with one landmark in it is, in cells. */
 const BLOCK = 7;
@@ -110,6 +110,13 @@ export const greatHands: {
   /** What an outpost could make of a place (outposts.ts); and is one with a wall to it near enough by that nothing hunts here? */
   room?: (c: Content, X: number, Y: number, def: RoomDef) => RoomDef;
   calm?: (sim: Sim) => boolean;
+  /** Of the jobs there are out there (jobs.ts): the ones under way; and of a sledge on its rope, how much slower it makes whoever has it (0 to 2), what a blow does to it, and why nobody can take it on a journey. */
+  chores?: (sim: Sim) => Chore[];
+  drag?: (sim: Sim) => number;
+  struck?: (sim: Sim) => void;
+  tied?: (sim: Sim) => string | null;
+  /** What those jobs have data call by name: a game already going has its behaviours before they come. */
+  runs?: Record<string, Behaviour>;
 } = {};
 
 /** Is this something that can be said to one of them? */
