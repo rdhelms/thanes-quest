@@ -176,6 +176,9 @@ export class Sim {
       delete this.state.rooms[room];
       this.enterRoom(standIn(this.content, room), PW / 2, 140);
       this.say(this.text('placeGone', this.room.name));
+    } else if (!this.rs) {
+      // The save says where the hero is and nothing about the place: it is as it is to anyone who walks in.
+      this.enterRoom(room, this.p.x, this.p.y);
     }
     // Whatever was done before the game kept count of mornings was done long enough ago.
     if (!this.state.flags['dawned']) this.sleptOn();
