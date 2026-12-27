@@ -411,6 +411,7 @@ export class Shell {
     this.waits = null;
     this.gains = [];
     this.renownShown = this.renown;
+    [this.levelShown, this.levelLit] = [sim.p.level, 0];
     this.waitingTurn = [];
     this.telling = null;
     this.parted = -1;
@@ -744,6 +745,9 @@ export class Shell {
 
   /** The player's renown as the bar over the picture has it. It does not go up in the middle of a scene, either. */
   renownShown = 0;
+  /** And so with their level; and until when (uiTick) it is lit, having just gone up. */
+  levelShown = 1;
+  levelLit = 0;
 
   /** Is this a stretch of country with no name of its own, that nobody was sent to, with nobody in it? */
   private get openRoad(): boolean {
@@ -878,6 +882,8 @@ export class Shell {
     if (this.modal && this.big && this.uiTick <= this.big.until) this.big.until = this.uiTick + this.big.lull;
     if (this.waitingTurn.length) this.takeTurn();
     if (this.renownShown !== this.renown && this.quiet) this.renownShown = this.renown;
+    const { level } = this.sim.p;
+    if (this.levelShown !== level && this.quiet) [this.levelShown, this.levelLit] = [level, this.uiTick + READ];
     if (this.modal !== this.shown) [this.shown, this.shownAt] = [this.modal, this.uiTick];
     this.cueUp();
     if ((this.waiting || !this.modal) && this.settle()) return;

@@ -111,8 +111,9 @@ There are eleven skills, and they rise only by use: Blade, Block, Archery, Sorce
 fights and after them; Lore by reading runes and books and speaking runewords; Tracking by following
 prints and by watching, catching and fishing for what lives wild; Hardiness by being out in the
 weather beyond the valley; Brewing by tasting and brewing; Craft by fires, mending, making and
-building; Speech by getting people round. What is practised most makes Health, Mana or Stamina
-stronger, in time, with nothing to choose (`src/engine/growth.ts`). Runewords are learned from standing stones and spoken by typing the word.
+building; Speech by getting people round. Skills going up raise the hero's level, shown at the top
+left of the screen, and each level makes Health, Mana or Stamina stronger, whichever has been practised most, with
+nothing to choose (`src/engine/growth.ts`). Runewords are learned from standing stones and spoken by typing the word.
 
 Talking to someone opens a menu of things to say, buy or give; you can also type `ask <name>
 about <thing>` for subjects the menu does not list. What somebody buys and sells is under one row,
@@ -121,7 +122,7 @@ register at Tally Gap) puts its start on the typing line for you to finish in yo
 name is ...`, `write ...`.
 
 On a phone or tablet (or with `?touch` in the address) the controls are on the screen (`src/phone.ts`).
-Slide a thumb anywhere on the lower left to walk. Health,
+Slide a thumb anywhere on the lower left to walk. The hero's level, health,
 stamina and mana are at the top left; quests, bag, map and menu at the top right, with a red mark
 on whatever holds something new that is of use. At the lower right are the sword, the shield, the draughts and the
 runewords, and over them the two or three things most worth doing where you stand, with the rest
@@ -168,7 +169,7 @@ foe first, if one is within reach and you are not facing it. Nobody can walk whe
 button offered is a draught (its number does not change). The health bar flashes when you are badly
 hurt, and swinging with no breath left lands weak blows until you catch it. Each skill grants
 one to three perks as it rises, and the first time one makes a difference you are told (the character sheet, `skills`, lists what you have earned, and is the only
-place that gives numbers: people out in the world say how you have come on, and ask what happened to
+place that gives the rest of the numbers: people out in the world say how you have come on, and ask what happened to
 you when you are badly hurt). A full pack shows on your back, and breath shows in the cold, quicker the less of it is left. The line under the typing
 line shows what is in your hands, the runewords you know, and any boon still on you (Ward, Might,
 Light, Warmed, Hush, Keen, Still, Wind, Rested), and how cold you are (Chilled, Cold, Numb).

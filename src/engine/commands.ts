@@ -7,7 +7,7 @@ import { castCold, stage as coldStage, treesHere } from './cold';
 import { brewAbout, brewable, plantMissing, brewCommand, brewJournal, brewLine, isPlant, brewPicked } from './brew';
 import { isStuff, makeAbout, makeJournal, makeLine, orderLine, makeMissing } from './make';
 import { doing, doingWords, wildAbout, wildCommand, wildJournal, wildLine } from './wildlife';
-import { practiseOnce } from './growth';
+import { levelNeed, practiseOnce } from './growth';
 import { atPeace, coming, hostile, keeping, playerAttack, plural as foes } from './combat';
 import { beyond, cellOf, firstStep, nameAt, parseWild, passBetween, roomOf, wayTo, wildId } from './frontier';
 import { houseFlag, houseIn, houseName, houses, indoorsOf } from './home';
@@ -342,11 +342,13 @@ export function skillsPage(sim: Sim): { title: string; lines: string[]; heads: n
   const heads: number[] = [];
   const head = (text: string): void => void (heads.push(lines.length), lines.push(text));
   lines.push(
+    pair('Level', String(p.level), 'Renown', String(renown(sim).points)),
     pair('Health', of(p.hp, p.maxHp), 'Mana', of(p.mp, p.maxMp)),
     pair('Stamina', of(p.sp, p.maxSp), 'Day', String(Math.floor(sim.state.tick / DAY_LENGTH) + 1)),
-    pair('Renown', String(renown(sim).points), '', ''),
     '',
     sim.text('growth'),
+    '',
+    sim.text('nextLevel').replace('%n', String(Math.floor((100 * p.xp) / levelNeed(p.level)))).replace('%l', String(p.level + 1)),
     PAGE_BREAK,
   );
   head(`${'Skill'.padEnd(12)}  Next perk`);
