@@ -417,3 +417,26 @@ What I'd leave out is that I then spent five minutes trying to pick up my own ba
 Best thing: the hunt that turned into a blizzard that turned into a siege round one fire.
 Worst thing: the bag, and typing sensible words at it and getting jokes back.
 Would this person play the next evening: yes, gladly. First unqualified yes.
+
+# Evening 4
+
+### 07:26, game clock 3 h 31, level 15, The Chimney Cliff
+
+(Fresh server and browser, fourth save, Continue showed level 15 as it should.)
+
+- First look and it's somewhere else (e4-start). Black burnt trees, grey smoke coming off the ground in two places, stone standing up like organ pipes, a frozen river. Nothing in three evenings looked like this. "Six-sided pillars, one against the next, some of them snapped off short."
+- Then the panel: "The Cold Hearth: Runa's black bottle is for the girl in the Elder's hall." On every single evening, over every first picture. At this point I'm actively refusing to take the girl her bottle.
+- The map (e4-map-start): a skeleton, an arch, a volcano far off to the south-west, and me on my own in a blank. Two things on it I've been to on other evenings.
+- DOESN'T FIT: LOOK AT THE SMOKE: "You see nothing like that here." There are two plumes of it on the screen. LOOK AT THE STONE, with a cliff of them in front of me, gives the waymark. CLIMB THE PILLARS: "You find one hold, and then a second with ice in it, and then the ground." Good joke, but it's a cliff you'd climb, and I climbed a tree and an arch and got a view. SMELL THE AIR: "Cold, mostly." Next to smoking ground? Cost: small, but it's the first minute of a new country and it doesn't know it's on fire.
+- LOOK AT THE TRACKS: "There is a black stripe across the snow here, a cart wide, and it is still warm. The prints are clawed, with the snow melted out of every one. They go east." Sat up. That's the best opening line of the four evenings. Nobody has to tell me what that is.
+- Want: to see what's at the end of it. Also want: "old squared stones" to the north, "and a wall of rock across everything one ridge off". The ruin will keep. The trail's warm now.
+
+### 07:29, clock 3 h 34 to 3 h 39, after the warm tracks
+
+- The Iron Posts (e4-iron-posts): fire in the cracks of black rock, beside a frozen river, under stone pipes. I stopped to look at it. This is the first place in four evenings I'd use as a desktop picture.
+- "The prints go up onto bare rock, and stop." FOLLOW THE TRACKS: "There is a claw-mark on the rock, and another. It went east." (e4-claw-marks). It's the same bit as the lion losing me on the ice, but shorter and it reads better: one more look and you have it.
+- DOESN'T FIT: "The Iron Posts. This is the place marked on your map." What map? Marked by whom? There's no map in my bag, READ THE MAP is "You see nothing like that here", the big map has no mark on it here (I looked before and after), and DIG finds nothing. Then the next place said it too: "The Match Wood. This is the place marked on your map." So it's either everywhere or it means nothing. Cost: three minutes digging for treasure while something hot walks away from me.
+- DOESN'T FIT: LOOK AT THE CRACKS, with fire running through the whole foreground: "You see nothing like that here." Second time tonight the words don't know what the picture shows. It's the picture that's selling this country and the text won't go near it. LOOK AROUND says black rock and ptarmigan "walking about on the snow". Not one word about fire. CLIMB THE ROCK gave the same joke, word for word, as the last screen.
+- "The Match Wood." "What is left of a forest, which is the uprights." Best name so far, and the line's good.
+- The trail: "They are fresh. It is not far ahead." I've gone quiet. Saving.
+- My plan, for the record, before I see it: it's hot, so frost. I've the Frost spell and a blade of rime-ice in the bag. If the game's any good it'll have thought of that.
