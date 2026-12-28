@@ -498,3 +498,20 @@ HANG BEAR'S HEAD: "Not here, at any rate." DROP BEAR'S HEAD: "You are not carryi
 "You lay the pelt by the bed, where your feet go in the morning." That's a home. Lovely.
 DOESN'T FIT, and I laughed: opened the bandits' chest and there's 75 silver in it. "Nobody here came by any of it honestly." They took eight silver to go and left seventy-five in a box on the lawn.
 Wanted to know what's in my bag before I found I was full: I'd had three wolf pelts put in it without being told, nine weight. That's why I couldn't lift a flask.
+
+
+### 7:07 The Broken Shelf: the eagle
+Walked west one screen from my new house and there's a BIRD THE SIZE OF A HOUSE filling the sky. (kept: giant-eagle.) This is the best single picture in the game. I said something out loud. LOOK AT EAGLE: "An eagle, four paces from tip to tip. When its shadow stops, it is coming down. A blade is no use until it does." That's a whole fight explained in three sentences that also sound like a story. Nothing back home is like it.
+It drops, folded up, feet first: "It has both feet in your shoulders. When its shadow stops, it is coming. Step aside, or keep something tall between you."
+In practice though I stood still in the open and typed ATTACK EAGLE with the bow and it hung in the air being shot. It hit me once. I never needed the stones. 25% health for the best looking thing in the world. Want this harder, honestly.
+"You take the two longest feathers. Each of them is as long as your arm." and the huge body lies across the heath and stays. (The great white bear just vanished.)
+DOESN'T FIT: LOOK says the ground to the north runs "level to grey crags" and "To the east is the Eye": it's three screens away and my own house is next door east.
+
+
+### 7:19 The Raven Stair
+Between the eagle and here: another lone hut, another two green archers and a swordsman, "This roof's ours, and we're not sharing it," word for word, with the same button to pay them. Four screens after the best minute in the game, and now I know it's a machine. DOESN'T FIT, and it costs more than most because it reaches back and spoils the first one. (kept: second-bandit-hut)
+Then: a frozen waterfall, a great eagle on the ground eating something, and behind it on the skyline, the RIBS. The bent white posts, for real, drawn in the distance. I have been walking toward those since the stone ring. (kept: raven-stair-eagle-bones) Wow number two in ten minutes. This fell is the best place in the game by a long way.
+LOOK BEHIND ICE. Because every Sierra waterfall ever. "You put a shoulder to a gap in the ice, and squeeze in between it and the rock. It is green in here, and the wind has stopped as if somebody had shut a door." It's THERE. They put something behind the waterfall. A lump of iron-stone, don't care, I punched the air.
+OPEN CHEST: "You would have to go right up to the fell eagle for that, and that is asking for a fight. Say it again, if you mean to." Very fair.
+"Two mountain hares sit tight in their forms, white on white..." Eighth. Please.
+Same slope three screens running before that ("A long bald hill, and another behind it"), because walkers get in the way: "You stand still and let it go by", and west doesn't take. Twice I had to say it again. TOLD: a kettle over a fire at the foot of the wall, west, with men round it.
