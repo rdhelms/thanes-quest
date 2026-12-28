@@ -373,3 +373,47 @@ It killed me once. I got its claw on a stick. I spent five minutes picking my ow
 - And I died anyway, the chief on a sliver. "The chief wipes his blade on your cloak, decides he likes the cloak, and takes that as well." Good. "You were a long way out past what you are up to yet. Come back stronger." Not good, and not true, I was one hit off. The first two sentences want to be the whole thing.
 - What killed me: no breath. Once you're empty in the cold it never comes back; STAND gave me nothing I could see, blows go weak, and there's no way out. It was my own fault for swinging at everything.
 - Going again, once.
+
+### 3 h 15 to 3 h 31, second try at the fire on The High Down
+
+Written up just after, because the fight didn't leave a hand free.
+
+- The retry puts me outside the camp with nobody hurt, and the panel says: "Reaver's Camp. The Cold Hearth: Runa's black bottle is for the girl in the Elder's hall. If she can swallow it, it will mend her." I have just been killed by four men in a blizzard, two countries from any hall. Same nag as evening 2, same moment.
+- DOESN'T FIT: before the fight I typed DROP MY PACK, which I'd learned from the game last night. "You are not carrying that." Once the fight starts, the same words work. So the sensible thing (put it down before you walk in) is the one you can't do. Cost: a beat of the fight.
+- Dropping it also leaves the draughts on the ground. Fair, and I like that it's a real price.
+- Ward, in a blizzard: "The air hardens around you, and the wind goes round it. A spark would take in here." Lovely, and it tells you a use without telling you.
+- DOESN'T FIT: "Stand, and get your breath". Two whole beats of it and the green bar did not visibly move. With no breath the guard doesn't hold, blows are weak and there's no stepping aside, so the one button that says it cures that doesn't. Backing away did more for my breath than standing did. Cost: nearly the second death.
+- What won it: backing away. The chief follows, his men don't, and he comes on alone. "Parried!", Riposte, "The reaver chief goes down. He carried silver, and a red draught." I had about a seventh of my health, under green northern lights (e3-chief-down). Worked that out myself, nobody told me. Good fight.
+- But his men then stood and watched while I drank and mended. And the last one stood idle for most of both fights, then used the chief's phrases word for word.
+- The last one swung "both hands, over the head" into empty snow as I backed off: Staggered! One blow. All four down, 3 h 23 (e3-fire-is-mine).
+
+**The camp's mine, and then I couldn't pick up my own bag.**
+
+- DOESN'T FIT: TAKE MY PACK: "You pull at the pack. Stiff as a board, and frozen fast to whatever is underneath. You let go before anything tears." I dropped it four minutes ago. The same line as evening 2 (e2-my-pack-frozen). TAKE EVERYTHING and TAKE ALL: "Take what, exactly?" PICK UP ALL MY THINGS: `The game does not know the word "things".` TAKE THE LION'S HEAD: "You think better of it." TAKE THE HEAD: "You think about carrying the head off, and cannot see how it would be done." I carried it here! It turned out to be at the bottom of the bag, "On the ground here (37)", eighteen lines, one at a time (e3-thirty-seven-things), and the head answers only to "snow lion's head". Cost: five minutes, and all the glow off the win. The game tells you to drop your pack to fight and then has no way of picking it up again.
+- LOOK AT THE GROUND, with 37 of my things on it: "Gravel, moss and old heather. The snow never stays." The snow is up to the tent pegs, and it's still coming down.
+- CLAIM THE CAMP: "You pull down the tents, keep the poles and the cloth, and build up the fire. Then you put a flag in, so that there is no mistake." Good. The new fire is burning on top of my belongings.
+- It called itself "Stonecup". I typed CALL IT ONE EAR. "'One Ear,' you say, and the flag flaps once." Best small line of the evening. But then the panel went on saying "This is your outpost: Stonecup" underneath it.
+- HANG THE SNOW LION'S HEAD ON THE POLE: `The game does not know the word "pole".` It just told me it kept the poles. That's the thing any player with a lion's head and a flagpole will do.
+- BUILD UP THE OUTPOST: house, wall, lookout, trading stall, reindeer pen. "Carriers leave supplies here, and take what you want to sell. They will also carry you, to another stall of yours or to Hollowmere." That's a proper reason to have a camp: a way home from the end of the world for twenty silver. I bought it on the spot. "You put up the awning, set out the box, and drop twenty silver in it so that it does not look lonely."
+- And then the storm cleared at sunrise and there was a stripy fruit and vegetable stall, fully stocked, on an empty white hill (e3-stall-built). I laughed. I'm not sure I was supposed to. Who are the carriers? I've been out here an hour and met nobody who wasn't trying to kill me.
+
+## Stopped (evening 3)
+
+3 h 31 min on the clock, so 1 h 13 min tonight. Standing at my own fire on The High Down at sunrise, next to a fruit stall. I went over the hour because I wasn't going to leave with that fire lost, and I stopped because it was won. Would I open it tomorrow? Yes. This is the first evening I'd have started without being asked.
+
+## Retelling (evening 3)
+
+"I went up on this bare high country, nothing on it, wind, and there were these prints as wide as a shield going across. I lost them on some ice. An hour later I came round a rock and there's a snow lion asleep, and the game says 'It is asleep. One ear is not.' I put my hand out to stroke it and thought better. Then I did a stupid thing and fought it, and it ran, bleeding, north, so I followed the blood until it had gone as far as it was going. By then it's night and a blizzard, I can't see my hand, I'm freezing, and there's one light. So I go to it, and it's four robbers round a fire, and one of them says 'You're letting the cold in.' They killed me. So I went back, and halfway through, out of breath, I tried the sun word, at midnight, in a blizzard, and it turned to noon. The whole hill, blue sky, and everybody standing there in it. I won, and I named the place after the lion."
+
+What I'd leave out is that I then spent five minutes trying to pick up my own bag.
+
+### Against the bar
+
+- Nearest to "wow": SOL at midnight in the storm (e3-noon-at-midnight). I said it out loud. After it, One Ear.
+- Furthest from it: my pack "frozen fast" four minutes after I'd dropped it. Second, the middle of the evening, The Treeless Moor and Raven Shelf, white hill after white hill, one of them wearing the same name as a place last night.
+- What would stay with me: that it was one chain, prints, lion, blood, dark, light, fire, and nobody gave it to me as a job. I did it to myself.
+- What I'd take back: the lion itself. For something with that much build-up it went down easily, and LET IT GO got the stock joke.
+
+Best thing: the hunt that turned into a blizzard that turned into a siege round one fire.
+Worst thing: the bag, and typing sensible words at it and getting jokes back.
+Would this person play the next evening: yes, gladly. First unqualified yes.
