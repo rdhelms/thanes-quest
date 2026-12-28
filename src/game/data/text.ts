@@ -348,7 +348,7 @@ export const text: Record<string, string> = {
   wordSoon: 'a breath or two',
   wordLater: 'about %s breaths',
   tomeKnown: 'You have read this one already, in another copy. Old Fenn takes back books that have been read.',
-  noBow: 'You have nothing in hand that shoots.',
+  noBow: 'You have nothing with you that shoots.',
   noSwap: 'You have nothing else to fight with.',
   notHurt: 'You are not hurt. You put the stopper back in, for later.',
   saved: 'Saved.',

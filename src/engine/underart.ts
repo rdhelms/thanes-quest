@@ -74,7 +74,7 @@ const along = (p: P, k: number): { t: number; top: number; foot: number } => {
 };
 const outward = (p: P): -1 | 1 => ((p.lit ?? 1) < 0 ? -1 : 1);
 /** Every point of an end wall: `v` how far down it, from 0 to 1, and `far` the same for how far along, evened out for being seen aslant. */
-function eachOn(p: P, f: (x: number, y: number, at: { k: number; t: number; v: number; far: number; dim: number; foot: number }) => void): void {
+export function eachOn(p: P, f: (x: number, y: number, at: { k: number; t: number; v: number; far: number; dim: number; foot: number }) => void): void {
   const s = outward(p);
   for (let k = 0; k <= (p.w ?? 46); k++) {
     const { t, top, foot } = along(p, k);

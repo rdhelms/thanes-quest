@@ -1029,13 +1029,22 @@ function builtin(sim: Sim, verb: string, nouns: string[], afoot: string | null, 
       cast(sim, nouns[0]);
       return true;
     case 'shoot': {
-      const w = p.weapon ? sim.content.items[p.weapon] : null;
-      if (w?.kind !== 'bow') return sim.say(sim.text('noBow')), true;
+      const isBow = (id: string | null): boolean => !!id && sim.content.items[id]?.kind === 'bow';
+      // Whoever says "shoot" with a bow on their back means that one: it is in the hand before the arrow is.
+      const bow = isBow(p.weapon) ? p.weapon : Object.keys(p.inv).filter((id) => p.inv[id] > 0 && isBow(id)).sort((a, b) => (sim.content.items[b].power ?? 0) - (sim.content.items[a].power ?? 0))[0];
+      if (!bow) return sim.say(sim.text('noBow')), true;
       // "Shoot the deer" is at a deer, whatever else is nearer; and with no deer here, at nothing.
       const named = (id: string): boolean => sim.content.enemies[id]?.nouns.includes(nouns[0]) ?? false;
       const at = sim.rs.actors.filter((a) => a.kind === 'enemy' && a.act !== 'dead' && named(a.ref)).sort((a, b) => Math.hypot(a.x - p.x, a.y - p.y) - Math.hypot(b.x - p.x, b.y - p.y))[0];
       if (!at && Object.keys(sim.content.enemies).some(named)) sim.say(sim.text('notHere'));
-      else playerAttack(sim, at?.id);
+      else {
+        if (p.weapon !== bow) {
+          p.other = p.weapon ?? undefined;
+          p.weapon = bow;
+          sim.note(sim.text('equipped', sim.content.items[bow].name));
+        }
+        playerAttack(sim, at?.id);
+      }
       return true;
     }
     case 'attack':

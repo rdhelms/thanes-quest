@@ -13,6 +13,7 @@
 import './greatuse';
 import { threat } from './combat';
 import { warm } from './cold';
+import { ofLand } from './farkind';
 import { bandOf, cellOf, countryAt, depthOf, edgeOf, kindAt, onDeadRoad, lair, parseWild, placeAt, roomOf, sights, toward, TOUGHEST, wildId } from './frontier';
 import { greatAt, greatHands, greatSpot } from './greats';
 import { gainSkill, sparing } from './growth';
@@ -472,7 +473,7 @@ export function nightAt(sim: Sim, id: string): boolean {
   const who = d.raid[Math.min(d.raid.length, bandOf(c, ...at)) - 1];
   const level = Math.max(0, Math.min(TOUGHEST, depthOf(c, ...at) - 1));
   const side = door.x0 < 160 ? 1 : -1;
-  who.forEach((kind, k) => sim.spawn(kind, 160 + side * (110 - 18 * k), 138 + 10 * k, level));
+  who.forEach((kind, k) => sim.spawn(ofLand(c, ...at, kind), 160 + side * (110 - 18 * k), 138 + 10 * k, level));
   sim.note(d.words.raidNote);
   return true;
 }

@@ -61,7 +61,7 @@ const EDGE = 34;
 export const hushed = (sim: Sim): boolean => Number(sim.state.flags.hush ?? 0) > sim.state.tick;
 
 /** Wearing the skins of its own kind, or something that passes for the ground (`*`), the player is not made out until they are close. */
-export const passing = (sim: Sim, a: ActorState): boolean => sim.wearing().some((id) => [a.ref, '*'].includes(sim.content.items[id]?.passes ?? ''));
+export const passing = (sim: Sim, a: ActorState): boolean => sim.wearing().some((id) => [a.ref, sim.content.enemies[a.ref]?.kin, '*'].includes(sim.content.items[id]?.passes ?? ''));
 
 /**
  * How much ground something keeping a post answers for, against the player as they are: less for

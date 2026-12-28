@@ -248,7 +248,7 @@ function den(sim: Sim, h: Hold): string | null {
       const id = wildId(x, y);
       if (!(dx || dy) || depthOf(c, x, y) < 1 || !keptAt(c, x, y) || !sim.kept(id)) continue;
       const pack = roomOf(c, id)!.spawns!.filter((s) => s.post);
-      if (!pack.every((s) => s.kind === 'wolf')) continue;
+      if (!pack.every((s) => c.enemies[s.kind]?.spec.body === 'wolf')) continue;
       const far = Math.hypot(dx, dy);
       if (!best || far < best[0]) best = [far, id];
     }
@@ -458,7 +458,7 @@ function comeAlong(sim: Sim, d: number): void {
   const free = places(sim)
     .filter((p) => p.kind !== 'home' && !settled(sim, p.id) && !sim.state.flags[`back.${p.id}.roof`] && sim.state.room !== p.id && !sim.state.rooms[p.id]?.actors.length)
     // Beasts go up after the deer in the summer, and leave a house be; people who have taken one do not.
-    .filter((p) => !sim.kept(p.id) || roomOf(c, p.id)!.spawns!.filter((s) => s.post).every((s) => ['wolf', 'bear'].includes(s.kind)))
+    .filter((p) => !sim.kept(p.id) || roomOf(c, p.id)!.spawns!.filter((s) => s.post).every((s) => ['wolf', 'bear'].includes(c.enemies[s.kind]?.spec.body ?? '')))
     .sort((a, b) => Math.hypot(a.x, a.y) - Math.hypot(b.x, b.y));
   for (const p of free)
     if (moveIn(sim, p.id)) {

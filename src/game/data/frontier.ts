@@ -1,7 +1,7 @@
 // The country beyond the map. These are the settings and the wording the engine's generator
 // draws on; the screens themselves are made as the player walks into them.
 
-import { countries, greats } from './countries';
+import { countries, farNames, greats } from './countries';
 import { since } from './days';
 import { RAGNA_HOME, WAITING } from './ragna';
 import { home } from './home';
@@ -446,6 +446,7 @@ const sights: SightDef[] = [
 export const frontier: FrontierDef = {
   seed: 4127,
   countries,
+  farNames,
   greats,
   // The valley: nine places, with a screen of road between each and the next.
   grid: {

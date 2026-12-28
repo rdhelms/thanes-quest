@@ -52,7 +52,7 @@ function person(sim: Sim, def: CharDef, actor?: ActorState): Listener {
   return { key: def.id, id: def.id, name: def.name, called: name.replace(/^(The|An?) /, (s) => s.toLowerCase()), noun: def.nouns[0], topics: def.topics ?? {}, actor, foe: false };
 }
 function keeper(sim: Sim, def: EnemyDef, actor: ActorState): Listener {
-  return { key: sim.content.chars[def.id] ? def.id : `@${sim.state.room}`, id: def.id, name: def.name, called: `the ${def.name.replace(/^the /, '')}`, noun: def.nouns[0], topics: def.topics ?? {}, actor, foe: true };
+  return { key: sim.content.chars[def.id] ? def.id : `@${sim.state.room}`, id: def.kin ?? def.id, name: def.name, called: `the ${def.name.replace(/^the /, '')}`, noun: def.nouns[0], topics: def.topics ?? {}, actor, foe: true };
 }
 
 /** Everybody here who could be told something, whoever is being talked with first, and then the nearest. */

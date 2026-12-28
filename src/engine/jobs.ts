@@ -15,6 +15,7 @@
 // (What is done about landmarks and outposts is in place first: what is done here goes in front of it.)
 import './outposts';
 import { hostile, threat } from './combat';
+import { ofLand } from './farkind';
 import { bandOf, cellOf, countryAt, crossingAt, depthOf, edgeOf, homes, isPass, keeperAt, kindAt, onDeadRoad, onlyCountry, parseWild, roomOf, toward, TOUGHEST, wildId } from './frontier';
 import { greatAt, greatHands } from './greats';
 import { isMan, shake } from './foes';
@@ -485,7 +486,7 @@ function onRoad(sim: Sim): void {
   if (f['haul.trouble'] || f.gentle || bandOf(sim.content, ...at) < 1 || sim.room.haven || apart(at, l.from.at) < 2 || greatHands.calm?.(sim) || sim.rs.actors.some((a) => hostile(sim, a)) || sim.rand() > l.good.robbers / 3) return;
   f['haul.trouble'] = true;
   const x = sim.p.x < 160 ? 262 : 58;
-  (l.good.wolves ? ['wolf', 'wolf', 'wolf'] : ['bandit', 'archer']).forEach((kind, k) => sim.spawn(kind, x + (k - 1) * 14, 128 + 12 * k, levelAt(sim.content, at)));
+  (l.good.wolves ? ['wolf', 'wolf', 'wolf'] : ['bandit', 'archer']).forEach((kind, k) => sim.spawn(ofLand(sim.content, ...at, kind), x + (k - 1) * 14, 128 + 12 * k, levelAt(sim.content, at)));
   sim.note(String(l.good.wolves ? w.wolves : w.trouble));
 }
 

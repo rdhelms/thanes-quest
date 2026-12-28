@@ -300,11 +300,12 @@ export function between(sim: Sim): boolean {
 export const hemmed = (sim: Sim): void => once(sim, 'hint.between', words(sim).between);
 export const covered = (sim: Sim, sc = sim.scene()): boolean => solid(sim, sim.p.x - 12, sim.p.y, sc) || solid(sim, sim.p.x + 12, sim.p.y, sc);
 
-/** The side of the player that a second wolf goes round to, while the first holds their eye; 0 if it need not. */
+const circles = (def?: EnemyDef): boolean => def?.ai === 'wolf' || !!def?.circles;
+/** The side of the player that a second wolf (or whoever else fights as they do) goes round to, while the first holds their eye; 0 if it need not. */
 export function flank(sim: Sim, a: ActorState): number {
-  if (defOf(sim, a).ai !== 'wolf' || a.ai.barred > 5 || covered(sim)) return 0;
+  if (!circles(defOf(sim, a)) || a.ai.barred > 5 || covered(sim)) return 0;
   const p = sim.p;
-  const first = sim.rs.actors.find((b) => b !== a && defOf(sim, b)?.ai === 'wolf' && hostile(sim, b) && b.ai.seen > 0 && !coming(b) && off(sim, b) < off(sim, a));
+  const first = sim.rs.actors.find((b) => b !== a && circles(defOf(sim, b)) && hostile(sim, b) && b.ai.seen > 0 && !coming(b) && off(sim, b) < off(sim, a));
   return first && off(sim, first) < 70 ? (first.x < p.x ? 1 : -1) : 0;
 }
 
@@ -767,7 +768,7 @@ export const handsUp = (sim: Sim, a: ActorState): void => sim.note(fill(words(si
 // ---------------------------------------------------------------------------------------------
 // Asked for in words, or by a button
 
-const WHO = "(?: (?:at|to|from|for))?(?: (?:the |this |that |these |those )?(?:it|him|her|them|wol(?:f|ves)|bears?|beasts?|dogs?|bandits?|reavers?|robbers?|archers?|m[ae]n|wom[ae]n|chief|dead|walkers?))?(?: all)?(?: go)?";
+const WHO = "(?: (?:at|to|from|for))?(?: (?:the |this |that |these |those )?(?:it|him|her|them|wol(?:f|ves)|bears?|beasts?|dogs?|bandits?|reavers?|robbers?|archers?|\\w*m[ae]n|chief|dead|walkers?))?(?: all)?(?: go)?";
 const SAID: [RegExp, (sim: Sim) => void, 'fight' | 'knees'][] = [
   [new RegExp(`^(?:step|move|jump|leap|dive|get|go) (?:aside|to the side|out of (?:the|its|his|her) way|clear|sideways)$|^(?:dodge|sidestep|side-step|evade|duck|roll)${WHO}$`), (sim) => void stepAside(sim), 'fight'],
   [/^(?:stand|stay|hold|keep)(?: (?:your|my|the) ground| still| firm| fast| put)?$|^(?:wait|don't move|do nothing|breathe|catch (?:my|your) breath|get (?:my|your) breath(?: back)?)$/, (sim) => ((sim.p.cd.stood = 44), sim.note(words(sim).stands)), 'fight'],

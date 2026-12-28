@@ -31,10 +31,10 @@ const lives = new Map<string, string>([...sites.flatMap((s): [string, string][] 
 /** And those who always have. */
 const old = new Map<string, string>(content.country!.steads.flatMap((x) => x.who.map((w): [string, string] => [w, x.id])));
 
-/** Everybody who has something to say to anything: the people, and whoever keeps a place and can be talked to. */
+/** Everybody who has something to say to anything: the people, and whoever keeps a place and can be talked to (in the far countries, as those they are made from do). */
 export function speakers(): { id: string; def: CharDef | EnemyDef; kind: 'npc' | 'enemy' }[] {
   const people = Object.values(content.chars).filter((c) => !c.nouns.includes('dog') && c.id !== 'kneeler' && c.talk);
-  const keepers = Object.values(content.enemies).filter((e) => e.nouns?.length && (e.hail || e.leaves === 'silver') && !e.undead);
+  const keepers = Object.values(content.enemies).filter((e) => e.nouns?.length && (e.hail || e.leaves === 'silver') && !e.undead && !e.kin);
   return [...people.map((def) => ({ id: def.id, def, kind: 'npc' as const })), ...keepers.map((def) => ({ id: def.id, def, kind: 'enemy' as const }))];
 }
 

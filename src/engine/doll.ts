@@ -186,6 +186,10 @@ function held(P: Pose, what: Held, x: number, y: number, k: number, on: number, 
     P.rect(at - w, 13 + on, at - w + 1, 29 + on, R.metal, 2);
     P.rect(at + w - 1, 13 + on, at + w, 29 + on, R.metal, 1);
     P.ell(at, 20 + on, 1.6, 1.8, R.metal, 3);
+  } else if (what === 'knives') {
+    // One in each hand, held low, points outward.
+    P.seg(x, y, x + (k ? 7 : 2.5), y + (k ? -2 : 6), 1.5, R.metal, 3);
+    P.seg(x - (k ? 5 : 10), y, x + (k ? 2 : -12.5), y + (k ? 3 : 6), 1.5, R.metal, 2);
   } else if (what === 'knife') P.seg(x, y, x + (k ? 5 : 1), y + (k || low ? -1 : 4.5), 1.3, R.metal, 3);
   else if (what === 'pen') P.seg(x, y, x + 2, y - 4, 1, R.white, 3);
   else if (what === 'cup') {
@@ -221,7 +225,11 @@ function human(sp: HumanSpec, dir: Facing, frame: number, act: Action, xs: numbe
   const P = new Pose();
   P.dy = HEAD;
   const lo = xs < 1;
-  const f = act === 'walk' ? frame & 3 : act === 'swing' ? Math.min(2, frame) : 1;
+  const f = act === 'walk' ? frame & 3 : act === 'swing' ? frame % 3 : 1;
+  // A quick blow is made from the hip, point first, and the slow ones from over the head.
+  const quick = act === 'swing' && frame > 2;
+  /** Gone in behind a shield. */
+  const shut = frame > 5;
   const walk = act === 'walk';
   const swing = act === 'swing';
   // Sitting folds the thighs forward and lowers everything above them; kneeling puts the shins on the ground.
@@ -241,8 +249,30 @@ function human(sp: HumanSpec, dir: Facing, frame: number, act: Action, xs: numbe
   /** What a blow is struck with: a sword, or whatever is held instead. */
   const strike = (hx: number, hy: number, dx: number, dy: number): void => {
     if (sp.holds === 'bow') return (P.bias = 0), held(P, 'bow', hx, hy, 1, b, false), void (P.bias = bias);
-    if (sp.holds !== 'spear') return blade(hx, hy, dx, dy);
+    if (sp.holds === 'shield') {
+      // It is kept up in front, whatever the other hand is about; and gone in behind, there is nothing else to be seen.
+      P.bias = 0;
+      if (!shut) blade(hx, hy, dx, dy);
+      P.bias = 0;
+      held(P, 'shield', shut ? CX - 0.5 : CX - 1.5, 0, 1, shut ? 1 : 0, false);
+      P.bias = bias;
+      return;
+    }
+    if (sp.holds === 'knives') {
+      // The other one is on its way back while this one goes.
+      blade(hx, hy, dx * 0.7, dy * 0.7);
+      return blade(CX + 3, 20, quick ? -4 + dx * 0.2 : dx * 0.7, quick ? 5 : dy * 0.6);
+    }
+    if (sp.holds !== 'spear' && sp.holds !== 'axe') return blade(hx, hy, dx, dy);
     P.bias = 0;
+    if (sp.holds === 'axe') {
+      // In both hands, with the head of it out at the end, edge down.
+      const [tx, ty, n] = [hx + dx * 1.25, hy + dy * 1.25, Math.hypot(dx, dy)];
+      P.seg(hx - dx * 0.4, hy - dy * 0.4, tx, ty, 1.5, R.wood, 3);
+      P.seg(tx - (dx / n) * 1.5, ty - (dy / n) * 1.5, tx - (dx / n) * 1.5 - (dy / n) * 4.5, ty - (dy / n) * 1.5 + (dx / n) * 4.5, 4, R.metal, 2);
+      P.bias = bias;
+      return;
+    }
     P.seg(hx - dx, hy - dy, hx + dx * 1.2, hy + dy * 1.2, 1.4, R.wood, 2);
     P.seg(hx + dx * 1.2, hy + dy * 1.2, hx + dx * 1.7, hy + dy * 1.7, 2, R.metal, 3);
     P.bias = bias;
@@ -372,8 +402,8 @@ function human(sp: HumanSpec, dir: Facing, frame: number, act: Action, xs: numbe
     // near arm
     P.bias = bias;
     if (swing) {
-      const [ax, ay] = [[CX + 1.5, 9], [CX + 7, 15], [CX + 6.5, 22]][f];
-      const [sx, sy] = [[-3, -10], [9.5, -6], [9, 5.5]][f];
+      const [ax, ay] = quick ? [[CX - 3, 21], [CX + 8, 17.5], [CX + 6, 19]][f] : [[CX + 1.5, 9], [CX + 7, 15], [CX + 6.5, 22]][f];
+      const [sx, sy] = quick ? [[10.5, -2], [11, -0.5], [10, 3]][f] : [[-3, -10], [9.5, -6], [9, 5.5]][f];
       P.seg(CX - 0.5, 16.5, ax, ay, 2.6, sp.tunic, 3);
       strike(ax, ay, sx, sy);
       P.bias = 0;
@@ -593,47 +623,60 @@ function human(sp: HumanSpec, dir: Facing, frame: number, act: Action, xs: numbe
     }
   }
   const out = sp.outline ?? (outlined ? ([R.ink, 0] as [number, number]) : null);
-  return raster(P.shapes, HW, HH + HEAD, xs, CX, G + HEAD, out, size);
+  return raster(P.shapes, act === 'swing' && (sp.holds === 'axe' || sp.holds === 'spear') ? HW + 14 : HW, HH + HEAD, xs, CX, G + HEAD, out, size);
 }
 
 const WW = 34;
 const WH = 21;
 
-function wolf(frame: number, xs: number, outlined: boolean, F: number = R.fur, size = 1, eyes: number = R.blond): Sprite {
+/** `how` it is held: 1 with its head up and its jaws open, 2 with them shut on something, 3 right down on its haunches, to spring. */
+function wolf(frame: number, xs: number, outlined: boolean, F: number = R.fur, size = 1, eyes: number = R.blond, how = 0): Sprite {
   const P = new Pose();
   const f = frame & 3;
   const a = [2.6, 0.8, -2.6, -0.8][f];
   const c = [-2.6, -0.8, 2.6, 0.8][f];
   const b = f & 1 ? -1 : 0;
   const g = 20;
+  // How far down its shoulders are.
+  const fore = b + (how === 3 ? 4 : 0);
   // far legs
-  P.seg(21.5, 13 + b, 21.5 - a, g - 1, 2, F, 0);
+  P.seg(21.5, 13 + fore, 21.5 - a + (how === 3 ? 4 : 0), g - 1, 2, F, 0);
   P.seg(9, 13 + b, 9 - c, g - 1, 2.2, F, 0);
   // tail: thick, carried low
   P.seg(6.5, 10.5 + b, 2.8, 15 + b + (f & 1), 3.6, F, 1);
   P.ell(2.6, 15.6 + b + (f & 1), 1.5, 1.5, F, 3, true);
   // body
-  P.ell(14.5, 11.2 + b, 8, 3.3, F, 2);
+  if (how === 3) P.seg(9, 11 + b, 20, 14.6 + b, 6.4, F, 2);
+  else P.ell(14.5, 11.2 + b, 8, 3.3, F, 2);
   P.ell(9, 11.6 + b, 4, 3.7, F, 2);
-  P.ell(20.5, 11.4 + b, 4.6, 4.3, F, 2);
-  P.ell(13.5, 8.6 + b, 7.5, 1.3, F, 1, true);
-  if (xs >= 1) P.ell(15, 13.8 + b, 5.5, 1.2, F, 3, true);
-  // neck ruff and head, carried low and forward
-  P.seg(22, 9.8 + b, 26, 8.6 + b, 5.6, F, 2);
-  if (xs >= 1) P.seg(22.5, 12.5 + b, 25, 11.5 + b, 2.4, F, 3);
-  P.ell(27, 8 + b, 3, 2.6, F, 2);
-  P.rect(28.5, 7.8 + b, 32.5, 10 + b, F, xs >= 1 ? 3 : 2);
-  P.rect(28.5, 10 + b, 31.5, 10.8 + b, F, 1);
-  P.rect(31.5, 7.8 + b, 32.5, 8.8 + b, R.ink, 0);
-  P.seg(25.3, 6 + b, 24.8, 3.8 + b, 1.8, F, 1);
-  P.seg(27.3, 5.8 + b, 27.8, 3.6 + b, 1.8, F, 3);
-  if (xs >= 1) P.rect(27.5, 6.8 + b, 28.5, 7.8 + b, eyes, eyes === R.blond ? 3 : 0);
+  P.ell(20.5, 11.4 + fore, 4.6, 4.3 - (how === 3 ? 0.8 : 0), F, 2);
+  if (how !== 3) P.ell(13.5, 8.6 + b, 7.5, 1.3, F, 1, true);
+  if (xs >= 1 && how !== 3) P.ell(15, 13.8 + b, 5.5, 1.2, F, 3, true);
+  // neck ruff and head, carried low and forward: up, with the jaws apart, or right down between its paws
+  const h = b + [0, -2.6, 0.6, 5][how];
+  const x = [0, -0.6, 1.4, -0.4][how];
+  const gape = how === 1 ? 2.6 : 0;
+  P.seg(22, 9.8 + fore, 26 + x, 8.6 + h, 5.6, F, 2);
+  if (xs >= 1) P.seg(22.5, 12.5 + fore, 25 + x, 11.5 + h, 2.4, F, 3);
+  P.ell(27 + x, 8 + h, 3, 2.6, F, 2);
+  if (gape) {
+    P.rect(28 + x, 9 + h, 31 + x, 11.6 + h, R.red, 1);
+    P.rect(30.6 + x, 9.6 + h, 31.4 + x, 11 + h, R.white, 2);
+  }
+  P.rect(28.5 + x, 7.8 + h, 32.5 + x, (gape ? 9.6 : 10) + h, F, xs >= 1 ? 3 : 2);
+  P.rect(28 + x, 10 + h + gape * 0.7, 31.5 + x, 10.8 + h + gape * 0.7, F, 1);
+  P.rect(31.5 + x, 7.8 + h, 32.5 + x, 8.8 + h, R.ink, 0);
+  // (Its ears go back when it means it.)
+  P.seg(25.3 + x, 6 + h, (how ? 22.8 : 24.8) + x, (how ? 4.8 : 3.8) + h, 1.8, F, 1);
+  P.seg(27.3 + x, 5.8 + h, (how ? 25.2 : 27.8) + x, (how ? 4.2 : 3.6) + h, 1.8, F, 3);
+  if (xs >= 1) P.rect(27.5 + x, 6.8 + h, 28.5 + x, 7.8 + h, eyes, eyes === R.blond || eyes === R.fire ? 3 : 0);
   // near legs
-  P.seg(20.5, 13.5 + b, 20.5 + a, g - 1, 2.2, F, 2);
-  P.rect(20.5 + a - 1, g - 1, 20.5 + a + 2, g, F, 3);
+  const paw = 20.5 + a + (how === 3 ? 5 : 0);
+  P.seg(20.5, 13.5 + fore, paw, g - 1, 2.2, F, 2);
+  P.rect(paw - 1, g - 1, paw + 2, g, F, 3);
   P.seg(10, 13.5 + b, 10 + c, g - 1, 2.4, F, 2);
   P.rect(10 + c - 1, g - 1, 10 + c + 2, g, F, 3);
-  return raster(P.shapes, WW, WH, xs, 16, g, outlined ? [R.ink, 0] : null, size);
+  return raster(P.shapes, how ? WW + 4 : WW, WH, xs, 16, g, outlined ? [R.ink, 0] : null, size);
 }
 
 /** A stag: long legs, a high neck, and antlers. */
@@ -973,7 +1016,7 @@ export function charSprite(spec: CharSpec, facing: Facing, act: Act, frame: numb
   }
   if (spec.body === 'wolf' || spec.body === 'bear' || spec.body === 'deer' || spec.body === 'sheep' || spec.body === 'rat') {
     const f = act === 'walk' ? frame : 1;
-    const s = spec.body === 'rat' ? rat(act === 'swing' ? frame : f, act, R[spec.skin], size, R[spec.eyes ?? 'ink']) : spec.body === 'bear' ? bear(f, R[spec.skin], size, spec.eyes && R[spec.eyes]) : spec.body === 'deer' ? deer(f, R[spec.skin], size) : spec.body === 'sheep' ? sheep(f, R[spec.skin], size) : wolf(f, 1, true, R[spec.skin], size, spec.eyes && R[spec.eyes]);
+    const s = spec.body === 'rat' ? rat(act === 'swing' ? frame : f, act, R[spec.skin], size, R[spec.eyes ?? 'ink']) : spec.body === 'bear' ? bear(f, R[spec.skin], size, spec.eyes && R[spec.eyes]) : spec.body === 'deer' ? deer(f, R[spec.skin], size) : spec.body === 'sheep' ? sheep(f, R[spec.skin], size) : wolf(f, 1, true, R[spec.skin], size, spec.eyes && R[spec.eyes], act === 'swing' ? (frame > 2 ? (frame === 3 ? 3 : 2) : frame ? 2 : 1) : 0);
     // Lying down, for the night or out of the wind: the legs folded under.
     if (act === 'sit') return lying(s, Math.round((spec.body === 'deer' ? 9 : 5) * size));
     if (act !== 'dead') return s;

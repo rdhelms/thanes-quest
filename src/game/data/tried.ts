@@ -31,6 +31,10 @@ const said: PlainLine[] = [
   { like: /^(.+?),? (?:slowly|quietly|carefully|gently|softly|calmly|one more time|once more)$/, as: '$1' },
   { like: /^(?:say|whisper|murmur|wish (?:him|her|them|it)) (?:a )?good ?night(?: to (?:him|her|it|them))?$/, as: 'goodnight' },
   { like: /^(?:attack|hit|kill|fight|strike) (.+) with (?:the |my |an? )?(?:bow|arrows?)$/, as: 'shoot $1' },
+  // Whatever is swung, it is what it is swung at that matters; and with nobody there to swing at, it is the air.
+  { like: /^swing (?:(?:the |my |a )?(?:sword|axe|hatchet|blade|longsword|weapon|knife|hammer|maul) )?(?:at|toward|towards) (.+)$/, as: 'attack $1' },
+  { like: /^swing(?: (?:the |my |a )?(?:sword|axe|hatchet|blade|longsword|weapon|knife|hammer|maul))?(?: around| about| round)?$/, if: [not(CALM)], as: 'attack' },
+  { like: /^swing(?: (?:the |my |a )?(?:sword|axe|hatchet|blade|longsword|weapon|knife|hammer|maul))?(?: around| about| round)?$/, say: 'You take a swing at nothing, to keep your hand in. Nothing takes it well.' },
   { like: /^(?:scrape|peel|pull|pick|take|cut|rub) (?:the |some |a bit of )?((?:red )?moss) (?:off|from)\b.*$/, as: 'take $1' },
   { like: /^(?:make|light|build|lay) (?:a |the )?(?:camp ?)?fire (?:at|by|on|in|near|beside|under|behind)\b(?!.*\b(?:hut|house|hall|steading|tower|roof|hearth|fireplace|grate)\b).*$/, if: [{ quiet: true }, not({ at: ['hall'] })], as: 'make a fire' },
   { like: /^read (?:the )?(?:(?:lowest|highest|top|bottom|first|next|last|other) (?:wish|one)|another(?: (?:wish|one))?)$/, if: [here('wishes')], as: 'read wishes' },
