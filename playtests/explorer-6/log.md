@@ -531,3 +531,22 @@ But LOOK AT TRACKS there: "A hare's prints, in fours, a long bound apart, going 
 Took me a second. The eagle. Oh that's GOOD. That's the best four sentences in the game and it's about a hare. Hidden under a thing you only see if you look at the marks on the ground. It never says eagle or owl.
 The map from the Raven Stair is beautiful now, EIGHT SILVER lettered across it in red with a flag and smoke. (kept: map-eight-silver-ribs) Though it's drawn my "glow on the ground" as a cracked glowing rock, so I know what it is before I get there. I'd rather not.
 Sat by the fire: "It is a while before you think about anything else."
+
+
+### 7:43 Thieves' Gate, the fourth wall
+Another empty camp first ("The fire is burning down, the tents hang open"), next door but one to the last one. Then the gate. Box: "nearer level 21. You are level 11." I skipped level 13, 17 and now 21 at 7, 9 and 11, so either I'm brilliant or that box is wrong.
+Told the chief about Gorm taking the robbers in, for devilment. "Bring me one," says the reaver chief. It is explained to him that you can't. HA. Different answer from the hut men. Somebody here is funny.
+The toll: A hand comes out, palm up. "All of it. Every coin you have. Then you walk through, and we never saw you." You have 844 silver.
+That's a real question. What have I spent in seven hours? Eight.
+DOESN'T FIT: I typed OFFER 100 SILVER TO REAVER CHIEF, meaning to haggle, and it took that as yes to all 844. Lost my haggle AND the purse. I restored a save to make sure (3 minutes): same.
+But look: "It is weighed without being opened, and a head jerks at the gap. 'Go on, then. Nobody comes back through to pay twice.' ... Then 422 silver is counted back into your palm. 'We've heard of you.'" So the renown number DOES something. I've been collecting it for seven hours thinking it was a score. I sat up a bit.
+ASK ABOUT THE TOLL, to four men holding a toll: "there is nobody here to ask." DOESN'T FIT.
+And on the line under it, after the reload: "Runa's black bottle is for the girl in the Elder's hall." Yes. I know. I've been carrying a sick child's medicine south for four hours. Nobody in the world has minded. Should they?
+
+
+### 7:47 The Cinder Country
+South of the fourth wall the snow's grey, the ground is BLACK with orange cracks running through it, and two musk oxen are "standing on the warm ground with their heads together, steaming". (kept: cinder-country) Fifth kind of country, and it looks like nothing before it. The wall behind me with the brown fells showing through the gap I came by. THAT is how you do it. "There is less to hear on this side of the wall." So going further is still paying. More than paying, it's speeding up.
+"You wrap the glass in a rag before you put it away." Good.
+DOESN'T FIT: "The snow is grey here, and the ground under it is warm." FEEL THE GROUND: "You take your glove to the ground and brush a patch clear. Frozen hard."
+Tracks: "Boots: three pairs, heavy, walking together and not caring who sees... a crust, a strap, a bone gnawed white."
+DOESN'T FIT: walked in on the next screen, and got told "That arrow knocked its mark back a full yard. (Heavy Shot.)" I shot nothing. That's from the eagles twenty minutes ago.
