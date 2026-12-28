@@ -408,3 +408,32 @@ Button: "Climb to the top". And then the whole country, with names for what's in
 WOW number three, and it's the one for me as an explorer. Kept shots: from-the-top, map-from-the-ring. That's the Breath of the Wild tower, and it isn't copying it, it's a stone on a hill and one good sentence.
 Three places I want to go and I'm the one choosing. I've stopped thinking about the repeated vault. Why did nobody put one of these in the first hour? I'd have gone south two hours sooner.
 A mast. In a lake. Going to the ship.
+
+
+### 6:00 The Wave Horse
+Three screens north under the aurora, and the ship's shape grows on the skyline each time: a dark square, then a square on a stick, then a hull. Kept shots: mast-on-horizon, ship-silhouette. That's how you do a landmark.
+"What saw you back there has come on after you, following your track." Brr. (Then nothing came, and the next screen's bear "keeps to its own ground, and watches you.")
+Fog Skerry: three RIME-walkers, big white ones, under a full moon. "Your breath has started to freeze on your collar." "You stand still and let it go by." This is the best twenty minutes of just WALKING I've had in a game this year. Kept shot: fog-skerry.
+Said SOL by the ice on a hunch: "For a breath it is noon on the mere, and the whole sheet of ice lights up from underneath like a window. You can see a long way down. Something down there turns away from the light." OH NO. OH YES. And it lit up the longship at the same moment. Kept shot: wave-horse. The most beautiful screen in the game.
+"A longship stands in the ice here, a hundred miles from any sea."
+DOESN'T FIT: LOOK AT SHIP, with a ship filling half the screen: "Firs so straight that somebody could build a ship here, if there were any sea." LOOK AT LONGSHIP works.
+The hold: "She was a trader. Most of the cargo has gone to mice and weather, and some of it has not." 42 silver, three bags of nails, two lengths of cloth. So... that's it? A ship a hundred miles from the sea and I get nails. No name on her, no rower still on his bench, no reason. The approach was a ten and the arrival's a six. I don't need a quest. One odd thing that tells me how she got here would do: a date scratched on a thwart, wheels, rollers under the keel. Trying a few things.
+
+CLIMB MAST: "The mast has stood this long because nobody has climbed it." TAKE SHIELD: "It comes away in your hand, and then it comes apart in your hand." These are why I type. But neither tells me anything about her.
+Frost started growing in from the edges of the screen. Dropped the spell book I'd read, broke dead boughs (the bag menu "Room for the armful of firewood?" is a very good way to do this), cooked the venison, and slept by the fire with a wrecked longship and the northern lights over me: "Something comes to the edge of the light once, and looks, and goes away again." Kept shot: camp-by-the-ship.
+DOESN'T FIT, small: SLEEP IN SHIP with a hole in her "you could walk in by" put me out on the snow by the fire. I wanted the hold.
+
+## Stopped (6:05)
+It's late, I'm warm, I've saved by the ship. Stopping for the night because it's a good place to stop, not because I'm fed up.
+Would I open it tomorrow unprompted? Yes. There's an arch with the sky in it and a row of bent white posts on my map and I haven't been to either.
+
+## Retelling (6:05)
+So past the second wall it goes all frozen lakes. I found a hole in the snow where something the size of a cart had been asleep, and prints you could sit in, and I followed them, and it was this white bear like a hill. I had a go. It stood up and blotted out the sky, and when I'd half killed it it RAN, and I followed the blood. It was standing in some trees and it had gone as far as it was going. I tried to heal it. The game told me that word only works on whoever says it. So I killed it, and I've got its head.
+Then a hill with a ring of stones on it and you climb up and it just tells you what you can see. An arch. A mast with rags on it. A row of white posts all bent one way. And you go, hang on, those are ribs. And there's a mast in the middle of a lake. So I walked to it, at night, green lights, and these big ice-covered dead things all walking the same way as each other and not looking at me, and I stood still and let them go by. And it's a Viking ship. A hundred miles from the sea. And I said my magic word over the ice and the whole lake lit up like a window and something down there turned away from the light.
+What was in the ship? Er. Nails.
+
+### Against the bar (6:05)
+Nearest to "wow": the walk from the ring to the ship, ending with SOL on the ice. It has now beaten the troll.
+Furthest from it: pulling the cistern chain and reading the same paragraph I read at 1:07. And 709 silver with no shop on this side of two walls.
+What would stay with me: the lake lit from below; "as if you were a door"; the bear in the trees.
+Change of view: I used to think this was a story game with a wilderness attached. It's the reverse, and the wilderness is the good part.
