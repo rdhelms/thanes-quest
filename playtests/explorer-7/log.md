@@ -137,3 +137,20 @@ What was it about? I could not tell you. Somebody's forest, and what got in unde
 
 ### Would I pay $20 now? (after the first evening)
 Not quite, not at the hour. At forty minutes I would have said it was a pretty ten-dollar game with a lot of identical huts. After the tower I would say twelve to fifteen and "keep going", and I would not ask for the money back. What holds me off twenty is that I have met nobody I care about and I am not sure there is a second tower like that one. If tomorrow has one, yes.
+
+# Evening 2
+
+### 06:33 (starts at about 1 h 15 min on the same clock)
+- Level 12, Continue at The Raven Shelf, high rock in freezing fog, full pack of verbs along the bottom. Good: I am dropped somewhere that is not the forest. Bare rock teeth, birch, a river under ice.
+- "The Cold Hearth: Runa's black bottle is for the girl in the Elder's hall. If she can swallow it, it will mend her." A sick girl is a thousand miles off and I am going up a hill. Nothing makes me feel bad about it. Every open world game does this to me; none of them gets it right either.
+- DOESN'T FIT, small: the title screen's "Continue: The Raven Shelf, 491 reno" runs off the end of its box.
+- The map is one bright patch in a huge blank sheet with two flags miles off. That works on me. I want the blank bits.
+- "Climb to the top" is on the buttons. Yes. But the fog; I will burn SOL on it first.
+- SOL in the crags: "every shadow you thought might have something in it has nothing in it. Then the shadows come back, and you are less sure." Good. And it lifted the fog. My idea (light first, then climb) was the right one and nobody had told me it.
+- TOP: three boxes of what I can see. I skimmed: dead trees, pines, mere, circle, "a mast, with rags on it", two broken towers. A MAST. In the mountains. Then the map drew it all: a shut-in valley ringed with peaks, frozen lakes, and a longship sitting in one of them (shot e2-map-ship). That is the first thing in the whole game that has made me say "oh, come on" out loud in the good way.
+- Also on the map: FIVE stone circles in one valley. If they are the same circle I will be cross.
+- Plan: west to the near circle since it is on the way, then south twice to the ship.
+- The stone circle, west: "The snow inside the ring is unmarked. Nothing has crossed it but you." DOESN'T FIT: I am standing at the edge of the screen and have not been near it, there is a dotted trail of prints right beside it, and a fox and a hare are playing on it.
+- DOESN'T FIT: "The sky clouds over, grey from edge to edge" printed under a bright blue sky (it is my SOL still holding the cloud open, I worked out; it still reads as a mistake). Shot e2-circle-sky.
+- READ THE STONES (four tall stones with big runes cut in them, drawn): "You kneel in the snow and say what comes to mind. Nothing answers. But the ache goes out of your wounds..." DOESN'T FIT: I asked to read, he prayed. The same blessing as last night, word for word as far as I remember. So a circle is a health machine. I will not detour for the other four.
+- The fox is lovely. It leaps and lands on its front feet. I watched it for a bit. Nobody asked me to.
