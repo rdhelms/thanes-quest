@@ -62,7 +62,9 @@ describe('ice, thrown', () => {
     sim.give('rimeice', 2);
     for (let i = 0; i < 60; i++) sim.step([]);
     const was = foe.hp;
-    expect(say(sim, 'throw the rime ice at it')).toMatch(/pane of glass/);
+    sim.drain();
+    sim.step([{ t: 'say', line: 'throw the rime ice at it' }]);
+    expect(sim.drain().map((e) => (e.t === 'note' ? e.text : '')).join(' ')).toMatch(/pane of glass/);
     expect(foe.hp).toBeLessThan(was);
     expect(sim.p.inv.rimeice).toBe(1);
   });
