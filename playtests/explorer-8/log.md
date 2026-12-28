@@ -250,3 +250,47 @@ SAW: Thordis's Council, two stones with faces, a cairn "and somebody still comes
 TOLD: "New perk, Light Foot", "New perk, Fair Dealing". Nobody asked me which perk I wanted. In Skyrim that choice is half the fun. If I get to choose somewhere, the game hasn't told me where.
 SAW: Moon Glass: a fishing hole and a snow hare on the ice, and three wolves on the right. (shot e1-wolves) This is what the sledge note promised, and I need two pelts for the house at Last Fire. Got the bow ready, typed SHOOT WOLF, and I was already on the next screen. N had just kept walking. So the wolves let a sledge of smoked fish go by without lifting their heads, and I missed the fight I wanted.
 DOESN'T FIT: Odd's Rookery, three screens on from the first troll: the same rock, the same two firs, the same heap, "It has a very large nose", "The rock does not say anything". Word for word. (shot e1-second-rock) An hour ago that was the best thing in the game. Now it's a thing the game has a stack of. 49 silver this time instead of 51.
+
+### 1h10 to 1h13: Three Bells, and the troll after dark
+
+SAW: Three Bells Shelter in freezing fog. One bell. Rang it: "Presently there is 46 silver in the box, and no sledge." Very dry, I liked it. But 46 silver when I already had 787 and have nothing I want to buy.
+DOESN'T FIT: LOOK at the shelter talks about the wood, the river, the hare and the fish, and never says there's a shelter, a bell or a second sledge. The buttons know.
+TRIED: WAIT UNTIL NIGHT, then one screen back south to the troll.
+WOW: it had got up. Same rock, same two firs on its back, only now it's on its feet with yellow eyes and a whole uprooted tree in its fist for a club. (shot e1-troll-awake) I guessed this an hour ago, from "arms round its knees", and nobody told me.
+TRIED: TALK TO TROLL, "It does not answer. Things rarely do." Same line as for the rock. GIVE KNUCKLE TO TROLL, "Nobody here wants it", from a troll that's looking straight at its granny's knuckle. Two flat answers at the best moment of the evening.
+TRIED: SOL. The clouds tore open, the whole picture went to full daylight for a second, and the troll stopped in the middle of its swing with the tree over its head, solid stone. Then it was night again and it was still standing there. (shot e1-sol-troll)
+FEELING: said "oh, come ON" to an empty room. That's the thing I'll tell somebody about.
+DOESN'T FIT: LOOK AT TROLL: "A troll, turned to stone." Six words for that? And "The game does not know the word 'club'", with the club over my head.
+
+(Tester's note: during the evening a few of this project's private notes were shown to me without my asking: names of earlier work on the game and a note about whether it has real players. Nothing in them told me what's in the country I'm playing, and I didn't use them.)
+
+## Stopped
+
+1h13 on the clock, second save slot, beside a stone troll in the dark. I stopped because I'd done the last thing I wanted to do and it was the best thing of the night, and you should leave on that. I'd open it again tomorrow without being asked, mainly to see what's in the ruined tower at the top of the map.
+
+## Retelling
+
+So it looks like a King's Quest from about 1989, but it's the size of a small Skyrim. You're some sort of thane in a frozen country. I got chucked in at level nine. First thing north of me was a robbers' camp, and I beat them up and it said I could claim it, so now I've got a camp called Last Fire with a market stall in it. Then there was a tree that had been ripped out of the ground and a hole underneath, and down there was a white bear asleep with its paw on somebody's rucksack. Under that were roots you have to cut through, and a beetle the size of a car. I killed the beetle. I stole the rucksack, the bear woke up, and I threw it my lunch and it just left.
+
+Then I climbed the biggest tree there is and the whole valley drew itself in on the map. There's a sort of bus stop for sledges with a bell, and if you haul somebody's fish north you get paid. On the way I walked into another lot of robbers and got killed, properly, axe in the head. Came back, and because I'm nosy I tried talking to them, and one of them says fifteen silver and the place is yours, we don't get attached. Same blokes!
+
+And there's this rock. It says it's a mossy rock sitting with its arms round its knees. It's got a big nose. It's a troll. In the daytime you can rob it. So I waited till dark and went back and it was up, with a tree for a club, and I know one magic word and it's the name of the sun, so I said it. And the sky opened and it was daylight for one second and the troll was stone, halfway through hitting me. It's still there.
+
+The bad bits: the robbers' camps are all the same camp, I found the same troll twice in about four minutes, and the bag's always full.
+
+### Against the bar
+
+- **Nearest to wow:** saying SOL to the troll. I worked it out from one odd sentence in daylight, set it up myself, and the picture did something I hadn't seen it do. It's Quest for Glory if Quest for Glory had weather.
+- **Second:** the map filling in from the top of the great fir.
+- **Furthest from it:** finding the second troll, with the same words to the letter, a few screens after the first. Close behind: the third camp, same tents, same three men.
+- **What would stay with me:** "We don't get attached." And the troll with the tree over its head.
+
+### The first hour: would I pay $20 now?
+
+Yes, and I wouldn't ask for it back. Nearly didn't say yes: up to about 0h40 it was camps and snow and me not being in any danger, and I'd have called it $10. The fir, the death, the fifteen silver and the troll all come after that. My doubt is whether there's more of that sort, or whether I've now seen the box it all comes out of.
+
+### Three lines
+
+- **Best:** the sun-word and the troll.
+- **Worst:** things repeat too close together, word for word (robbers' camp three times, troll twice, stone ring twice).
+- **Next evening?** Yes. Tomorrow, without being reminded.
