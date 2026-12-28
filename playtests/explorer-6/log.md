@@ -282,3 +282,16 @@ So level 13 country is reachable at level 7 if you bring draughts. That's how it
 DOESN'T FIT: his two mates stood a sword's length away, facing the wrong way, for the whole fight, and then let me stand and breathe, drink two draughts and pick my time. An ARCHER. At the Toll-House the boss sat while his men died; here the men stood while their boss died. It turns "three against one" into a queue.
 DOESN'T FIT, serious: at "Your move" the mouse buttons did nothing. I clicked "Drink a draught (5)" five times, "Strike" once, "Stand, and get your breath" three times. The button lights up with a blue edge and nothing happens. The number key for the same button works at once (7 took my breath from 9 to 41), and so does typing. I nearly died believing I'd drunk. A mouse-only player would have been dead or furious. (I can't tell if it's my browser. Will retest in the next fight.)
 Smaller: the reavers' campfire was burning before the fight and is dead ash the moment they fall.
+
+
+### 4:41 South through the Notch: marsh and a white bear
+"Reavers held it, and their fire has been trodden out." OK, so the dead fire is explained. Withdrawn.
+DOESN'T FIT: the two dead men each have "a door-key on a thong round the neck", "worn bright with handling". TAKE DOOR-KEY = "You take hold of the door key and pull. It is fast where it is, and the iron takes a little skin." That's the reply for a key frozen in a door, not one on a string round a dead man's neck. A key you're shown twice and can't have. Key to WHAT? I want to know.
+DOESN'T FIT: EXAMINE REAVER CHIEF describes the thin robber with the short bow.
+"Lie down out here without a fire and you would not get up. For a bed, the inn has one." The inn is fourteen ridges away.
+There's a stone circle on the hill north of the Notch. Noted for the way back.
+AND THEN. Reeds, frozen pools, bare birches, blue ice everywhere, and a WHITE BEAR standing between me and the rest of it. "There is a painted pole west of here, red and white, with a bell on it." This is new country. Colour, shapes, animal, all different from the pine woods. This is what I walked for. Kept shot: white-bear.
+
+"A drift gets up. It is a bear, and it has seen you." Best monster intro in the game. And LOOK AT BEAR: "with a head like an anvil. It was asleep until you came. It would like you to know that." I laughed.
+Threw it my last strip of smoked meat, offered as a button, "Throw the bear your only food". "The snow bear takes it, and is gone with it." Bribing a bear is better than killing one.
+Retested the mouse in this fight: clicked "Stand your ground" twice, nothing. Pressed 9 for the food: worked at once. So it's not just the last fight: at "Your move" the mouse buttons don't answer, the keys do.
