@@ -437,3 +437,14 @@ Nearest to "wow": the walk from the ring to the ship, ending with SOL on the ice
 Furthest from it: pulling the cistern chain and reading the same paragraph I read at 1:07. And 709 silver with no shop on this side of two walls.
 What would stay with me: the lake lit from below; "as if you were a door"; the bear in the trees.
 Change of view: I used to think this was a story game with a wilderness attached. It's the reverse, and the wilderness is the good part.
+
+
+### Second evening. 6:06
+Note: I closed the game and came back from the title menu ("Continue: The Wave Horse, 380 renow", last letter cut off by the box).
+It greeted me with "The Cold Hearth: Runa's black bottle is for the girl in the Elder's hall. If she can swallow it, it will mend her." Oh. OH. I've been carrying a sick child's medicine for three hours and I'm eighteen ridges the wrong way. I feel bad. Good. (I won't turn round. That's on me.)
+
+### 6:07 The long shape
+Walked back over the lakes in fog. A shadow twice my length slid under me. "The long shape stops, just there, and gets bigger." I actually pushed my chair back. Kept shots: long-shape, pike-under-ice, great-pike.
+Two of them. PIKE. As long as a rowing boat, red fins, teeth, coming up through the ice. "Your boots go from under you on the ice, with all that on your back." My load made me slip. Everything I'd done on this trip came home to roost. "The ice goes dark beside you, and begins to crack." Killed the first. Second one: "The pike has you by the leg, and the water is very cold." Ran for the shore instead of fighting and didn't make it.
+DIED. First time out here. "The pike takes you down through the hole with it. It is dark there, and there is a good deal of room." WOW. The best death message since Sierra stopped making them.
+And then, same box: "That far out is country for level 13, and you are level 9. Come back stronger." No, no, no. DOESN'T FIT, same as at the Notch. You had me at "a good deal of room". Kept shot: pike-death.
