@@ -65,6 +65,8 @@ function madeOf(sim: Sim, k: SkyKind, slot: number): SkyKind {
 export function skyAt(sim: Sim, tick = sim.state.tick): SkyKind {
   const forced = sim.state.flags['sky.is'];
   if (typeof forced === 'string' && sim.content.weather?.kinds[forced as SkyKind]) return forced as SkyKind;
+  // Somebody has blown a horn at it (deepuse.ts).
+  if (Number(sim.state.flags['sky.calm'] ?? 0) > tick) return 'clear';
   return madeOf(sim, skyOver(sim, tick), Math.floor(Math.max(0, tick) / sim.content.weather!.slot));
 }
 
@@ -249,7 +251,7 @@ function coming(sim: Sim, n: number): SkyKind[] {
   return Array.from({ length: n }, (_, k) => skyAt(sim, t + slot * (k + 1)));
 }
 
-const STORMY: SkyKind[] = ['heavy', 'blizzard'];
+export const STORMY: SkyKind[] = ['heavy', 'blizzard'];
 const FALLING: SkyKind[] = ['snow', 'heavy', 'blizzard'];
 const WET: SkyKind[] = [...FALLING, 'rain'];
 

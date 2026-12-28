@@ -10,6 +10,7 @@ import { huntAt, shelterAt } from './jobs';
 import { passesMoved } from './marches';
 import { siteAt } from './outposts';
 import type { Sim } from './sim';
+import { planUnder } from './vaults';
 
 type Cell = [number, number];
 /** The nearest cell to one that will do, in the country it is in if there is one there. */
@@ -43,8 +44,26 @@ function carry(sim: Sim, to: Map<string, string>, ours: (flag: string) => boolea
   for (const [k, v] of put) f[k] = v;
 }
 
+/**
+ * Under the towers of the four far countries there was once the same undercroft as under any other
+ * (before 2026-12-28). Whatever was done in one of those was done somewhere that is not there now:
+ * what is under them is all still to be found. (flags: `under`, once it has been seen to.)
+ */
+function dugAnew(sim: Sim): void {
+  const { flags: f, rooms } = sim.state;
+  if (f.under) return;
+  f.under = 1;
+  const anew = (id: string): boolean => {
+    const at = /^vault_(-?\d+)_(-?\d+)(?=[._]|$)/.exec(id);
+    return !!at && !!planUnder(sim.content, Number(at[1]), Number(at[2]))?.def.land;
+  };
+  for (const k of Object.keys(f)) if (anew(k)) delete f[k];
+  for (const id of Object.keys(rooms)) if (id !== sim.state.room && anew(id)) delete rooms[id];
+}
+
 greatHands.moved = (sim) => {
   const { flags: f, rooms } = sim.state;
+  dugAnew(sim);
   if (f.lie) return;
   f.lie = 1;
   const c = sim.content;

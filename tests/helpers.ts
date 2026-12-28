@@ -6,6 +6,7 @@ import { Sim } from '../src/engine/sim';
 import type { ActorState, Intent, SimEvent } from '../src/engine/types';
 import { behaviours } from '../src/game/behaviours';
 import { content } from '../src/game/content';
+import { farEnemies } from '../src/game/data/deepfoes';
 import { depthEnemies } from '../src/game/data/depths';
 
 export const says = (ev: SimEvent[]): string[] => ev.flatMap((e) => (e.t === 'say' ? [e.text] : []));
@@ -21,7 +22,7 @@ export function game(room?: string, x = 160, y = 140): Sim {
 /** What the buttons under the picture would offer, standing where the player stands: the lines they send. */
 /** Under the ground, with whoever lives there out of the way: how they fight is depths.test.ts's business. */
 export function nobodyBelow(sim: Sim): void {
-  sim.rs.actors = sim.rs.actors.filter((a) => !(a.ref in depthEnemies) && a.ref !== 'rimewalker');
+  sim.rs.actors = sim.rs.actors.filter((a) => !(a.ref in depthEnemies) && !(a.ref in farEnemies) && a.ref !== 'rimewalker');
 }
 
 export function offered(sim: Sim): string[] {

@@ -689,7 +689,11 @@ function builtin(sim: Sim, verb: string, nouns: string[], afoot: string | null, 
       } else if (target.k === 'enemy') {
         // A creature grown tougher than its kind looks it: fair warning, far from home.
         const lv = target.def.alone ? 0 : target.actor.ai.lv ?? 0;
-        const size = lv >= 9 ? 'toughest' : lv >= 4 ? 'tougher' : lv >= 1 ? 'tough' : '';
+        const how = lv >= 9 ? 'toughest' : lv >= 4 ? 'tougher' : lv >= 1 ? 'tough' : '';
+        // Once a day of each kind is enough: after that it is known what they are like out here.
+        const [told, today] = [`sized.${target.actor.ref}`, `${how}.${Math.floor(sim.state.tick / DAY_LENGTH)}`];
+        const size = sim.state.flags[told] === today ? '' : how;
+        if (size) sim.state.flags[told] = today;
         // Said of a beast as "it", and of a person as a person.
         const person = !target.def.spec.body || target.def.spec.body === 'human';
         // An animal at something other than feeding is seen at whatever it is doing.

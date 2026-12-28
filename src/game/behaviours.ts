@@ -25,7 +25,7 @@ import { awaits, waitFor } from '../engine/waiting';
 import { noFireHere, skylineLost, stormLeft } from '../engine/weather';
 import { nearestUnder, nearestVault, parseVaultRoom, planUnder, vaultId } from '../engine/vaults';
 import { countryOf } from '../engine/works';
-import { spoils } from './data/spoils';
+import { farKept, spoils } from './data/spoils';
 
 export { wayTo };
 
@@ -49,7 +49,7 @@ export function peaceable(sim: Sim, id: string): boolean {
   return (!sun.length || sim.p.words.includes('word:sol')) && rest.every((e) => e.leaves && e.leaves === rest[0].leaves);
 }
 /** Who is at the bottom of each kind of way down, and whether the thaw puts them to rest. */
-const LAST: Record<string, { rests: boolean }> = { barrow: { rests: true }, undercroft: { rests: true }, mine: { rests: false }, cellar: { rests: false } };
+const LAST: Record<string, { rests: boolean }> = { barrow: { rests: true }, undercroft: { rests: true }, mine: { rests: false }, cellar: { rests: false }, rootway: { rests: false }, drowned: { rests: false }, windstair: { rests: false }, oldforge: { rests: false } };
 /** The nearest way down that still has somebody at the bottom of it to be dealt with. */
 export function jobUnder(sim: Sim): { x: number; y: number; kind: string; under: string; name?: string } | null {
   const at = nearestUnder(sim.content, (plan) => !!LAST[plan.def.id] && !sim.state.flags[`${plan.id}.slain`] && !(LAST[plan.def.id].rests && sim.atRest()));
@@ -153,6 +153,9 @@ export const behaviours: Record<string, Behaviour> = {
     const p = sim.p;
     if (only === 'free') return (f[`free.${id}`] = true), letBy(sim, id), gainSkill(sim, 'speech', 20);
     const { coin, goods, words } = tollTaken(sim, id);
+    // Held out less than what is wanted ("offer him 100 silver"), they say so, and take none of it.
+    const held = Number(/\b(\d+)\b/.exec(sim.typed ?? '')?.[1] ?? NaN);
+    if (toll.short && !holdAt(sim.content, ...at!)?.cross && held < coin) return (f[`toll.${id}`] = true), sim.say(toll.short.replace('%o', String(held)).replace('%n', String(coin)));
     const fill = (text: string): string =>
       text.replace('%n', String(p.gold)).replace('%t', words).replace('%g', carried(sim));
     if (!coin && !goods.length) {
@@ -971,11 +974,13 @@ export const behaviours: Record<string, Behaviour> = {
       if (!a.id.startsWith('dyn:') && !sim.rs.dead.includes(a.id)) sim.rs.dead.push(a.id);
     }
     sim.sound('quest');
-    const next = spoils[kind]?.find((id) => !f[`spoil.${id}`]);
+    // (What is kept in the far countries is counted by itself: see farFeats.)
+    const mark = farKept.includes(kind) ? 'farspoil' : 'spoil';
+    const next = spoils[kind]?.find((id) => !f[`${mark}.${id}`]);
     const silver = Math.round((next ? 20 : 45) * (1 + plan.level / 3));
     sim.p.gold += silver;
     if (next) {
-      f[`spoil.${next}`] = true;
+      f[`${mark}.${next}`] = true;
       sim.say(sim.text('spoils.found', sim.named(next, 1)).replace('%d', String(silver)));
       sim.give(next);
       sim.say(sim.content.items[next].look);

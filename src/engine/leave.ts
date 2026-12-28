@@ -7,7 +7,7 @@
 // to go (`depart`).
 
 import { threat } from './combat';
-import { holdAt, parseWild, saidAt } from './frontier';
+import { bandOf, holdAt, parseWild, saidAt } from './frontier';
 import { regarded } from './goals';
 import { gainSkill } from './growth';
 import { inWords, priceOf } from './price';
@@ -29,9 +29,9 @@ function keepers(sim: Sim, what: For): ActorState[] {
   return would ? here : [];
 }
 
-/** What they would leave for: so much for each of them, and half to somebody with a good name. */
+/** What they would leave for: so much for each of them, more behind every wall there is to get past, and half to somebody with a good name. */
 const asked = (sim: Sim, n: number): number => {
-  const all = n * priceOf(sim, 'reaver.leave');
+  const all = n * priceOf(sim, 'reaver.leave') * (1 + bandOf(sim.content, ...parseWild(sim.state.room)!));
   return regarded(sim, 'half') ? Math.ceil(all / 2) : all;
 };
 

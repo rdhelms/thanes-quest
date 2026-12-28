@@ -3,7 +3,7 @@
 // vault every time, and no two quite alike. Where one stands, and everything about it, comes from
 // its cell's position alone, so nothing of it is stored but what the player has done there.
 
-import { TOUGHEST, cellOf, cryptId, depthOf, edgeOf, homes, keeperAt, lair, onDeadRoad, rolledKind, roomOf, sights, wildId, withArticle } from './frontier';
+import { TOUGHEST, bandOf, cellOf, countryAt, cryptId, depthOf, edgeOf, homes, keeperAt, lair, onDeadRoad, rolledKind, roomOf, sights, wildId, withArticle } from './frontier';
 import { mix, stream } from './noise';
 import { dealt } from './glimpse';
 import { plantLook } from './brew';
@@ -136,12 +136,19 @@ export const towerPlan = (c: Content, X: number, Y: number): VaultPlan | null =>
 /** Whatever run of rooms there is under a cell. */
 export const planUnder = (c: Content, X: number, Y: number): VaultPlan | null => planOf(c, X, Y) ?? (roomOf(c, cryptId(X, Y)) ? towerPlan(c, X, Y) : null);
 
+/** What the towers of a country stand on: past the first wall, each of the far countries has its own. */
+function underTowers(c: Content, X: number, Y: number): VaultDef | undefined {
+  const towers = (c.frontier?.vaults ?? []).filter((v) => !v.way);
+  const land = bandOf(c, X, Y) > 0 ? countryAt(c, X, Y)?.look : undefined;
+  return towers.find((v) => v.land && v.land === land) ?? towers.find((v) => !v.land);
+}
+
 function laidOut(c: Content, X: number, Y: number, how: 'way' | 'tower'): VaultPlan | null {
   let mine = planCache.get(c);
   if (!mine) planCache.set(c, (mine = new Map()));
   const key = `${X},${Y},${how}`;
   if (mine.has(key)) return mine.get(key)!;
-  const def = how === 'way' ? vaultAt(c, X, Y) : c.frontier?.vaults?.find((v) => !v.way);
+  const def = how === 'way' ? vaultAt(c, X, Y) : underTowers(c, X, Y);
   let plan: VaultPlan | null = null;
   if (def) {
     const f = c.frontier!;
@@ -284,7 +291,7 @@ export function vaultRoom(c: Content, X: number, Y: number, k: number): RoomDef 
   things.unshift(...lieUnder(c, def.id, X, Y, k, spot));
   return {
     id,
-    name: def.way ? plan.name : above.name,
+    name: def.way || def.land ? plan.name : above.name,
     music: def.music ?? f.under,
     dark: true,
     ...(piece.bright ? { bright: fill(piece.bright) } : {}),

@@ -68,7 +68,9 @@ describe('the great landmarks', () => {
       const said = played(sim, g.def.try[0], () => sim.state.flags[`great.${sim.state.room}`] !== undefined);
       expect(said, g.id).toContain(g.def.use.say.slice(0, 20));
       expect(Math.hypot(sim.p.x - x, sim.p.y - y - 10), g.id).toBeLessThan((g.def.use.d ?? 56) + 4);
-      for (const [it, n] of g.def.use.gives ?? []) expect(sim.p.inv[it], `${g.id}: ${it}`).toBe((inv[it] ?? 0) + n);
+      // (Some of them have one of several things in them, by which it is.)
+      const lots = content.frontier!.farther!.greats[g.id] ?? [g.def.use.gives ?? []];
+      expect(lots.some((lot) => lot.every(([it, n]) => (sim.p.inv[it] ?? 0) >= (inv[it] ?? 0) + n)), g.id).toBe(true);
       expect(sim.p.gold > gold, g.id).toBe(!!g.def.use.silver);
       if (g.def.use.mends) expect(sim.p.hp).toBe(sim.p.maxHp);
       const twice = does(sim, g.def.try[0]);

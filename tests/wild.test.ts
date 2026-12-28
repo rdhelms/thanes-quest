@@ -1,10 +1,12 @@
 import { describe, expect, it } from 'vitest';
 import { hitEnemy } from '../src/engine/combat';
-import { crossingAt, edgeOf, findNear, homes, isPass, kindAt, nameAt, parseWild, passBetween, placeAt, roomOf, wildId } from '../src/engine/frontier';
+import { passList } from '../src/engine/marches';
+import { bandOf, crossingAt, edgeOf, findNear, holdAt, homes, isPass, kindAt, nameAt, parseWild, passBetween, placeAt, roomOf, wildId } from '../src/engine/frontier';
 import { BEYOND, zoneAt } from '../src/engine/marches';
 import { tellings } from '../src/engine/glimpse';
 import { planUnder } from '../src/engine/vaults';
 import { behaviours, setJob, wantsDoing } from '../src/game/behaviours';
+import { routeTo } from '../src/engine/walk';
 import { toward } from '../src/engine/frontier';
 import { DAY_LENGTH, Sim } from '../src/engine/sim';
 import { content } from '../src/game/content';
@@ -544,9 +546,42 @@ describe('the edges of the map', () => {
     expect(posts(1, true).every((p) => p)).toBe(true);
   });
 
+  it('stands whoever holds a pass where they can be come at, however many there are and however far out', () => {
+    for (const [x, y] of passList(content)) {
+      const sim = new Sim(content, { seed: 3, behaviours });
+      sim.enterRoom(wildId(x, y), 12, 150, 'right');
+      const sc = sim.scene();
+      const free = (a: { x: number; y: number }): boolean => [-4, 0, 4].every((d) => !sc.blocked(a.x + d, a.y));
+      for (const a of sim.rs.actors.filter((b) => b.id.includes(':hold') && !(b.ai.lag > 0))) {
+        const way = routeTo(sc, sim.p.x, sim.p.y, a.x, a.y);
+        const end = way.at(-1) ?? sim.p;
+        expect(free(a) && Math.hypot(end.x - a.x, (end.y - a.y) * 2) < 24, `${a.id} at ${a.x},${a.y}`).toBe(true);
+      }
+    }
+  });
+
+  it('brings a whole band down on whoever strikes one of them, unless fights are gentle', () => {
+    const held = (band: number): string => wildId(...passList(content).find(([x, y]) => bandOf(content, x, y) === band && holdAt(content, x, y) && !holdAt(content, x, y)!.cross && (roomOf(content, wildId(x, y))!.spawns ?? []).some((s) => s.id.includes(':hold') && s.post))!);
+    const fight = (id: string, gentle = false): [() => number, Sim] => {
+      const sim = new Sim(content, { seed: 3, behaviours });
+      if (gentle) sim.state.flags.gentle = true;
+      sim.enterRoom(id, 160, 112);
+      return [() => sim.rs.actors.filter((a) => a.id.includes(':hold') && a.act !== 'dead' && a.ai.post > 0).length, sim];
+    };
+    const strike = (sim: Sim, n: number): void => hitEnemy(sim, sim.rs.actors.find((a) => a.id.includes(':hold') && a.act !== 'dead')!, n, 'blade');
+    const [far, a] = fight(held(2));
+    expect(far()).toBeGreaterThan(1);
+    strike(a, 1);
+    expect(far()).toBe(0);
+    const [easy, c] = fight(held(2), true);
+    const m = easy();
+    strike(c, 1);
+    expect(easy()).toBe(m - 1);
+  });
+
   it('tells somebody not up to the country past a wall so, at the pass, once at each level; and nobody who is', () => {
     const [x, y] = passes(f.marches!.rings[1])[0];
-    const told = (sim: Sim): boolean => sim.drain().some((e) => JSON.stringify(e).includes('nearer level'));
+    const told = (sim: Sim): boolean => sim.drain().some((e) => JSON.stringify(e).includes('past this wall'));
     const sim = new Sim(content, { seed: 3, behaviours });
     sim.p.level = 4;
     sim.enterRoom(wildId(x, y), 160, 160);
@@ -570,7 +605,7 @@ describe('the edges of the map', () => {
       sim.die('Down.');
       return sim.drain().map((e) => (e.t === 'died' ? e.text : '')).join('');
     };
-    expect(fall(3, 'wild_12_3')).toContain('level 3');
+    expect(fall(3, 'wild_12_3')).toContain('Come back stronger');
     expect(fall(15, 'wild_12_3')).toBe('Down.');
     expect(fall(1, 'wild_4_3')).toBe('Down.');
   });

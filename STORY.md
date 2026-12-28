@@ -735,6 +735,19 @@ half beaten, he loses it, and is quicker. ORUN shows older strokes under his on 
 second captain, and nobody came for the first one either. After the thaw he is gone, his arms are
 laid out clean on the floor, and there is one more word on the bark: RELIEVED.
 
+**Under the far towers.** In each of the four far countries the stair comes out somewhere that nobody
+built, or that somebody built and something else has had since. In the Tall Woods it is the Rootway:
+tunnels as smooth as a pipe, eaten through earth and roots by beetles as big as calves, with a pack
+left against the wall long enough to have a row of mushrooms up it. In the Thousand Meres it is the
+Drowned Hall, with a lake on top of it, black ice where the middle of the floor has gone, and a mill
+still turning for nobody; whatever lives in it is fond of mussels. In the Bare Fells it is the Wind
+Stair, which the wind made: a rib of rock over a drop, a ledge white with old roosting, and tall owls
+standing with their backs to the door and their faces to it. In the Cinder Country it is the Old
+Forge, where the melted stone runs in a channel, one cracked column can be sent across it, and an
+anvil is still hot enough to work a blade at once. At the bottom of each is the oldest of what lives
+there: the Old Borer, under a hill of leaves; the Millclaw; the Hush, which makes no noise at all; and
+a hearth that gets up.
+
 **An old mine.** In a face of rock, an adit boarded and barred from the inside, its nails bent over
 toward the outside, and warm air coming out between the boards. Inside, a tally of days cut in a
 post in rows of seven, the hand changing twice; a gallery dipped full of black water that has never

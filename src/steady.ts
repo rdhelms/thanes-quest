@@ -30,6 +30,7 @@ export interface Spot { line: string; left: number; top: number; right: number; 
 export const GRACE = 350;
 
 type Area = Omit<Spot, 'line'>;
+const same = (a: Spot[], b: Spot[]): boolean => a.length > 0 && a.length === b.length && a.every((s, i) => s.line === b[i].line && s.left === b[i].left && s.top === b[i].top);
 const inside = (a: Area, x: number, y: number): boolean => x >= a.left && x < a.right && y >= a.top && y < a.bottom;
 
 export class Steady {
@@ -40,6 +41,9 @@ export class Steady {
 
   /** The row has just changed, and this is how it stands. */
   shown(now: number, spots: Spot[]): void {
+    // Taken down while a box was up, and put back just as it was: it has stood all along.
+    const [was, gone] = this.rows.slice(-2);
+    if (gone && !gone.spots.length && same(was.spots, spots)) return void this.rows.pop();
     this.rows.push({ at: now, spots });
     // (Only the one that was up GRACE ago, and those since, are any use.)
     while (this.rows.length > 1 && this.rows[1].at <= now - GRACE) this.rows.shift();

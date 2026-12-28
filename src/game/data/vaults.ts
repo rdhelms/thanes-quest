@@ -321,4 +321,18 @@ const undercroft: VaultDef = {
   },
 };
 
-export const vaults: VaultDef[] = [mine, cellar, barrow, undercroft];
+/** Past the first wall whoever built the towers dug down into something that was there before them, and a different thing in each country (deepfar.ts). */
+const far = (id: string, land: string, first: string, quiet: string, held: string, last: string): VaultDef => ({
+  id, land, biomes: [], odds: 0, first: [NAMES[id]], second: [''], purse: 38,
+  steps: [{ pieces: [first] }, { chance: 0.75, pieces: [quiet] }, { pieces: [last] }],
+  between: [{ pieces: [held, `${held}2`] }],
+});
+const NAMES: Record<string, string> = { rootway: 'The Rootway', drowned: 'The Drowned Hall', windstair: 'The Wind Stair', oldforge: 'The Old Forge' };
+
+export const vaults: VaultDef[] = [
+  mine, cellar, barrow, undercroft,
+  far('rootway', 'tall', 'curtain', 'caps', 'runs', 'brood'),
+  far('drowned', 'broken', 'thin', 'mill', 'shoal', 'deepwater'),
+  far('windstair', 'bare', 'rib', 'ledge', 'loft', 'crown'),
+  far('oldforge', 'black', 'channel', 'forge', 'casting', 'heart'),
+];

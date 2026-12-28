@@ -79,8 +79,8 @@ const serve = async () => {
       else if (a.down) { await page.keyboard.down(a.down); }
       else if (a.up) { await page.keyboard.up(a.up); }
       else if (a.wait) { await page.waitForTimeout(a.wait); }
-      else if (a.click) { await page.mouse.click(a.click[0], a.click[1]); }
-      // (No finger comes down sooner than this after the last, and the game takes one that does for the last tap over again: src/steady.ts.)
+      // (Nobody clicks or taps sooner than this after the last thing they did, and the game takes one that does for what was there before: src/steady.ts.)
+      else if (a.click) { await page.waitForTimeout(420); await page.mouse.click(a.click[0], a.click[1]); }
       else if (a.tap) { await page.waitForTimeout(420); await page.touchscreen.tap(a.tap[0], a.tap[1]); }
       else if (a.touchHold) {
         // A finger held down on one spot, as a thumb on the walking pad or the Guard button.

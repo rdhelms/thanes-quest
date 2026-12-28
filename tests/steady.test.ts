@@ -47,6 +47,18 @@ describe('the row over the sword', () => {
     expect(s.meant(1100 + GRACE, 150, 510, 'fire')).toBe('fire');
   });
 
+  it('counts a row taken down for a box, and put back as it was, as having stood', () => {
+    const s = new Steady();
+    s.shown(0, [at('hit', 500)]);
+    s.shown(1000, []);
+    s.shown(9000, [at('hit', 500)]);
+    expect(s.meant(9030, 150, 510, 'hit')).toBe('hit');
+    // Put back otherwise, it has only just come.
+    s.shown(10000, []);
+    s.shown(19000, [at('drink', 500)]);
+    expect(s.meant(19030, 150, 510, 'drink')).toBe(null);
+  });
+
   it('takes a second tap on what has just been answered for the first over again', () => {
     const s = new Steady();
     s.answered(1000, at('', 500));
