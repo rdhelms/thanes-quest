@@ -331,3 +331,11 @@ HEARD: LOOK AT WATER: "You could put an arm in. You would get back what it felt 
 DOING: PULL BAR. The wheel slows, the water goes to strings, then drops. Cupboard with something gold in it. The picture changes with each bit.
 DOESN'T FIT: then I had to fight the words. OPEN CUPBOARD, LOOK IN CUPBOARD, SEARCH CUPBOARD, LOOK AT CUPBOARD, REACH INTO CUPBOARD: all five got "There is nothing about the cupboard to open or shut." TAKE GOLD did it, a guess from the picture. The buttons didn't offer it from across the room. That's the 1989 bit I didn't miss.
 WON: 171 silver "bright as fish", and amber worn to an egg. Two rooms, two puzzles, both used what I had. This place is a proper little dungeon and not a hole with a beetle in it.
+
+### 0h16 to 0h18 tonight: mussels
+
+SAW: "The floor crunches. It is mussel shells, from wall to wall... Somebody is fond of mussels." So THAT is what the blue and white heaps were. One small heap in the hall, two at the mill, and now waist deep. The place was telling me something for three rooms and I was typing LOOK AT COAT. (shot e2-mussels) Take that one off the complaints list, mostly. LOOK AT HEAP could have said "shells".
+SAW: two crayfish as tall as me, "opening mussels, one after another, with great patience". Best monsters in the game. The colours on the claws!
+GUESS: something much bigger, further down, that eats a lot more mussels.
+FIGHT: walked up and hit them. Took some damage, was never worried. DOESN'T FIT: they stood exactly one inside the other so I couldn't tell which one the mark was for. I guarded a white mark and was told "A guard is no use against that. Step out of its way." Next white mark I stepped, and was told "Too quick to step round... That is one for a guard." I know the words underneath are the real clue (claw over its head = step, reaching = guard) but they come and go in half a second.
+"It had taken some silver for a mussel." Twice in a row, because there were two of them.
