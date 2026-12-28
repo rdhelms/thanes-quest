@@ -550,3 +550,18 @@ South of the fourth wall the snow's grey, the ground is BLACK with orange cracks
 DOESN'T FIT: "The snow is grey here, and the ground under it is warm." FEEL THE GROUND: "You take your glove to the ground and brush a patch clear. Frozen hard."
 Tracks: "Boots: three pairs, heavy, walking together and not caring who sees... a crust, a strap, a bone gnawed white."
 DOESN'T FIT: walked in on the next screen, and got told "That arrow knocked its mark back a full yard. (Heavy Shot.)" I shot nothing. That's from the eagles twenty minutes ago.
+
+
+### 8:01 Two dead men and a box of berries
+A black tower, burnt trees, lava, and two of the frozen dead walking north through it. (kept: cinder-tower-walkers) A box under ice. I cast SOL to melt it and hit the dead men with it instead: "SOL! The dead flinch from it as from a blow, and turn their faces away." and then they turned round. My own fault. Good.
+First fight since the pike that could have killed me. One hand took 60% of my health: "The rime-walker's hand. Cold goes into you at the shoulder." They wind up slow ("lifts an arm, as slowly as a gate", "swings from the shoulder, like somebody asleep": lovely, and useful). Used three things I'd learnt: SOL, step back on the yellow, shoot. Aurora over lava while it happened. (kept: aurora-rime-walkers) Level 12. "It breaks like a dropped jug." So level 21 is not a lie here, exactly. It's the first wall that was.
+But it took ages. Twenty-odd arrows into a man who walks at a foot a minute, while the other one wandered off home. Tense for five, chores for fifteen.
+And the box, past the fourth wall, in the burning country, under ice I had to fight for: "Two twists of dried crowberries, and two reed roots tied together with a thread." OH COME ON. DOESN'T FIT: I've had better out of a box next door to the village. This is the thing that'll stop me. I can SEE further is better. I can't FIND further is better. Same sword since hour three, same bow since hour one.
+SOL at night melting it was gorgeous though: "it is broad day on the snow, at this hour. Then there are stars in the gap."
+
+
+### 8:06 The star
+A stone ring called the Listening Ring, on lava, under green sky. LISTEN: "The wind. It does not stop to breathe. If there is anything else out there, the wind has it." DOESN'T FIT: a place called THAT, and the word LISTEN gets the all-purpose line. That should be the best thing you can type in the game. READ THE STONES (they have marks drawn on them) made me kneel and pray, and it healed me. All right, but I was trying to read. PUT A STONE ON THE CAIRN: "You find a flat one, and set it on top, and it stays." Yes. Perfect. Did not expect that to work.
+And next door the glow: "Something came down out of the sky here, and the ground has not got over it." A fallen star, still red in the cracks, aurora, moon, white flowers open to the night. (kept: fallen-star) TOUCH STAR: "You take your glove off, hold your hand near it, and put your glove back on." HA. (I'd taken my mittens off a while ago. DOESN'T FIT, tiny.) CHIP AT THE STAR: "You hit it, and it rings, and you hit it where it rang. A piece as big as a loaf drops off. You carry it wrapped up, because it is still hot."
+STAR-IRON. I have a lump of star-iron. THERE's the loot. You don't put that in front of somebody who played Skyrim without there being a sword in it. I want a smith. First time in four hours I've had a reason to go home that wasn't the girl.
+CAST FROST AT STAR (red hot iron, ice spell, tell me you wouldn't): "It goes up, and some time later a very small amount of snow comes down." Funny, but not what I aimed at.
