@@ -388,3 +388,28 @@ TRIED: PUT SALT FISH ON ICE, because salt melts ice and there was salt fish next
 DOING: waited for SOL to come back and said it. It worked, and the puddle steamed. But it's three ice puzzles tonight and SOL answered two of them, so I'm starting to just say SOL at things.
 FIGHT: six rats the size of cats. Rats in a cellar! It knows. "The cellar rat has had enough. It goes, and looks back once." Ha. SWING TORCH held them off for a breath. The maul's too slow for rats, which is right.
 DOESN'T FIT: when I swing the maul, the picture has me swinging a sword.
+
+### 0h43 to 0h50 tonight: the Cellarer (shots/e2-cellarer.png, e2-cellarer-last-hit.png)
+
+SAW: PUT MY HEAD THROUGH the hole: "They finished there some time ago, and started here." Then a big room with a nest as high as my chest "and somebody's good curtains", and a thing on it with its back to me, eating. The bar says THE CELLARER. I laughed. Best boss name in ages.
+TRIED: BURN NEST WITH TORCH. "There is nothing there that will burn." It has just told me it's sacking and straw and curtains!
+TRIED: THROW FOOD TO THE RAT. "You are not carrying that." Fair enough.
+DOESN'T FIT: "with its back to you", but the picture has it facing me. And there's a button to sit and rest an hour while it eats.
+SAW: I crept up on it with frost on the hammer. "The chewing at the back of the room has stopped." Ooh. That's a lovely line.
+FIGHT: this is the best fight of both nights. It charges, and the game says "It does not look where it is going. Give it something to hit." There are three casks. So I stood behind a cask. It walked straight through the cask and hit me. Twice. I never got the trick to work. What did work was guard, then hit: the maul took a quarter of its bar at once.
+FIGHT: two small rats came in and my STRIKE went at them and not the big one, with the big one staggered. I had to type STRIKE CELLARER.
+SAW: won it with a third of my health and no breath left. "That is the end of the housekeeping." So this one could have killed me, and the crab with the big entrance couldn't touch me. 
+GOT: a boning knife. "You could swing it all day. Against something with its guard up it is a kitchen knife. Against something without, it is the end of the matter." That's a proper trade against my slow maul, and I'm tempted. And 87 silver. The crab had 87 silver as well. Now I can see the dice.
+
+### 0h50 to 0h56 tonight: the kept room (shots/e2-kept-room.png, e2-fire-lit.png)
+
+TRIED: an iron lock. SMASH LOCK WITH MAUL: "You hit the lock. It rings, a long clear note, and something a good way off stops to listen." Best answer to a dumb idea yet. Froze it: "You would not want to put your tongue to it." Ha! Hit it again: an hour and a half chipping it out of the oak. Fine. It said no, then let me be stubborn. (The keyhole is the shape of the keys reavers wear round their necks, so there's a proper way in. I'd remember that.)
+SAW: a fire laid ready, a good chair, a cradle. READ CHALK: "FOR WHOEVER IS FIRST BACK. LIGHT IT."
+SAW: LOOK IN CRADLE: "Empty, and made up, with a little fur turned back."
+Right. That's got me. I don't get got by games. The chalk upstairs said four names, and then CAME BACK. STILL COLD. So one of them did come back, and never got as far as this room.
+DOING: lit it. The room goes warm and gold and you can see the plaster. WOW, and it's a fireplace.
+DOING: opened the strongbox. Of course I did. "A child's first shoes, tied together... You take the silver and the cloth, and leave the shoes." Oh, that's rotten. I wanted a yes or no before it took the silver for me.
+TRIED: PUT THE SILVER BACK. "You think about it, and it stays in your purse." It knew I'd try! But let me do it!
+SAW: slept in their chair. "In the morning the fire is ash. You sweep the hearth, and lay another fire, as you found it, for whoever is first back after you." I'd tell somebody at work about that.
+DOESN'T FIT: the room's pitch black afterwards though there are glowcaps in it that were "giving off a little light".
+GOT: 162 silver, and a wolf-tooth token. I've 1,048 silver and nobody to spend it on.
