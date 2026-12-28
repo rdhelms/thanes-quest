@@ -36,7 +36,6 @@ const defOf = (c: Content): JobsDef => c.frontier!.jobs!;
 const fill = (text: string, by: Record<string, string | number>): string => text.replace(/%([a-z])/g, (m, k: string) => (k in by ? String(by[k]) : m));
 /** "just to the west", "a long way to the south". */
 const wayTo = (from: Cell, to: Cell): string => toward(to[0] - from[0], to[1] - from[1]).replace(/(?=\b(?:north|south|east|west))/, 'to the ');
-const ringOf = ([x, y]: Cell): number => Math.max(Math.abs(x), Math.abs(y));
 const levelAt = (c: Content, [X, Y]: Cell): number => Math.max(0, Math.min(TOUGHEST, depthOf(c, X, Y) - 1));
 
 // ---------------------------------------------------------------------------------------------
@@ -157,7 +156,7 @@ function paidFor(c: Content, from: Shelter, to: Shelter): number {
 }
 
 /** Could this pass be taken back, once it has been opened: one that nobody wrote? */
-const canFall = (c: Content, X: number, Y: number): boolean => isPass(c, X, Y) && ringOf([X, Y]) >= defOf(c).fell.ring && !crossingAt(c, X, Y);
+const canFall = (c: Content, X: number, Y: number): boolean => isPass(c, X, Y) && bandOf(c, X, Y) >= 1 && !crossingAt(c, X, Y);
 
 // ---------------------------------------------------------------------------------------------
 // What there is to see of them

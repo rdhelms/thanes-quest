@@ -33,7 +33,7 @@ import { mark } from './asked';
 import { knownOf, learn } from './brew';
 import { deadwood, warm } from './cold';
 import { threat } from './combat';
-import { cellOf, depthOf, keeperAt, parseWild, placeAt, roomOf, wildId } from './frontier';
+import { cellOf, depthOf, keptAt, parseWild, placeAt, roomOf, wildId } from './frontier';
 import { placeNow } from './home';
 import { regarded } from './goals';
 import { gainSkill, sparing } from './growth';
@@ -246,7 +246,7 @@ function den(sim: Sim, h: Hold): string | null {
     for (let dy = -2; dy <= 2; dy++) {
       const [x, y] = [h.at[0] + dx, h.at[1] + dy];
       const id = wildId(x, y);
-      if (!(dx || dy) || depthOf(c, x, y) < 1 || !keeperAt(c, x, y) || !sim.kept(id)) continue;
+      if (!(dx || dy) || depthOf(c, x, y) < 1 || !keptAt(c, x, y) || !sim.kept(id)) continue;
       const pack = roomOf(c, id)!.spawns!.filter((s) => s.post);
       if (!pack.every((s) => s.kind === 'wolf')) continue;
       const far = Math.hypot(dx, dy);

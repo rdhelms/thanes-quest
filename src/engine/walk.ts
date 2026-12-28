@@ -69,9 +69,11 @@ export function mainGround(sc: Scene): Uint8Array {
  */
 export function nearestGround(sc: Scene, x: number, y: number, margin = 7): [number, number] {
   const ground = mainGround(sc);
-  const good = (px: number, py: number): boolean => px >= margin && px < PW - margin && py > sc.walkTop && py < footOf() - 2 && ground[py * PW + px] === 1;
+  // Somewhere with a step to be taken from it: a foothold no wider than a boot, between a tree and a cliff, is no place to be.
+  const roomy = (px: number, py: number): boolean => ground[py * PW + px] === 1 && [[2, 0], [-2, 0], [0, 1], [0, -1]].some(([dx, dy]) => ground[(py + dy) * PW + px + dx] === 1);
+  const good = (px: number, py: number): boolean => px >= margin && px < PW - margin && py > sc.walkTop && py < footOf() - 2 && roomy(px, py);
   const [rx, ry] = [Math.round(x), Math.round(y)];
-  if (rx >= 0 && rx < PW && ry >= 0 && ry < footOf() && ground[ry * PW + rx] === 1) return [x, y];
+  if (rx >= 0 && rx < PW && ry >= 0 && ry < footOf() && roomy(rx, ry)) return [x, y];
   for (let r = 2; r < 220; r += 2)
     for (let k = 0; k < 24; k++) {
       const a = (k / 24) * Math.PI * 2;

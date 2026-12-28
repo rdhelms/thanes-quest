@@ -12,7 +12,7 @@
 //   daylight   no picture out of doors is lit as a room is
 
 import { hostile, keeping, threat } from '../src/engine/combat';
-import { parseWild, roomOf, wildId } from '../src/engine/frontier';
+import { bandOf, parseWild, roomOf, wildId } from '../src/engine/frontier';
 import { huntAt } from '../src/engine/jobs';
 import { Shell, type Offer } from '../src/engine/shell';
 import { DAY_LENGTH, Sim } from '../src/engine/sim';
@@ -300,11 +300,28 @@ const LEFT_BE: Record<string, string> = {
 };
 /** Where a great beast lies: nobody has to go there but whoever wants the beast. */
 const lair = (room: string): boolean => { const at = parseWild(room); const on = at && huntAt(content, ...at); return !!on && on.k >= on.hunt.den; };
+/** What lives in one of the far countries and nowhere else is there to be fought, or to be left: a pike has only to be stepped off the ice for. */
+const native = (kind: string): boolean => kind in (content.frontier!.natives?.kinds ?? {});
 /** What has been learnt or done elsewhere, by the time a player with no wish to fight comes back here. */
 const KNOWN: Record<string, Setup> = {
   camp: { flags: { 'thieves.asked': true, 'stores.offer': true, 'quest:stores': 1 } },
   northgate: { bag: { ring: 1 } },
 };
+
+/**
+ * Out past the second wall what is met is met by somebody who has come that far, and nothing is in the
+ * way of anything: it is enough there that whoever will not fight can walk off, as they are, and live.
+ */
+function walksOff(room: string): boolean {
+  const at = parseWild(room);
+  if (!at || bandOf(content, ...at) < 2) return false;
+  return (Object.keys(roomOf(content, room)!.exits ?? {}) as ('n' | 's' | 'e' | 'w')[]).some((side) => {
+    const sim = stand(room, { at: 2.2, y: 160 });
+    const [dx, dy] = { n: [0, -1], s: [0, 1], e: [1, 0], w: [-1, 0] }[side];
+    for (let i = 0; i < 400 && sim.state.room === room && !sim.p.dead; i++) sim.step([{ t: 'move', dx, dy }]);
+    return sim.state.room !== room && !sim.p.dead;
+  });
+}
 
 function fightsCheck(): string[] {
   const wrong: string[] = [];
@@ -326,7 +343,7 @@ function fightsCheck(): string[] {
     const left = foes();
     const calm = left.every((a) => keeping(sim, a) || !threat(sim, a));
     const how = `${room}: ${there.join(', ')}: ${by.join(' / ') || 'no button'}${left.length ? ` leaves ${[...new Set(left.map((a) => a.ref))].join(', ')}${calm ? ', keeping to their ground' : ''}` : ''}`;
-    if (left.length && !(calm && (LEFT_BE[room] || lair(room)))) wrong.push(how);
+    if (left.length && !(calm && (LEFT_BE[room] || lair(room) || left.every((a) => native(a.ref)))) && !walksOff(room)) wrong.push(how);
     else if (verbose) console.log(`  ${how}`);
   }
   console.log(`fights: ${rooms.length} kinds of company.`);

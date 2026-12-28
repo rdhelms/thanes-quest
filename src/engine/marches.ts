@@ -1,20 +1,26 @@
-// EXPERIMENT: the walls of the marches as mountains lie, and not as a ruler draws them.
-// Everything comes from one question, which country a cell is in; the walls are wherever that changes.
+// The walls of the marches, which lie as mountains lie and not as a ruler would draw them. All of it
+// comes from one question, which country a cell is in (zoneAt): there is a wall wherever that changes
+// from one cell to the next, and in every stretch of every wall there is a pass.
+//
+// The rings (`marches.rings`) are how far out each wall runs, more or less. The first is drawn by
+// hand (HOME), since so much stands along it; the rest have their corners taken off and wander.
+// tools/zones.ts prints the shape of it all.
 
 import { mix, vnoise } from './noise';
 import type { Content } from './types';
 
-export type Side = 'n' | 's' | 'e' | 'w';
+type Side = 'n' | 's' | 'e' | 'w';
 export const SIDES: Side[] = ['n', 'e', 's', 'w'];
 export const STEP: Record<Side, [number, number]> = { n: [0, -1], s: [0, 1], e: [1, 0], w: [-1, 0] };
 const key = (x: number, y: number): number => (x + 5000) * 10000 + y + 5000;
+/** North of the last wall, where there is one road and nothing to either side of it. */
 export const BEYOND = -1;
 
-interface Shape { zone: Map<number, number>; passes: Map<number, Side> | null; far: number }
+interface Shape { zone: Map<number, number>; passes: Map<number, Side> | null; was: Map<number, number> }
 const shapes = new WeakMap<Content, Shape>();
 const shapeOf = (c: Content): Shape => {
   let s = shapes.get(c);
-  if (!s) shapes.set(c, (s = { zone: new Map(), passes: null, far: 0 }));
+  if (!s) shapes.set(c, (s = { zone: new Map(), passes: null, was: new Map() }));
   return s;
 };
 
@@ -25,13 +31,13 @@ const round = (t: number, r: number, seed: number): number => {
   return Math.max(-1, Math.min(1, 1.25 * (0.72 * n(6.5, 0) + 0.42 * n(3, 9))));
 };
 
-/** How far north the last wall stands: at its gate, just where the gate is; to either side of that, as it likes. */
+/** How far north the last wall stands: at its gate, just where the gate is; to either side of that, as much further out as it likes. */
 export function northAt(c: Content, X: number): number {
   const at = c.frontier?.northWall;
   if (at === undefined) return Infinity;
   if (!c.frontier?.marches || Math.abs(X) <= 3) return at;
   const free = Math.min(1, (Math.abs(X) - 3) / 4);
-  return at + Math.round(free * (vnoise(X / 5 + 90, 0.5, 71) * 3.4 - 0.9));
+  return at + Math.max(0, Math.round(free * (vnoise(X / 5 + 90, 0.5, 71) * 4.2 - 1.1)));
 }
 
 /** Which country a cell is in: 0 inside the first wall, and so on out; or BEYOND, north of the last wall. */
@@ -48,7 +54,7 @@ export function zoneAt(c: Content, X: number, Y: number): number {
 const HOME: Record<Side, Record<number, number>> = {
   n: { 3: 1, 4: 1 },
   s: { [-5]: 1, [-4]: 1, 5: -1 },
-  e: { [-3]: 1, [-2]: 2, 3: 1, 4: 1, 5: -1 },
+  e: { [-3]: 1, [-2]: 1, 3: 1, 4: 1, 5: -1 },
   w: { [-2]: 1, [-1]: 1, 0: 1 },
 };
 function zoned(c: Content, X: number, Y: number): number {
@@ -70,9 +76,8 @@ function rawZone(c: Content, X: number, Y: number): number {
     const [side, along] = Math.abs(X) > Math.abs(Y) ? [X > 0 ? 'e' : 'w', Y] as const : [Y > 0 ? 's' : 'n', X] as const;
     if (ring <= rings[0] + (HOME[side][along] ?? 0)) return 0;
   }
-  const out = c.frontier!.marches!.bulge?.[`${X},${Y}`];
-  if (out !== undefined) return out;
   const t = Math.atan2(Y, X);
+  // Somewhere between a circle and a square.
   const p = 2.8;
   // To the north the walls run up to the last of them, and do not close in short of it.
   const N = Y < 0 ? Y * 0.7 : Y;
@@ -80,7 +85,7 @@ function rawZone(c: Content, X: number, Y: number): number {
   for (let k = 1; k < rings.length; k++) {
     const gap = Math.min(rings[k] - rings[k - 1], (rings[k + 1] ?? Infinity) - rings[k]);
     const amp = Math.min(3.4, gap * 0.42);
-    // Its corners rounded off, it is let out a little, so as to hold as much country as it did.
+    // With its corners taken off, it is let out a little, so as to hold as much country as it did.
     if (d <= rings[k] + 0.5 + rings[k] * 0.05 + amp * round(t, rings[k], 300 + 31 * k)) return k;
   }
   return rings.length;
@@ -95,6 +100,8 @@ export function passesOf(c: Content): Map<number, Side> {
   if (s.passes) return s.passes;
   const m = c.frontier!.marches!;
   const out = (s.passes = new Map<number, Side>());
+  // Not where anybody might live, or anything has been built, if there is anywhere else.
+  const bare = (x: number, y: number): number => (wild(c, x, y) ? 0 : 1);
   const hand = new Set(Object.values(c.frontier!.grid).map(([x, y]) => key(x, y)));
   const n = Math.max(1, m.passes);
   m.rings.forEach((r, k) => {
@@ -118,12 +125,31 @@ export function passesOf(c: Content): Map<number, Side> {
         const hi = -(r - 1) + Math.floor((span * (i + 1)) / n) - 1;
         // As near as can be to where it was when the walls were straight.
         const was = lo + (mix(r, 'nsew'.indexOf(side), i, c.frontier!.seed + 17) % (hi - lo + 1));
-        const at = found[side].filter((q) => q[2] >= lo && q[2] <= hi).sort((a, b) => Math.abs(a[2] - was) - Math.abs(b[2] - was) || a[2] - b[2])[0];
-        if (at && !(side === 'n' && c.frontier!.northWall === r)) out.set(key(at[0], at[1]), side);
+        const near = (q: [number, number, number]): number => Math.abs(q[2] - was);
+        const old: [number, number] = side === 'n' ? [was, -r] : side === 's' ? [was, r] : side === 'e' ? [r, was] : [-r, was];
+        const free = found[side].filter((q) => !out.has(key(q[0], q[1])));
+        // In its own stretch, or if the wall runs nowhere straight there, wherever is nearest to it.
+        const mine = free.some((q) => q[2] >= lo && q[2] <= hi) ? free.filter((q) => q[2] >= lo && q[2] <= hi) : free;
+        const at = mine.find((q) => q[0] === old[0] && q[1] === old[1]) ?? mine.sort((a, b) => bare(a[0], a[1]) - bare(b[0], b[1]) || near(a) - near(b) || a[2] - b[2])[0];
+        if (side === 'n' && c.frontier!.northWall === r) continue;
+        if (at) out.set(key(at[0], at[1]), side), s.was.set(key(...old), key(at[0], at[1]));
       }
     }
   });
   return out;
 }
+/** Is it only country there, with nothing that anybody built or lives in? (As a cell would be if there were no walls.) */
+const wild = (c: Content, X: number, Y: number): boolean => ['pines', 'open', 'mere', 'crags', 'deadwood'].includes(c.frontier!.kinds?.[`${X},${Y}`] ?? weighed(c.frontier!.odds, mix(X, Y, c.frontier!.seed)));
+/** Which way the pass in a cell leads out, if there is one. */
 export const passAt = (c: Content, X: number, Y: number): Side | undefined => (c.frontier?.marches ? passesOf(c).get(key(X, Y)) : undefined);
-export const passList = (c: Content): [number, number][] => (c.frontier?.marches ? [...passesOf(c).keys()].map((k) => [Math.floor(k / 10000) - 5000, (k % 10000) - 5000]) : []);
+const cellIn = (k: number): [number, number] => [Math.floor(k / 10000) - 5000, (k % 10000) - 5000];
+export const passList = (c: Content): [number, number][] => (c.frontier?.marches ? [...passesOf(c).keys()].map(cellIn) : []);
+/** Where each pass was when the walls were straight, and where it is now: for games saved then (moved.ts). */
+export const passesMoved = (c: Content): [[number, number], [number, number]][] => (passesOf(c), [...shapeOf(c).was].map(([a, b]) => [cellIn(a), cellIn(b)]));
+
+/** One of several, by weights and a throw of the dice. */
+export function weighed(odds: Record<string, number>, dice: number): string {
+  let roll = (dice / 4294967296) * Object.values(odds).reduce((n, v) => n + v, 0);
+  for (const [kind, weight] of Object.entries(odds)) if ((roll -= weight) < 0) return kind;
+  return Object.keys(odds)[0];
+}

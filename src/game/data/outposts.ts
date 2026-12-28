@@ -85,7 +85,8 @@ export const outposts: OutpostDef = {
   // Who comes in the night, by how far out it is, to an outpost with no wall.
   raid: [['bandit', 'archer'], ['bandit', 'archer', 'bandit'], ['bandit', 'archer', 'chief']],
   words: {
-    tip: 'Nobody holds this camp. You could claim it, and build it up into an outpost of your own.',
+    moved: 'The walls of the far country do not run quite where you remember them. The passes you opened are open, and your outposts are on your map.',
+    tip: 'Nobody holds this camp. You could claim it, and make an outpost of it.',
     keep: 'Somebody has this camp already, and they are looking at you.',
     held: 'Not while there is somebody in it.',
     noPlace: 'This is no place to hold: there is a cliff over it, and no room for a door.',

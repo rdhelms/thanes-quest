@@ -69,7 +69,7 @@ export const fight: FightDef = {
     crash: '%a hits the %s so hard that snow comes down.', crashUnder: '%a hits the %s so hard that the roof thinks about it.',
     slid: "%a's feet go out from under it on the ice.",
     slidMan: '%a goes down hard on the ice.',
-    open: '%a is open. Strike now, and it counts for more.',
+    open: '%a is staggered. Strike now, and it counts for more.',
     again: 'That was only the first of two. Some of them come straight back with another.',
     between: 'They have you between them. Get your back to something.',
     bolts: { beast: '%a has had enough. It goes, and looks back once.', man: '%a runs for it.' },

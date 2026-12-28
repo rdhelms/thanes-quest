@@ -951,6 +951,10 @@ function fallen(s: Sprite): Sprite {
 export const bodies: Record<string, (frame: number, act: Act, spec: CharSpec) => Sprite> = {};
 /** Which of those are drawn breathing, stood still or asleep: four frames of it. */
 export const breathes = new Set<string>();
+/** Those that throw no shadow, being under the ice, and are seen only where there is ice to see them through. */
+export const sunk = new Set<string>();
+/** And those whose height is a matter of what they are about: what is written over them goes above wherever they have got to. */
+export const rears = new Set<string>();
 
 /** The sprite for a character in a pose. Callers cache the result. */
 export function charSprite(spec: CharSpec, facing: Facing, act: Act, frame: number): Sprite {

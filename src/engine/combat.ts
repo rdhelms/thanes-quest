@@ -138,6 +138,8 @@ export function hitEnemy(sim: Sim, a: ActorState, dmg: number, skill: string, kx
   const def = sim.content.enemies[a.ref];
   if (!def || !alive(a)) return;
   if (def.ai !== 'prey') dmg *= measure(sim).dealt;
+  dmg = greatHands.gets?.(sim, a, def, dmg, skill) ?? dmg;
+  if (!dmg) return;
   // Behind a shield, say: whoever strikes at it now is wasting their breath, and is struck back at.
   const behind = a.ai.atk > 0 && !(a.ai.frozen! > 0) && skill !== 'lore' ? moveOf(sim, a, def) : undefined;
   if (behind?.turns) {
@@ -1139,7 +1141,8 @@ export function updateCombat(sim: Sim): void {
       continue;
     }
     const def = sim.content.enemies[a.ref];
-    if (def) enemyAI(sim, a, def);
+    if (def && greatHands.own) greatHands.own(sim, a, def, () => enemyAI(sim, a, def));
+    else if (def) enemyAI(sim, a, def);
     if (p.dead) return;
   }
   // Keep attackers from standing inside one another.
