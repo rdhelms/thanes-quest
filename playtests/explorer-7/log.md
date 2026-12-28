@@ -290,3 +290,30 @@ It killed me once. I got its claw on a stick. I spent five minutes picking my ow
 - DOESN'T FIT: LOOK AT THE RED THING (a red smear on the heath): "A waymark: flat stones piled chest-high, with an arrow scratched on the top one". There are no piled stones there, it's a red patch of leaves. It guessed.
 - **The Bent Back.** Best-looking screen in three evenings: a big weathered arch, icicles under it, hares sitting, a fox stalking them. e3-bent-back. WATCH THE FOX: "It hunts by ear: head cocked, quite still, and then a high leap and both forefeet down into the snow." And while I was reading it the fox did it: "The fox comes down on the hare before it can get going, and that is that." It really happened, on its own, with me doing nothing. That's what I play open worlds for.
 - CLIMB THE ARCH: "There is a good deal of air on both sides." and three things to go to: a black hill with smoke coming out of it (west), a broken tower (south), a row of white posts all bent one way (south-west). TOLD: three places. Ribs, I bet, the posts. The smoke first.
+
+### 06:59, game clock about 2 h 30 min. West, a wall, and a camp.
+
+- West of the arch, two things in coats of ice walking north, in daylight: "A rime-walker is close by, going north, and has not seen you. You stand still and let it go by." He stopped by himself and one went by about a yard behind him. e3-rime-walkers-pass. That's new and I liked it a lot. Where are they going? Nobody told me to care, and I do.
+- But he kept walking west on his old order once they'd gone, so I never got the bones or the box in the corner. My order was three minutes stale.
+- The Quiet Hallow: standing stones against a real cliff. "nobody has ever climbed it. You can get round by the south." Good, it says no and says how. RED MOSS: "The stone under it is pale, like skin under a bandage." Lovely line, no show-off.
+- So the volcano is two squares the other side of a wall. That's proper open-world bait. I'm going round.
+- South, a reaver camp who don't attack: **"I'd get up," says a reaver by the tents, "but I've only just got warm. Don't make me."** Best thing anybody has said to me in three evenings. Different from the ones who jumped me at the pass on night one.
+- DOESN'T FIT: then I talk to their chief and he says "Toll. It's whatever you've got. Today that's all of it." With three of them sat round a fire not getting up. Two different moods in one camp.
+- DOESN'T FIT: TELL HIM menu: "Gorm has taken the robbers in" and then "Bring me one," says the reaver chief. It is explained to him that you can't." I don't know who Gorm is and I don't follow the joke. e3-tell-gorm.
+- PAY THEM TO LEAVE HERE: "Thirty silver, and it's yours. **The mice go with it.**" Ha. That's a person talking. e3-mice.
+- DOESN'T FIT: typing PAY THEM 30 SILVER TO LEAVE, right after they'd named the price: "There is nobody here who would take silver to go." The button did it. e3-nobody-take-silver. Typing is meant to be the better way.
+- The button took me three goes: twice the light spell went off instead. That may be my own hand, the bar shuffles along as you click, so I won't hang it on the game for certain.
+- They bit a coin, packed up and walked off along the road while I stood there. I put my flag in. Then I opened their strongbox with them still in sight and it had 43 silver in it. So I made 13 on the deal. They didn't turn round. Funny, but somebody should notice.
+- "You can journey to it." Good. That's a reason to claim one.
+
+### 07:00, game clock about 2 h 34 min. The Flayed Heath and the Treeless Moor.
+
+- Reindeer on the Whistling Pasture, "clicking as they walk", with the arch I climbed still standing on the skyline behind them. e3-whistling-pasture. That arch has been in the back of four screens now, in the right place each time and getting smaller. That's how you make a country feel like one place.
+- **The Flayed Heath. Stopped dead.** Half an elk lying in its own blood with the ribs out, six reindeer grazing round it as if it was a rock, ptarmigan, a hare, and three men made of ice walking straight through the middle of it all going north. e3-flayed-heath, e3-elk-and-prints. Nobody says a word. What happened here? is exactly what I asked out loud.
+- LOOK AT THE CARCASS: "An elk, or a good half of one. Whatever ate the rest left prints: a cat's, and as wide as a shield. They go south." Oh, yes please.
+- "The Flayed Heath. This is the place marked on your map." DOESN'T FIT: nobody ever marked a place on this map, that I know of. Who did?
+- I typed LOOK AT THE DEAD ELK and got one of the ice men: "Ice, grown thick as a hand over somebody who froze to death out here. They are walking inside it." Wrong answer to my question, and a better one than I asked for. Still wrong: DOESN'T FIT.
+- Ptarmigan went up when I walked at them. Good.
+- The Treeless Moor. Prints cross a frozen river and turn west. "Something has sharpened its claws on the rock here, and the rock has had the worst of it." It's leading me somewhere, one screen at a time, by things on the ground. Best want I've had in this game. It's not on a list, I found it.
+- Box on the ice beside the prints: wolfskin cloak, 42 silver. A box, with a hasp, lying on a river. Every box out here has the same hasp and says the same thing.
+- I've forgotten the volcano completely. Good sign.
