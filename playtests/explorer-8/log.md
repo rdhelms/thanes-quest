@@ -348,3 +348,34 @@ TRIED: "pine trunks cut through as clean as cheese" plus "shuts them like a pair
 FIGHT: read it perfectly. White "puts out a claw, open": guard. Claw lifted to the roof: step aside. Gold "snips": guard. Staggered it every time, and it was dead in about a minute, and I wasn't touched once. "It clacks its claws together, twice. Somebody comes up out of the drain to see" was a great moment, only the somebody hadn't crossed the room by the time the big one folded up.
 FEELING: satisfied for thirty seconds and then a bit cheated. A thing that size should have frightened me. The three blokes with axes last night were much harder than this.
 DOESN'T FIT: "You are now level 13. All of this has hardened you" came up in the last room, ten minutes after the 13 appeared at the top. The yellow lines queue up and arrive in the wrong room.
+
+### 0h24 to 0h30 tonight: the maul, and the pikemen
+
+WON: a millclaw maul. "What it lands on squarely stays landed on, and anything that has left itself open will not get the chance to be sorry. It takes some breath to bring round." So a slow heavy thing that punishes a stagger. That's loot with an opinion, better than "+3". I put my sword away for it straight off.
+SAW: SEARCH SHELLS: "Mussels, and pike bones, and half an oar." The oar goes with the boat upstairs. Nice, quiet.
+DOING: walked back up, out into a snowstorm at night, and went for the three pikemen to see what the maul does. My own silly fault.
+FIGHT: pikes aren't axes. "A pike finds its way round a guard. Step aside, or get in past the point of it." Changed how I fought, good. Killed one with two swings. Then a full blizzard blew in in the middle of it. (shot e2-blizzard-fight)
+DIED: "An arrow finds the one gap in your attention. It was not a small gap." Funny. But I had two thirds of my health left, and then none, and I didn't see where it went. I had been touched maybe three times. The Millclaw, with claws like millstones, never got near doing that to me.
+DOESN'T FIT: "They have built the wall up again, on the side you are on" came up here a second time, in snow with no wall. (shot e2-wall-line) It says "the side you are on". There are no sides.
+
+### 0h30 to 0h32 tonight: second go at the pikemen
+
+DOING: Try again put me at the first blow, full health. PAY REAVERS in the middle of a fight: "Whoever speaks for them, it is not this one." Fair.
+FIGHT: step round the pike, "The point goes by, and a long way on. Staggered!", walk in, one swing of the maul. The chief went from most of his health to none. That's precisely what the maul's description said it would do. Best fight of both nights, and I used the thing I'd just won to win it.
+DOESN'T FIT: with three of them my health still goes in lumps I can't account for. Down to 40% at one point, and I'd only seen one hit land.
+Three men, 20 silver and a draught between them. I didn't do it for the money.
+
+### 0h32 to 0h35 tonight: the quilt, and the Last Steps
+
+DOING: slept in the quilt I'd stolen. "get into the quilt with your boots on, and pull it over your head." Woke up whole. The junk from chests turns out to be for something.
+SAW: The Last Steps, in white fog. A line of the dead going past two rune stones and off into the white, single file. (shot e2-last-steps) "Two dead walkers are walking north with snow on their shoulders, and have not looked round at you."
+WOW: this one's a cold one. I didn't touch the keys for a bit. They're not there to be fought. They've got somewhere to be. Something up north is calling them and I don't know what, and nobody's giving a speech about it.
+SAW: "the snow lies flatter and squarer in one place than anywhere else." Got you. That's a trapdoor.
+
+### 0h35 to 0h37 tonight: the hatch
+
+SAW: "A dead walker is close by, going north, and has not seen you. You stand still and let it go by." Perfect. It makes me polite.
+TRIED: DIG. "The snow rings hollow under your boot: boards." A hatch, frozen shut. OPEN HATCH: "Something warm would free it; or a blade, given long enough; or a word that throws." Three answers handed over at once. I'd have liked one.
+DOESN'T FIT: HIT HATCH WITH MAUL, while holding a hammer made from a monster's claw: "You kick the hatch. It is a good stout door, and now your foot hurts." I've got a HAMMER.
+DOESN'T FIT: typed DIG a second time by accident: "There is nothing there", standing on the hatch.
+TRIED: SOL. Fog splits, blue sky, ice runs out of the cracks. (shot e2-hatch) SOL has now been a weapon, a rope-burner, a lamp and a key, in one night, with no menu telling me so. That's how magic words ought to work.
