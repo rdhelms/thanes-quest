@@ -246,3 +246,34 @@ Not quite, not at the hour. At forty minutes I would have said it was a pretty t
 - "There are things among the shells behind it that did not grow there." So I SEARCH THE SHELLS: "Mussels, and pike bones, and half an oar." The loot had already jumped into my bag. DOESN'T FIT: it invites a search and then has nothing to find.
 - Getting my pack back: PICK UP MY PACK, frozen fast, again. TAKE EVERYTHING: "Take what, exactly?" So I took 30 things by name, one line at a time. The bag has an "On the ground here (21)" page, one at a time too. No TAKE ALL. Cost: five minutes, and I left six wolf pelts because I was bored. That kills the drop-the-pack trick, which was the cleverest thing I did all evening. e2-ground-list.
 - Bottom of the hall: "This is as far down as it goes. Whoever dug it had got to where they were going." Good line, wrong place: nobody dug this, it's a mead hall that sank. And there's no answer here to what I came down to know: who built it, why it drowned.
+
+### 06:54, game clock about 2 h 17 min. Out again.
+
+- DOESN'T FIT, again: GO OUT across the frozen water walked him into the foot of a pillar and left him there. Twice. CLICKING on open floor either side of him did nothing at all, no word. I was stuck in a room with my own two feet working. Holding the down arrow, then left, got him loose. Third time in this one room. A mouse-only player would think the game had hung. e2-stuck-again-leaving, e2-stuck-middle.
+- "Achievement: Mind Your Fingers. You beat the Millclaw, at the bottom of a lake, without getting your hair wet." Funny. Turned up fifteen minutes after the fact.
+- The maul on the dead patrol: slower, eats breath, plain hits not much better than the sword. Then guard, and one riposte killed a walker outright from four fifths health. So "anything that has left itself open will not get the chance to be sorry" is literally true. Best kind of loot. I'd carry it.
+- DOESN'T FIT: in his hand it's drawn as the same thin white blade as the sword. I won a crab's claw on a pole. I want to SEE it. e2-maul-looks-like-sword.
+- The dead I'd slipped past had healed and stood in the same places. Level 14.
+- Out of the door into blue night, birches, and quiet. Same tower door as last night, same picture.
+
+## Stopped (evening 2)
+
+Game clock 2 h 17 min, so 1 h 2 min of play. I had just walked out of the tower into the dark with the maul. I stopped because the thing I'd gone down there for was done and the next thing is a walk. I would open it again tomorrow, mostly because the big inked valley still has a lot of blank on it.
+
+## Retelling (evening 2)
+
+So I start in the snow with a map that's mostly blank, and I climb this shelf of rock, and I say the light word because it's foggy, and the fog goes, and the whole valley gets drawn on my map from up there, with a little longship in the middle of it. A ship, in the mountains. So obviously I go to the ship. There's wolves on a frozen lake on the way and I freeze the ground under them and that goes well. The ship's just sitting there in the snow with its shields still on and nobody tells you why. Which was good, only then you can't get in it.
+
+Then there's a tower, and I swear it's the same tower as last night. Same words. Same cellar underneath, same pots, same dead blokes. I nearly turned it off. But the cellar goes through to a mead hall that's sunk under the lake, all ice, with waves carved on the pillars, and you freeze the thin ice to walk over it, and there's a mill still turning in the dark that you jam with an iron bar. And at the bottom there's a heap in the corner and two eyes come out of it on stalks. It's a crayfish the size of a cottage. It shuts its claws like doors, and if you just wait, one opens a crack and an eye comes out, and that's when you hit it. When it's losing it clacks for help and a little one comes up out of the drain to have a look, and when the big one dies the little one legs it.
+
+It killed me once. I got its claw on a stick. I spent five minutes picking my own shopping up off the floor because I'd been clever and dropped my pack, and the game told me my own bag was frozen to the ground.
+
+### Against the bar
+
+- **Nearest to "wow":** the eyes coming out of the heap, and the claws shut like doors with one eye peeping round. e2-one-door-opens. The hard editor asks whether it's just a crab boss. It isn't: it behaves like an animal that would rather be left alone, and the way you beat it is by reading that. Keep.
+- **Furthest from it:** the Forgotten Hollow. Room for room the cellar from the night before: same pots, same rune, same three dead, same gold heap. It turned "what's down here?" into "oh, this." e2-same-undercroft.
+- **What would stay:** the little one leaving. And that I still don't know whose hall it was. That second one is a hole, not a mystery: nothing down there even let me guess.
+
+- **Best thing:** the Millclaw, a boss you beat by reading what it's about to do, that leaves you a weapon that fights the way it did.
+- **Worst thing:** the same tower and the same cellar two nights running, with getting stuck on the ice a close second.
+- **Would this person play the next evening?** Yes, but on notice. One more identical cellar and I'm gone.
