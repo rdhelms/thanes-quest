@@ -1225,7 +1225,7 @@ describe('what the wild holds', () => {
   it('breeds bigger things further out', async () => {
     const { roomOf } = await import('../src/engine/frontier');
     const kinds = new Set<string>();
-    for (let x = 11; x < 15; x++) for (let y = -4; y <= 4; y++) for (const s of roomOf(content, `wild_${x}_${y}`)?.spawns ?? []) kinds.add(s.kind);
+    for (let x = 11; x < 15; x++) for (let y = -4; y <= 4; y++) for (const s of roomOf(content, `wild_${x}_${y}`)?.spawns ?? []) kinds.add(content.enemies[s.kind].kin ?? s.kind);
     expect([...kinds]).toEqual(expect.arrayContaining(['bear', 'rimewalker', 'chief']));
     const sim = game('farm', 100, 150);
     sim.spawn('bear', 130, 150);

@@ -24,6 +24,8 @@ import '../engine/mouthart';
 import '../engine/mouths';
 import '../engine/letfall';
 import '../engine/moved';
+import '../engine/farfights';
+import '../engine/farhuts';
 import { forget } from '../engine/frontier';
 import type { Content } from '../engine/types';
 import { below } from './data/below';
@@ -33,6 +35,7 @@ import { depthEnemies, depths, depthTempers, uneasy } from './data/depths';
 import { farther } from './data/farther';
 import { house } from './data/house';
 import { headPrices, jobEnemies, jobFeats, jobFixtures, jobs, jobTempers, jobTidings } from './data/jobs';
+import { marauders, marauderTempers } from './data/marauders';
 import { mouths, mouthWords } from './data/mouths';
 import { nativeEnemies, nativeFeats, nativePrices, natives, nativeTempers } from './data/natives';
 import { outpostFeats, outpostOffers, outposts } from './data/outposts';
@@ -58,5 +61,13 @@ export function dig(content: Content): void {
     v.below = { ...under, rooms: { ...under.rooms, ...held }, rules: [...(uneasy[v.id] ? [uneasy[v.id]] : []), ...(under.rules ?? [])] };
   }
   Object.assign(content.enemies, depthEnemies, farEnemies, jobEnemies, nativeEnemies);
-  Object.assign(content.fight!.tempers, depthTempers, farTempers, jobTempers, nativeTempers);
+  Object.assign(content.fight!.tempers, depthTempers, farTempers, jobTempers, nativeTempers, marauderTempers);
+  // The far countries' own robbers and wolves are heard and smelt as any others are.
+  const own = marauders(content);
+  Object.assign(content.enemies, own);
+  const [heard, smelt] = [content.sounds!.words, content.brew!.words.keen.kinds];
+  for (const e of Object.values(own)) {
+    for (const k of ['next', 'here', 'under', 'asleep']) if (heard[`${k}.${e.kin}`]) heard[`${k}.${e.id}`] = heard[`${k}.${e.kin}`];
+    if (smelt[e.kin!]) smelt[e.id] = smelt[e.kin!];
+  }
 }

@@ -50,7 +50,7 @@ export function offerLabel(sim: Sim, label: string): string {
   const name = (sim.content.enemies[list[0]?.ref]?.name ?? '').replace(/^the /, '').replace(/^snow /, '');
   const alike = list.every((a) => a.ref === list[0].ref);
   return label
-    .replace('{beast}', list.length === 1 ? `the ${name}` : !alike ? 'the beasts' : name === 'wolf' ? 'the wolves' : `the ${name}s`)
+    .replace('{beast}', list.length === 1 ? `the ${name}` : !alike ? 'the beasts' : `the ${name}s`.replace(/fs$/, 'ves'))
     .replace('{meat}', only(sim, food(sim)))
     .replace('{cooks}', only(sim, Object.keys(sim.p.inv).find((id) => sim.p.inv[id] > 0 && sim.content.wildlife?.words[`cook.${id}`])))
     .replace('{silver}', sim.state.flags[`asked.${sim.state.room}`] ? `${asked(sim, keepers(sim, 'silver').length)} silver ` : '');
