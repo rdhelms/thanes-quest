@@ -84,6 +84,8 @@ export const spoilNouns: Record<string, string[]> = {
   root: ['curtain of roots', 'root curtain', 'grown over way'],
   shell: ['shells', 'mussel', 'mussels', 'mussel shells', 'heap of shells'],
   pellet: ['pellets', 'owl pellets', 'owl pellet', 'heap of pellets'],
+  net: ['nets', 'fishing net', 'frozen nets'],
+  bellows: ['great bellows', 'snout'],
   slag: ['molten rock', 'melted rock', 'molten stone', 'melted stone', 'lava', 'channel', 'slag heap', 'slag heaps'],
   howeking: ['king', 'howe king', 'dead king', 'barrow king'],
   whitedam: ['dam', 'white dam', 'white mother'],

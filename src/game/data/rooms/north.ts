@@ -628,7 +628,7 @@ export const fartown: RoomDef = {
   mark: 'tower',
   music: 'barrow',
   name: 'The Town With No Smoke',
-  vocab: { sea: ['ocean', 'wave', 'waves', 'tide', 'surf'], quay: ['harbour', 'harbor', 'dock', 'docks', 'pier', 'wharf', 'jetty'], boat: ['boats', 'ship', 'ships'] },
+  vocab: { sea: ['ocean', 'wave', 'waves', 'tide', 'surf'], quay: ['harbour', 'harbor', 'dock', 'docks', 'pier', 'wharf', 'jetty'] },
   look: 'The road goes in between the houses, and stops at a stone quay. The doors of the town are shut, and nothing is trodden in front of any of them. Its towers stand over the roofs with nobody at the top. Past the quay there is no more country: only water, grey and moving, as far as there is anything to see.',
   scene: {
     kind: 'outdoor', horizon: 50, walkTop: 98,
@@ -663,7 +663,7 @@ export const fartown: RoomDef = {
     { on: ['climb tower', 'enter tower', 'climb'], do: [{ say: 'The stair goes up in the dark to a room under the roof, with a window in each wall and a stool at one of them. From there you can see a good deal more water, and no more land. You come down again.' }] },
     { on: ['swim', 'enter sea', 'enter water', 'swim sea', 'swim water'], do: [{ say: 'It is a good deal colder than the tarn, and there is a good deal more of it. You stay on the stones.' }] },
     { on: ['drink sea', 'eat sea', 'drink water', 'drink'], do: [{ say: 'Salt. You spit it out. All that water, and nobody could drink a cup of it.' }] },
-    { on: ['look boat', 'take boat', 'enter boat'], do: [{ say: 'There is not one: not at the rings, and not on the water, and not laid up in the street. Whoever had them has them still.' }] },
+    { on: ['look ship', 'take ship', 'enter ship'], do: [{ say: 'There is not one: not at the rings, and not on the water, and not laid up in the street. Whoever had them has them still.' }] },
     { on: ['shout', 'shout *'], do: [{ say: 'It goes up the street and comes back by itself.' }] },
     { on: ['smell', 'smell *'], do: [{ say: 'Salt, and weed, and wet stone. No smoke, and no cooking, and no beasts. You had not known how much of the smell of a town was people.' }] },
     { on: ['listen', 'listen *'], do: [{ say: 'The water comes in, and goes out. Behind you a loose shutter knocks, twice, and then thinks better of it.' }] },

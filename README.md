@@ -335,17 +335,18 @@ the game:
 - **Vaults.** Ruined towers have dark vaults under them: take a light. Some hold trinkets, which
   are worn one at a time. The stair goes on down: six to eight levels more, where what is done on one
   tells on the others (water let out at the top fills the bottom), a wind that takes a torch, and
-  silver by weight. The thaw makes another place of it. Under the towers of the four far countries it is another place altogether, one to
-  each country: the Rootway, the Drowned Hall, the Wind Stair and the Old Forge (`src/game/data/deepfar.ts`).
+  silver by weight. The thaw makes another place of it. The four far countries have no such towers. Each has a way down of its
+  own, with one of two first rooms (`src/game/data/mouths.ts`), and its own place under that: the
+  Rootway, the Drowned Hall, the Wind Stair and the Old Forge (`deepfar.ts`).
 - **Under the ground.** Now and then in the wild there is a way down to be found and opened: a
   barrow, an old mine, a cellar under a fallen house. Below are five to eight dark rooms, most with
   something in the way that the place explains and more than one way past it, and something at the
   bottom.
-- **What lives down there.** Every way down, the towers' included, has a room of foes and then a great
+- **What lives down there.** Every way down has a room of foes and then a great
   one, with moves of its own and a turn halfway: the howe-king, the White Dam, the Cellarer, the
   watch-captain. Each kind keeps three things that are not sold or made anywhere, and gives up one
-  each time one of them is beaten. The foes are in `src/game/data/depths.ts`, the things in `spoils.ts`. Under
-  the far towers they are creatures met nowhere else: the Old Borer, the Millclaw, the Hush and the Walking
+  each time one of them is beaten. The foes are in `src/game/data/depths.ts`, the things in `spoils.ts`. In
+  the far countries they are creatures met nowhere else: the Old Borer, the Millclaw, the Hush and the Walking
   Forge (`deepfoes.ts`).
 - **Houses to live in.** Every empty steading in the wild can be gone into, and one that nothing
   keeps can be claimed (Claim this house, or `claim the hut`), and more than one: so can a hut
@@ -769,7 +770,7 @@ The ways down are "vaults": the `vaults` list in `src/game/data/vaults.ts` (see 
 wild as a find is, and a list of steps, each a choice of rooms (pieces) that may be left out; the
 dice pick which, so no two are alike. What lives there (`between`) is let in among them with dice of its own, so that the rest keep their numbers and old saves still fit; `plan.order` has the rooms from the top down. The rooms themselves are in `src/game/data/below.ts`, which is
 fetched on its own, as are the pictures of them (`src/engine/under.ts`, `deep.ts`, `tower.ts`). The one with no way in of its own (`undercroft`, rooms in
-`src/game/data/tower.ts`) lies under every ruined tower. A piece's `hums` are what LISTEN hears of it, there and from next door. A piece's `on` holds the way on shut until it is got past.
+`src/game/data/tower.ts`) lies under every ruined tower, below the vault of `src/engine/crypt.ts`; past the first wall `src/engine/mouths.ts` puts something else in the place of both. A piece's `hums` are what LISTEN hears of it, there and from next door. A piece's `on` holds the way on shut until it is got past.
 Each room also varies its walls and floor, and the kind's `dress` scatters a few things (roots,
 pots, a lamp niche) where they leave the way, the finds and the doors clear.
 `tests/vaults.test.ts` and `tower.test.ts` check every one near home and play some of each kind to the

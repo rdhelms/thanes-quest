@@ -217,7 +217,7 @@ describe('under the towers of the far countries', () => {
         const last = vaultRoomId(x, y, plan.order.at(-1)!);
         const tap = (line: string): void => {
           let n = 0;
-          sim.rs.actors = sim.rs.actors.filter((a) => a.ref !== 'wight');
+          if (sim.state.room.startsWith('crypt')) sim.rs.actors = [];
           nobodyBelow(sim);
           const out = played(sim, line, () => ++n > 500);
           sim.p.hp = sim.p.maxHp;
@@ -266,6 +266,17 @@ describe('under the towers of the far countries', () => {
     say(sim, 'blow the horn');
     expect(skyNow(sim)).toBe('clear');
     expect(say(sim, 'blow the horn')).toContain('once already');
+  });
+
+  it('can be walked straight across once the ice will bear it', () => {
+    for (const [x, line] of [[60, 'go deeper'], [160, 'go deeper'], [280, 'leave']] as const) {
+      const sim = within('drowned', 'thin', x, 134);
+      const id = sim.state.room;
+      sim.state.flags[`${id}.hard`] = true;
+      sim.step([]);
+      played(sim, line, () => sim.state.room !== id);
+      expect(sim.state.room, `${line} from ${x}`).not.toBe(id);
+    }
   });
 
   it('can be left again by the way it was come in by', () => {

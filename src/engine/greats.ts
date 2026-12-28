@@ -105,11 +105,15 @@ export const greatHands: {
   enter?: (sim: Sim) => void;
   about?: (sim: Sim) => string;
   line?: (sim: Sim, line: string, afoot: boolean) => boolean;
+  /** A line about the player's own pack, let fall (letfall.ts). */
+  pack?: (sim: Sim, line: string, afoot: boolean) => boolean;
   spy?: (sim: Sim, X: number, Y: number) => string;
   seen?: (c: Content, X: number, Y: number, reach: number) => [number, number][];
   /** What an outpost could make of a place (outposts.ts); and is one with a wall to it near enough by that nothing hunts here? */
   room?: (c: Content, X: number, Y: number, def: RoomDef) => RoomDef;
   calm?: (sim: Sim) => boolean;
+  /** The first room under a tower (crypt.ts), or down whatever its country has for one (mouths.ts). */
+  crypt?: (c: Content, X: number, Y: number) => RoomDef | undefined;
   /** Of the jobs there are out there (jobs.ts): the ones under way; and of a sledge on its rope, how much slower it makes whoever has it (0 to 2), what a blow does to it, and why nobody can take it on a journey. */
   chores?: (sim: Sim) => Chore[];
   drag?: (sim: Sim) => number;

@@ -315,3 +315,51 @@ describe('a fight that waits', () => {
     expect(shell.sim.state.tick).toBe(at + 50);
   });
 });
+
+describe('others in it', () => {
+  /** Three keeping a place together, and the player well off from them. */
+  const camp = (kinds: string[]): { sim: Sim; foes: ActorState[] } => {
+    const { sim, foes } = face(kinds, 130);
+    for (const a of foes) [a.ai.post, a.ai.seen, a.ai.px, a.ai.py] = [40, 0, a.x, a.y];
+    return { sim, foes };
+  };
+  it('come at whoever shoots one of them, and do not stand and watch', () => {
+    const { sim, foes } = camp(['bandit', 'bandit', 'archer']);
+    hitEnemy(sim, foes[0], 3, 'archery');
+    expect(foes.map((a) => a.ai.post)).toEqual([0, 0, 0]);
+    expect(heard(sim.drain())).toMatch(/shout/);
+    run(sim, 60);
+    expect(sim.p.hp < sim.p.maxHp || Math.min(...foes.map((a) => Math.abs(a.x - sim.p.x))) < 90).toBe(true);
+  });
+  it('are left where they are by somebody else’s quarrel', () => {
+    const { sim, foes } = camp(['bandit', 'wolf']);
+    hitEnemy(sim, foes[0], 3, 'archery');
+    expect(foes[1].ai.post).toBe(40);
+  });
+});
+
+describe('an order given in the middle of the last', () => {
+  it('is carried out after it: a second blow, or a step aside at once', () => {
+    const { sim, foe } = face('bear', 12);
+    foe.ai.stun = 40;
+    sim.step([{ t: 'attack' }]);
+    sim.step([{ t: 'attack' }]);
+    const after = (n: number): number => (run(sim, n), foe.hp);
+    const once = after(6);
+    expect(once).toBeLessThan(content.enemies.bear.hp);
+    expect(after(10)).toBeLessThan(once);
+    sim.step([{ t: 'attack' }]);
+    const y = sim.p.y;
+    say(sim, 'step aside');
+    run(sim, 6);
+    expect(Math.abs(sim.p.y - y)).toBeGreaterThan(9);
+  });
+  it('is never refused for room at the side of the picture', () => {
+    const { sim, foe } = face('bear', 60);
+    [sim.p.x, foe.x] = [7, 60];
+    const [x, y] = [sim.p.x, sim.p.y];
+    expect(say(sim, 'step aside')).not.toMatch(/no room/);
+    run(sim, 8);
+    expect(Math.hypot(sim.p.x - x, (sim.p.y - y) * 2)).toBeGreaterThan(9);
+  });
+});

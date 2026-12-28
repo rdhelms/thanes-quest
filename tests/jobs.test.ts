@@ -10,7 +10,7 @@ import { boundFor, huntAt, shelterAt, type Hunt, type Shelter } from '../src/eng
 import { journeyBar } from '../src/engine/journey';
 import { DAY_LENGTH, Sim } from '../src/engine/sim';
 import { WAY } from '../src/engine/trails';
-import type { SimEvent } from '../src/engine/types';
+import type { ActorState, SimEvent } from '../src/engine/types';
 import { blockedEdges, canReach, reachable } from '../src/engine/walk';
 import { behaviours } from '../src/game/behaviours';
 import { content } from '../src/game/content';
@@ -376,4 +376,42 @@ describe('a pass taken back', () => {
 // (How strong a hero should be out there is what the fights are weighed against: tools/qa.)
 it('nothing here is where a hero is not yet meant to be', () => {
   for (const h of hunts) expect(fitFor(content, ...h.cells[h.den])).toBeGreaterThan(0);
+});
+
+describe('the head of something great', () => {
+  it('is seen for what it is wherever it is carried', () => {
+    const sim = game('inn', 160, 140);
+    sim.give('wyrmhead');
+    sim.enterRoom('village', 160, 150);
+    expect(type(sim, 'show them the head').join(' ')).toMatch(/teeth|touch|rest of it/);
+    const camp = Object.keys(content.frontier!.grid).length && game('wild_3_0', 40, 150);
+    if (!camp) return;
+    const a = (camp as unknown as { makeActor(...x: unknown[]): ActorState }).makeActor('dyn:t0', 'enemy', 'bandit', 230, 140, 'left', 40);
+    a.ai.post = 60;
+    [a.ai.px, a.ai.py] = [230, 140];
+    camp.rs.actors = [a];
+    camp.give('wyrmhead');
+    expect(type(camp, 'show them the dragon\'s head').join(' ')).toMatch(/You hold it up/);
+    expect(a.ai.yield > 0 || a.ai.bolt > 0 || a.ai.nv < 4).toBe(true);
+  });
+  it('is not taken off two kinds of beast in the same words', () => {
+    const { beasts, hunt } = content.frontier!.jobs!;
+    const said = (k: string): string[] => Object.values(beasts).map((b) => b.says?.[k] ?? hunt[k]);
+    expect(new Set(said('stirs')).size).toBeGreaterThanOrEqual(5);
+    expect(new Set(said('runs')).size).toBeGreaterThanOrEqual(5);
+  });
+});
+
+describe('a great beast at the end of its way', () => {
+  it('can be let alone, and lets whoever did that alone', () => {
+    const h = hunts.find((x) => x.kind === 'lion')!;
+    const sim = game(cell(h, h.den + 1), 30, 150);
+    sim.state.flags[`hunt.${h.id}`] = 2;
+    sim.state.flags[`hunt.${h.id}.at`] = 0;
+    sim.enterRoom(cell(h, h.den + 1), 30, 150);
+    expect(sim.rs.actors.some((a) => a.ref === 'lion')).toBe(true);
+    expect(type(sim, 'let it go').join(' ')).toMatch(/head down on the snow/);
+    for (let i = 0; i < 200; i++) sim.step([]);
+    expect(sim.p.hp).toBe(sim.p.maxHp);
+  });
 });
