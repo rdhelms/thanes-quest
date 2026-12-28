@@ -51,6 +51,8 @@ export function placeName(first: string, seconds: string[], pick: <T>(list: T[])
  * walk of each other would send somebody to the wrong one.
  */
 const NAME_APART = 14;
+/** The same out past the first wall, where there is a great deal more of everything, and more to call it. */
+const FAR_APART = 44;
 
 /** What the country's foes grow to, a wall's march short of the last: past that, no worse of them, only more. */
 export const TOUGHEST = 34;
@@ -58,29 +60,36 @@ export const TOUGHEST = 34;
 /** How many levels past what a country is fit for a hero is before its beasts know better than to come hunting them. */
 const KNOWN = 8;
 
-type Names = { at: Map<string, string>; used: Map<string, [number, number][]>; reserved: Set<string>; ring: number };
+type Names = { at: Map<string, string>; used: Map<string, [x: number, y: number, far: boolean][]>; reserved: Set<string>; ring: number };
 const nameCache = new WeakMap<Content, Names>();
 
 /** Every name a generated place could have, as the names of its kind are put together. */
-function namesFor(c: Content, X: number, Y: number): string[] {
+function namesFor(c: Content, X: number, Y: number, whose = false): string[] {
   const f = c.frontier!;
   const biome = kindAt(c, X, Y)!;
   const text = f.text[biome as Biome] ?? f.text.crags;
   const hold = biome === 'pass' ? holdAt(c, X, Y) : null;
-  const own = hold ? undefined : countryAt(c, X, Y)?.names?.[biome];
-  const firsts = hold ? hold.first : own?.first ?? text.first;
-  const out: string[] = [];
-  for (const first of firsts)
-    for (const second of own?.second ?? text.second) {
-      if (first.toLowerCase().includes(second.toLowerCase())) continue;
-      out.push(`${first} ${second}`);
-    }
+  const land = hold ? undefined : countryAt(c, X, Y);
+  const key = hold ? hold.first.join() : `${land?.names?.[biome] ? land.look : !!land}.${biome}.${whose}`;
+  const had = nameLists.get(c)?.get(key);
+  if (had) return had;
+  const own = land?.names?.[biome];
+  const far = land && f.farNames;
+  // (Nobody who had a pass was ever content to have it called after somebody else.)
+  const firsts = hold ? hold.first : [...(own?.first ?? text.first), ...((whose && far?.whose) || [])];
+  const all = new Set<string>();
+  const seconds = [...(own?.second ?? text.second), ...(far?.second[biome] ?? [])];
+  for (const first of firsts) for (const second of seconds) if (!first.toLowerCase().includes(second.toLowerCase())) all.add(`${first} ${second}`);
+  const out = [...all];
+  (nameLists.get(c) ?? nameLists.set(c, new Map()).get(c)!).set(key, out);
   return out;
 }
+/** Those lists, once each has been put together. */
+const nameLists = new WeakMap<Content, Map<string, string[]>>();
 
 /**
  * The name of the generated place in a cell. Names are handed out from home outward, ring by
- * ring, and a place never takes a name already given to one within NAME_APART of it, nor the name
+ * ring, and a place never takes a name already given to one within NAME_APART of it (FAR_APART, in the far countries), nor the name
  * of any place made by hand or any sight. Which of its kind's names it tries first, and in what
  * order it goes on, come from its position alone.
  */
@@ -127,7 +136,7 @@ export function nameAt(c: Content, X: number, Y: number): string {
   const want = ringOf(X, Y);
   for (let r = n.ring + 1; r <= want; r++) {
     // Places too far in to matter to this ring are let go of, or a long way out this would take for ever.
-    for (const [name, at] of n.used) if (at.length) n.used.set(name, at.filter(([u, v]) => ringOf(u, v) >= r - NAME_APART));
+    for (const [name, at] of n.used) if (at.length) n.used.set(name, at.filter(([u, v]) => ringOf(u, v) >= r - FAR_APART));
     const ring: [number, number][] = [];
     for (let k = -r; k <= r; k++) ring.push([k, -r]);
     for (let k = -r + 1; k <= r; k++) ring.push([r, k]);
@@ -135,12 +144,8 @@ export function nameAt(c: Content, X: number, Y: number): string {
     for (let k = r - 1; k > -r; k--) ring.push([-r, k]);
     for (const [x, y] of r ? ring : [[0, 0] as [number, number]]) {
       if (n.at.has(`${x},${y}`)) continue;
-      const all = namesFor(c, x, y);
-      const start = mix(x, y, f.seed, 43) % all.length;
-      // A step through the list that is coprime with its length visits every name once, and
-      // seldom two that share a half one after the other.
-      const step = [7, 11, 13, 17, 19, 23, 29, 31, 37].find((p) => all.length % p !== 0) ?? 1;
-      const near = (name: string): boolean => n!.reserved.has(name) || (n!.used.get(name) ?? []).some(([u, v]) => Math.max(Math.abs(u - x), Math.abs(v - y)) <= NAME_APART);
+      const far = !!countryAt(c, x, y);
+      const near = (name: string): boolean => n!.reserved.has(name) || (n!.used.get(name) ?? []).some(([u, v, out]) => Math.max(Math.abs(u - x), Math.abs(v - y)) <= (far || out ? FAR_APART : NAME_APART));
       // Better still, a name with as few words as can be like a word of any place within two screens.
       // ("Watch" is too like "Watchtower" to stand beside it.)
       const words = (name: string): string[] => name.split(' ').filter((w) => w && w !== 'The');
@@ -148,15 +153,24 @@ export function nameAt(c: Content, X: number, Y: number): string {
       for (let v = y - 2; v <= y + 2; v++)
         for (let u = x - 2; u <= x + 2; u++) beside.push(...words(n.at.get(`${u},${v}`) ?? ''));
       const like = (cand: string): number => words(cand).filter((w) => beside.some((b) => b.startsWith(w) || w.startsWith(b))).length;
-      let name = all[start];
+      const at = mix(x, y, f.seed, 43);
+      let name = '';
       let best = Infinity;
-      for (let k = 0; k < all.length && best; k++) {
-        const cand = all[(start + k * step) % all.length];
-        const score = near(cand) ? Infinity : like(cand);
-        if (score < best) [name, best] = [cand, score];
+      // Out past the first wall, about half are called after somebody; and so is any for which nothing better is left.
+      for (const whose of !far ? [false] : at & 1024 ? [true] : [false, true]) {
+        const all = namesFor(c, x, y, whose);
+        // A step through the list that is coprime with its length visits every name once, and
+        // seldom two that share a half one after the other.
+        const step = [7, 11, 13, 17, 19, 23, 29, 31, 37].find((p) => all.length % p !== 0) ?? 1;
+        name ||= all[at % all.length];
+        for (let k = 0; k < all.length && best; k++) {
+          const cand = all[((at % all.length) + k * step) % all.length];
+          const score = near(cand) ? Infinity : like(cand);
+          if (score < best) [name, best] = [cand, score];
+        }
       }
       n.at.set(`${x},${y}`, name);
-      (n.used.get(name) ?? n.used.set(name, []).get(name)!).push([x, y]);
+      (n.used.get(name) ?? n.used.set(name, []).get(name)!).push([x, y, far]);
     }
     n.ring = r;
   }

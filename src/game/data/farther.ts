@@ -110,6 +110,60 @@ export const farther: FartherDef = {
     bare: { of: 'walls', layer: 'hangings', ramp: 'grey', look: 'Grey felt, with horses worked into it, hangs right round the walls to keep the wind out, and now and then it breathes.' },
     black: { of: 'walls', layer: 'boards', look: 'The walls are boarded, and every nail-head in them has been covered with clay, so as not to be touched when they are hot.' },
   },
+  houses: {
+    tall: [
+      {
+        form: 'stump', empty: 'The stump of a tree, as wide as a house, because it is one. There is a door in it. No smoke.',
+        cold: 'Your stump: hollow, dry, and with a door that shuts. Nobody has lit the fire.', lit: 'Your stump, with smoke going up out of it. From a little way off the tree looks to be only resting.',
+        walls: { look: 'The walls are all one piece, and have rings. Somebody has counted them as far as the bed, and written nine hundred, and stopped.' },
+      },
+      {
+        form: 'aframe', empty: 'A house that is all roof, steep enough for the snow to give up on. Two carved heads look out from the top of it. One is a wolf. The other was going to be.',
+        cold: 'Your house, all roof, with two carved heads at the top looking opposite ways. No smoke. Nobody has lit the fire.', lit: 'Your house, all roof, with smoke coming out between the two carved heads as if they had been talking.',
+        walls: { look: 'The walls lean in until they meet. You can stand up in the middle, and you learn quickly where the middle is.' },
+      },
+      {
+        form: 'loft', empty: 'A house with a bigger one on top of it, and a row of arches cut in that. Nothing that gnaws could get up there. Nothing has lit a fire, either.',
+        cold: 'Your house, the top wider than the bottom, and dark behind all its arches. Nobody has lit the fire.', lit: 'Your house, with a light behind the arches upstairs, and smoke going up over the trees.',
+        walls: { look: 'The logs are squared, and fit so well that there is no moss in them. A beam goes round halfway up, for whoever is overhead to stand on.' },
+      },
+    ],
+    broken: [
+      {
+        form: 'boat', empty: 'A boat, upside down, on walls. It must have been a good boat once, to be worth living under. The snow is up to where its name would be.',
+        cold: 'Your boat, upside down, with a door in it. No smoke. Nobody has lit the fire.', lit: 'Your boat, upside down, and smoking. A sailor would send for help.',
+        walls: { look: 'It is a boat from inside, the ribs and all, and it ticks when the wind gets up, as if it had been put back in the water.' },
+      },
+      {
+        form: 'reed', empty: 'A round house of reeds, in a cone, lifted over the door like an eyebrow. It looks surprised to see you. There is no smoke.',
+        cold: 'Your house of reeds, round and tight. No smoke. Nobody has lit the fire.', lit: 'Your house of reeds, with smoke coming through the top of it, as it is meant to, and not through the rest.',
+        walls: { look: 'The walls are reeds, bound in with rope, an arm thick. They whisper a little, all the time, about nothing.' },
+      },
+    ],
+    bare: [
+      {
+        form: 'turf', empty: 'A hump in the ground, with a door in it. The wind goes over it without noticing. Nobody has lit a fire in there this winter.',
+        cold: 'Your hump in the ground. The grass on the roof has come through the snow. Nobody has lit the fire.', lit: 'Your hump in the ground, with smoke coming out of it, and the snow gone thin on the roof where the fire is.',
+      },
+      {
+        form: 'hive', empty: 'A house of stones and nothing else, each course a little further in than the last, until they met. It has no fire, no roof-beam, and no reason to fall down.',
+        cold: 'Your house of stones. It will be here after you. Nobody has lit the fire.', lit: 'Your house of stones, with smoke coming out where the last one was left off.',
+        walls: { look: 'The walls are stones, laid dry, and go in over your head a hand at a time until there is no more room to. Nothing is holding them up but each other.' },
+      },
+    ],
+    black: [
+      {
+        form: 'pillars', empty: 'The black pillars stand close here, and somebody has found four with a room between them and put a door in the gap. There is no light in the cracks.',
+        cold: 'Your house among the pillars. There is no light in the cracks of it. Nobody has lit the fire.', lit: 'Your house among the pillars, with firelight in the cracks. It looks as though the hill were about to do something.',
+        walls: { look: 'The walls are black pillars, six-sided, every one, as if they had been ordered. They are warm to the hand.' },
+      },
+      {
+        form: 'kiln', empty: 'A kiln, for pots, as tall as a tower and the shape of a bottle. The door is a house door. It has not been fired this winter, for pots or anything else.',
+        cold: 'Your kiln, shaped like a bottle, with a door in it. Nobody has lit the fire.', lit: 'Your kiln, smoking from the neck. Anybody would think you were being baked.',
+        walls: { look: 'The walls are brick, glazed all over where a thousand pots were fired, and in some lights you can see yourself in them, going up.' },
+      },
+    ],
+  },
   huts: {
     tall: [
       {

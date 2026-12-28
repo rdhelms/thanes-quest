@@ -23,6 +23,7 @@ export const grave: NonNullable<Content['grave']> = {
     [{ near: 'shuthouse', d: 600 }],
   ],
   says: {
+    'You take a swing at nothing, to keep your hand in. Nothing takes it well.': 'There is nobody here to fight.',
     'You wave it about over your head. Nothing out there takes it personally.': 'You lift it, and lower it again.',
     "You pack one and throw it. It goes wide, and bursts without a sound.":
       "You let go of the snow you were holding.",

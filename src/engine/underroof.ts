@@ -8,6 +8,7 @@ import { warm } from './cold';
 import { threat } from './combat';
 import { countryAt, kindAt, parseWild, roomOf, saidAt, wildId } from './frontier';
 import { gainSkill } from './growth';
+import { greatHands } from './greats';
 import { claimRule, DOOR_X, FL, flipped, goInside, homeId, houseFlag, houseIn, houseKey, houseLit, houses, owned, parseHome, partOf, setIndoors, turned, yardOf, type HousePart } from './home';
 import { about, parts as stuffOf, smokeSettle, spend, takes, wanting } from './make';
 import { mix, stream } from './noise';
@@ -100,7 +101,11 @@ function hearthRoom(c: Content, X: number, Y: number, out: [number, number]): Ro
   // In the far countries whoever it was left something behind that is found in that country only, until it is taken, or the house is somebody's again.
   const huts = built ? undefined : c.frontier!.farther?.huts[countryAt(c, X, Y)?.look ?? 'tall'];
   const behind = huts && countryAt(c, X, Y)?.look ? huts[mix(X, Y, c.frontier!.seed, 1217) % huts.length] : undefined;
-  const finish = behind && c.frontier!.farther!.dress[countryAt(c, X, Y)!.look!];
+  // (What its walls are made of comes before what is hung on them: there are houses out there with no use for either.)
+  const form = behind && greatHands.house?.(c, X, Y);
+  const dress = behind && c.frontier!.farther!.dress[countryAt(c, X, Y)!.look!];
+  const finish = form?.walls && dress?.of === 'walls' ? undefined : dress;
+  const unlined: Cond[] = [not(THEIRS), not(H('walls'))];
   const bare: Cond[] = finish ? [not(THEIRS), not(H(finish.of))] : [];
   const there: Cond[] = [...NOBODYS, not({ flag: `left.${id}` })];
 
@@ -108,6 +113,7 @@ function hearthRoom(c: Content, X: number, Y: number, out: [number, number]): Ro
   const when: NonNullable<RoomDef['scene']['when']> = [
     // The walls and the floor.
     ...(finish ? [{ if: bare, layers: [{ t: finish.layer, floor: FL, from: 24, ...(finish.ramp ? { ramp: finish.ramp } : {}) } as LayerDef], ...(finish.of === 'walls' ? { props: cover('', finish.ramp) } : {}) }] : []),
+    ...(form?.walls ? [{ if: unlined, layers: [{ t: 'farwall', v: form.form, floor: FL, from: 24 } as LayerDef], props: cover('').map((p) => ({ ...p, t: 'endfar', v: form.form })) }] : []),
     { if: [H('floor', { is: 'boards' })], layers: [{ t: 'planks', floor: FL }] },
     { if: [H('floor', { is: 'twigs' })], layers: [{ t: 'twigs', floor: FL }] },
     { if: [H('walls', { is: 'boards' })], layers: [{ t: 'boards', from: 24, floor: FL }], props: cover('') },
@@ -228,6 +234,7 @@ function hearthRoom(c: Content, X: number, Y: number, out: [number, number]): Ro
     itemActs: bag(c, h, true),
     lookParts: [
       { if: NOBODYS, look: built ? t.lookEmpty : left },
+      ...(form?.walls ? [{ if: unlined, look: form.walls.look }] : []),
       ...(finish ? [{ if: bare, look: finish.look }] : []),
       ...(behind ? [{ if: there, look: behind.look }] : []),
       ...(theirs ? [{ if: [THEIRS], look: t.livesHere.replace('%s', c.chars[theirs.site.who].name) }] : []),

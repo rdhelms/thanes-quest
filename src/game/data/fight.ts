@@ -13,7 +13,7 @@ export const fight: FightDef = {
       moves: [
         { id: 'snap', sign: ['%a comes in low and quick, for your arm.', '%a darts at you, jaws open.', '%a comes round at your hip, teeth first.'], answer: 'guard', wind: 9, dmg: 1, open: 8, odds: 3, miss: '%a snaps at nothing.', taught: 'Quick as that, it turns with you. Meet it with a guard.' },
         {
-          id: 'leap', sign: ['%a stops dead, and sinks on its back legs.', '%a goes flat to the snow, its weight all behind.', '%a gathers itself, with its eyes on your throat.'], answer: 'aside', wind: 14, dmg: 1.4, breaks: true, through: true, open: 30, odds: 2, dash: 74, from: 40, to: 70,
+          id: 'leap', pose: 1, sign: ['%a stops dead, and sinks on its back legs.', '%a goes flat to the snow, its weight all behind.', '%a gathers itself, with its eyes on your throat.'], answer: 'aside', wind: 14, dmg: 1.4, breaks: true, through: true, open: 30, odds: 2, dash: 74, from: 40, to: 70,
           miss: '%a goes past your shoulder and lands badly.', taught: 'A guard is no use to anybody lying under a wolf. Step out of its way.',
         },
       ],
@@ -37,7 +37,7 @@ export const fight: FightDef = {
     blade: {
       nerve: 4, breaks: 'yields', demands: true, again: 0.45,
       moves: [
-        { id: 'cut', sign: ['%a draws the blade back, shoulder high.', '%a steps in, point first.', '%a cuts at you, short and quick.'], answer: 'guard', wind: 12, dmg: 1, open: 10, odds: 3, miss: 'The blade falls short.', taught: 'A short cut follows you round. Meet it with a guard.' },
+        { id: 'cut', pose: 1, sign: ['%a draws the blade back, shoulder high.', '%a steps in, point first.', '%a cuts at you, short and quick.'], answer: 'guard', wind: 12, dmg: 1, open: 10, odds: 3, miss: 'The blade falls short.', taught: 'A short cut follows you round. Meet it with a guard.' },
         {
           id: 'heave', sign: ['%a takes a grip with both hands, over the head.', '%a swings the blade right back, both feet planted.'], answer: 'aside', wind: 17, dmg: 1.5, breaks: true, through: true, open: 30, odds: 2,
           miss: 'The blow goes into the ground where you were.', taught: 'That one came down through your guard. Step aside from a blow like that.',

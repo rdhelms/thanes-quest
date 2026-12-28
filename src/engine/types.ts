@@ -90,7 +90,7 @@ export interface Faces {
   draw(look: Look): Uint8Array;
 }
 
-export type Held = 'bow' | 'spear' | 'axe' | 'rake' | 'buckets' | 'knife' | 'cup' | 'pen' | 'lamb' | 'shield';
+export type Held = 'bow' | 'spear' | 'axe' | 'rake' | 'buckets' | 'knife' | 'cup' | 'pen' | 'lamb' | 'shield' | 'knives';
 
 export interface CharSpec {
   body?: 'human' | 'wolf' | 'bear' | 'deer' | 'sheep' | 'hare' | 'fox' | 'bird' | 'rat' | 'boar' | 'icebear' | 'lion' | 'wyrm' | 'redwyrm' | 'palewyrm' | 'sledge' | 'troll' | 'pike' | 'eagle' | 'cinderback' | 'borer' | 'clawback' | 'owl' | 'clinker';
@@ -725,6 +725,10 @@ export interface EnemyDef {
   hailMore?: string[];
   /** What it would leave the ground it keeps for (see leave.ts): silver, or meat to follow. */
   leaves?: 'silver' | 'meat';
+  /** The commoner kind it is one of, for whatever is asked of that by name: the skins it takes for its own, what is said by it and to it. */
+  kin?: string;
+  /** Though it is no wolf, it goes round behind while another holds the player's eye. */
+  circles?: true;
   /** How it carries itself in a fight (FightDef.tempers), if not as its kind does. */
   temper?: string;
   /** Its nerve never goes: it fights to the end, whatever is done. */
@@ -1212,6 +1216,8 @@ export interface FindDef {
 }
 
 type FarLook = NonNullable<RegionDef['look']>;
+/** A kind of house that stands in a far country: what there is to be seen of it with nobody in it, and, once it is the player's, with a fire and without; and what its walls are from inside, if they are its own. */
+export interface FarHouse { form: string; empty: string; lit: string; cold: string; walls?: { look: string } }
 /** What past the first wall is one country's and no other's, by its look: fetched with what is under the ground. */
 export interface FartherDef {
   /** What is put by there, in a chest or anything else. */
@@ -1224,6 +1230,8 @@ export interface FartherDef {
   huts: Record<FarLook, { look: string; props: PropDef[]; nouns: string[]; x: number; y: number; thing: string; give: [string, number][]; took: string }[]>;
   /** How the inside of a house is finished there, till it is done up some other way: which of its `floor` and `walls` it is. */
   dress: Record<FarLook, { of: 'floor' | 'walls'; layer: string; ramp?: RampName; look: string }>;
+  /** What houses are there, one or another of these to each (farhuts.ts draws them, by `form`). */
+  houses?: Record<FarLook, FarHouse[]>;
   /** What is called out by whoever keeps a house, a ruin or a camp. */
   keep: { roof: string[]; ruin: string[]; camp: string[] };
 }
@@ -1566,6 +1574,8 @@ export interface FrontierDef {
    * Past the last of them every country has something of all the rest.
    */
   countries?: RegionDef[];
+  /** What else any place in those can be called: whose it was, and, by the kind of country, what of theirs it was. */
+  farNames?: { whose: string[]; second: Partial<Record<string, string[]>> };
   /** The great landmarks (see greats.ts), by the prop each is drawn as. */
   greats?: Record<string, GreatDef>;
   /** What can be made of a camp out past the first wall, by somebody who claims it (outposts.ts). */

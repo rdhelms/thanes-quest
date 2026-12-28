@@ -41,4 +41,4 @@ const squeeze: Plugin = {
   },
 };
 
-export default defineConfig({ plugins: [squeeze], build: { sourcemap: true, chunkSizeWarningLimit: 2000, rolldownOptions: { output: { codeSplitting: { groups: [{ name: 'engine', test: /src\/engine\/(?!under|crypt|mouth|letfall|deep|tune|country|raise|face|tower|farland|greatart|greatuse|greatbeasts|dragon|outposts|postart|jobs|jobart|passes|native|moved|atlas)/ }] } } } }, define: { 'import.meta.env.VITE_COMMIT': JSON.stringify(commit()) } });
+export default defineConfig({ plugins: [squeeze], build: { sourcemap: true, chunkSizeWarningLimit: 2000, rolldownOptions: { output: { codeSplitting: { groups: [{ name: 'engine', test: /src\/engine\/(?!under|crypt|mouth|letfall|deep|tune|country|raise|face|tower|far|depths|stores|yearly|greatart|greatuse|greatbeasts|dragon|outposts|postart|jobs|jobart|passes|native|moved|atlas)/ }] } } } }, define: { 'import.meta.env.VITE_COMMIT': JSON.stringify(commit()) } });

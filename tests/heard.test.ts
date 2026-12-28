@@ -175,7 +175,7 @@ describe('wolves, a long way off', () => {
         const id = wildId(x, y);
         if (!parseWild(id) || Object.values(content.frontier!.grid).some(([a, b]) => a === x && b === y)) continue;
         n++;
-        expect(roomOf(content, id)!.spawns!.some((s) => s.kind === 'wolf' && s.post), id).toBe(true);
+        expect(roomOf(content, id)!.spawns!.some((s) => (content.enemies[s.kind].kin ?? s.kind) === 'wolf' && s.post), id).toBe(true);
       }
     expect(n).toBeGreaterThan(5);
   });

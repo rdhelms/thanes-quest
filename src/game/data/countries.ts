@@ -1,6 +1,6 @@
 // The countries beyond the first wall, one inside each march, and the great landmarks that stand in them.
 
-import type { GreatDef, RegionDef } from '../../engine/types';
+import type { FrontierDef, GreatDef, RegionDef } from '../../engine/types';
 
 export const countries: RegionDef[] = [
   {
@@ -296,4 +296,27 @@ export const greatNouns: Record<string, string[]> = {
   firehill: ['volcano', 'fire hill', 'smoking hill', 'smoking mountain', 'hot pool', 'hot spring', 'crater'],
   fallenstar: ['fallen star', 'lump of iron', 'black iron', 'meteor'],
   spires: ['spire', 'glass spires', 'black spires', 'blades of glass', 'glass blades'],
+};
+
+/**
+ * What else a place in any of the far countries can be called: after somebody, mostly, since somebody
+ * once had it or was lost there, and nobody now knows anything about them but that.
+ */
+export const farNames: NonNullable<FrontierDef['farNames']> = {
+  whose: [
+    "Ketil's", "Arnora's", "Bolli's", "Yrsa's", "Kolbein's", "Old Skuli's", "Geirrid's", "Hrut's", "Steinvor's", "Ulfar's", "Bera's", "Fat Mord's", "Little Dag's", "Groa's",
+    "Deaf Olaf's", "Jorunn's", "Hogni's", "Red Ari's", "Solveig's", "Thrain's", "Blind Orm's", "Aud's", "Two-Coat Toki's", "Sturla's", "Vigdis's", "Late Egil's", "Finna's", "Nobody's", "Tall Tosti's", "The Cooper's",
+    "The Twins'", "Grandmother's", "Unlucky Leif's", "Ingolf's", "Hallgerd's", "Bald Brusi's", "Asvor's", "Grettir's Aunt's", "Thordis's", "Somebody's", "Odd's", "Osk's",
+  ],
+  second: {
+    pines: ['Rafters', 'Eaves', 'Stems', 'Rookery', 'Ladders', 'Posts', 'Choir', 'Needles', 'Shadow', 'Cover', 'Props', 'Attic'],
+    open: ['Acre', 'Level', 'Stretch', 'Length', 'Blank', 'Table', 'Span', 'Walk', 'Tether', 'Hat', 'Loss', 'Mistake'],
+    mere: ['Ice', 'Basin', 'Glass', 'Bowl', 'Dish', 'Well', 'Lid', 'Ladle', 'Bath', 'Looking-Glass', 'Washing', 'Footbath'],
+    crags: ['Rocks', 'Nose', 'Elbow', 'Ribs', 'Heap', 'Ledges', 'Shins', 'Spur', 'Chair', 'Anvil', 'Pile', 'Chin'],
+    deadwood: ['Kindling', 'Sticks', 'Snags', 'Antlers', 'Brooms', 'Rakes', 'Fingers', 'Coat-Pegs', 'Matchwood', 'Hat-Stand', 'Candles', 'Toothpicks'],
+    ruin: ['Folly', 'Corner', 'Chimney', 'Steps', 'Arch', 'Cellar', 'Yard', 'Doorstep', 'Bid', 'Gable', 'Larder', 'Regret'],
+    camp: ['Den', 'Pot', 'Corner', 'Table', 'Ashes', 'Kettle', 'Share', 'Bolt-Hole', 'Lair', 'Doorstep', 'Hearth', 'Cut'],
+    steading: ['Threshold', 'Doorstep', 'Latch', 'Rest', 'Roof', 'Chimney', 'Lodge', 'Corner', 'Luck', 'End', 'Bield', 'Place', 'Toft', 'House', 'Bargain', 'Prospect'],
+    shrine: ['Candle', 'Table', 'Kin', 'Row', 'Council', 'Seat', 'Silence', 'Promise', 'Gathering', 'Quorum'],
+  },
 };

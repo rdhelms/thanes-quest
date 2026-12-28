@@ -7,7 +7,7 @@ import { bandOf, countryAt, edgeOf, onDeadRoad, onlyCountry, homes } from './fro
 import { BEYOND, zoneAt } from './marches';
 import { mix } from './noise';
 import type { Behaviour, Sim } from './sim';
-import type { ActorState, Chore, Content, EnemyDef, GreatDef, RoomDef } from './types';
+import type { ActorState, Chore, Content, FarHouse, EnemyDef, GreatDef, RoomDef } from './types';
 
 /** How far across a block of country with one landmark in it is, in cells. */
 const BLOCK = 7;
@@ -112,6 +112,8 @@ export const greatHands: {
   /** What an outpost could make of a place (outposts.ts); and is one with a wall to it near enough by that nothing hunts here? */
   room?: (c: Content, X: number, Y: number, def: RoomDef) => RoomDef;
   calm?: (sim: Sim) => boolean;
+  /** What kind of house stands at a place in the far country (farhuts.ts). */
+  house?: (c: Content, X: number, Y: number) => FarHouse | undefined;
   /** The first room under a tower (crypt.ts), or down whatever its country has for one (mouths.ts). */
   crypt?: (c: Content, X: number, Y: number) => RoomDef | undefined;
   /** Of the jobs there are out there (jobs.ts): the ones under way; and of a sledge on its rope, how much slower it makes whoever has it (0 to 2), what a blow does to it, and why nobody can take it on a journey. */
