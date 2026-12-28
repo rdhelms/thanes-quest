@@ -459,3 +459,22 @@ DOESN'T FIT: buttons offer "Sit and rest an hour" next to it. The reply's good t
 SHOW BEAR'S HEAD TO WOLVES: "That does nothing here that you can see." I'm carrying the head of the biggest bear in the world into a wolf pack. Come ON.
 SHOUT in fog, wolves in front of me: "Your voice rolls off toward the mountains. Something up there may have heard it."
 "A hare sits tight in its form, white on white. Only the black tips of its ears give it away." First time, charming. That's the fifth. The dead walkers get this too.
+
+
+### 6:41 Through the third wall. The Loud Fell.
+Got the last wolf by standing in the gap and shooting it, then ATTACK WOLF did nothing six or seven times and it just stood there with its nose in the rock, not biting. Then it died. "Nothing is left alive in the gap. The way through the wall is open." Won by bug. Before that: "They will not let you by. Every time you make for the gap, something with teeth is there first." with the gap empty and the last wolf ten yards off facing the wrong way.
+DOESN'T FIT: LOOK says "A wolf stands in the throat of the gap, and does not come out of it to meet you. It does not need to." Good line. It is not in the gap.
+Level 11 on the way. Perk: Head Down, storms don't slow me. That is the right perk for what I'm doing, so good, somebody's thought about the walker.
+And the other side is HEATH. Brown, black, with a herd of reindeer in it, in the dark in a snowstorm. That's different ground. That's what I came for. (kept: loud-fell-deer)
+"The prints you were following are gone under the new snow." What prints? The bear I killed yesterday?
+
+
+### 6:46 The arch
+Now THIS is the game I want. "A wolf looks up from a kill and lowers its head at you, with its lips back off its teeth. It is not hunting: it is keeping what it has." Three wolves over a reindeer in a blizzard, and it's telling me they'll let me by. And they did. That's one screen after five wolves queued to be shot, and it's ten times better.
+East of that, the arch, coming at me out of the storm. I picked that shape off the horizon from the stones the day before, and here it is, enormous, half gone in snow. Nearest thing yet to the "see that mountain? walk to it". (kept: arch-in-storm)
+"The rock goes up here, and over, and comes down again on the other side, with nothing under it but wind."
+Tried to climb in the storm: "You could climb it, but there would be nothing at the top to see but weather. It will be there when this has cleared." No fire possible either: "Not in this. The storm would have a fire out of your hands before it caught." So I sat it out under the arch and froze. I'm Numb. I felt that one. Then daylight and up on my stomach.
+DOESN'T FIT: sitting out a storm until I'm numb also filled my health bar to the top.
+From up there: "a glow on the ground, like a fire with no smoke to speak of" SW, the white posts W, "a long way south, a black hill with smoke coming out of it."
+A black hill with smoke coming out of it. In the endless winter. Right. That's where I'm going. Nobody told me to.
+Would rather SEE it, mind. It's a box of words over the picture, and the picture's still the arch.
