@@ -401,6 +401,9 @@ the game:
   dead: a troll that is a rock until dark, a pike under the ice, an eagle, and a cinderback with a fire in it. Each is
   fought in its own way, or let be, and leaves something worth making into arms. They are in
   `src/game/data/natives.ts` and `src/engine/natives.ts`.
+  Its robbers and wolves are its own as well, and fight in their own way: axes and a pack that takes turns in the Tall
+  Woods, pikes and wolves that go for the feet on the Meres, shields and long leaps on the Fells, two knives and hot ash in
+  the Cinder Country (`src/game/data/marauders.ts`, `src/engine/farfights.ts`). So are the shapes of its houses (`src/engine/farhuts.ts`).
 - **What is kept there.** Each of the four has its own things put by in chests and boxes, its own way of finishing
   a house and things left behind in one, and its robbers have their own things to say. All of it is in `src/game/data/farther.ts`.
 - **Outposts.** A reaver camp out past the first ring, once it is cleared, can be claimed (`claim the camp`), and so
