@@ -515,3 +515,19 @@ LOOK BEHIND ICE. Because every Sierra waterfall ever. "You put a shoulder to a g
 OPEN CHEST: "You would have to go right up to the fell eagle for that, and that is asking for a fight. Say it again, if you mean to." Very fair.
 "Two mountain hares sit tight in their forms, white on white..." Eighth. Please.
 Same slope three screens running before that ("A long bald hill, and another behind it"), because walkers get in the way: "You stand still and let it go by", and west doesn't take. Twice I had to say it again. TOLD: a kettle over a fire at the foot of the wall, west, with men round it.
+
+
+### 7:27 The Ribs
+Second eagle: "The shadow stops." I stepped aside this time and it hit bare ground. That's a proper fight if you play it their way. Its chest: two strips of meat and 26 silver. Pff. But MOVE THE HEAPED STONES (LOOK said "too carefully for it to be a grave"): "You lift the stones off one at a time, which takes half an hour and most of the skin off your knuckles. Under them, wrapped in oiled cloth, a book bound in pale hide, as cold as the stones." And I walked off without picking it up, because it put it on the ground instead of in my hand. Going back for it.
+THE RIBS. (kept: the-ribs) "Something lay down here and died, and it was longer than a hall." PULL A TOOTH: "You put a foot against the jaw and pull. It comes out all at once, and you sit down in the snow." I walked up to it: "You walk the length of it, from the tail to the teeth. It is a long walk, and you are glad to be going that way and not the other."
+That's the wow. That. I saw a row of bent white posts from a stone ring an hour and a quarter ago, had a theory (giant), went, and it's a dragon, or was. Nobody sent me, no arrow, no quest, and the last line is perfect and doesn't tell me what to feel.
+Caveats: LOOK AT RIBS and LOOK AT SKULL are the same text. SOL gave me the same paragraph as at the Eye.
+
+
+### 7:35 Empty camp under the fourth wall
+READ TOME: got a Frost spell. So the stones were worth it. ("a book bound in pale hide", called "pale blue tome", drawn bright red. DOESN'T FIT, small.) My bag is still the villain: tooth, tome, meat all got the "will not take" menu, whose first option, the one under your thumb, is to put down your SWORD. Twice I nearly did. Left pot and hatchet on the fell. Left a DRAGON'S TOOTH because of firewood. I'm going to be annoyed about that.
+Got a second empty camp: tents, "a pot stands by the fire with something frozen to the bottom of it", and the fire is burning merrily. DOESN'T FIT: who lit it? Two things from two heads.
+But LOOK AT TRACKS there: "A hare's prints, in fours, a long bound apart, going hard across the open snow. In the middle of it they stop. Either side of the last print the snow is brushed in two long fans, like the strokes of a broom. Nothing goes on from there."
+Took me a second. The eagle. Oh that's GOOD. That's the best four sentences in the game and it's about a hare. Hidden under a thing you only see if you look at the marks on the ground. It never says eagle or owl.
+The map from the Raven Stair is beautiful now, EIGHT SILVER lettered across it in red with a flag and smoke. (kept: map-eight-silver-ribs) Though it's drawn my "glow on the ground" as a cracked glowing rock, so I know what it is before I get there. I'd rather not.
+Sat by the fire: "It is a while before you think about anything else."
