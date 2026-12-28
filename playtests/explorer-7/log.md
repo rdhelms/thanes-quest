@@ -455,3 +455,13 @@ Would this person play the next evening: yes, gladly. First unqualified yes.
 - DOESN'T FIT: THROW THE RIME-ICE AT THE DRAGON: "You put down the blade of rime-ice." (e4-put-down-the-ice). I set it down neatly, in front of a dragon. I'd carried it for exactly this. Cost: a beat, and my last clever idea.
 - Died on the second bite. Mostly fair. What I'd not understood in three evenings: yellow "!" means there's another beat to come, red means NOW, and stepping aside only works on red. Nobody has ever said so. A line would do.
 - It had lost about 7% for three clean hits. That's forty-odd hits. Hm.
+
+### 07:36, clock 3 h 47 to 3 h 51, the dragon, second try
+
+- The retry's first words, over a sleeping dragon: "The Cold Hearth: Runa's black bottle is for the girl in the Elder's hall." (e4-bottle-over-dragon). Funny by now. Not on purpose.
+- This time I pressed the Frost *button*: "Frost runs down your watchsword to the point. What it cuts will be slowed, until it melts." So ice on the sword was the answer all along, and typing CAST FROST and pressing the button marked Frost do two different things. That's the difference between the death and the win.
+- Walked in along its belly. It woke when I was already past its front legs, looking the wrong way. "Rime runs over the black dragon, and it slows." Then: it bit the empty air ahead of it and staggered (e4-bit-the-air). **I worked out that you can fight a dragon from behind its shoulder.** Nobody told me. That's the Elden Ring feeling, in a game with a typing prompt, and I'm counting it as the best five minutes of play in the four evenings.
+- For a while I thought it was daft: eight or nine free blows while it snapped at nothing. Then "The black dragon looks along itself, and the far end lifts": the tail, for exactly the place I was standing. So it does have an answer. It's too long coming, but it's there.
+- "The tail goes by, and takes a tree with it." There's no tree there. Still love it.
+- It turns round, you run underneath and out the back, it turns again. With the arrow keys, that worked and did what I told it. Clicking on open ground still does nothing in a fight or near one, same as at the reavers' fire.
+- "It has had enough. It breaks off, and goes south, bleeding." At just under half its health. Exactly what the lion did, the same words. And it *walked* off, down the bottom of the picture. It has wings the size of a house! Cost: I've just beaten a dragon and what I thought was "oh, this bit".
