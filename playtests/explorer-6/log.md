@@ -46,3 +46,14 @@ Parser: "buying and selling" (the exact words of the menu) -> 'The game does not
 
 03:30 (clock 0:43). Kitted out: iron sword, shield, bow, torch, red draught, pot, flint, log. 5 silver. That's "enough to survive". Off south.
 DOESN'T FIT: the bag says "For the road: ... no fires" although I carry flint and steel and the dry log that the woodpile said "is enough to lay a fire with". Only noticed.
+
+Clock 0:46. First screen past the ford and "You are off the edge of every map but your own, which fills in as you go." Yes please. A box frozen in ice; lit a fire against it with fallen sticks (my idea, worked first time); inside silver and "a pair of children's boots, good ones, hardly worn. You take the silver. You leave the boots." Tracks go round and round it then away. A tiny story I did the sum on myself. Then fog came down as LOOK had said it would (mist rising in the hollows). Impressive.
+TOLD (LOOK, first screen south): smoke from a hut six ridges north; ravens wheeling to the east; tracks from the west.
+
+Clock 0:51. East, in thick fog: a croft, a wolf at a kill, a hut. Wolf drawn as a grey smudge in the mist: gorgeous (shots/fog-croft-wolf.png). Shot it with the bow, five arrows, never touched. First fight UI: strike, guard, step aside, stand your ground, throw it food, shout. Good options, waits for me.
+Inside the hut: heights cut in the doorpost, "and the lowest was cut last". The children's boots! Nobody says it. That's the good stuff.
+Then "claim the hut" and it's mine. Eight minutes from town, for free. Pleased, and a bit suspicious that it's too easy: in Skyrim I'd have had to earn a house.
+DOESN'T FIT: outside is a white-out fog ("Sound carries in it. Nothing else does") but the window and roof hole show bright blue sky (shots/my-hut-blue-window.png). Only noticed.
+DOESN'T FIT: LOOK at the croft speaks of "Wolf prints" to the kill but doesn't mention the wolf standing right there. Only noticed.
+
+Clock 0:55. A ruined tower one screen south of my hut. "It is pitch dark. Something nearby is breathing, and you hope it is you." Lit Halla's torch: coffins, a glowing rune on the wall, a heap of gold, and one of the dead pacing (shots/first-vault.png). WOW-ish. This is the Skyrim barrow, in pixel form, twelve minutes from town. Very derivative of that game (draugr, word wall), but I love that game.
