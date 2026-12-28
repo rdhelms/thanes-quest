@@ -510,3 +510,10 @@ DOESN'T FIT: FREEZE THE GROUND, which won me the wolf fight: "The ground was har
 HEARD: "It had swallowed some silver." All right, that explains rats with money. New line.
 SAW: I said to myself, if there's a nest in the next room I'm off. There was a nest in the next room. THE CELLARER, same three casks on the same three spots.
 STOPPED HERE AND TURNED ROUND. I had two thirds of my health and six draughts and could have had him. But he's not THE Cellarer any more. He's a Cellarer. And I don't want to see that cradle again with the fire laid, I really don't. I'd rather keep the one I had. What turned me back wasn't danger. It was knowing.
+
+### 0h16 to 0h19 tonight: the tower (shot e3-tower)
+
+SAW: over the mere to a proper broken tower with a red flag on it, and three men in cloaks stood at the door. "This is ours," somebody calls from the wall. "Walk round it." Now THAT'S new. A flag, a wall, a door I can see into. I want in.
+HEARD: "Toll. It's whatever you've got. Today that's all of it." Same as last night's chief, to the word. It was funny last night.
+DOESN'T FIT: GO INTO THE TOWER: "Not with that about. It would have you by the heels before you were halfway." They're three blokes, not a bear.
+SAW: the snow came down while I stood there and the hills went out one after another. Lovely, that. It does weather better than most big games.
