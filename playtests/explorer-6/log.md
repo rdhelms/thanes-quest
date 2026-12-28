@@ -77,3 +77,8 @@ Clock 1:20. Guardroom of the crypt: a dead sentry and a bowman. Arrows stop in t
 Two against one at this level is very hard. Fair? Yes, it's a crypt and I walked in at level 1.
 
 DOESN'T FIT (clock 1:24): climbing back out, the first dead walker is up again ("It goes down and lies still. For now." Fair warning, well played). I'm in the dark and the buttons offer "Light the torch": pressed it, typed it, four times, and nothing happens, no message, still pitch black, only his eyes. Fighting blind and hit twice for it. Costly: about three minutes and a quarter of my health, and I don't trust the button now. Trying to run down to the cistern and light it there.
+
+Clock 1:27. Lit the torch with nobody about: worked at once, so the button only fails in a fight. Went back up and put the first walker down in eight moves, one good parry, no damage. It took all my health at level 1. So I AM stronger, and I can feel it. That's the loop working.
+Back down for the guardroom, once.
+
+DOESN'T FIT (clock 1:29): guardroom again. Wanted the sentry to come to me behind the pillar, so I shouted: "Your voice goes down the stair, and turns a corner, and comes back up it later by itself." Good line, but two guards ten paces off don't so much as turn round. It cost me my plan.
