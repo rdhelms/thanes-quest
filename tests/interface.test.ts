@@ -486,7 +486,7 @@ describe('playing without typing', () => {
     return shell;
   }
 
-  it('offers a draught first in a fight, once there is a wound for it, at a number that does not change', () => {
+  it('offers a draught first in a fight from the start of it, at a number that does not change', () => {
     const shell = playing('pinewood', 200, 132);
     const sim = shell.sim;
     sim.give('potion');
@@ -499,7 +499,8 @@ describe('playing without typing', () => {
     // Carried, it is always offered, with the count on it.
     expect(drink()).toMatchObject({ label: 'Drink a draught (2)' });
     const key = drink().key;
-    expect(shell.suggest()[0].line).not.toBe('drink potion');
+    // First before there is a wound for it, too: the first scratch is no time for the buttons to move.
+    expect(shell.suggest()[0].line).toBe('drink potion');
     sim.p.hp = sim.p.maxHp - 5;
     expect(shell.suggest()[0]).toEqual({ label: 'Drink a draught (2)', line: 'drink potion', key });
     // Out of the fight it goes back among the rest, still at the same number.

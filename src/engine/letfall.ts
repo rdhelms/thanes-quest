@@ -28,21 +28,24 @@ const ICE = /^(?:throw|toss|hurl|fling|chuck|lob) (?:the |my |a |some )?(?:blade
 const MY_PACK = '(?:my|your) (?:own )?(?:pack|bag|load|things|stuff|gear|goods|belongings)';
 const THE_LOT = '(?:it )?all(?: of (?:it|them|this|that))?|everything|(?:all )?(?:the|this|that) (?:lot|stuff)|them all';
 const UP_AGAIN = '(?: (?:back|up|again|here|now|from (?:the|off the) ground|off the ground))*';
-const TAKE_UP = new RegExp(`^(?:take|get|grab|collect|gather|pick|fetch|shoulder|lift|carry|put)(?: up| back| on)* (?:(?:all )?(?:of )?(${MY_PACK})|(the (?:pack|bag))|${THE_LOT})(?: (?:back )?on)?${UP_AGAIN}$`);
+const TAKE_UP = new RegExp(`^(?:take|get|grab|collect|gather|pick|fetch|shoulder|lift|carry|put)(?: up| back| on)* (?:(?:all )?(?:of )?(${MY_PACK})|((?:the )?(?:pack|bag))|${THE_LOT})(?: (?:back )?on)?${UP_AGAIN}$`);
 
 /** The pack put down before there is any fight for it, or taken up again with all that was in it. */
 function packLine(sim: Sim, line: string, afoot: boolean): boolean {
   const l = line.trim().toLowerCase().replace(/[?.!]+$/, '').replace(/\s+/g, ' ');
-  if (/^(?:drop|throw down|throw off|put down|set down|take off|leave) (?:my|your) (?:pack|bag|load)$/.test(l)) return dropPack(sim), true;
+  // (One that has a name of its own, and is carried, is what "the pack" means, and has its own answer.)
+  const named = Object.keys(sim.p.inv).some((id) => sim.p.inv[id] > 0 && sim.content.items[id]?.nouns.includes('pack'));
+  const down = /^(?:drop|throw down|throw off|put down|set down|take off|leave|lose|dump) (?:(my|your)|the )? ?(?:pack|bag|load)$/.exec(l);
+  if (down && (down[1] || !named)) return dropPack(sim), true;
   if (ICE.test(l) && fightOn(sim).length) return throwIce(sim), true;
   const up = TAKE_UP.exec(l);
   if (!up) return false;
   const lies = [...(sim.rs.ground ?? [])].filter((g) => g.n > 0);
   const at = sim.state.flags['pack.at'];
-  // ("The pack" may be somebody else's, where one is to be seen.)
-  if (up[2] && (at !== sim.state.room || sim.things().some((t) => t.nouns.includes('pack')))) return false;
+  // ("The pack" is the player's own wherever that lies, and may otherwise be somebody else's, if one is to be seen.)
+  if (up[2] && at !== sim.state.room && sim.things().some((t) => t.nouns.includes('pack'))) return false;
   if (!lies.length) {
-    if (!up[1]) return false;
+    if (!up[1] && !up[2]) return false;
     const there = typeof at === 'string' && at !== sim.state.room ? roomOf(sim.content, at)?.name ?? '' : '';
     return sim.say(there ? words(sim).packThere.replace('%s', there) : words(sim).packOn), true;
   }

@@ -5,6 +5,8 @@ import type { Choices } from './raise';
 import type { CountryDef } from './country';
 import type { Behind, FaceSpec, Mood } from './face';
 import type { MouthDef } from './mouths';
+import type { AgainDef } from './again';
+import type { SenseDef } from './sense';
 import type { Sim } from './sim';
 import type { RampName } from './palette';
 import type { TuneDef } from './tune';
@@ -39,6 +41,8 @@ export interface PropDef {
   v?: string;
   /** For what is built by stages: which of two ways each of them was done, a figure to each. */
   ways?: string;
+  /** Of a camp, and struck with its tents when somebody else has the place. */
+  camp?: true;
   /** Drawn in this order among the props instead of by its foot: for something on top of a nearer prop's ground. */
   z?: number;
 }
@@ -771,6 +775,8 @@ export interface EnemyDef {
   under?: [string, string];
   /** Other ways of telling the same creature (`look`, and `about` if given): one of them, or the first, by place. */
   also?: { look: string; about?: [string, string] }[];
+  /** How it is told of in place of that once something is so: that it has been met before. */
+  aboutWhen?: { if: Cond[]; about: [string, string] }[];
   /** What LOOK says of one keeping its post, and of several (a spawn's own `keeps` comes first). */
   keeps?: [string, string];
   /** What is different about how it is drawn while something holds: a hare's brown coat, once the snow is going. */
@@ -1505,6 +1511,8 @@ export interface NativesDef {
   /** How often beasts that would have had one are gone, and nothing is there in their stead. */
   fewer: number;
   words: Record<string, string>;
+  /** What a troll has got together, one of these to each: as it is, when it has been gone through ({n} silver), and what is left of it. */
+  heaps: { look: string; had: string; left: string }[];
 }
 
 export interface JobsDef {
@@ -1637,7 +1645,7 @@ export interface FrontierDef {
   /** Game to be hunted, by kind of country: found there by day, some of the time. */
   game?: Record<string, string>;
   /** A rarer quarry that now and then stands in for the ordinary game, far enough from home. */
-  rareGame?: { kind: string; odds: number; minDepth: number };
+  rareGame?: { kind: string; odds: number; minDepth: number; unless?: Cond };
   /** What walks after dark walks only while these hold. */
   nightIf?: Cond[];
   /**
@@ -1728,6 +1736,10 @@ export interface FrontierDef {
   farther?: FartherDef;
   /** The way down each of them has, in place of a tower with a vault under it (mouths.ts). */
   mouths?: { of: Record<string, MouthDef>; words: Record<string, string> };
+  /** What is said when a good idea works out there (sense.ts). */
+  sense?: SenseDef;
+  /** How one camp, house, troll or ring of stones differs from the last (again.ts). */
+  again?: AgainDef;
   /** Ways down, now and then, out in the country: each a short run of rooms under the ground. See VaultDef. */
   vaults?: VaultDef[];
   /**

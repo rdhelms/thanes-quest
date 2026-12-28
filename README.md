@@ -259,7 +259,9 @@ place every time you return, and tougher the further you go. No two places withi
 screens of each other share a name. A few great places can be seen on the northern skyline from
 some screens off, standing over the forest, and looking around names them. It comes in nine kinds (pinewoods,
 open fells, frozen meres, ruins, reaver camps, crags, dead woods, shrines and lone steadings), with
-their own creatures, people to trade with, and things to find. Near home most of it has nothing
+their own creatures, people to trade with, and things to find. Camps, empty houses and rings of stones
+are each left, or built, in one of several ways, with something of their own to be found
+(`src/engine/again.ts`, `src/game/data/again.ts`). Near home most of it has nothing
 living in it by day (the quieter music says so); further out, less and less does. What is killed
 stays dead for two days and nights. What lives out in the wild keeps to its own ground (a kill, a
 den, a camp, a roof): it warns you once in words when you come near (which stops a walk that would
@@ -593,6 +595,7 @@ src/engine/          the engine; nothing in here knows about this particular gam
   frontier.ts walk.ts generates country beyond the hand-made map, on demand; what can be walked
   marches.ts moved.ts where the walls of the far country run and their passes; bringing a save from when they ran straight across
   greats.ts greatuse.ts greatart.ts   the great landmarks: where they stand, what they give, how they are drawn
+  again.ts sense.ts          how one camp, house or ring of stones differs from the next; good ideas taken as they were meant
   farland.ts         how the countries past the first wall are painted
   outposts.ts postart.ts   camps claimed and built up: what can be done there, and how the pieces are drawn
   natives.ts nativeart.ts   what lives in one far country and no other: where, how it behaves, and how it is drawn

@@ -90,7 +90,7 @@ export const farEnemies: Record<string, EnemyDef> = {
     fell: '', strikes: 'The anvil. The whole of the anvil.',
     kills: 'You are drawn out, and turned, and drawn out again; but it was never any good with anything but iron.',
     phases: [{ at: 0.5, do: [{ sound: 'cast.flame' }, { note: 'The bars across its chest go white, and drop out. Something it was cooking gets up.' }, { spawn: 'clinker', x: 92, y: 124 }] }],
-    death: [{ say: 'The fire in its chest goes from white to yellow, and from yellow to red, and it sits down against the wall it came out of, and is a forge.\n\nThere is work lying finished in the bottom of the hearth.' }, { run: 'keepings', arg: 'greatclinker' }],
+    death: [{ say: 'The fire in its chest goes from white to yellow, and from yellow to red, and it sits down against the wall it came out of, and is a forge.\n\nThere is work lying finished in the bottom of the hearth.' }, { run: 'keepings', arg: 'greatclinker' }, { run: 'forgeFell' }],
   },
 };
 

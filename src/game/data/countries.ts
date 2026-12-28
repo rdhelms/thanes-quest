@@ -246,7 +246,9 @@ export const greats: Record<string, GreatDef> = {
       note: 'You are warm right through. It will last you two days.',
     },
     more: [
-      { on: '^climb\\b', say: 'Your boots start to smoke before you are halfway up.' },
+      { on: '^(?:cast|throw) .*\\b(?:frost|ice|cold)\\b.*\\b(?:hill|mountain|volcano|crater|slope|rock|rim)$|^(?:freeze|frost|chill|cool) ', say: 'It goes up the side of the hill as frost, and comes back down as steam. There is too much hill. There is not very much of your boots.' },
+      { on: '^cast .*\\b(?:hill|mountain|volcano|crater|slope|rock|rim)$', say: 'The hill has seen fire before.' },
+      { on: '^(?:climb|scale|walk up|go up|run up|clamber up)\\b', say: 'Your boots start to smoke before you are halfway up. If they were a good deal colder, you might get there.' },
       { on: '^(?:cook|boil|roast|fry)\\b', say: 'It would do an egg very well, if anybody out here kept hens.' },
       { on: '^(?:drink|taste)\\b', say: 'Eggs. Old ones.' },
     ],

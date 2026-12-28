@@ -637,7 +637,7 @@ export const frontier: FrontierDef = {
     ],
   },
   game: { pines: 'deer', open: 'deer', mere: 'deer' },
-  rareGame: { kind: 'whitehart', odds: 0.12, minDepth: 3 },
+  rareGame: { kind: 'whitehart', odds: 0.12, minDepth: 3, unless: { flag: 'hart.killed' } },
   trinkets: ['token', 'torc', 'hearthstone', 'brooch', 'harefoot'],
   sights,
   home,

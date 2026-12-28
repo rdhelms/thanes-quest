@@ -4,6 +4,7 @@
 // the shelf. And when somebody has come to live in a house the player mended, it is theirs, with
 // their work about it and themselves in it. Whatever is done to a house shows, inside and out.
 
+import { houseWay } from './again';
 import { warm } from './cold';
 import { threat } from './combat';
 import { countryAt, kindAt, parseWild, roomOf, saidAt, wildId } from './frontier';
@@ -91,8 +92,10 @@ function hearthRoom(c: Content, X: number, Y: number, out: [number, number]): Ro
   const stone = !!houseAt(c, outside)?.stone;
   /** (A hut the player built, or put a roof on, was nobody's before.) */
   const built = kindAt(c, X, Y) !== 'steading';
-  const left = saidAt(c.frontier!.text.hutDoorEmpty, X, Y);
   const theirs = lodgers(c, X, Y);
+  // How it was left, by whoever it was: nobody, if it was built by the player, and nobody in particular if it is to be somebody's again.
+  const how = built || theirs ? undefined : houseWay(c, X, Y);
+  const left = how?.left ?? saidAt(c.frontier!.text.hutDoorEmpty, X, Y);
   const trade = theirs && c.settle!.trades[theirs.site.trade] ? h.theirs[theirs.site.trade] : undefined;
   const curtain = roll() < 0.5 ? 'blue' : 'red';
   // Three cloaks left on the pegs, until the one worth having is taken: in the first house there was, and nowhere else.
@@ -109,6 +112,8 @@ function hearthRoom(c: Content, X: number, Y: number, out: [number, number]): Ro
   const bare: Cond[] = finish ? [not(THEIRS), not(H(finish.of))] : [];
   const there: Cond[] = [...NOBODYS, not({ flag: `left.${id}` })];
 
+  // (A curtain, or a blanket, is for a box bed: whoever hangs one has made it into that first.)
+  const asLeft: Cond[] = [...h.colours.map((k) => not(H('curtain', { is: k.id }))), not(done('furblanket')), not(THEIRS)];
   const bed = (ramp: string): PropDef => at({ t: 'boxbed', x: 221, y: FL, w: 48, h: 66, ramp } as PropDef);
   const when: NonNullable<RoomDef['scene']['when']> = [
     // The walls and the floor.
@@ -118,12 +123,15 @@ function hearthRoom(c: Content, X: number, Y: number, out: [number, number]): Ro
     { if: [H('floor', { is: 'twigs' })], layers: [{ t: 'twigs', floor: FL }] },
     { if: [H('walls', { is: 'boards' })], layers: [{ t: 'boards', from: 24, floor: FL }], props: cover('') },
     ...h.colours.map((k) => ({ if: [H('walls', { is: k.id })], layers: [{ t: 'hangings', floor: FL, ramp: k.ramp }] as LayerDef[], props: cover('', k.ramp) })),
-    { if: h.colours.map((k) => not(H('curtain', { is: k.id }))), props: [bed(curtain)] },
+    ...(how?.bed
+      ? [{ if: asLeft, props: how.bed.props.map(at) }, { if: [...h.colours.map((k) => not(H('curtain', { is: k.id }))), { any: asLeft.map(not) }], props: [bed(curtain)] }]
+      : [{ if: h.colours.map((k) => not(H('curtain', { is: k.id }))), props: [bed(curtain)] }]),
     ...h.colours.map((k) => ({ if: [H('curtain', { is: k.id })], props: [bed(k.ramp)] })),
     { if: [{ night: false }], props: [at({ t: 'hutwindow', x: 112, y: 74, w: 18, h: 20 })] },
     { if: [{ night: true }], props: [at({ t: 'hutwindow', x: 112, y: 74, w: 18, h: 20, v: 'night' })] },
     { if: cloak, props: [at({ t: 'pegs', x: 134, y: 53, w: 22 })] },
-    { if: [{ any: cloak.map(not) }], props: [at({ t: 'pegs', x: 134, y: 53, w: 22, v: 'two' })] },
+    { if: [{ any: cloak.map(not) }], props: [at(how?.pegs ? { t: 'onpegs', x: 134, y: 53, w: 22, v: how.pegs.v } : { t: 'pegs', x: 134, y: 53, w: 22, v: 'two' })] },
+    ...(how?.props ? [{ if: [not(H('table'))], props: how.props.map(at) }] : []),
     { if: [COLD], props: [at({ t: 'fireplace', x: 170, y: FL, w: 44, v: 'hut', lit: -1 }), at({ t: 'rime', x: 0, y: 0, w: FL, h: 22 })] },
     { if: [LIT], props: [at({ t: 'fireplace', x: 170, y: FL, w: 44, v: 'hut', lit: 2 })], lights: [{ x: fx(170), y: 100, r: 100, i: 1.2, kind: 'warm' }] },
     // The wood stacked by the hearth, more of it the more there is; until there is somewhere better for it.
@@ -143,8 +151,10 @@ function hearthRoom(c: Content, X: number, Y: number, out: [number, number]): Ro
     ...(trade ? [{ if: [THEIRS], props: [{ t: 'table', x: 118, y: 147, w: 44 }, { t: 'woodpile', x: 110, y: FL + 9, seed: 3, v: 'dry' }, ...trade.props].map((p) => at(p as PropDef)) }, { if: [H('grown')], props: [at({ t: 'bench', x: 240, y: 154, w: 44, v: 'bed' })] }] : []),
   ];
   for (const w of h.works) {
-    if (w.before?.length) when.push({ if: [not(done(w.id)), not(THEIRS)], props: w.before.map(at) });
-    if (w.after?.length) when.push({ if: [done(w.id), not(THEIRS)], props: w.after.map(at) });
+    // (The hole in the roof is not in the same place in every roof.)
+    const placed = (p: PropDef): PropDef => at(w.id === 'roof' && how ? { ...p, x: how.hole } : p);
+    if (w.before?.length) when.push({ if: [not(done(w.id)), not(THEIRS)], props: w.before.map(placed) });
+    if (w.after?.length) when.push({ if: [done(w.id), not(THEIRS)], props: w.after.map(placed) });
   }
 
   const things: ThingDef[] = [
@@ -153,11 +163,11 @@ function hearthRoom(c: Content, X: number, Y: number, out: [number, number]): Ro
       tryWhen: [{ if: [MINE, LIT], try: ['put wood on the fire', 'sit by the fire'] }, { if: [LIT], try: ['sit by the fire'] }],
       lookWhen: [{ if: [THEIRS], look: t.fireLived }, { if: [LIT], look: t.hearthLit }],
     },
-    { id: 'bed', nouns: ['bed'], x: fx(234), y: FL + 12, reach: 40, try: ['sleep'], look: t.bed, lookWhen: [{ if: [THEIRS], look: t.bedTheirs }] },
+    { id: 'bed', nouns: ['bed'], x: fx(234), y: FL + 12, reach: 40, try: ['sleep'], look: t.bed, lookWhen: [{ if: [THEIRS], look: t.bedTheirs }, ...(how?.bed ? [{ if: asLeft, look: how.bed.look }] : [])] },
     { id: 'chest', nouns: ['chest'], x: fx(209), y: FL + 22, reach: 30, store: true, try: ['open chest'], look: t.chest, if: [MINE] },
     { id: 'chestleft', nouns: ['chest'], x: fx(209), y: FL + 22, reach: 400, look: t.chestEmpty, lookWhen: [{ if: [THEIRS], look: t.chestTheirs }], if: [not(MINE)] },
     { id: 'woodstack', nouns: ['woodpile'], x: fx(128), y: FL + 10, reach: 400, look: t.stackNone, lookWhen: [{ if: [H('wood', { min: 2 })], look: t.stackMany }, { if: [H('wood', { min: 1 })], look: t.stackOne }], if: [not(THEIRS)] },
-    { id: 'cloaks', nouns: ['bearcloak', 'pegs'], x: fx(134), y: FL + 10, reach: 44, try: [], tryWhen: [{ if: cloak, try: ['take a cloak'] }], look: t.cloaksEmpty, lookWhen: [{ if: cloak, look: t.cloaks }, { if: [MINE], look: t.cloaksLeft }] },
+    { id: 'cloaks', nouns: ['bearcloak', 'pegs'], x: fx(134), y: FL + 10, reach: 44, try: [], tryWhen: [{ if: cloak, try: ['take a cloak'] }], look: how?.pegs?.look ?? t.cloaksEmpty, lookWhen: [{ if: cloak, look: t.cloaks }, ...(how?.pegs ? [] : [{ if: [MINE], look: t.cloaksLeft }])] },
     { id: 'window', nouns: ['window'], x: fx(112), y: 74, reach: 400, look: t.window },
     { id: 'door', nouns: ['door'], x: door, y: FL + 8, reach: 400, look: t.door },
     { id: 'roof', nouns: ['roof'], x: 160, y: 20, reach: 400, look: t.roof, lookWhen: [{ if: [done('roof')], look: t.roofDone }] },
@@ -167,6 +177,7 @@ function hearthRoom(c: Content, X: number, Y: number, out: [number, number]): Ro
     { id: 'table', nouns: ['table', 'bench'], x: fx(118), y: 146, reach: 60, look: t.table, if: [{ any: [H('table'), THEIRS] }] },
     ...(trade ? [{ id: 'trade', nouns: trade.nouns, x: fx(trade.x), y: trade.y, reach: 400, look: trade.look, if: [THEIRS] } as ThingDef] : []),
   ];
+  for (const it of how?.things ?? []) things.push({ ...it, x: fx(it.x), if: [not(H('table'))] });
   if (behind) things.push({ id: 'behind', nouns: behind.nouns, x: fx(behind.x), y: behind.y, reach: 56, look: behind.thing, try: [`take ${behind.nouns[0]}`], if: there });
   // What is to be done about the place is offered by whatever it is done to, until it is done.
   for (const w of h.works) {
@@ -196,7 +207,7 @@ function hearthRoom(c: Content, X: number, Y: number, out: [number, number]): Ro
     { on: ['open chest', 'drop * chest', 'store * chest', 'take * chest'], if: [not(MINE)], do: [{ say: t.chestEmpty }] },
     // The cloaks left on the pegs: one of them is worth having.
     { on: ['take bearcloak', 'equip bearcloak', 'use bearcloak', 'take pegs'], if: [...cloak, not({ has: 'bearcloak' })], do: [{ run: 'house', arg: 'set:cloak' }, { give: 'oldcloak' }, { sound: 'take' }, { say: t.cloakTake }] },
-    { on: ['take bearcloak', 'take pegs'], if: [not({ has: 'bearcloak' })], do: [{ say: t.cloaksLeft }] },
+    { on: ['take bearcloak', 'take pegs'], if: [not({ has: 'bearcloak' })], do: [{ say: how?.pegs?.look ?? t.cloaksLeft }] },
     // The word that throws snow clears a drift as well as a broom does.
     ...(h.works.some((w) => w.id === 'sweep') && t.sweepVeth ? [{ on: 'veth', if: [not(done('sweep')), not(THEIRS)], do: [{ run: 'house', arg: 'did:sweep' }, { say: t.sweepVeth }] } as Rule] : []),
     ...rack(c),
@@ -230,7 +241,7 @@ function hearthRoom(c: Content, X: number, Y: number, out: [number, number]): Ro
     name: roomNamed(c, X, Y),
     music: 'hearth',
     look: t.look,
-    lookWhen: [{ if: [THEIRS], look: t.theirsLook }],
+    lookWhen: [{ if: [THEIRS], look: t.theirsLook }, ...(how?.bed ? [{ if: asLeft, look: how.bed.room }] : [])],
     itemActs: bag(c, h, true),
     lookParts: [
       { if: NOBODYS, look: built ? t.lookEmpty : left },

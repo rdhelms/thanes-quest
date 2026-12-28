@@ -50,6 +50,7 @@ export function steering(shell: Shell): (dx: number, dy: number, dead: number) =
 function offers(shell: Shell, row: HTMLElement): void {
   const made = new Map<string, HTMLButtonElement>();
   let order = '';
+  let fighting: object | null = null;
   const steady = new Steady();
   row.addEventListener('scroll', () => steady.moved());
   addEventListener('resize', () => steady.moved());
@@ -72,6 +73,9 @@ function offers(shell: Shell, row: HTMLElement): void {
   everySoOften(100, () => {
     if (pressing && !shell.modal) return;
     const list = shell.suggest();
+    // For as long as a fight is on nothing in the row moves: what can no longer be done leaves its place
+    // empty, and what is new comes at the end.
+    const held = shell.embattled;
     const buttons = list.map((s) => {
       let b = made.get(s.line);
       if (!b) {
@@ -84,6 +88,8 @@ function offers(shell: Shell, row: HTMLElement): void {
       const look = `${s.key ?? ''}|${s.label}|${s.wait ?? ''}`;
       if (b.dataset.look !== look) {
         b.dataset.look = look;
+        // (Nor does a button that says more, or less, than it did shift the ones after it.)
+        b.style.minWidth = held && b.offsetWidth ? `${b.offsetWidth}px` : '';
         b.replaceChildren();
         if (s.key) {
           const k = document.createElement('kbd');
@@ -101,16 +107,24 @@ function offers(shell: Shell, row: HTMLElement): void {
       }
       return b;
     });
-    for (const line of [...made.keys()]) if (!list.some((s) => s.line === line)) made.delete(line);
-    const now = list.map((s) => s.line).join('|');
+    const stays = held && fighting === held ? ([...row.children] as HTMLButtonElement[]) : [];
+    if (fighting && !held) for (const b of buttons) b.style.minWidth = '';
+    fighting = held;
+    for (const [line, b] of [...made]) {
+      const gone = !list.some((s) => s.line === line);
+      if (gone && !stays.includes(b)) made.delete(line);
+      else b.classList.toggle('gone', gone);
+    }
+    const shown = [...stays, ...buttons.filter((b) => !stays.includes(b))];
+    const now = shown.map((b) => b.dataset.line + (b.classList.contains('gone') ? '-' : '')).join('|');
     if (now === order) return;
     order = now;
-    row.replaceChildren(...buttons);
+    if (stays.length) row.append(...shown.slice(stays.length));
+    else row.replaceChildren(...shown);
     // A little room before what is known and carried, where its numbers start again from 1.
-    buttons.forEach((b, i) => b.classList.toggle('belt', i > 0 && list[i].key === '1'));
+    if (!stays.length) buttons.forEach((b, i) => b.classList.toggle('belt', i > 0 && list[i].key === '1'));
     // What belongs to this spot is at the front: a row that changes is shown from its start again.
-    row.scrollTop = 0;
-    row.scrollLeft = 0;
+    if (!stays.length) row.scrollTop = row.scrollLeft = 0;
     steady.shown(performance.now(), spots(row));
   });
 }

@@ -189,7 +189,7 @@ function frostAims(sim: Sim): Aim[] {
       },
     });
   // The ground itself, in a fight: what comes at the player in a hurry goes on past.
-  if (outdoorsHere(sim) && fightOn(sim).length)
+  if (fightOn(sim).length)
     out.push({
       use: 'ground', label: 'freeze the ground', word: 'ground', nouns: ['ground', 'snow', 'feet', 'path', 'self'], kinds: ['snow', 'ground'], offer: !slick(sim, p.x, p.y),
       do: () => ice(sim, 300 * s),
@@ -459,7 +459,7 @@ export function castAtThing(sim: Sim, id: string, s: Subject, line: string | nul
 /** Other names for the spells, after "cast". */
 const BY_NAME: Record<string, string> = { fire: 'flame', ice: 'frost', cold: 'frost', freeze: 'frost', shield: 'ward', protection: 'ward', repair: 'mend', mending: 'mend' };
 /** What would be the player's own, said of a spell: it is themselves that is meant. */
-const OWN = /^(?:me|myself|my (?:own )?body|(?:my |own )*(?:skin|hands?|feet|clothes|clothing|coat|gear|wounds?|cuts?|hurts?|injur(?:y|ies)|bruises?))$/i;
+const OWN = /^(?:me|myself|my (?:own )?body|(?:my |own )*(?:skin|hands?|feet|boots?|cloak|clothes|clothing|coat|mail|armou?r|gear|wounds?|cuts?|hurts?|injur(?:y|ies)|bruises?))$/i;
 /** How a thing is, said of it by somebody about to put that right: it is the thing that is meant. */
 const STATE = /^(?:the\s+)?(?:frozen|icy|iced|wet|damp|broken|smashed|burst|ruined|snowy|dark)\s+(?=\w)/i;
 /** Words that mean nothing else than the spell, to whoever has it. */
@@ -485,7 +485,7 @@ export function spellLine(sim: Sim, line: string): string {
   if (cast) {
     const id = BY_NAME[cast[1].toLowerCase()] ?? cast[1].toLowerCase();
     if (!sim.p.spells.includes(id)) return line;
-    return cast[2] ? `cast ${id} at ${OWN.test(cast[2]) ? 'myself' : cast[2].replace(STATE, '')}` : id === cast[1].toLowerCase() ? line : `cast ${id}`;
+    return cast[2] ? `cast ${id} at ${OWN.test(cast[2]) ? 'myself' : cast[2].replace(/^(?:my|your)\s+/i, '').replace(STATE, '')}` : id === cast[1].toLowerCase() ? line : `cast ${id}`;
   }
   const said = /^\s*(?:please\s+|try to\s+|i\s+)?([a-z ]+?)\s+(?:the|a|an|my|this|that|some|up the)\s+(.+?)[.!]*\s*$/i.exec(line) ?? /^\s*(\w+)\s+(.+?)[.!]*\s*$/i.exec(line);
   if (!said) return line;

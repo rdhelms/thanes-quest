@@ -33,6 +33,7 @@ const JUDGED: [RegExp, string][] = [
   [/^(?:claim the camp|build up the outpost|trade at the stall|work at the bench|take the fish|harness the reindeer|take a bath|ride with a carrier)$/, 'what an outpost is for, and what the player built there themselves'],
   [/^(?:see to the sledge|empty the toll box)$/, 'the sledge stands there roped, and the box is the player\'s own'],
   [/^(?:lay a hand on the brow|go in at the gate|go in behind the ice)$/, 'the look of the landmark says it: the brow worn by hands, the gate, the gap in the ice'],
+  [/^(?:dig in the hole|go through the heap)$/, 'the hole is there with a bucket over it, and the heap by the fire'],
   [/^call Ash$/, 'only once she is named, and has been called to'],
   [/^put the bottle on the table$/, 'Marta says where to put it'],
   [/^(?:keep watch|dig the snow)$/, 'only once it has been asked for'],

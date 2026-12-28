@@ -107,12 +107,13 @@ describe('a troll', () => {
     [sim.p.x, sim.p.y] = [heap.x + 10, heap.y + 4];
     const had = sim.p.gold;
     // The first look is only that.
-    expect(type(sim, 'look at the heap').join(' ')).toContain(N.words.heap);
+    const own = N.heaps.find((h) => h.look === heap.look)!;
+    expect(type(sim, 'look at the heap').join(' ')).toContain(own.look);
     expect(sim.p.gold).toBe(had);
-    expect(type(sim, 'search the heap').join(' ')).toContain('silver in the kettle');
+    expect(type(sim, 'search the heap').join(' ')).toMatch(/\d+ silver/);
     const now = sim.p.gold;
     expect(now).toBeGreaterThan(had);
-    expect(type(sim, 'search the heap').join(' ')).toContain(N.words.heapLeft);
+    expect(type(sim, 'search the heap').join(' ')).toContain(own.left);
     expect(sim.p.gold).toBe(now);
     sim.state.tick = NIGHT;
     const [X, Y] = parseWild(home)!;

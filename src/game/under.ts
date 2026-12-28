@@ -14,6 +14,7 @@ import '../engine/farland';
 import '../engine/greatart';
 import '../engine/greatuse';
 import '../engine/postart';
+import '../engine/again';
 import '../engine/outposts';
 import '../engine/greatbeasts';
 import '../engine/jobart';
@@ -26,6 +27,7 @@ import '../engine/letfall';
 import '../engine/moved';
 import '../engine/farfights';
 import '../engine/farhuts';
+import '../engine/sense';
 import { forget } from '../engine/frontier';
 import type { Content } from '../engine/types';
 import { below } from './data/below';
@@ -38,6 +40,8 @@ import { headPrices, jobEnemies, jobFeats, jobFixtures, jobs, jobTempers, jobTid
 import { marauders, marauderTempers } from './data/marauders';
 import { mouths, mouthWords } from './data/mouths';
 import { nativeEnemies, nativeFeats, nativePrices, natives, nativeTempers } from './data/natives';
+import { again } from './data/again';
+import { sense } from './data/sense';
 import { outpostFeats, outpostOffers, outposts } from './data/outposts';
 import { undercroft } from './data/tower';
 
@@ -51,6 +55,8 @@ export function dig(content: Content): void {
   content.frontier!.jobs = jobs;
   content.tidings!.facts.push(...jobTidings);
   content.frontier!.natives = natives;
+  content.frontier!.sense = sense;
+  content.frontier!.again = again;
   content.frontier!.farther = farther;
   content.frontier!.mouths = { of: mouths, words: mouthWords };
   Object.assign(outposts.sells, headPrices, nativePrices);

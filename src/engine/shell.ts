@@ -2029,6 +2029,36 @@ export class Shell {
     return now.some((o) => o.line === was[key]) ? was[key] : undefined;
   }
   private numbers: { now: Record<string, string> | null; was: Record<string, string> | null; at: number } = { now: null, was: null, at: 0 };
+  /** What each number has stood for since the fight there is began, and where, and when it was last on. */
+  private fightKeys: { keys: Map<string, string>; room: string; at: number } | null = null;
+  /**
+   * For as long as a fight lasts every number goes on meaning what it meant, whatever is used up or put
+   * down in the middle of it: a number with nothing behind it any more does nothing, and what is new
+   * takes one that nothing has had.
+   */
+  private keepNumbers(list: Offer[]): void {
+    const was = this.fightKeys;
+    const on = fightOn(this.sim).length > 0;
+    if (!on && (!was || was.room !== this.sim.state.room || this.uiTick - was.at > 60)) return void (this.fightKeys = null);
+    const now = (this.fightKeys = was?.room === this.sim.state.room ? was : { keys: new Map(), room: this.sim.state.room, at: 0 });
+    if (on) now.at = this.uiTick;
+    const free = (k: string): boolean => ![...now.keys.values()].includes(k);
+    const fresh = list.filter((o) => !now.keys.has(o.line));
+    for (const o of fresh) if (o.key && free(o.key)) now.keys.set(o.line, o.key);
+    for (const o of fresh) {
+      const k = now.keys.has(o.line) ? undefined : '1234567890'.split('').find(free);
+      if (k) now.keys.set(o.line, k);
+    }
+    for (const o of list) {
+      const k = now.keys.get(o.line);
+      if (k) o.key = k;
+      else delete o.key;
+    }
+  }
+  /** The fight whose buttons keep their places, if there is one: a different thing for each. */
+  get embattled(): object | null {
+    return this.fightKeys;
+  }
   /** Keep note of what the numbers stand for, whenever it changes. */
   private renumber(list: Offer[]): void {
     const { numbers: n } = this;
@@ -2216,8 +2246,10 @@ export class Shell {
       const n = slot.get(o.line) ?? (i < first ? i : i + unused);
       if (n < 10) o.key = String((n + 1) % 10);
     });
+    this.keepNumbers([...fixed, ...free]);
     const flask = fixed.find((o) => o.line === drink.line);
-    const front = flask && p.hp < p.maxHp && this.pressed() ? [flask] : [];
+    // (By a keyboard the row does not move for the first scratch, either.)
+    const front = flask && (p.hp < p.maxHp || !this.pads) && this.pressed() ? [flask] : [];
     const shown = [...front, ...free, ...fixed.filter((o) => !front.includes(o))];
     this.renumber(shown);
     if (shown.length <= OFFERS) return shown;

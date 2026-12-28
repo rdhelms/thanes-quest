@@ -1547,7 +1547,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
   const game = f.game?.[biome];
   const rare = f.rareGame && depth >= f.rareGame.minDepth && roll() < f.rareGame.odds ? f.rareGame.kind : null;
   if (game && !bare && roll() < 0.45 && !deadRoad && !great) {
-    const it: SpawnDef = { id: `${id}:game`, kind: rare ?? game, x: Math.round(roll() < 0.5 ? 50 + roll() * 60 : 210 + roll() * 60), y: Math.round(130 + roll() * 26), respawn: 4000, when: 'day' };
+    const it: SpawnDef = { id: `${id}:game`, kind: rare ?? game, x: Math.round(roll() < 0.5 ? 50 + roll() * 60 : 210 + roll() * 60), y: Math.round(130 + roll() * 26), respawn: 4000, when: 'day', ...(rare && f.rareGame!.unless ? { if: [{ not: f.rareGame!.unless }] } : {}) };
     // (None of it grazes under the noses of wolves, or of a bear.)
     if (!dwellers.some((sp) => ['wolf', 'bear'].includes(c.enemies[sp.kind]?.spec.body ?? ''))) spawns.push(it);
   }

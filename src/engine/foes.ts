@@ -131,6 +131,8 @@ export function begins(sim: Sim, a: ActorState, def: EnemyDef, reach: number, di
   a.ai.sure = 0;
   a.ai.atk = 1;
   a.ai.t0 = sim.state.tick;
+  // (It shows from this very moment: a fight that waits for the player stands still on it.)
+  [a.ai.wind, a.act, a.frame] = [1, 'swing', (m.pose ?? 0) * 3];
   // Whatever throws itself goes for where the player is standing now.
   [a.ai.gx, a.ai.gy, a.ai.gone_] = [sim.p.x, sim.p.y, 0];
   shows(sim, a, def, m);
@@ -371,7 +373,9 @@ export function wounded(sim: Sim, a: ActorState, was: number): void {
   for (const at of [0.6, 0.3]) if (was / full > at && a.hp / full <= at) shake(sim, a, sim.state.flags.gentle ? 1.5 : 1.25);
 }
 export function bereft(sim: Sim, a: ActorState): void {
-  for (const b of [...sim.rs.actors]) if (b !== a && hostile(sim, b) && b.ai.seen > 0) shake(sim, b, isBeast(defOf(sim, b)) === isBeast(defOf(sim, a)) ? 1.5 : 0.5);
+  // (Those who were told what to do by whoever is down have nobody to tell them now.)
+  const led = [a.ref, defOf(sim, a).kin].includes('chief') && !sim.rs.actors.some((b) => b !== a && hostile(sim, b) && [b.ref, defOf(sim, b).kin].includes('chief'));
+  for (const b of [...sim.rs.actors]) if (b !== a && hostile(sim, b) && b.ai.seen > 0) shake(sim, b, isBeast(defOf(sim, b)) !== isBeast(defOf(sim, a)) ? 0.5 : led ? 3.5 : 1.5);
 }
 
 /** Those holding a pass between them, if this is one of them. */
@@ -628,7 +632,7 @@ function giveIn(sim: Sim): void {
 
 const STANDS: Record<string, string> = {
   pine: 'tree', hungpine: 'tree', greatoak: 'tree', deadtree: 'tree', hangtree: 'tree', boulder: 'boulder', crag: 'rock', stone: 'stone', tallystone: 'stone', dolmen: 'stones', cairn: 'cairn',
-  tent: 'tent', bigtent: 'tent', cart: 'cart', sledge: 'sledge', handcart: 'cart', woodpile: 'woodpile', logpile: 'woodpile', haystack: 'haystack', stonewall: 'wall', tower: 'tower', tollhouse: 'wall', pillar: 'pillar', sarcophagus: 'tomb', bookcase: 'bookcase', barrel: 'barrel', caskrack: 'casks', pitprop: 'prop',
+  tent: 'tent', bigtent: 'tent', cart: 'cart', sledge: 'sledge', handcart: 'cart', woodpile: 'woodpile', logpile: 'woodpile', haystack: 'haystack', stonewall: 'wall', tower: 'tower', tollhouse: 'wall', pillar: 'pillar', sarcophagus: 'tomb', bookcase: 'bookcase', barrel: 'barrel', caskrack: 'casks', pitprop: 'prop', slagheap: 'slag', loosecolumn: 'column', deepanvil: 'anvil', table: 'table', throne: 'chair', rubble: 'stones',
 };
 /** What the thing standing at a spot is called, for somebody with their back to it. */
 function standing(sim: Sim, x: number, y: number): string {
@@ -828,12 +832,12 @@ export function fightOffers(sim: Sim): { label: string; line: string }[] {
   if (foes.some((a) => isBeast(defOf(sim, a))) && canTorch(sim)) out.push({ label: `Swing the torch (${TORCH} breath)`, line: 'swing the torch' });
   if (foes.some((a) => !a.ai.heard && !defOf(sim, a).undead && (temperOf(sim, defOf(sim, a))?.noise || a.hp < (a.ai.max ?? defOf(sim, a).hp) * 0.6))) out.push({ label: `Shout (${SHOUT} breath)`, line: 'shout at them' });
   const frost = sim.content.spells.frost;
-  if (frost && canPay(sim, 'frost') && sim.room.scene.kind === 'outdoor' && !slick(sim, p.x, p.y) && foes.some((a) => temperOf(sim, defOf(sim, a))?.moves.some((x) => x.dash))) out.push({ label: `Freeze the ground (${costOf(sim, frost)} mana)`, line: 'cast frost at ground' });
+  if (frost && canPay(sim, 'frost') && !slick(sim, p.x, p.y) && foes.some((a) => temperOf(sim, defOf(sim, a))?.moves.some((x) => x.dash))) out.push({ label: `Freeze the ground (${costOf(sim, frost)} mana)`, line: 'cast frost at ground' });
   if ((foes.length > 1 || foes.some((a) => defOf(sim, a).ai === 'archer')) && !hidden(sim)) {
     const at = coverSpot(sim);
     if (at) out.push({ label: `${foes.some((a) => defOf(sim, a).ai === 'archer') ? 'Get behind' : 'Back to'} the ${at.what}`, line: `back to the ${at.what}` });
   }
-  if (laden(sim) > 0 && dead(sim).length) out.push({ label: 'Drop your pack', line: 'drop my pack' });
+  if (laden(sim) > 0 && dead(sim).length) out.push({ label: sim.p.inv.potion ? 'Drop your pack, draughts and all' : 'Drop your pack', line: 'drop my pack' });
   return out;
 }
 

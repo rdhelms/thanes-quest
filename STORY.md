@@ -986,4 +986,5 @@ sun is gone." Whoever sits under the capstone to wait for that is not the first:
 where they sat.
 
 **The white hart.** A long way out there is a deer as white as the drifts. Toke saw it once at dusk
-and did not loose, and has never been sure whether that was wisdom.
+and did not loose, and has never been sure whether that was wisdom. It bows back to anybody who bows
+to it, and knows them when they come another day.

@@ -73,7 +73,7 @@ export class Steady {
 
 /** Where the buttons of a row are, by the line each has in `data-line`. */
 export const spots = (row: HTMLElement): Spot[] =>
-  [...row.querySelectorAll<HTMLElement>('[data-line]')].map((b) => {
+  [...row.querySelectorAll<HTMLElement>('[data-line]:not(.gone)')].map((b) => {
     const { left, top, right, bottom } = b.getBoundingClientRect();
     return { line: b.dataset.line!, left, top, right, bottom };
   });
