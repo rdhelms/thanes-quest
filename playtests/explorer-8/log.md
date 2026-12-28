@@ -828,3 +828,19 @@ What stays with me: "it sits down against the wall it came out of, and is a forg
 - Best: the Walking Forge. A place that taught me something in every room and then gave me a monster made of the place.
 - Worst: frost into the open furnace is "only frost". The one clever thing the whole dungeon points at, and it doesn't count.
 - Would I want the next evening? Yes, and it's the strongest yes of the four.
+
+# After four evenings
+
+## From memory
+
+(Written before reading back.)
+
+It's a snow country with a map you can walk a cursor over, and the map always has something on it just past where you meant to stop. I went out four nights and each one started somewhere new.
+
+What I remember, in the order it comes: the Walking Forge, and it sitting down. Walking over the lava. The room at the bottom of the locked cellar that somebody had kept ready, "FOR WHOEVER IS FIRST BACK. LIGHT IT". The boat coming down on the drowned dead when the sun word burned its ropes. The white hart bowing because I bowed. Grumbler, and sitting in his hot pool. The troll that turned to stone when I shouted the sun at it. The beast with the fire in it, and the fire going out.
+
+Then the other kind. The second cellar being the first cellar. The second troll being the first troll. The second hart. Every hut being one hut. The wolf fights that run together, I couldn't tell you how many. The nine minutes in the pass with the two shield men, hitting shields. Losing track of my number keys, twice, when it mattered.
+
+People: I hardly met any. Robbers, some of them better company than the honest folk. "All of it. Every coin you have." Somebody called Odd who I take it is the smith at home, because the game kept telling me what he'd think. Nobody I'd know again. That's not a complaint exactly, I was miles from anywhere, but four nights is a long time to talk to nobody.
+
+What I still wonder: who built a forge from the top down and left the fire in. Who the kept room was for and whether they got back. What the stone ring wants when all its shadows point at the cairn. What's in the broken castle. What the hammer's like. What the dead walkers are walking to, because they all seem to be going the same way and they don't look round. I'd have liked to follow one.
