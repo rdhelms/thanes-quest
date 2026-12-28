@@ -609,3 +609,10 @@ Who I remember: Ash. Gorm, because of the robbers. Runa who gave me the bottle. 
 What it's about, one go: the winter won't end and the dead are walking north to whoever's keeping it, and somebody at home started it out of grief, I think. I think. I went the opposite way to the dead for four hours and never got told I was wrong to.
 What annoyed me, without looking: the bag. My sword being first on the list of things to put down. Wolves queueing. The mouse not working in fights. The level boxes. The same wreck inside every hut. The same vault. The same hares.
 What I've forgotten: what half my bag is for (rimeice? frostcap? wolf's-beard?). What the perks were except Head Down.
+
+
+## Retelling (the last one, 8:22)
+It's one of those old type-what-you-want adventures except the world just keeps going. You've got a village with a winter that won't end and a sick girl and a mystery, and I did a chunk of that, and it's decent, people talk like people. But then you find out you can walk off the edge. So I did.
+There's a wall of mountains, and a gap, and somebody holding the gap. Then another country. Then another wall. I did four. First it's tall woods and trolls, and one caught me at night and I kept it busy till the sun came up and it went to stone. Then it's frozen lakes, and I followed blood in the snow after a bear for half an hour, and a fish under the ice killed me. Then brown moors, with an arch and eagles and a dead dragon. Then it's on fire. And I climbed anything I could climb, because from the top you see a shape, and you go to the shape.
+Hardly anybody lives out there though. It's bandits, in the same hut. And whatever you dig up, it's berries. I got the best bits by looking and asking, not by winning anything.
+How does it end? Don't know. I was looking at a volcano when I had to stop.
