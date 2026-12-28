@@ -598,3 +598,27 @@ DOESN'T FIT: my look was cut off by the cloud message, so I never saw it die. Th
 SAW: inside: "Somebody has scratched the days on the wall by the bed, in sevens, and stopped in the middle of one." And who was that stood outside the door? Nobody says it. I got there on my own and it's the best bit of story tonight. (Whether they MEANT it I don't know. The chest's empty, the bed's empty, no name, so maybe it's just luck.)
 DOESN'T FIT: small. "Look up the chimney" gives me the roof. SEARCH THE ROOM gives nothing at all, not even a no.
 SAW: the room itself: box bed, red curtain, hole in the roof with a snowdrift under it, frozen window. Lovely, but it's the same room as my hut from last night with the same hole in the same place. "Claim this house", "Sweep the snow out", "Fix the stool". Same chores. I own two. I don't need a third.
+
+### 0h58 to 1h11 tonight: south under the wall (shots e3-it-turns, e3-map-fallen-star, e3-rime-walker-reindeer, e3-coat-of-ice, e3-sol-blue-sky, e3-white-hart)
+
+TRIED: SLEEP: "Not in a cold hut." BURN THE STOOL: "It is not so cold in here yet that you would burn the stool as it stands." BREAK THE STOOL FOR FIREWOOD: "It has done nothing to you, and somebody made it." Funny, and also I'm chilled to the bone in a hut with a wooden stool, a wooden chest and a straw bed and there's "no wood to burn". Charming no's are still no's.
+NOTE: pack full. Dumped the watch-captain's sword, 8 weight, that I'd lugged all night to sell to nobody.
+SAW: a dead walker again at the Frost-Bit Heap. LOOK ends "You have never seen one like it, and you would as soon not have."
+DOESN'T FIT: false. That's the third lot I've met, one of them an hour ago tonight. And it's the same sentence word for word that the frozen one had eight minutes before, where it was brilliant. Second time it's a rubber stamp. Costs you the first one as well.
+SAW: hit this one with the sword, on purpose. "One of the dead has stopped walking. It turns, slowly, toward you." Then "The dead walker swings from the shoulder, like somebody asleep." Then "The dead walker reaches for you, as if you were a door." !!! That's horrible. That's the best monster writing I've read in years, in eleven words.
+TRIED: my longsword takes a tenth of its health a go. So, SOL. Dead. One word, from 85 percent.
+FELT: SOL's wrecked the undead for me. Sword: 20 swings and a frozen shoulder. Word: one, free, back in 20 seconds. There's no fight here, there's a fight you choose to have.
+DOESN'T FIT: both times it told me about the WEATHER clearing and not that I'd just unmade a dead man. The walker's gone from the picture and there's no line, and no renown. Did it burn? Fall down? Say thank you?
+TRIED: lump of ice with a square thing in it (second tonight). SOL doesn't melt it even though the box says "something warm would be quicker". MELT THE ICE WITH A TORCH does. 55 silver, a pelt, mittens. I've three pairs of mittens.
+DOESN'T FIT: the sun, at noon, doesn't melt ice. It melted the rime off a dead man.
+SAW: the MAP. Past the rock wall there's a black boulder with red cracks in it, in a scorched grey patch with dead trees. Something came down out of the sky! Nobody's said a word about it. It's just drawn there. I wasn't going to bed on that. That's exactly how Skyrim gets me at half eleven at night.
+SAW: "Grettir's Aunt's Thicket". Laughed. LOOK: "A dead wood. The branches click together", "frostcaps under a tree". And it's an open snowfield without a twig on it.
+DOESN'T FIT: third forest tonight with no trees. I've stopped believing the word "wood".
+SAW: next screen, broad day: a man in ice walking north through four grouse and a big pale deer, and nobody minding. "Something in a coat of ice has turned toward you." "The rime-walker puts out both hands, open."
+TRIED: TAKE ITS HANDS. "Take what, exactly?" GIVE SMOKED MEAT TO WALKER: "Nobody here is that hungry." Ha. When something holds its hands out to you like that you want to be let try. I got one good joke and one "what, exactly".
+SAW: when it touches you the cold creeps in round the screen. Very good. Best use of that frost.
+TRIED: SOL again. Blue sky all over the screen, and it's gone. "The wind is getting up." No other word.
+SAW: LOOK AROUND: "A white hart is standing in the snow, half as tall again as any deer, looking at you." I'd taken it for a reindeer! It stood there through the whole fight. LOOK AT HART: "the way a king looks at somebody who has come to ask for something."
+TRIED: FOLLOW: "It could keep this up all day, and you could not." BOW TO THE HART: "looks at you for as long as it takes, and then the great head goes down, antlers and all, and comes up again. It may only have been after something to eat."
+FELT: goose bumps. Properly. I read the line, I thought "so you bow", I typed it, and it bowed. No button for it. Nobody told me. That's what typing's FOR. That's the nearest thing to wow in three nights, and that last sentence keeps it from being soppy. Ten renown, which I didn't need.
+SAW: offered it berries: "very kindly, and stays where it is." Lovely.
