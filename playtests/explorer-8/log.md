@@ -585,7 +585,7 @@ TOLD (unchecked): there may be something under the cairn at the Quiet Moot.
 
 SAW: "The Worm's Bed". The row of white posts. It's a DRAGON. A skeleton half the screen high, ribs like roof beams, moon over it, frost round my eyes. I've been walking at that line on the map for half an hour ("a row of white posts, bent over all one way") and I guessed ribs and I still said something out loud. Never seen this screen before in three nights. That's what I want all of it to be.
 SAW: "Something lay down here and died, and it was longer than a hall." Perfect, short. "You walk the length of it, from the tail to the teeth... you are glad to be going that way and not the other." Ha!
-TRIED: PULL A TOOTH (button). "It comes out all at once, and you sit down in the snow." Got a dragon's tooth. Two, says the bag. No idea what for. I'm keeping them anyway.
+TRIED: PULL A TOOTH (button). "It comes out all at once, and you sit down in the snow." Got a dragon's tooth. (I first wrote two here without looking. The bag says one.) No idea what for. I'm keeping them anyway.
 TRIED: DIG IN THE RIBS: same "scrape about... ground is like iron" as at the stones five minutes ago. CLIMB THE RIBS: "There is no climbing the ribs." Boo. SOL: a fine line but it doesn't know there's a dragon there. TAKE ANTLER: "You leave the bones where they are."
 DOESN'T FIT: that antler answer, said about the wrong bones. "A shed antler lies on the moor", so I should be able to pick it up. Small.
 NOTE: dragon, five minutes, one trinket, done. It's the best LOOKING thing up here and there's less to do than in an empty hut.
@@ -622,3 +622,56 @@ SAW: LOOK AROUND: "A white hart is standing in the snow, half as tall again as a
 TRIED: FOLLOW: "It could keep this up all day, and you could not." BOW TO THE HART: "looks at you for as long as it takes, and then the great head goes down, antlers and all, and comes up again. It may only have been after something to eat."
 FELT: goose bumps. Properly. I read the line, I thought "so you bow", I typed it, and it bowed. No button for it. Nobody told me. That's what typing's FOR. That's the nearest thing to wow in three nights, and that last sentence keeps it from being soppy. Ten renown, which I didn't need.
 SAW: offered it berries: "very kindly, and stays where it is." Lovely.
+
+### 1h11 to 1h27 tonight: Thieves' Pass and the fallen star (shots e3-toll-all-of-it, e3-two-chiefs-one-spot, e3-numbers-moved, e3-pack-frozen-down, e3-both-staggered, e3-down-on-the-ice, e3-first-chief-down, e3-second-chief-down, e3-all-of-it-again, e3-through-the-pass, e3-burnt-country, e3-hot-stone)
+
+SAW: Thieves' Pass. The rock wall's got one hole in it and there's a camp sat in the hole. "Reavers have made a camp in the mouth of the gap, and the way west goes through the middle of it." I could've drawn you this level when I was nine. Yes please.
+TRIED: HOW MUCH IS THE TOLL. "All of it. Every coin you have. Then you walk through, and we never saw you." You have 691 silver. HA. Best line from a robber in the game. A real price at last.
+NOTE: I've 691 silver and nothing to spend it on, so honestly it's a fair offer. I said no out of pride.
+SAW: the fight. Two shield chiefs, two archers. About nine minutes on the clock. Won it with 2 draughts left out of 7 (they dropped 2 more, so I drank 7). Level 15 in the middle of it.
+SAW: what was good. "You wait. The shield chief looks out to see why, and there is your chance." So you STOP hitting shields and they peep. That's a lovely bit of design. "The shield chief gets a shoulder in behind the shield, and leans." Charges over the ice I'd frozen, "goes down hard on the ice... goes by behind the shield, and cannot see where." I shouted. Twenty seconds later both of them staggered at once.
+SAW: "There is a whole man behind that, running. Step out of the way of it." Best telling-off I've had from a game.
+DOESN'T FIT: that second charge crossed the very same ice and didn't slip. I'd spent mana freezing it again. No idea why. If ice is my trick I need to know when it works.
+DOESN'T FIT: DROP PACK (a button in the fight). It takes my draughts with it, and doesn't say so. Then the number row slides along by one: 5 had been draught and is now Strike, 6 was Strike and is now guard, 7 was guard and is now step aside. I pressed 7 to guard and jumped, pressed 6 to hit and stood there. My fingers had just learned it. Cost me two moves and some blood. Kind: controls changing under me. (shot e3-numbers-moved)
+DOESN'T FIT: the big one. Down to a third, I type PICK UP PACK. "You pull at the pack. Stiff as a board, and frozen fast to whatever is underneath. You let go before anything tears." My OWN pack! That I'd dropped a minute ago! With all seven draughts in it! I thought the game had just killed me. TAKE MY PACK: "You gather it all up again, and shrug the pack onto your back." So "pack" is somebody else's pack and "my pack" is mine. There's no other pack in the picture. Kind: false no. Cost: three moves at a third health, and my faith. (shot e3-pack-frozen-down)
+DOESN'T FIT: the two archers never fired. Not one arrow in nine minutes. They stood behind the fire at the edge of the picture looking at each other while I killed both bosses, and then I walked over and killed them too and they didn't lift a hand. Both were pushed up against the cliff. Something's stuck there. Glad of it, mind, I'd have been dead.
+DOESN'T FIT: both chiefs dead at my feet, I type TELL THE ARCHERS TO GO. "A hand comes out, palm up. All of it. Every coin you have." From two lads with a dead boss each! They should've been over the hill. (shot e3-all-of-it-again)
+DOESN'T FIT: the two chiefs stand in exactly the same spot as each other (shot e3-two-chiefs-one-spot), so you can't tell whose bar is whose or who's winding up. And "Staggered!" covers up the next one's warning mark.
+FELT: it's too long, all the same. A chief is about 15 swings and my breath's good for three. A lot of it was stand, breathe, get hit, drink. Good fight for five minutes. It was nine.
+SAW: mana. I'd a full blue bar for most of that and forgot MEND. My fault. But nothing nudged me either.
+SAW: "The reavers are beaten, and the way through is yours." THAT'S a prize. Not a sword, a road.
+SAW: SEARCH THE CAMP: "You see nothing like that here." Next screen there IS a camp, tents and "a heap of other people's things". SEARCH THE TENTS describes the tents. TAKE OTHER PEOPLE'S THINGS: "You think about carrying the things off, and cannot see how it would be done." I just killed four robbers and I can't rob the robbers!
+DOESN'T FIT: that. It's the oldest deal in the world. You kill the bandits, you get the chest.
+
+SAW: and then I walked through and it's another country. Black ground, burnt trees, smoke, thin snow. After three nights of white I actually sat back. NEAREST THING TO WOW FOR A PLACE.
+SAW: next screen, stone pillars like organ pipes and red cracks glowing in the ground. "The tracks in the mouth of the gap were made by nothing you have ever fought, and beaten. You are not up to the country past this wall." Oh you should NOT have said that to me. Perfect.
+SAW: Hot Stone. "A lump of black iron as high as a house, split and still red in the cracks." It's a star. It fell. TOUCH THE STAR: "You take your glove off, hold your hand near it, and put your glove back on." I laughed. CAST FROST ON STAR was a dud: "a very small amount of snow comes down", as if I'd thrown it at the sky. At a red-hot rock! It should hiss!
+SAW: CHIP AT THE STAR. "It rings, and you hit it where it rang. A piece as big as a loaf drops off." Lump of star-iron in my bag, six weight. I know EXACTLY what that's for and I want a smith right now.
+DOESN'T FIT: small. LOOK AT STAR-IRON with it in my bag gives me the big rock.
+
+## Stopped
+
+1h27 by the clock tonight (3h50 on the save). Later than I meant. I meant to stop at the dragon, and then there was smoke, and then there was a rock on the map. Stopped because it's late, I've 2 draughts, half my health, and a sign telling me I'm out of my depth. That's a good place to stop. I'd be back tomorrow.
+
+## Retelling
+
+So I'm up on these brown hills in the west, and I find a trapdoor, and I go down, and it's the SAME cellar as last night. Same ice, same rats, same big lad. Different names on the wall. I turned round. I was properly cross.
+
+Then I took a tower off three men in the middle of the night, called it Windward, and it hasn't got an inside. Then there's a stone ring where the sun-word makes all the shadows point at the pile in the middle, and I dug at that thing till my hands bled and got nothing.
+
+But then! There's a dragon. Just the bones. The ribs are as big as a barn. And under the cliff there's a dead man in a coat of ice, stood outside a hut where somebody'd been counting the days on the wall and stopped. And I'm fighting another one, and there's this big white stag, watching me. The game says it looks at you like a king looks at somebody who's come to ask for something. So I typed BOW. And it bowed back.
+
+And there's one gap in the cliff and it's full of thieves who want every coin I've got, and I fought them on ice I made myself, and nearly lost because I couldn't pick my own bag up. And on the other side of the cliff everything's burnt, and there's a star. It's fallen out of the sky, it's still hot. I've got a lump of it in my bag.
+
+### Against the bar
+
+- Skyrim: from the dragon to the star, yes, it was that. "I'll just see what that is" four times running, and each thing was a different sort of thing. Before that, the first forty minutes, no. Same cellar twice in two nights is Skyrim on a bad day.
+- Elden Ring: "You are not up to the country past this wall", after a gate fight, with a burning country behind it. That's its trick and it works here. The fight itself isn't in that class. Too long, one enemy stood on top of the other, two stuck against a wall.
+- Sierra: the hart. BOW. That's a better parser moment than most I remember.
+- $20: yes, on tonight's second half.
+
+### Three lines
+
+Best: I bowed to a white stag and it bowed back. (The burnt country through the pass is right behind it.)
+Worst: the second cellar being the first cellar. Then not being able to pick up my own pack with my life in it.
+Next evening: yes. I've a lump of star to get made into something.
