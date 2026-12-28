@@ -466,3 +466,22 @@ I don't even like story in games. Then I took a house off some bandits and I cal
 - **Best:** the kept room at the bottom of the locked cellar.
 - **Worst:** the best thing I owned, the maul, didn't exist when I pointed it at a hatch and at a wall of ice.
 - **Next evening?** Yes, and I'd be cross that it's a different save, because I want to put a roof on that house.
+
+# Evening 3
+
+(Tester's note: fresh server and browser, evening-3.json. Title said "Continue: The Forgotten Doorstep, 493 renown", top line Level 12. Clock starts at 2h23.)
+
+### 2h23 on the clock (0h00 tonight)
+
+SAW: new country. Brown fells with snow in the hollows, and a stone arch on the skyline. Good, it's not the frozen lake again. (shot e3-start) The map says there's a ruin one way and the arch the other.
+SAW: Runa's black bottle for the dying girl. Third night of being told. I'm still not going.
+
+### 0h01 to 0h05 tonight
+
+SAW: LOOK: "Among the footings of a fallen house, the snow lies flatter and squarer in one place than anywhere else." I know that one. That's last night's hatch, same words.
+TRIED: DIG IN THE SQUARE OF SNOW: "frozen like iron, and there is nothing there but more of it." DIG THE FLAT SNOW: "The snow rings hollow under your boot: boards."
+DOESN'T FIT: so the first answer was a lie. If I hadn't dug one up last night I'd have believed it and walked off. That would have cost me the whole place.
+DOESN'T FIT: followed clawed prints north and "The prints you were following are gone under the new snow". The sky's blue and nothing's fallen. So that's a trail that goes nowhere. Two minutes.
+SAW: chest standing by itself on the hill with nobody near it: fox pelt, mittens, 39 silver. Free. All right.
+SAW: walked off the bottom of the screen by accident into this: a frozen mere, "Bubbles hang in the ice a hand down, like beads", three pale wolves on a kill with three ravens in between their legs. (shot e3-wolves-ravens) Lovely. The wolves and the ravens are both there and doing the same thing.
+TRIED: TAKE AMBER. "You would have to go right up to the fell wolf for that, and that is asking for a fight. Say it again, if you mean to." That's very fair. I mean to. Torch first, wolves don't like fire.
