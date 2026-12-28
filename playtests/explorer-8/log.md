@@ -379,3 +379,12 @@ TRIED: DIG. "The snow rings hollow under your boot: boards." A hatch, frozen shu
 DOESN'T FIT: HIT HATCH WITH MAUL, while holding a hammer made from a monster's claw: "You kick the hatch. It is a good stout door, and now your foot hurts." I've got a HAMMER.
 DOESN'T FIT: typed DIG a second time by accident: "There is nothing there", standing on the hatch.
 TRIED: SOL. Fog splits, blue sky, ice runs out of the cracks. (shot e2-hatch) SOL has now been a weapon, a rope-burner, a lamp and a key, in one night, with no menu telling me so. That's how magic words ought to work.
+
+### 0h37 to 0h43 tonight: the Locked Cellar
+
+SAW: chalk on the beam: "KNUT, SAEUNN, HEDIN, LITTLE YRI; and under the names, BACK AT THAW. Under that, in another hand, a good deal later: CAME BACK. STILL COLD. SAEUNN." I stopped skimming. Four went and one came back. That's more than most RPGs manage in a whole quest line, and it's chalk on a beam. And OPEN CASK: "It is not yours. They are coming back for it." Ouch.
+TRIED: next room, thick ice wall to wall. SMASH ICE WITH MAUL: "You bring your heel down hard on the ice." Again! I have the hammer! That's twice in five minutes the best thing I own didn't exist.
+TRIED: PUT SALT FISH ON ICE, because salt melts ice and there was salt fish next door. "The game does not know the word 'salt'." It told me about the salt fish itself.
+DOING: waited for SOL to come back and said it. It worked, and the puddle steamed. But it's three ice puzzles tonight and SOL answered two of them, so I'm starting to just say SOL at things.
+FIGHT: six rats the size of cats. Rats in a cellar! It knows. "The cellar rat has had enough. It goes, and looks back once." Ha. SWING TORCH held them off for a breath. The maul's too slow for rats, which is right.
+DOESN'T FIT: when I swing the maul, the picture has me swinging a sword.
