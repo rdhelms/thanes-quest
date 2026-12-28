@@ -517,3 +517,19 @@ SAW: over the mere to a proper broken tower with a red flag on it, and three men
 HEARD: "Toll. It's whatever you've got. Today that's all of it." Same as last night's chief, to the word. It was funny last night.
 DOESN'T FIT: GO INTO THE TOWER: "Not with that about. It would have you by the heels before you were halfway." They're three blokes, not a bear.
 SAW: the snow came down while I stood there and the hills went out one after another. Lovely, that. It does weather better than most big games.
+
+### 0h19 to 0h25 tonight: the fight for the tower (shot e3-tower-fight-aurora)
+
+TRIED: SHOOT ARCHER from behind the corner of the tower: "It stops in the rock, short of them." Good, there's cover and it counts. And they didn't notice an arrow hitting the wall by their heads, which is less good.
+FIGHT: night came down in the middle of a snowstorm. Shield chief, shieldman, archer. Hardest straight fight yet and it took five minutes. Shieldman sets his shield and waits, so you can't just hit him. I had to get out from between them, let one come, step off, hit him in the back. Two draughts gone, down to a quarter, then a level came and filled me up at the end, like the cavalry.
+SAW: said SOL out of desperation. It did nothing to the men, but the storm blew off, it was broad daylight for a few seconds, and when it went dark again there was a moon and green lights over the tower. I stopped fighting to look. That's nearly wow.
+DOESN'T FIT: it's so dark in a night fight that the men are black shapes on black heather. I was reading the exclamation marks and not the people.
+DOESN'T FIT: the fight's just long. Hit, guard, hit, guard. By the end I was typing STRIKE CHIEF like a man filling in a form.
+
+### 0h25 to 0h28 tonight: inside the tower. There is no inside.
+
+DOESN'T FIT: GO IN. "There is a dry room under the tower, and they kept what they had in it." And I'm stood outside again with 64 silver, 12 arrows, some meat and a sword, on the bottom line. That was IT. I've just fought five minutes for a tower with a door I can see into, and it's a chest shaped like a tower. GO IN again: "An empty room, a cold hearth, and somebody's other boot." Nice line. I'd have liked to see the boot. This is the second worst let-down of the test. A hole in the snow has seven rooms and a castle's got none.
+TRIED: CLIMB THE TOWER: "You find one hold, and then a second with ice in it, and then the ground." Ha. But no.
+DOESN'T FIT: the steel longsword: "Odd is quietly proud of it." Who's Odd? If Odd's a smith somewhere, Odd didn't make this for three bandits up a mountain. Sounds like a shop label that's fallen off.
+GOT: is it better than my watch-captain's sword? No idea. Nothing tells me. In Skyrim there's a number.
+DOING: claimed it. "The walls are up already. That is the good thing about a fort." New words for a fort, good.
