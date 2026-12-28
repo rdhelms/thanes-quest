@@ -549,7 +549,7 @@ Would this person play the next evening: yes, gladly. First unqualified yes.
 - Hit nothing with it: "There is nothing here that needs hitting. Give it time." Hit the anvil with it: "It rings, a long clear note, and something a good way off stops to listen." THAT. I went cold. That's worth typing for. LOOK IN THE HEARTH, though: "You see nothing like that here," in front of a hearth, whose bottom I'd just had my arm in.
 - One try, about seven minutes, finished at two thirds health with a potion. Fair, and the first boss here I'd call *designed*.
 
-### 07:58, clock 4 h 34 to 4 h 39, trying to go home
+### 07:58, clock 4 h 34 to 4 h 38, trying to go home
 
 - Three rooms back out, all empty. Then the undercroft with the light gone: "It is pitch dark. Something nearby is breathing, and you hope it is you." And two little green eyes. Good line, and the eyes do it without the line. (e4-eyes-in-undercroft)
 - Three dead men stood a yard from me with a light on, while I swung a hammer at nothing three times. They didn't stir until I hit one. DOESN'T FIT. Either they're asleep, and say so, or they come.
@@ -560,7 +560,7 @@ Would this person play the next evening: yes, gladly. First unqualified yes.
 
 ## Stopped (evening 4)
 
-Clock 4 h 39 min (1 h 8 min this evening). I was in the third copy of the undercroft on the way back up to the snow with an anvil hammer and a dragon's head on my back. I stopped because I'd got to the bottom of the forge, which is the natural end of the night, and the only thing left between me and bed was a room I've already fought through twice. If it had been a new way out I'd have walked out to see what the sky was doing. Yes, I'd reopen it tomorrow. I want to know what stopped to listen.
+Clock 4 h 38 min (1 h 7 min this evening). I was in the third copy of the undercroft on the way back up to the snow with an anvil hammer and a dragon's head on my back. I stopped because I'd got to the bottom of the forge, which is the natural end of the night, and the only thing left between me and bed was a room I've already fought through twice. If it had been a new way out I'd have walked out to see what the sky was doing. Yes, I'd reopen it tomorrow. I want to know what stopped to listen.
 
 ## Retelling (evening 4)
 
@@ -581,3 +581,27 @@ And under a tower there's a forge with a river of lava in it, and I thought, han
 - **Best thing:** the walk from the melted stripe to the sleeping dragon. Ten minutes of being told by the ground, and it paid.
 - **Worst thing:** the same undercroft for the third evening of four, in the evening that had the least need of padding.
 - **Would they play another evening:** yes, and this is the first time I've had a reason I could say: something stopped to listen.
+
+# After the fourth evening
+
+## From memory
+
+Written before rereading anything above. (My own notes on evenings 1 to 3 had been boiled down to a short list by the time I got here, so this is what survived the boiling, which is the point.)
+
+- The lion with one ear awake, and it bleeding away north across the snow, and me going after it.
+- Shouting SOL in a blizzard at midnight and it being noon.
+- The dragon asleep in the melted field. Then its mouth.
+- Dead men walking north, night after night, and where they end up: at a wall, shuffling along it.
+- Opening the door of the first tower and four of them standing in the snow outside.
+- One door in the ice opens a crack and an eye comes out on a stalk.
+- The stove that sits down. Hitting its anvil, and something a good way off stopping to listen.
+- Walking over the lava because I'd typed it.
+- That undercroft. The coffin in the middle, the two urns, the green rune, the yellow heap. I could draw it. I couldn't tell you which of the three towers was which.
+- The ship in the ice, which was beautiful, and had no inside.
+- Picking up my own things, one by one, thirty-seven of them.
+- A stall on an empty hill selling fruit to nobody.
+- Being stuck on ice at the edge of the picture.
+
+What I can't remember: the name of anyone I spoke to, except Ulf, and Gorm, who I never met. What renown is for. What I'm supposed to be doing up there. What a borer's horn does.
+
+The country I'd know again: the pass with the arch, the melted stripe, the wall. The rest of it is white with trees.
