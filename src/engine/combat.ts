@@ -17,7 +17,7 @@ import { routeTo } from './walk';
 import type { Sim } from './sim';
 import { countryOf } from './works';
 import { beastAI } from './wildlife';
-import { AGAIN, ROOM, answers, isMan, beaten, beatenAI, begins, chases, bereft, between, cleared, comesAgain, dashes, demands, flank, handsUp, hemmed, keptOff, leftAlone, letsGo, moveOf, read, scent, shake, shown, solid, stopped, covered, standsOff, taught, temperOf, wasted, wounded, opened, shows, windOf } from './foes';
+import { AGAIN, LIVE, ROOM, answers, isMan, beaten, beatenAI, begins, chases, bereft, between, cleared, comesAgain, dashes, demands, flank, handsUp, hemmed, keptOff, leftAlone, letsGo, moveOf, read, scent, shake, shown, solid, stopped, covered, standsOff, taught, temperOf, wasted, wounded, opened, shows, windOf } from './foes';
 import type { ActorState, Dir, EnemyDef, Mod, MoveDef, Shot } from './types';
 
 /** Beasts with something to eat again look up from less far off: the thaw has given them back their deer. */
@@ -967,7 +967,7 @@ function enemyAI(sim: Sim, a: ActorState, def: EnemyDef): void {
     if (!calm && Math.abs(dy) <= 3 || !(dist > 44)) ai.barred = 0;
     if (!calm && (Math.abs(dy) <= 3 || ai.barred > 30) && dist > 44 && !(ai.cool > 0)) {
       a.dir = dx >= 0 ? 'right' : 'left';
-      ai.draw = k.windup;
+      ai.draw = sim.live ? Math.round(k.windup * LIVE.longer) : k.windup;
       [ai.wind, a.act, a.frame] = [1, 'swing', 0];
       ai.mv = 0;
       const m = moveOf(sim, a, def);
@@ -1004,7 +1004,7 @@ function enemyAI(sim: Sim, a: ActorState, def: EnemyDef): void {
   const move = temperOf(sim, def) && ai.atk > 0 ? moveOf(sim, a, def) : undefined;
   if (ai.atk > 0) {
     ai.atk++;
-    const windup = move ? windOf(a, move) : k.windup;
+    const windup = move ? windOf(sim, a, move) : k.windup;
     if (fled && ai.atk < windup && !move?.dash && !move?.bluff) moveToward(sim, a, p.x - Math.sign(dx || 1) * (reach - 7), p.y, speed * (def.run ? def.run / def.speed : 1), beast);
     a.act = 'swing';
     a.frame = (move?.pose ?? 0) * 3 + (ai.atk < windup ? 0 : move?.hold ? 1 + ((ai.atk >> 1) & 1) : ai.atk < windup + 2 ? 1 : 2);

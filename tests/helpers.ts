@@ -54,6 +54,8 @@ export function played(sim: Sim, line: string, done: () => boolean): string {
   const shell = new Shell(content, { get: (k) => mem.get(k) ?? null, set: (k, v) => void mem.set(k, v) }, false, behaviours);
   shell.sim = sim;
   shell.modals = [];
+  // (Whoever this is cannot fight: anything that comes for them has to wait.)
+  shell.settings.pause = true;
   shell.submit(line, 'offered');
   const said: string[] = [];
   for (let i = 0; i < 2000 && !(done() && !shell.modal); i++) {

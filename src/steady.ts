@@ -7,9 +7,16 @@
  * Which offer goes in which place, top to bottom, for so many places. Those that still stand stay
  * where they are; what is new takes a free place, the lowest first, or the place of whatever is
  * wanted least. `want` is in order, the most wanted first; with nothing standing it is laid out in
- * that order, against the foot.
+ * that order, against the foot. `foot`, if it stands, is always in the lowest place: it is wanted in a
+ * hurry, and is to be found without looking.
  */
-export function places(was: readonly (string | null)[], want: readonly string[], room: number): (string | null)[] {
+export function places(was: readonly (string | null)[], want: readonly string[], room: number, foot?: string): (string | null)[] {
+  if (foot !== undefined && want.includes(foot) && room > 0) {
+    const at = was.lastIndexOf(foot);
+    // (Whatever was in its way takes the place it leaves.)
+    const rest = was.slice(0, -1).map((l, i) => (i === at ? was[was.length - 1] : l));
+    return [...places(rest, want.filter((l) => l !== foot), room - 1), foot];
+  }
   const rank = (l: string | null): number => (l === null ? 1e9 : want.indexOf(l));
   const out: (string | null)[] = Array.from({ length: room }, (_, i) => was[was.length - room + i] ?? null).map((l) => (l !== null && want.includes(l) ? l : null));
   const best = want.slice(0, room);

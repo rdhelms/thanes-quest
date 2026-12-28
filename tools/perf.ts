@@ -65,9 +65,9 @@ const BUDGET: Record<string, number> = {
 };
 
 const saved = (sim: Sim): Record<string, string> => ({
-  'thanes-quest:save:auto': JSON.stringify({ v: 1, content: content.saveVersion, label: 'Measured', state: sim.state }),
+  'thanes-quest:save:auto': JSON.stringify({ v: 1, content: content.saveVersion, label: 'Measured', state: { ...sim.state, flags: { ...sim.state.flags, 'hint.fight': true } } }),
   // No statistics: nothing that is not the game's own work.
-  'thanes-quest:settings': JSON.stringify({ stats: false, waits: false }), // (A fight that waits is a picture standing still: the work is in one that does not.)
+  'thanes-quest:settings': JSON.stringify({ stats: false }),
 });
 
 // ---------------------------------------------------------------------------------------------

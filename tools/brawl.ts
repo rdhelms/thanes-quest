@@ -4,7 +4,7 @@ import { beaten, moveOf } from '../src/engine/foes';
 import type { Sim } from '../src/engine/sim';
 import type { ActorState, Intent } from '../src/engine/types';
 
-export interface Skill { react: number; guards: boolean; drinks: boolean; reads?: boolean; slips?: number; says?: boolean }
+export interface Skill { react: number; guards: boolean; drinks: boolean; reads?: boolean; lag?: number; slips?: number; says?: boolean }
 export const NOVICE: Skill = { react: 8, guards: false, drinks: true };
 export const DECENT: Skill = { react: 6, guards: true, drinks: true };
 /** Somebody on a phone who taps Hit and hopes: slow, never guards, and does not think to drink. */
@@ -15,6 +15,12 @@ export const READER: Skill = { react: 2, guards: false, drinks: true, reads: tru
 
 /** The same, sure of themselves: one sign in four is read wrong, or not read at all. */
 export const SURE: Skill = { ...READER, slips: 0.25 };
+
+/**
+ * Somebody whose fights do not wait: they know the signs as well as SURE does, but it takes them half a
+ * second to see one, make up their mind, and find the button; and one in seven they get wrong.
+ */
+export const LIVELY: Skill = { react: 3, guards: false, drinks: true, reads: true, lag: 10, slips: 0.15 };
 
 /** `says`: and says ISKA, if they know it, as often as it can be said, once anything means them harm. */
 
@@ -65,7 +71,7 @@ export function brawl(sim: Sim, who: Skill, maxTicks = 4000): { hp: number; tick
     const threat = foes.find((f) => f.ai.wind > 0 && Math.hypot(f.x - p.x, (f.y - p.y) * 2) < 60 + girth(f));
     if (who.guards && threat && sawWind < 0 && guardFor <= 0) sawWind = who.react;
     if (who.reads && guardFor <= 0) {
-      const at = foes.filter((f) => (f.ai.atk > 0 || f.ai.draw > 0) && f.ai.wind > 0 && Math.hypot(f.x - p.x, (f.y - p.y) * 2) < 150).sort((a, b) => (b.ai.atk ?? 0) - (a.ai.atk ?? 0))[0];
+      const at = foes.filter((f) => (f.ai.atk > 0 || f.ai.draw > 0) && f.ai.wind > 0 && sim.state.tick - f.ai.sign >= (who.lag ?? 0) && Math.hypot(f.x - p.x, (f.y - p.y) * 2) < 150).sort((a, b) => (b.ai.atk ?? 0) - (a.ai.atk ?? 0))[0];
       const right = at && moveOf(sim, at, sim.content.enemies[at.ref])?.answer;
       // (By the tick it began at, so that a run is the same every time.)
       const slip = at && who.slips ? ((at.ai.t0 * 7919) % 97) / 97 < who.slips : false;

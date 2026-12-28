@@ -736,7 +736,7 @@ export function setupPhone(shell: Shell, renderer: Renderer, refit: () => void):
     if (lies !== foot.lies) foot = { lies, at: deeds.getBoundingClientRect() };
     const r = foot.at;
     const lines = here.filter((o) => !tucked(o)).map((o) => o.line);
-    slots = places(slots, lines, room);
+    slots = places(slots, lines, room, 'step aside');
     const list = runesOpen || all;
     const shown = runesOpen ? magic : all ? here : slots.flatMap((l) => here.filter((o) => o.line === l));
     const extra = !runesOpen && here.length > shown.length;

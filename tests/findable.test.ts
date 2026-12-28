@@ -153,12 +153,13 @@ describe('whoever has given up', () => {
   });
 });
 
-describe('a step aside, in a fight that waits', () => {
+describe('a step aside, in a fight that pauses', () => {
   it('is given until the blow has gone by, and has not to be taken twice', () => {
     const shell = new Shell(content, { get: () => null, set: () => undefined }, false, behaviours);
     shell.modals = [];
     shell.tick();
     const { sim } = shell;
+    shell.settings.pause = true;
     sim.state.flags['hint.fight'] = true;
     sim.enterRoom('wild_3_0', 120, 150);
     sim.rs.actors = [];

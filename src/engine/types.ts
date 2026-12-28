@@ -945,7 +945,7 @@ export interface TemperDef {
 export interface FightDef {
   tempers: Record<string, TemperDef>;
   words: {
-    waits: string; yours: string; quiet: string; noRoom: string; turned: string; roused: Record<string, string>; short: string; slips: string; stands: string; backs: string; letGo: string;
+    waits: string; how: string; yours: string; quiet: string; noRoom: string; turned: string; roused: Record<string, string>; short: string; slips: string; stands: string; backs: string; letGo: string;
     crash: string; crashUnder: string; slid: string; slidMan: string; open: string; again: string; between: string; bolts: { beast: string; man: string };
     yields: string; yieldsBow: string; given: string[]; gone: string; never: string; cowed: string; demand: string[]; demandKnown: string; demandSpared: string; demandNamed: string;
     gives: { all: string; none: string }; shout: string; shoutTwice: string; shoutMan: string; shoutDead: string;

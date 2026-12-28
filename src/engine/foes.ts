@@ -155,8 +155,13 @@ export const standsOff = (sim: Sim, a: ActorState, def: EnemyDef, reach: number)
   return m?.from ? (m.from + (m.to ?? m.from)) / 2 : reach - 7;
 };
 
+/** How much longer a blow is shown for where nothing waits for the player, and the least it is ever shown for: time to see it, and find the button. */
+export const LIVE = { longer: 1.5, least: 15 };
 /** How long it takes over a blow: less over the second of two. */
-export const windOf = (a: ActorState, m: MoveDef): number => (a.ai.second > 0 ? Math.ceil(m.wind * 0.8) : m.wind);
+export const windOf = (sim: Sim, a: ActorState, m: MoveDef): number => {
+  const wind = a.ai.second > 0 ? Math.ceil(m.wind * 0.8) : m.wind;
+  return sim.live ? Math.max(LIVE.least, Math.round(wind * LIVE.longer)) : wind;
+};
 
 /** How long the opening is between the first of two blows and the second. */
 export const AGAIN = 9;
