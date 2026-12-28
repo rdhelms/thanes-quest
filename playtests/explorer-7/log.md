@@ -619,3 +619,56 @@ That's the thing with it. Every night you see these dead men, and they're always
 Then last night I killed a dragon, and I found out where the dead men go. There's a wall. It's just a wall of rock, right across everything, and they get to it and they can't get past, and they walk up and down it.
 
 I don't know what's behind it. I asked. Nobody'll say, there's nobody to ask. They sell you a fruit stall."
+
+## What didn't fit
+
+Most costly first. Kinds: **pictures** = words against pictures; **happens** = said against happens; **puzzle** = a fair try got an unfair answer; **again** = the same thing a second time, which isn't on the brief's list but cost me more than anything that is.
+
+### It cost me the evening, or nearly
+
+1. **again. The same tower and the same cellar on three evenings out of four.** Low Undercroft, Forgotten Hollow, Forgotten Undercroft: runed arch, two jars, pillar, stair, slabs, heap of gold, three dead in the same three places. Same line at the door each time, "Whoever it guarded against has long since stopped coming, or arrived." Evening 2 I nearly shut the lid; evening 4 I walked straight through it. e1-undercroft-sol, e2-same-undercroft, e4-undercroft-again, e4-third-tower.
+2. **happens. "You pull at the pack. Stiff as a board, and frozen fast to whatever is underneath."** My own pack, three or four minutes after I put it down. Evenings 2 and 3. And no TAKE ALL ("Take what, exactly?"), so thirty and then thirty-seven things by name. Ten minutes in all, part of one death, and the glow off two wins. The game taught me to drop it. e2-my-pack-frozen, e2-ground-list, e3-thirty-seven-things.
+3. **happens. Told to walk, and he stops for good with no word.** Drowned Hall, GO DEEPER, GO OUT and clicks, three times (e2-stuck-on-ice, e2-stuck-again-leaving, e2-stuck-middle). Clicking on ground does nothing near anybody hostile (High Down, Scorched Field). Someone on the mouse alone would call it hung.
+4. **happens. "You stand still and let it go by", and it never goes by.** Raven Shelf, evening 3: two ice men stop at the skyline (e3-stuck-at-horizon). Ember Stumps, evening 4: they've a wall in front of them. FOLLOW THE TRACKS answers "Not with that about." Six or seven minutes, and one fight I didn't want.
+5. **happens. Nobody notices anything.** Seven arrows into a man with two friends beside him (e1-shot-standing). "Full up. Try the next house," over his body (e1-full-up). A wolf watches its family die. The reaver chief's men watch him die and then watch me drink. Rime-walkers with a hammer swinging by their ear. The clinker that climbs out of the forge stands and watches it be killed.
+6. **puzzle. The dragon's head.** "Nobody here wants it" from a camp in the next field, and the only news I could tell was Gorm. Same with the lion's head: "You try. The snow goes on being snow." The proudest things in my bag, and no one has a face to pull. e4-reavers-hollow, e3-letting-the-cold-in.
+7. **puzzle. STEP ASIDE.** "Step aside when it winds up": I did, on the yellow "!", and was hit. It only works on the red one, which nobody says. Four bosses over four evenings, two deaths. With it: an order typed while the last is playing out is thrown away and nothing says so (e2-died-behind-it, e4-died-in-its-mouth).
+8. **puzzle. I had the root between us and it came through the root.** "Get one of the great roots between you. It has never got through those." Old Borer. A quarter of my health and the only clever plan in the fight. e1-borer-through-root.
+9. **puzzle. CAST FROST is not the Frost button.** The button rimed my sword; the words threw it at a sleeping dragon and woke it. That was the first death by dragon.
+
+### It broke my belief for a moment
+
+10. **again. The lion's words on the dragon:** "It is asleep. One ear is not." / "It has had enough. It breaks off, and goes south, bleeding." / "It has gone as far as it is going." / "You take its head. It fills your arms." (e3-one-ear-is-not, e4-dragon-asleep, e4-dragon-end.) It took something off both of them. And it has wings and it walks off.
+11. **again. Huts.** Smoke-Hole Hut and the Lee Hold: same three men outside, same room inside to the pixel (e1-hut-trunk, e1-second-hut). Three reavers' camps drawn the same on evenings 1, 3 and 4.
+12. **happens. "This is the place marked on your map."** Seven or so places across two evenings, no map, no mark. Three minutes digging at the Iron Posts, and it lands in the middle of the lion's death. e3-as-far-as-it-is-going, e4-iron-posts.
+13. **puzzle. LET IT GO,** over the bleeding lion: "Nothing happens, though you were quite sure about it."
+14. **pictures. Can't see myself.** Behind the Millclaw's legs, a crag, the slag heap, the dragon, the Walking Forge. In every big fight I spent a minute as a health bar. Clinkers stand inside one another. e2-inside-the-claw, e4-smouldered-spindles, e4-clinkers.
+15. **pictures. Three blows, one picture.** The forge "swings the anvil across, low" with it drawn over its head. Two full hits. e4-low-but-drawn-high.
+16. **pictures. The words don't know there's fire.** LOOK AT THE SMOKE, LOOK AT THE CRACKS: "You see nothing like that here." LOOK AROUND never mentions it. You can walk over embers. CAST FROST AT THE FIRE at a burning stove: "It could not be any colder." STAND beside it: "Time passes. It is still cold." e4-iron-posts, e4-ember-stumps.
+17. **puzzle. The game won't take its own words back.** "Get in under its chin": doesn't know "chin". "It breaks on the scales": doesn't know "scale". "Keep the poles": doesn't know "pole". "Behind", which worked at the waterfall. "Shells", in a room with shells in it.
+18. **happens. "I'd get up, but I've only just got warm,"** and then their chief: "Toll. It's whatever you've got." And typed PAY THEM 30 SILVER TO LEAVE straight after he'd named the price: "There is nobody here who would take silver to go"; the button did it. e3-nobody-take-silver.
+19. **happens. Runa's black bottle and the girl who can't swallow,** on every evening's first picture, after two deaths, and over a sleeping dragon. e2-retry-story-nag, e4-bottle-over-dragon.
+20. **pictures. LOOK AT THE SHIP** gives me a wood, in front of the best thing in the country. LOOK AT THE PEOPLE gives "peaks". And "a hole in her side you could walk in by", with no in. e2-late-ship.
+21. **happens. "The prints you were following are gone under the new snow,"** with three fresh ones drawn and a button to follow them. e3-gone-under-snow-but-drawn.
+22. **happens. "There is work lying finished in the bottom of the hearth,"** and it's a hammer made of the monster's own arm. "Things among the shells behind it that did not grow there", and SEARCH finds nothing. My re-made sword has the old description.
+23. **happens. "The horns pick you up, and put you down somewhere else."** They don't. "Goes by like a cart" fine; "hits the wall" in the middle of a room.
+24. **pictures. The millclaw maul is drawn as my sword** (e2-maul-looks-like-sword). The horn blade is "as black as a boot", off a red-horned beetle (e1-black-horns).
+25. **puzzle. THROW THE RIME-ICE AT THE DRAGON:** "You put down the blade of rime-ice." e4-put-down-the-ice.
+26. **puzzle. "There is no room to step aside here"** in an empty field, with the button offered.
+27. **happens. DROP MY PACK before a fight:** "You are not carrying that." During it, yes.
+28. **happens. "Stand, and get your breath"** gets no breath I could see. STAND outside a fight lets an hour go in front of a boss.
+29. **again.** The chest jokes: amber "with half of something with legs in it" three times in half an hour; the fell eagle's feather twice in ten minutes. The CLIMB joke ("the ground") on three screens. A second Raven Shelf in another country (e3-raven-shelf-again).
+30. **pictures.** Jars, tombs, a pool and a heap of gold in the undercroft and Rootway that can't be looked at, opened or, the gold, taken away.
+
+### I noticed, and went on
+
+31. **pictures.** "Smoke-Hole Hut" written over two other places (e1-wrong-title, e1-grandfather). My hut stays Smoke-Hole Hut and my camp "Stonecup" after I'd named them. "A name was burnt into the beam", READ NAME: nothing written. The locked trunk with "nothing to open or shut". A floor of split pine that's beaten earth. Wood by the bed that isn't. A sign that can't be read. Rags on the Grandfather. "Nobody" in the doorway, nobody in the doorway. "Sat" round a cask, standing. "No more warmth in it" from a lit fire.
+32. **pictures.** Pine trunks "cut as clean as cheese", none drawn. My own dropped shopping described as growing in an ice hall (e2-carcass-gone-pine). "The snow inside the ring is unmarked", with prints and a fox in it, twice. "The sky clouds over" under blue (e2-circle-sky). Trees standing in lake ice. "The snow never stays" up to the tent pegs. "Behind the sheet of water" with the water off. "The tail takes a tree with it", no tree. "White on white" hares on burnt ground.
+33. **happens.** SOL makes the dead flinch in an empty clearing. "Sit and rest an hour" offered in front of three bosses. "It has turned to come at you", and it never came. FOLLOW THE PATH: "all of them turn out to be yours". "Whatever was in the sack", what sack? The wolves have a chest with a hasp (e2-wolves-chest). Corpses the size of a cottage gone in a minute. LOOK beside a dead dragon doesn't mention the dragon.
+34. **puzzle.** SIT AND HAVE A CUP when invited to. PUSH THE ARCHER INTO THE FIRE, SNEAK PAST THE BORERS: nothing. PUT THE HEAD (or the iron) IN THE HEARTH warms my hands. LOOK IN THE HEARTH isn't there. SKIN THE DRAGON gets the wolf's line. The number keys for a fight mean something else the moment it ends. The hammer put itself in my hand. No way to compare two weapons.
+
+### TOLD
+
+- **Held:** the mast with rags (the ship). The tracks to the lion; the tracks to the dragon. "To the south, something very big, breathing, and turning over stones": bears. "Somebody has a fire going": the reavers. "The great wall of rock". "You can get round by the south."
+- **False, or as good as:** "the place marked on your map". "Get one of the great roots between you." "Step aside when it winds up." "Nothing in the world likes being hit with it": it bit about as hard as my sword.
+- **Never checked:** Red Pole Shelter and its 75 silver (I dropped the sledge and lost interest). Telling Halla that Ulf is sorry about the bench. The great stone with something like a face. The smoking hill, the bent white posts and the broken tower, all from the arch. The heartwood bow. Glass arrows. The carriers who come to a stall. "Get round by the east" of the wall. Whatever stopped to listen.
