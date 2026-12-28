@@ -55,7 +55,8 @@ describe('a pack put down', () => {
 
 describe('ice, thrown', () => {
   it('is a shock to something with a fire in it, the first time', () => {
-    const sim = laden();
+    const sim = game(wildId(3, -9), 160, 140);
+    sim.rs.actors = [];
     sim.spawn('clinker', 190, 140);
     const foe = sim.rs.actors.find((a) => a.ref === 'clinker')!;
     foe.ai.post = 0;
