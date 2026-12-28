@@ -52,3 +52,50 @@ DOESN'T FIT: THROW PINE RESIN ON THE FIRE (a proper adventure-game thing to try)
 here to keep things safe. You could put it down and come back for it, or leave it in the chest at
 the inn." Total non sequitur; it thought I wanted to store it.
 
+**18:22** (0h12) The fight. The archer the words kept mentioning was standing exactly inside the
+axeman; first arrow showed me there were two. (Said "keeps to their own ground" and I couldn't see
+anyone.) The turns are clear: "The axeman sets both feet, and swings right round, as if at a tree":
+that's the heavy one, step aside, just as the help said.
+DOESN'T FIT: pressed the "Step aside" button and the game said "You stand where you are, and
+breathe." The buttons had slid: "More" vanished, the row re-packed, and "Stand your ground" (next
+door) got the click; it's the one left highlighted. In a fight. Might be partly my hands/the tool,
+but a button that moves under the mouse in a fight is the game's doing. Typed STEP ASIDE instead.
+`e1-camp-step-aside.png`
+Give them 263 silver to stop: a real choice, dear, and I like that it's there. Not tonight.
+
+**18:28** (0h14) Won it easily: dodge staggered him ("Staggered!" in big letters, satisfying), three
+swings, then two for the archer. Barely scratched. Felt competent, not scared. "Nobody holds this
+camp. You could claim it, and make an outpost of it." YES. That's the first thing tonight that made
+me sit up. My flag is up where their tents were, and the fire's mine. Renown jumped 15.
+DOESN'T FIT: before claiming, both men dead and the game saying nobody holds it, ENTER TENT still
+says "Not while something else thinks it is theirs." Who? They're dead at my feet.
+DOESN'T FIT: SEARCH BODIES: "There is a door-key on a thong round the neck." A key! TAKE KEY: "It is
+fast where it is, and the iron takes a little skin." LOOK AT KEY: "You take hold of the key and
+pull." The best hook of the evening, a robber with a house key, and I can't have the key or even look
+at it. It hurt to be teased with it.
+
+**18:36** (0h19) Named it Last Fire after what the robber said. "'Last Fire,' you say, and the flag
+flaps once." Lovely, nothing wasted. Built a trading stall for 20 silver, and it's THERE in the
+picture, striped awning and all. Bought meat and nails. A house wants wolf pelts, nails, wood; I've
+now got a reason to want wolves. `e1-last-fire-stall.png`. This is the bit I'd tell somebody about.
+Nitpicks: typing SELL opens the Buy/Sell menu, not selling; stall appears stocked with fruit the
+moment I build it. Who brought it? Fine.
+It's getting dark, the snow has gone blue, the fire throws a glow. Off to the old stones north.
+
+**18:42** (0h20) Oh, now that's a picture. A tree the size of a ship torn out of the ground, with a
+black hole under the root-plate and "warm air coming up it". `e1-fallen-tree-hole.png`. Ruined wall,
+boot prints: "Here they stopped to argue, by the look of the trampling, and went on." That's how you
+write tracks. TOLD: what they take is kept "close: over the next rise, east". TOLD: gap in the rock
+wall a long way west; smoke at the foot of it a long way north "as if somebody lived in a drift".
+Snowstorm coming on, night, and a warm hole. No decision at all: down I go.
+"To the north the great wall of rock" - and here it is, drawn. Consistent.
+
+**18:50** (0h22) A white bear asleep in the middle of a hollow the size of a barn. "One paw is on a
+pack." Two plus two. "The bear breathes in, and does not breathe out." I actually stopped. Then night
+fell outside and the picture went BLACK, just me, in the dark, with a bear. LISTEN: "Close by,
+something very big, breathing in its sleep. Below, wood, creaking, a long way up." Best five minutes
+in ages. This is nearest to wow so far. `e1-white-bear.png`
+DOESN'T FIT: STAND STILL in the hollow: "for the snow to begin settling on you as it would on
+anything". I'm underground. Outdoors line, wrong room. Dented the best moment a bit.
+("daylight stops half way across it" at nightfall in a snowstorm: only noticed.)
+
