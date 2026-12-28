@@ -385,3 +385,26 @@ Next floor: "Where the watch turned out: a long bare room on two pillars". Same 
 On the way back up the three who'd climbed out of the coffins had vanished, lids shut, and the gold heap I took is still lying there drawn on the floor.
 Mouse: clicked "Stand your ground" at the start of that fight: nothing happened again. Four fights, and it's worked once.
 Outside there are two gaps to pick from: wolves (west), men with a kettle (north-east). I've met men in a gap twice. West.
+
+
+### 5:41 
+Ran into one of the dead coming out of the tower in the fog. "The dead walker reaches for you, as if you were a door." That is the best sentence in the game. I actually said "bloody hell" out loud. SOL and ran.
+DOESN'T FIT: LOOK in "white fog... nothing else does" still sees a kettle steaming a long way to the north-east and wolves a long way west.
+DOESN'T FIT: "New perk, Long Reach" turned up twenty minutes after the level-up that earned it, as I came out of a door.
+
+
+### 5:48 Along the third wall, west
+WEST: "There is no way west from here. It is a wall of rock, and nobody has ever climbed it. You can get round by the north." Useful, not just a no.
+Walked between four of the dead: "A dead walker is close by, going north, and has not seen you. You stand still and let it go by." Got goosebumps. This procession, bigger every time I meet it, is the best long thread out here, and nobody's told me what it is.
+WATCH THE FOX: "It hunts by ear: head cocked, quite still, and then a high leap and both forefeet down into the snow."
+Crow's Rest: an empty camp, tents sagging, fire burning, bear prints across it east "and nothing else has walked near them". Followed them one screen: two bears lying up "among the bones of whatever was dragged home before." So that's where the campers went. Told in prints. Excellent, and nobody said a word.
+DOESN'T FIT: the empty camp's fire is burning brightly. LOOK IN TENT: "A rough camp: hide tents, a fire pit, and a heap of other people's things." That's a robbers' camp description. No heap to search either.
+
+
+### 5:52 The Old Ring. The view.
+"You are now level 9" announced here, half an hour after it happened. (DOESN'T FIT, small. Messages queue up and arrive in the wrong scene.)
+A ring of stones, a cairn, "and somebody still comes: there is a sprig of pine laid on top, fresh." Out HERE?
+Button: "Climb to the top". And then the whole country, with names for what's in it: "to the south, an arch of rock, with the sky in it; some way north, a mast, with rags on it; a long way south-west, a row of white posts, bent over all one way." White posts bent all one way. That's RIBS. I worked it out and then the map drew me a skeleton. "You put what you can see on your map" and the map unrolls: a SHIP in the ice. An arch. A giant's bones off the edge of the page.
+WOW number three, and it's the one for me as an explorer. Kept shots: from-the-top, map-from-the-ring. That's the Breath of the Wild tower, and it isn't copying it, it's a stone on a hill and one good sentence.
+Three places I want to go and I'm the one choosing. I've stopped thinking about the repeated vault. Why did nobody put one of these in the first hour? I'd have gone south two hours sooner.
+A mast. In a lake. Going to the ship.
