@@ -255,3 +255,10 @@ DOESN'T FIT: the hoard is the most colourful thing in the picture and LOOK never
 DOESN'T FIT: LOOK, one minute after I turned it to stone, doesn't mention a stone troll the height of the wood.
 DOESN'T FIT: the big gold title "The Giant's Table" came up again on this screen, which isn't the Giant's Table.
 Heartwood here too, which the making list has been asking me for since I got the bow.
+
+
+### 4:11 The Tall Woods, and the head
+Kept shot: stone-head.png. Two pairs of wolves on the way, both over in a few exchanges at level 7. Fair, no longer scary. A chest (13 silver, smoked meat). Heartwood in three places.
+The face on the horizon: "A head as big as a barn lies here, up to its mouth in the snow, with its eyes shut." LOOK: "One side of the brow is worn as smooth as a doorstep, by hands." TALK: "Nothing. But it is the kind of nothing that is listening." So I put my hand on the brow like everybody else did: "The stone is warm. It breathes in, or the wind does." Healed, and strengthened. Great picture. TOLD (a round stone with a face, seen from three screens off) = true.
+What makes the far country work is that each thing I can see on the horizon turns out to be there and be worth the walk.
+DOESN'T FIT: the troll dropped a "troll's knuckle" into my bag and nothing told me. I found it in the inventory two screens later.
