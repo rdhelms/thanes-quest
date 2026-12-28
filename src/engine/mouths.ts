@@ -58,7 +58,6 @@ export interface MouthDef {
   nouns: string[];
   place: string[];
   look: string;
-  walk: string;
   orun: string;
   rooms: MouthRoom[];
 }
@@ -105,8 +104,8 @@ greatHands.room = (c, X, Y, was) => {
     things: def.things!.map((t) => (t.id === 'ruin' ? { ...t, id: 'ruin', nouns: m.def.nouns, x, look: t.look === old ? m.def.look : t.look } : t)),
     rules: def.rules?.map((r) => ({
       ...r,
-      ...(Array.isArray(r.on) && r.on.includes('climb tower') ? { on: [`climb ${m.def.thing}`, 'climb', 'enter crag', 'climb crag'] } : {}),
-      do: r.do.map((e): Effect => ('say' in e && e.say === f.text.stairWalk ? { say: m.def.walk } : 'cmd' in e && e.cmd === 'enter tower' ? { cmd: `enter ${m.def.thing}` } : 'say' in e && tower && e.say.startsWith(tower) ? { ...e, say: show + e.say.slice(e.say.indexOf(rest) + rest.length) } : e)),
+      ...(Array.isArray(r.on) && r.on.includes('climb tower') ? { on: ['climb', ...['crag', 'hearth', ...m.def.nouns].flatMap((n) => [`climb ${n}`, ...(n === m.def.thing ? [] : [`enter ${n}`])])] } : {}),
+      do: r.do.map((e): Effect => ('say' in e && e.say === f.text.stairWalk ? { cmd: `enter ${m.def.thing}` } : 'cmd' in e && e.cmd === 'enter tower' ? { cmd: `enter ${m.def.thing}` } : 'say' in e && tower && e.say.startsWith(tower) ? { ...e, say: show + e.say.slice(e.say.indexOf(rest) + rest.length) } : e)),
     })),
   };
 };
