@@ -349,3 +349,16 @@ It killed me once. I got its claw on a stick. I spent five minutes picking my ow
 - Second half: caught me once. "The lion is on you, and off again. When its back end sways, it is about to jump. Be somewhere else." Good: hits you, then tells you what you missed. I'd never seen the sway, it's a grey cat on grey snow at night with a text panel over it. 
 - Killed it. "**You take its head. It fills your arms.**" e3-it-fills-your-arms. Then: LOOK AT THE HEAD, "You see nothing like that here." DOESN'T FIT, that's the trophy, it's in my arms. SKIN THE LION, "When a pelt is worth taking, you take it. You have learned not to be sentimental about what tried to eat you." It was asleep, actually. I started it.
 - LOOK AROUND: "Somebody has a fire going at the foot of it, a long way to the north." In this. Right, I'm cold, I've got a lion's head, I'm going to see who that is.
+
+### 07:12, game clock 3 h 05 min. Still The High Down. Somebody's fire, in a blizzard.
+
+- LISTEN on the last screen: "To the east, a big voice, telling somebody else what to do." So I went. Four people round a fire in a snowstorm at night. e3-fire-in-the-storm, e3-letting-the-cold-in. Best-looking screen of the evening: you can only see what the fire lights. "A blizzard. You can hardly see your own feet."
+- "'**You're letting the cold in,' one of them calls. There is no door. There are no walls. There are a good many swords.** Go round." The editor: cut "Go round" and "There are no walls". Otherwise, keep. They are the funniest people in this country.
+- "The robber says nothing, and moves the point of the arrow from your chest to your knee, and back." Superb.
+- "'I can hear you from here,' says the robber. 'Here is where I'm staying.'"
+- Now the bad half. LOOK AT THE PEOPLE: "The peaks out here are sharper, as if nobody had got round to wearing them down." DOESN'T FIT. I said people. It heard peaks. LISTEN close by says "somebody sniffing, and trying not to". So it knows they're there.
+- SHOW THEM THE LION'S HEAD. I am a man in a blizzard at midnight with a lion's head under one arm walking into a robbers' camp. "You try. The snow goes on being snow." DOESN'T FIT. This one actually hurts. GIVE THE LION'S HEAD TO THE CHIEF: the ARCHER says "Not me."
+- TALK TO THEM from the edge: "There is nobody near enough to hear you." TELL THEM THE NEWS, same spot: works, box, portrait, the lot. And clicking on the ground to walk over did nothing; arrow keys did.
+- The button menu says "Pay them to leave here", same as this afternoon's camp, and the same green-hooded pair, same red one, same tents. I've been to this camp. I like the lines better than the place.
+- "The sword has stopped feeling like something you are carrying, and begun to feel like something you are doing." Good way to say my swordsmanship went up.
+- I'm not fighting four in a blizzard and I'm not paying twice in a night. I own Thirty Mice just up the way. Going home to hang up a head.
