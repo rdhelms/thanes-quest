@@ -113,3 +113,37 @@ What would stay with me: the captain looking past me at the stair.
 
 ### The first hour
 No price is given to me. At, say, fifteen to twenty dollars: yes, I'd have paid at the end of the first hour, no refund. The village was good, the crypt sold it.
+
+
+### 1:58
+Back up in daylight. Shot a hare with the bow ("A hare, for the pot, and its skin. No room in your pack: the hareskin stays where it lies"), made a fire, ate the hare, made hide boots out of the deer and the hare: "They take a while to stop squeaking." Good. That whole loop, shoot it, cook it, wear it, took a minute and felt like living out here.
+DOESN'T FIT: with bow "in hand" I'm also holding a round shield. The bag says both "in hand". Two-handed bow. Small.
+DOESN'T FIT: after cooking, "cook hare" had already eaten it, fine, but "eat hare" says "You would have to catch it first" about a hare I ate a second ago, with another sitting six feet away.
+Want: put the silver bar (12 of my 37) in my own house, then keep going south. Runa's garth is on the way, that's a have-to that happens to be on my road.
+
+
+### 2:02
+Went back to my hut (screen now says "Your Hut", nice touch) and put the silver bar and the hatchet in the chest. 23 of 37 now.
+DOESN'T FIT: "Achievement: Relieved of Duty. You beat the captain of a dead watch" came up now, standing at my chest, about five minutes after I beat him.
+DOESN'T FIT: LIGHT THE FIRE in my hut: "There is no wood to burn. Bring some in" with a "dry log" in my bag. The log and the flint seem to be good for nothing.
+DOESN'T FIT: PUT/STORE THE SILVER = "You are not carrying that" with a bar of old silver in my pack and 158 silver. PUT BAR worked.
+Swept the snow out. There's a whole house list: Build on, The walls, The floor, Furniture, The bed-curtain, The outside, Give it a name. I'm a sucker for this but it wants wood and I want to see what's south. Later, if there's a reason to come back this way.
+
+
+### 2:07 The Watcher
+Two south of my hut, in open snow: a snowman with a blanket at his neck, standing by a cairn. "built with care and built to last: packed hard, glazed with water, and mended more than once... he is facing the valley." I said good day: "It seems the least you can do. He goes on watching the valley." Tried to take the blanket and "You let go before anything tears." The children from the croft built him, I think, or somebody who comes back and mends him. This is the environmental stuff that works on me: nobody explains it.
+Cairn: arrow scratched "pointing north-west, and beside it what might be a kettle, or a helmet." A pointer to loot. I'm in.
+DOESN'T FIT: cairn text says the rag on the stick has "gone grey". The picture is a bright red flag.
+Shot a stag through the snow in one arrow: "Tonight you eat like a jarl."
+The map is lovely, a real drawn thing with my house on it with a flag. High Garth is next door, west.
+
+
+### 2:21 The High Garth
+Runa. She's the best voice in the game so far. About Marta: "Born two roofs from me. Quicker than me at everything, and never once enjoyed it. She'd not send to me for a headache. Whatever's in that hall, she's frightened of it." About the bottle: "If the girl can swallow it, it'll mend her." / "If," you say. / "If," says Runa. That's short and it lands, even for someone skimming.
+Theory firming up: the teacher Fenn had them both trace a stone by an old watchtower; Marta "went white, and wouldn't say why, and that night the milk froze in her mother's pail." So the winter comes from Marta. She traced it. I was told to go put my hand on that stone on the way back. TOLD, unchecked: which watchtower? If it's my Last Ward, I've been all round it and didn't see a stone.
+TOLD: "There's a mound north-west of here with somebody important in it. He's been dead a long time, and he isn't used to it. I don't go by there after dark." Marked on my map. It's nearly dark. The snowman's cairn points to it too, from a screen further east. Two people in the world pointing at the same place independently: good.
+Level 5 for finishing an errand. Bought: a healing spell (11), two recipes (5), three red draughts (18). First time silver has bought something I actually wanted.
+"Fenn lent it me. I told him, I have moss for that." She takes it out from under the leg of the pot stand and the stand leans.
+DOESN'T FIT: BUY FENN'S BOOK (what the shop calls it) = "Old Fenn is not here." BUY BOOK OF MEND works.
+DOESN'T FIT: the shop line is "Buying and selling...", the parser doesn't know "buying". Again. Every topic above it can be typed as it's written, and this can't.
+DOESN'T FIT: asked about "the south" and "shelter", same line both times: "If it doesn't grow, I've no opinion about it." The south is where I'm going and she lives there.
