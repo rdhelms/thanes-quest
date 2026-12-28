@@ -1,8 +1,10 @@
-// The game is static files; this stands in front of them for two things. It takes in play events
-// (POST /e) and writes them to Workers Analytics Engine. And it sends the game's script as the
-// build squeezed it, a fifth smaller than Cloudflare squeezes files as it sends them: half a second
-// sooner to the title on a slow phone. Every other file is served before this runs.
+// The game is static files; this stands in front of them for three things. It takes in play events
+// (POST /e) and writes them to Workers Analytics Engine. It keeps the accounts of the players who
+// want one (/account, worker/account.ts). And it sends the game's script as the build squeezed it, a
+// fifth smaller than Cloudflare squeezes files as it sends them: half a second sooner to the title on
+// a slow phone. Every other file is served before this runs.
 
+import { account, type AccountEnv } from './account';
 import { MAX_BYTES, points } from './play';
 
 interface Fetcher {
@@ -14,7 +16,7 @@ interface Dataset {
 interface Limit {
   limit(of: { key: string }): Promise<{ success: boolean }>;
 }
-interface Env {
+interface Env extends AccountEnv {
   ASSETS: Fetcher;
   /** Absent where the dataset is not bound (a local run without it): events are then dropped. */
   PLAY?: Dataset;
@@ -70,9 +72,14 @@ async function squeezed(request: Request, url: URL, env: Env): Promise<Response 
 }
 
 export default {
-  async fetch(request: Request, env: Env): Promise<Response> {
+  async fetch(request: Request, env: Env, ctx?: { waitUntil(p: Promise<unknown>): void }): Promise<Response> {
     const url = new URL(request.url);
     if (url.pathname.startsWith('/assets/')) return named(request, url, env);
+    if (/^\/account(?:\/|$)/.test(url.pathname))
+      return account(request, env, (p) => ctx?.waitUntil(p)).catch((e) => {
+        console.error('accounts', e);
+        return Response.json({ why: 'broken' }, { status: 500, headers: { 'Cache-Control': 'no-store' } });
+      });
     if (url.pathname !== '/e') return env.ASSETS.fetch(request);
     if (request.method !== 'POST') return new Response(null, { status: 405, headers: { Allow: 'POST' } });
     const size = Number(request.headers.get('content-length') ?? 0);
