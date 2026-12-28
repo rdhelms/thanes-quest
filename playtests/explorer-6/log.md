@@ -346,3 +346,23 @@ SNEAK: "There is nowhere to hide that a wolf's nose would not find." Fine, but i
 Box: "a whetstone, and a letter that has been wet and frozen so many times that it is only a letter now." Wow. The best line about a letter I've read in a game, and it's in a random box.
 Attacked it. (I know. I had a save.) A big health bar and a name: White bear. "The white bear goes up on its hind legs, and blots out the sky." It takes three blocks in a row to hold it. SOL counts down in the corner. Got it to half and: "It has had enough. It breaks off, and goes south, bleeding." IT RAN. I've got to follow it. This is a hunt, not a health bar. Kept shot: white-bear-boss.
 Mouse again: clicked "Raise your guard" once, and this time the turn did go by (and I got hit, 27%). So the click sometimes takes. I can't tell when.
+
+
+### 5:20 The Crowding Thicket
+Red in the prints. (Kept shot: blood-trail.) One screen south it had stopped in the trees: "It has gone as far as it is going." I stood there a while. It didn't come at me, it just stood. I tried TALK TO BEAR ("It does not answer. Things rarely do.") and MEND BEAR: "MEND puts back whoever says it. There is no saying it for somebody else." The game had an answer to that!! I felt rotten for a second. Then I finished it because I'm a gamer and there was a health bar.
+Close fight: level 9 in the middle, "The white bear has you, briefly" (ha), SOL to dazzle it, then a riposte. "You take its head. It fills your arms." That line is better than any loot window. 
+What made this great: I found the hole in the snow myself, followed it myself, it ran, it bled, I chose. This is the best twenty minutes of the game together with the troll.
+DOESN'T FIT: "The prints you were following are gone under the new snow" printed on the screen where bloody prints lead straight to the bear. Also no snow falling, it was fog.
+DOESN'T FIT, small: the bear stood frozen till I was within reach, bar up, "coming for you" says LOOK. I could have drunk tea.
+
+"The white bear, dead. Already it looks like somewhere snow has drifted." And a hunters' cairn right by it: "fitted close so that a fox could not get its nose in: the way hunters put by what they cannot carry", with a spell book in a sheepskin: WARD: Against What Is Coming. Learned it. A new spell, out here, and it's what a chief who breaks my guard calls for.
+DOESN'T FIT: SKIN THE BEAR on the biggest pelt in the world: "When a pelt is worth taking, you take it. You have learned not to be sentimental about what tried to eat you." and I got no pelt. The head yes. If ever a pelt was worth taking...
+DOESN'T FIT: two minutes later the bear has gone. Not drifted over, not a mound: gone. The one corpse in the game that should be there when I come back in spring.
+Dead bear drawn on its back with four legs in the air like a cartoon, straight after the best prose in the game.
+"On the north side there is Bittern Ford, no higher than here, and then, three ridges off, the Hare Stand." The names of far-off things on the skyline. Good for picking a direction.
+
+
+### 5:28 The Fallen Ward
+A third wall of rock already, five ridges from the second. "A kettle is steaming over a fire at the foot of it, a long way to the north-east, and there are men round it. There are wolves in a gap in it, a long way to the west." So: gap east with men, gap west with wolves. That's a choice between two doors told as things I can see. Good. (It's also exactly how the first two walls worked, so I now know the pattern: wall, five ridges, wall.)
+Three of the dead and "something in a coat of ice", all walking north, "and has not turned for you". It "has the walk of somebody who has been going to the same place for a long time and is no nearer." Oh that's good. The further south I go the more of them there are and they're ALL going north. So north is where it is. I keep walking away from the plot and the plot keeps walking past me.
+DOESN'T FIT: the end of that same text: "You have never seen one like it, and you would as soon not have." I've killed ten. And it's word for word what it said about the snow bear.
