@@ -335,3 +335,14 @@ Withy Loop (my word, these names), a sledge under the ice: "Something about it i
 WOW number two. And I followed three screens of tracks to it by my own choice. Nobody said "slay the bear". Kept shot: great-bear-asleep.
 DOESN'T FIT, small: "This is the place marked on your map" again, both screens, with a red ring. I now think it's the tracks putting a ring on my map. But tracks don't write on maps. And the map button for a hunt says "marked" when what I did was follow. It also explains nothing at Bent Bay, where I arrived before I'd seen any tracks.
 Saved. I don't want to kill it. I want to see what the game lets me do. Trying to touch it.
+
+TOUCH THE BEAR: "You put a hand out, and think again, and have the hand still." Ha! Perfect. That's what I type things for.
+A box frozen in a hummock right under its nose. Hatchet: "The ice does not notice." So I said SOL. "For a moment it is noon, and noon in high summer: the hummock goes clear, then grey, then runs off the box in a hundred little streams." IT WORKS ON ICE. One word I dug out of a table by myself is now a key for this whole country, and there's a sledge under the ice back at Withy Loop. Immediately want to go back. Kept shot: sol-thaws-box.
+DOESN'T FIT: I'm standing an arm's length from its nose hitting ice with an axe, then I make the sun come up, and it doesn't stir. "One ear is not [asleep]." That ear should earn its keep. At least a grumble.
+SNEAK: "There is nowhere to hide that a wolf's nose would not find." Fine, but it's a bear, asleep. Stock reply.
+
+
+### 5:11 The hunt
+Box: "a whetstone, and a letter that has been wet and frozen so many times that it is only a letter now." Wow. The best line about a letter I've read in a game, and it's in a random box.
+Attacked it. (I know. I had a save.) A big health bar and a name: White bear. "The white bear goes up on its hind legs, and blots out the sky." It takes three blocks in a row to hold it. SOL counts down in the corner. Got it to half and: "It has had enough. It breaks off, and goes south, bleeding." IT RAN. I've got to follow it. This is a hunt, not a health bar. Kept shot: white-bear-boss.
+Mouse again: clicked "Raise your guard" once, and this time the turn did go by (and I got hit, 27%). So the click sometimes takes. I can't tell when.
