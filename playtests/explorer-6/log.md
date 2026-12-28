@@ -70,3 +70,8 @@ DOESN'T FIT: took the gold in the first room ("You take what will carry: 40 silv
 Clock 1:11. Slept by the crypt hearth, made fur mittens. The making list teases: worm's tooth, troll gauntlets, lion-foot boots, boar-tusk helmet. THAT makes me want to go far away. Best advertising in the game for walking on.
 DOESN'T FIT: standing across the room from a blazing hearth, COOK HARE -> "You would want a fire for that." Had to walk up to it first; everywhere else the hero walks over by himself. Cost a minute of puzzling.
 DOESN'T FIT: "A hare gives one: snared, shot, or taken by hand while ISKA holds it." What's ISKA? Nobody has said the word to me. Reads like a leaked note.
+
+DOESN'T FIT (clock 1:14): guardroom of the crypt, a dead sentry who "has not seen you". Typed SNEAK PAST: "You try. The snow goes on being snow." We're four floors underground, there is no snow, and sneaking is what any Skyrim player types. Broke it for a moment. LOOK AT SACKS (three fat sacks drawn, grain spilled) gave nothing at all that I saw.
+
+Clock 1:20. Guardroom of the crypt: a dead sentry and a bowman. Arrows stop in the pillars (!). Got the sentry to 40%, then guarding against one while the other shot at me drained all my breath and I went from 60% to under 30% in a turn. Retreated up the stair (they don't follow), ate, asked to "rest" by the fire and slept the whole night, so the torch burned out. Back down in the pitch dark there are two points of light looking at me: their eyes. Chilling, great. But I have no light. Out I go. I'll be back with five torches: that's a good kind of "come back stronger".
+Two against one at this level is very hard. Fair? Yes, it's a crypt and I walked in at level 1.
