@@ -644,8 +644,8 @@ tools/               QA scripts: screenshots without a browser, and measurements
 public/              the web app manifest, home-screen icons and link-preview picture (card.png,
                      drawn by `npm run shot -- public/card.png card village --night`), copied as they are
 art-test/            the original three-style art comparison (reference only, not shipped)
-worker/              the Cloudflare Worker in front of the files, which takes in play statistics, and
-                     sends the script as the build squeezed it (vite.config.ts leaves a .br beside it)
+worker/              the Cloudflare Worker in front of the files, which takes in play statistics, keeps
+                     accounts, and sends the script as the build squeezed it (vite.config.ts leaves a .br beside it)
 ```
 
 ## Accounts
@@ -673,10 +673,10 @@ keep it true.
 - **Who has one**, and how far they have got:
 
 ```bash
-npx wrangler d1 execute thanes-quest-accounts --remote --command "SELECT u.email, datetime(u.made / 1000, 'unixepoch') AS made, datetime(u.seen / 1000, 'unixepoch') AS seen, u.news, s.label FROM users u LEFT JOIN saves s ON s.user = u.id AND s.slot = 'auto' ORDER BY u.made"
+npx wrangler d1 execute thanes-quest-accounts --remote --command "SELECT u.email, datetime(u.made / 1000, 'unixepoch') AS made, datetime(u.seen / 1000, 'unixepoch') AS seen, datetime(u.news / 1000, 'unixepoch') AS news, s.label FROM users u LEFT JOIN saves s ON s.user = u.id AND s.slot = 'auto' ORDER BY u.made"
 ```
 
-`news` is 1 for somebody who asked to hear about new things in the game. Nothing is sent to them yet; what is
+`news` is when somebody asked to hear about new things in the game, or empty. Nothing is sent to them yet; what is
 sent must have a way to stop it.
 
 ## Play statistics and feedback
