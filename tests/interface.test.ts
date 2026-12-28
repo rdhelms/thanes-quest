@@ -45,7 +45,7 @@ function settle(shell: Shell): string[] {
   const said: string[] = [];
   for (let i = 0, quiet = 0; i < 400 && quiet < 3; i++) {
     const m = shell.modal;
-    if (m?.k === 'list' || m?.k === 'map' || m?.k === 'feedback') break;
+    if (m?.k === 'list' || m?.k === 'map' || m?.k === 'feedback' || m?.k === 'account') break;
     if (m) {
       said.push(m.k === 'msg' ? m.text : m.lines.join(' '));
       shell.keyDown('Enter');

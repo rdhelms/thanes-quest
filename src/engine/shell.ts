@@ -63,7 +63,11 @@ export type Modal = { at?: GameState; cues?: (() => void)[]; face?: Look } & (
    * while it is open every key belongs to it, and the world waits.
    */
   | { k: 'feedback' }
+  /** Signing in, and the player's account: the page's own box again, in the same way. */
+  | { k: 'account' }
 );
+/** Is this a box that the page draws, and that takes every key itself? */
+export const pageOwn = (m: Modal | undefined): boolean => m?.k === 'feedback' || m?.k === 'account';
 
 /**
  * Lines that ask to send a word to whoever makes the game: FEEDBACK, BUG, REPORT A BUG and the
@@ -76,6 +80,12 @@ export function asksFeedback(line: string): boolean {
     /^(?:(?:i )?(?:found|find|report|file|send|submit|log|have)|there s|there is|theres)? ?(?:a |an |another )?(?:bug|bugs|bug report|glitch)(?: report)?(?: please)?$/.test(s) ||
     /^report (?:a )?(?:problem|bug|glitch|issue)$/.test(s)
   );
+}
+
+/** Lines that ask for the player's account: SIGN IN, ACCOUNT and the like. They too never reach the world. */
+export function asksAccount(line: string): boolean {
+  const s = line.toLowerCase().replace(/[^a-z ]+/g, ' ').replace(/\s+/g, ' ').trim();
+  return /^(?:(?:open |show |see |delete |make |create )?(?:my |an |the )?account|(?:sign|log) ?(?:in|up|on|out|off)|cloud saves?)(?: please)?$/.test(s);
 }
 
 /** Somewhere to come back to once every box is closed: the menu, at the row chosen from it, or the bag. */
@@ -106,6 +116,8 @@ type Unfit = 'oldSave' | 'newerSave' | 'brokenSave';
 const PURSE = 40;
 
 const SLOTS = ['Slot 1', 'Slot 2', 'Slot 3'];
+/** Where a game goes that was not the one chosen, when two devices had gone on from the same one (src/sync.ts). Listed only where there are any. */
+export const KEPT = Array.from({ length: 9 }, (_, i) => `Kept ${i + 1}`);
 const cap = (s: string): string => s[0].toUpperCase() + s.slice(1);
 /** The longest line that can be typed: a whole sentence. The typing line shows the end of it. */
 const MAX_INPUT = 96;
@@ -262,7 +274,8 @@ export class Shell {
   private keptScore = 0;
   /** `stats`: whether anonymous play statistics and crash reports may be sent. */
   /** ... `waits`: in a fight, nothing moves until the player does. */
-  settings = { sound: true, music: true, tapToWalk: false, stats: true, waits: true };
+  /** ... `offered`: whether an account has been offered, which is done once. */
+  settings = { sound: true, music: true, tapToWalk: false, stats: true, waits: true, offered: false };
   /** Interface clock (cursor blink, flames). Not part of the simulation. */
   uiTick = 0;
   /** A passing remark shown under the picture, and the interface tick at which it fades. */
@@ -451,9 +464,11 @@ export class Shell {
     this.waits = auto ? { slot } : null;
     this.melted = null;
     const items = ['Begin a new saga', ...(auto ? [`Continue: ${auto.label}`] : unfit ? [this.sim.text(`${unfit}Row`)] : [])];
-    this.modals.unshift({
-      k: 'list', title: this.content.tagline, items, sel: items.length - 1, cancel: false, banner: this.content.title.toUpperCase(), front: true,
+    const [sel, sign] = [items.length - 1, this.account.on && !this.account.email ? items.push(this.sim.text('accountTitle')) - 1 : -1];
+    this.title = {
+      k: 'list', title: this.content.tagline, items, sel, cancel: false, banner: this.content.title.toUpperCase(), front: true, ...(sign > 0 ? { quiet: [sign] } : {}),
       pick: (i) => {
+        if (i === sign) return this.openAccount(() => this.showTitle());
         if (i === 0) return void this.beats.push({ e: 'start' });
         this.chosen = () => {
           if (auto && this.restore(slot)) {
@@ -464,7 +479,23 @@ export class Shell {
         };
         this.settle();
       },
-    });
+    };
+    this.modals.unshift(this.title);
+  }
+  private title: Modal | null = null;
+  /** Is the title showing, or waiting behind something opened from it? */
+  get atTitle(): boolean {
+    return !!this.title && (this.modals.includes(this.title) || (this.modal?.k === 'account' && this.sim.state.tick === 0));
+  }
+
+  /** What the title offers has changed while it was up: a game has come from the player's account, or there are accounts to be had. */
+  retitle(): void {
+    const at = this.title ? this.modals.indexOf(this.title) : -1;
+    if (at < 0) return;
+    const before = this.modals.slice(0, at);
+    this.modals.splice(0, at + 1);
+    this.showTitle();
+    this.modals.unshift(...before);
   }
 
   private waits: { slot: string; sim?: Sim | null } | null = null;
@@ -912,6 +943,8 @@ export class Shell {
     if (this.noteNext.length && this.uiTick >= this.noteUntil) this.showNote(this.noteNext.splice(0).join(' '));
     // Something opened from the menu or the bag is done with: back to where it was opened from.
     this.resume();
+    if (this.modal) return;
+    this.offerAccount();
     if (this.modal) return;
     // Mid-conversation, with the last reply read: offer what else can be said.
     if (this.talkingTo && !this.queue.length && !this.errand) {
@@ -1623,7 +1656,7 @@ export class Shell {
 
   /** Open the box for a word to whoever makes the game. `then`: what comes once it is closed. */
   feedback(then?: () => void): void {
-    if (this.modal?.k === 'feedback') return;
+    if (pageOwn(this.modal)) return;
     this.input = '';
     this.held.clear();
     this.tapDir = [0, 0];
@@ -1641,6 +1674,76 @@ export class Shell {
     this.afterFeedback = null;
     then?.();
     if (!this.modal) this.resume();
+  }
+
+  // -------------------------------------------------------------------------------------------
+  // The player's account, for whoever wants one (src/account.ts, src/sync.ts)
+
+  /** `on`: there are accounts to be had, from where this page came. `email`: whose is signed in to. The browser layer keeps both. */
+  account: { on: boolean; email: string | null } = { on: false, email: null };
+  private afterAccount: (() => void) | null = null;
+  /** Open a page of the site beside the game. */
+  visit: (path: string) => void = () => {};
+
+  /** Open the box for signing in, or for the account signed in to. `then`: what comes once it is closed. */
+  openAccount(then?: () => void): void {
+    if (pageOwn(this.modal)) return;
+    this.input = '';
+    this.held.clear();
+    this.tapDir = [0, 0];
+    this.afterAccount = then ?? null;
+    this.modals.unshift({ k: 'account' });
+  }
+
+  closeAccount(): void {
+    if (this.modal?.k !== 'account') return;
+    this.modals.shift();
+    this.putAway();
+    const then = this.afterAccount;
+    this.afterAccount = null;
+    then?.();
+    if (!this.modal) this.resume();
+  }
+
+  /** Offer an account, once in all, between one thing and the next, to somebody far enough in to have a game worth keeping (`Content.worth`). */
+  private offerAccount(): void {
+    if (!this.account.on || this.account.email || this.settings.offered || !this.content.worth) return;
+    if (this.gains.length || this.worthSaying.length || this.queue.length || !all(this.sim, this.content.worth) || !this.between) return;
+    this.settings.offered = true;
+    this.keepSettings();
+    this.held.clear();
+    this.tapDir = [0, 0];
+    this.modals.unshift({
+      k: 'list', title: this.sim.text('accountOffer'), items: [this.sim.text('accountYes'), this.sim.text('accountNo')], sel: 0, cancel: true, hold: 10,
+      pick: (i) => (i ? this.message(this.sim.text('accountLater')) : this.openAccount()),
+    });
+  }
+
+  /** May the player be asked something that has nothing to do with where they are? */
+  get mayAsk(): boolean {
+    return this.modal === this.title ? this.atTitle : this.quiet && !this.input && !this.sim.p.dead && !this.sim.rs.actors.some((a) => threat(this.sim, a));
+  }
+  /** Is there a game being played, that would go on from where it is whatever became of the saved one? */
+  get playing(): boolean {
+    return !this.atTitle && this.sim.state.tick > 0;
+  }
+
+  /** Two devices have gone on from the same game: ask which it is to be. */
+  askWhich(title: string, pick: (other: boolean) => void): void {
+    this.held.clear();
+    this.tapDir = [0, 0];
+    this.modals.unshift({ k: 'list', title, items: [this.sim.text('whichHere'), this.sim.text('whichThere')], sel: 0, cancel: false, hold: 10, pick: (i) => pick(i === 1) });
+  }
+
+  /** The game as it stands has been put down for the one in a slot. */
+  goOnWith(slot: string): void {
+    if (this.restore(slot)) this.beats.push({ e: 'restore' });
+    else this.message(this.sim.text(this.unfit(slot) ?? 'emptySlot'));
+  }
+
+  /** A passing word from the browser layer, under the picture. */
+  remark(key: string): void {
+    if (!this.atTitle) this.showNote(this.sim.text(key));
   }
 
   /**
@@ -1678,8 +1781,8 @@ export class Shell {
     const m = this.modal;
     // The feedback box takes every key itself. One that strays here (the box has lost the focus)
     // does nothing, but Esc, which puts the box away.
-    if (m?.k === 'feedback') {
-      if (key === 'Escape') this.closeFeedback(false);
+    if (pageOwn(m)) {
+      if (key === 'Escape') m!.k === 'account' ? this.closeAccount() : this.closeFeedback(false);
       return true;
     }
     if (m) {
@@ -1807,7 +1910,7 @@ export class Shell {
   /** A click or a tap on whatever is open: the row under it chosen, or the box put away. It never sends the typing line. */
   press(): void {
     const m = this.modal;
-    if (!m || m.k === 'feedback' || this.holding(m) || this.hurry()) return;
+    if (!m || pageOwn(m) || this.holding(m) || this.hurry()) return;
     // A place on the map that can be walked to by the way already known: asked, not closed.
     const to = this.mapTarget();
     if (to) return this.askJourney(to);
@@ -1897,6 +2000,7 @@ export class Shell {
     this.remember(`> ${line}`);
     if (how === 'typed') line = this.offered(line);
     if (asksFeedback(line)) return void (this.tally[how]++, this.feedback());
+    if (this.account.on && asksAccount(line)) return void (this.tally[how]++, this.openAccount());
     const o = how === 'offered' && this.suggest().find((x) => x.line === line);
     if (o && this.unsure(line, o.label)) return;
     if (this.blow(line)) return void this.tally[how]++;
@@ -2291,6 +2395,7 @@ export class Shell {
       ['Save game', () => this.saveMenu()],
       ['Restore game', () => this.restoreMenu(false)],
       ['Settings', () => this.settingsMenu()],
+      ...(this.account.on ? [['Account', () => this.openAccount()] as [string, () => void]] : []),
       ['How to play', () => this.pageOut('How to play', this.sim.text(this.helpText).split('\n'))],
       ['Send feedback', () => this.feedback()],
       ['Start again', () => this.confirmRestart()],
@@ -2472,6 +2577,7 @@ export class Shell {
       ],
       ...(this.content.fight ? [[`Fights wait for you: ${s.waits ? 'yes' : 'no, they do not'}`, flip('waits')] as [string, (i: number) => void]] : []),
       [`Anonymous play statistics: ${s.stats ? 'on' : 'off'}`, flip('stats')],
+      ['Privacy', (i) => (this.visit('/privacy.html'), this.settingsMenu(i))],
       // Back to the menu these were opened from: closing them is enough.
       ['Back', () => {}],
     ];
@@ -2599,7 +2705,7 @@ export class Shell {
   }
 
   private slotLabels(withAuto: boolean): { ids: string[]; labels: string[] } {
-    const ids = withAuto ? ['auto', 'safe', ...SLOTS] : SLOTS;
+    const ids = withAuto ? ['auto', 'safe', ...SLOTS, ...KEPT.filter((k) => this.store.get(`thanes-quest:save:${k}`))] : SLOTS;
     const names: Record<string, string> = { auto: 'Latest', safe: 'Last safe place' };
     const labels = ids.map((id) => `${names[id] ?? id}: ${this.read(id)?.label ?? this.sim.text(`${this.unfit(id) ?? 'emptySlot'}Label`)}`);
     return { ids, labels };

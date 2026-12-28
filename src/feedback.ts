@@ -3,6 +3,7 @@
 // the menu, the end card, or by typing FEEDBACK or BUG) and the world waits while it is open; this
 // draws it over the picture, in the look of the game's own boxes, and takes every key while it is.
 
+import './letter.css';
 import { everyFrame } from './frames';
 import type { Shell } from './engine/shell';
 
@@ -15,6 +16,7 @@ export function setupFeedback(shell: Shell, touch: boolean, deliver: Deliver): v
   const mac = /Mac|iPhone|iPad/.test(navigator.platform);
   const root = document.createElement('div');
   root.id = 'feedback';
+  root.className = 'letter';
   root.hidden = true;
   root.innerHTML = `
     <form class="box" role="dialog" aria-modal="true" aria-labelledby="fb-title" novalidate>
