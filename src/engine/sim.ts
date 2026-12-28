@@ -761,7 +761,7 @@ export class Sim {
     const at = parseWild(this.state.room);
     const fit = at ? fitFor(this.content, ...at) : 0;
     const far = this.p.level < fit - 1 ? this.content.frontier?.text.fellUnfit : undefined;
-    this.tell({ t: 'died', text: this.told(text) + (far ? ' ' + far.replace('%n', String(fit)).replace('%l', String(this.p.level)) : '') });
+    this.tell({ t: 'died', text: this.told(text) + (far ? ' ' + far : '') });
   }
 
   win(text: string, end = false): void {
@@ -1189,7 +1189,7 @@ export class Sim {
     if (this.p.level >= fit - 1 || before === this.p.level) return;
     this.state.flags[told] = this.p.level;
     // The first time, it stops them: whoever holds the pass has something to say as well, and would talk over it.
-    const line = said.replace('%n', String(fit)).replace('%l', String(this.p.level));
+    const line = said[fit - this.p.level > 4 ? 1 : 0];
     if (before === undefined) this.say(line);
     else this.tip(line);
   }

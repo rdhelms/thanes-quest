@@ -9,7 +9,7 @@ import { coldBlow, coldBreath, warm } from './cold';
 import { placed } from './heard';
 import { auroraUp } from './rare';
 import { keepStill, letGo } from './magic';
-import { bandOf, parseWild } from './frontier';
+import { bandOf, holdAt, parseWild } from './frontier';
 import { all, run } from './rules';
 import { PW, footOf } from './scene';
 import { routeTo } from './walk';
@@ -59,8 +59,8 @@ const EDGE = 34;
 /** Going quietly (a `hush` drunk), nothing hears the player coming until they are much nearer. */
 export const hushed = (sim: Sim): boolean => Number(sim.state.flags.hush ?? 0) > sim.state.tick;
 
-/** Wearing the skins of its own kind, the player is taken for one of them until they are close. */
-export const passing = (sim: Sim, a: ActorState): boolean => sim.wearing().some((id) => sim.content.items[id]?.passes === a.ref);
+/** Wearing the skins of its own kind, or something that passes for the ground (`*`), the player is not made out until they are close. */
+export const passing = (sim: Sim, a: ActorState): boolean => sim.wearing().some((id) => [a.ref, '*'].includes(sim.content.items[id]?.passes ?? ''));
 
 /**
  * How much ground something keeping a post answers for, against the player as they are: less for
@@ -134,6 +134,16 @@ function knock(sim: Sim, a: ActorState, dx: number, dy: number): void {
 /** How long something struck out of the freezing word's hold takes to come to itself. */
 const LOOSED = 10;
 
+/**
+ * Those who hold a pass between them, once one of them is struck: it is a matter for the whole band,
+ * at once. (Not where the pass was made by hand, nor in fights set to gentle: there, one at a time.)
+ */
+function rouses(sim: Sim, a: ActorState): void {
+  const at = a.id.includes(':hold') && !sim.state.flags.gentle ? parseWild(sim.state.room) : null;
+  if (!at || holdAt(sim.content, ...at)?.cross) return;
+  for (const b of sim.rs.actors) if (b.id.includes(':hold') && b.ai.post > 0 && hostile(sim, b)) [b.ai.post, b.ai.seen] = [0, 1];
+}
+
 export function hitEnemy(sim: Sim, a: ActorState, dmg: number, skill: string, kx = 0, ky = 0): void {
   const def = sim.content.enemies[a.ref];
   if (!def || !alive(a)) return;
@@ -165,6 +175,7 @@ export function hitEnemy(sim: Sim, a: ActorState, dmg: number, skill: string, kx
   // Struck, it leaves its post to come at whoever struck it. A bowman, who fights from where he
   // stands, keeps his.
   if (def.ai !== 'archer') a.ai.post = 0;
+  rouses(sim, a);
   // The living stagger and lose their swing, but not twice running: having just recovered, a foe
   // keeps its feet for a moment. The dead barely notice blows, and a great foe not at all.
   if (def.ai === 'wight') {

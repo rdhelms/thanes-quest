@@ -3,6 +3,9 @@
 
 import '../engine/under';
 import '../engine/deep';
+import '../engine/deepbeasts';
+import '../engine/deeplands';
+import '../engine/deepuse';
 import '../engine/tower';
 import '../engine/depths';
 import '../engine/underroof';
@@ -20,7 +23,10 @@ import '../engine/moved';
 import { forget } from '../engine/frontier';
 import type { Content } from '../engine/types';
 import { below } from './data/below';
+import { deepfar } from './data/deepfar';
+import { farEnemies, farFeats, farTempers } from './data/deepfoes';
 import { depthEnemies, depths, depthTempers, uneasy } from './data/depths';
+import { farther } from './data/farther';
 import { house } from './data/house';
 import { headPrices, jobEnemies, jobFeats, jobFixtures, jobs, jobTempers } from './data/jobs';
 import { nativeEnemies, nativeFeats, nativePrices, natives, nativeTempers } from './data/natives';
@@ -33,16 +39,17 @@ export function dig(content: Content): void {
   content.frontier!.home!.inside = { ...house, fixtures: [...house.fixtures, ...jobFixtures] };
   content.frontier!.posts = outposts;
   content.offers!.push(...outpostOffers);
-  content.feats!.push(...outpostFeats, ...jobFeats, ...nativeFeats);
+  content.feats!.push(...outpostFeats, ...jobFeats, ...nativeFeats, ...farFeats);
   content.frontier!.jobs = jobs;
   content.frontier!.natives = natives;
+  content.frontier!.farther = farther;
   Object.assign(outposts.sells, headPrices, nativePrices);
   for (const v of content.frontier!.vaults!) {
-    const under = v.id === 'undercroft' ? undercroft : below[v.id];
+    const under = v.id === 'undercroft' ? undercroft : deepfar[v.id] ?? below[v.id];
     // Where there is somebody to be heard, what is heard is them.
     const held = Object.fromEntries(Object.entries(depths[v.id] ?? {}).map(([k, piece]) => [k, { ...piece, rules: [...(piece.rules ?? []), { on: ['listen', 'listen *'], do: [{ run: 'listen' }] }] }]));
     v.below = { ...under, rooms: { ...under.rooms, ...held }, rules: [...(uneasy[v.id] ? [uneasy[v.id]] : []), ...(under.rules ?? [])] };
   }
-  Object.assign(content.enemies, depthEnemies, jobEnemies, nativeEnemies);
-  Object.assign(content.fight!.tempers, depthTempers, jobTempers, nativeTempers);
+  Object.assign(content.enemies, depthEnemies, farEnemies, jobEnemies, nativeEnemies);
+  Object.assign(content.fight!.tempers, depthTempers, farTempers, jobTempers, nativeTempers);
 }

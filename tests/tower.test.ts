@@ -6,14 +6,14 @@ import { towerPlan, vaultRoomId, type VaultPlan } from '../src/engine/vaults';
 import { content } from '../src/game/content';
 import { game, nobodyBelow, offered, played, type } from './helpers';
 
-// Under every ruined tower is a vault, and under that is the undercroft: the water at the top, the
+// Under every ruined tower this side of the first wall, and in the north, is a vault, and under that is the undercroft (for the rest, see deepfar.test.ts): the water at the top, the
 // lamps and the bear and the watch's fire, and the silver at the bottom. What is done on one floor
 // tells on the others, and the thaw changes all of it.
 
 const RING = 12;
 const towers = (() => {
   const out: { x: number; y: number; plan: VaultPlan }[] = [];
-  for (let y = -RING; y <= RING; y++) for (let x = -RING; x <= RING; x++) if (roomOf(content, cryptId(x, y))) out.push({ x, y, plan: towerPlan(content, x, y)! });
+  for (let y = -RING; y <= RING; y++) for (let x = -RING; x <= RING; x++) if (roomOf(content, cryptId(x, y)) && towerPlan(content, x, y)!.def.id === 'undercroft') out.push({ x, y, plan: towerPlan(content, x, y)! });
   return out;
 })();
 const withPiece = (piece: string) => {
@@ -39,7 +39,7 @@ const general = (line: string): boolean =>
 
 describe('under the towers', () => {
   it('there is always further to go: whole, unalike, and each floor joined to the next', () => {
-    expect(towers.length).toBeGreaterThan(12);
+    expect(towers.length).toBeGreaterThan(8);
     const shapes = new Set<string>();
     for (const { x, y, plan } of towers) {
       const crypt = roomOf(content, cryptId(x, y))!;

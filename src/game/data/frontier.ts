@@ -721,10 +721,11 @@ export const frontier: FrontierDef = {
         ],
         // What they hold it for is what anybody going through is carrying, and they will take it as a toll.
         toll: {
-          on: ['buy toll', 'give toll', 'buy reaver', 'buy bandit', 'buy work', 'give work', 'give work reaver', 'give work bandit', 'buy toll reaver', 'buy toll bandit', 'give toll reaver', 'give toll bandit', 'buy work reaver', 'buy work bandit', 'buy gap', 'buy'],
+          on: ['buy toll', 'give toll', 'buy reaver', 'buy bandit', 'buy work', 'give work', 'give work reaver', 'give work bandit', 'buy toll reaver', 'buy toll bandit', 'give toll reaver', 'give toll bandit', 'buy work reaver', 'buy work bandit', 'buy gap', 'buy', 'ask toll', 'price', 'price *'],
           offer: 'pay the toll',
           keeper: 'tollman',
           ask: 'A hand comes out, palm up. "All of it. Every coin you have. Then you walk through, and we never saw you." You have %n silver.',
+          short: '"%o." He does not look at it. He is looking at your purse, and he has a good eye. "You\'ve %n in there. All of it, or go round."',
           paid: 'You put your purse in the hand. It is weighed without being opened, and a head jerks at the gap. "Go on, then. Nobody comes back through to pay twice." They take up their things and go off along the foot of the wall, to wait somewhere else for somebody else.',
           broke: 'They make you turn out your pack, and there is nothing in it at all. "Nothing," says the big one. "Then you\'re no use to us, and you\'re not going through." He thinks. "Go round."',
           brokeHas: 'They make you turn out your pack: %g. The big one stirs it with his boot. "We can\'t eat any of that, and nobody out here buys it. Silver, or go round."',
@@ -1037,8 +1038,8 @@ export const frontier: FrontierDef = {
       'Big old pines, with no axe-marks on any of them.',
       'Dark boughs, white loads, and now and then the thump of one letting go.',
     ],
-    unfit: 'The country past this wall is for somebody nearer level %n. You are level %l.',
-    fellUnfit: 'That far out is country for level %n, and you are level %l. Come back stronger.',
+    unfit: ['What lives past this wall is a match for you, and a little over. Go through ready for it, or come back stronger.', 'The tracks in the mouth of the gap were made by nothing you have ever fought, and beaten. You are not up to the country past this wall. Come back stronger.'],
+    fellUnfit: 'You were a long way out past what you are up to yet. Come back stronger.',
     deep: [
       'The tracks in the snow on this side of the wall are bigger.',
       'There is less to hear on this side of the wall.',

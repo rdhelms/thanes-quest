@@ -408,11 +408,11 @@ function eagle(frame: number, act: Act): Sprite {
   return b.done(cx, g);
 }
 
-const CRUST: Ladder = [cell(R.ink, 0), cell(R.stone, 0), cell(R.rock, 0), cell(R.stone, 1), cell(R.grey, 0), cell(R.rock, 1), cell(R.stone, 3), cell(R.grey, 2)];
-const DULL: Ladder = [cell(R.ink, 0), cell(R.rock, 0), cell(R.stone, 1), cell(R.stone, 2), cell(R.stone, 2), cell(R.grey, 2), cell(R.stone, 3), cell(R.grey, 3)];
+export const CRUST: Ladder = [cell(R.ink, 0), cell(R.stone, 0), cell(R.rock, 0), cell(R.stone, 1), cell(R.grey, 0), cell(R.rock, 1), cell(R.stone, 3), cell(R.grey, 2)];
+export const DULL: Ladder = [cell(R.ink, 0), cell(R.rock, 0), cell(R.stone, 1), cell(R.stone, 2), cell(R.stone, 2), cell(R.grey, 2), cell(R.stone, 3), cell(R.grey, 3)];
 
 /** Slag, split as it cooled into slabs of no particular shape: how near a spot is to the edge of its slab, and how far down it (0 to 1). */
-function slab(x: number, y: number): { seam: number; low: number } {
+export function slab(x: number, y: number): { seam: number; low: number } {
   const [w, h] = [12, 8.6];
   const [cx, cy] = [Math.floor(x / w), Math.floor(y / h)];
   let [a, b, low] = [99, 99, 0];

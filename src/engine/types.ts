@@ -47,7 +47,8 @@ export interface LightDef {
   y: number;
   r: number;
   i: number;
-  kind: 'warm' | 'glow';
+  /** What it does to the stone it falls on: a fire's light, a rune's, or only the day's. */
+  kind: 'warm' | 'glow' | 'day';
 }
 
 export interface SceneDef {
@@ -91,7 +92,7 @@ export interface Faces {
 export type Held = 'bow' | 'spear' | 'axe' | 'rake' | 'buckets' | 'knife' | 'cup' | 'pen' | 'lamb' | 'shield';
 
 export interface CharSpec {
-  body?: 'human' | 'wolf' | 'bear' | 'deer' | 'sheep' | 'hare' | 'fox' | 'bird' | 'rat' | 'boar' | 'icebear' | 'lion' | 'wyrm' | 'redwyrm' | 'palewyrm' | 'sledge' | 'troll' | 'pike' | 'eagle' | 'cinderback';
+  body?: 'human' | 'wolf' | 'bear' | 'deer' | 'sheep' | 'hare' | 'fox' | 'bird' | 'rat' | 'boar' | 'icebear' | 'lion' | 'wyrm' | 'redwyrm' | 'palewyrm' | 'sledge' | 'troll' | 'pike' | 'eagle' | 'cinderback' | 'borer' | 'clawback' | 'owl' | 'clinker';
   /** Drawn this many times life size (1 if absent). For beasts, `skin` is the colour of the coat. */
   size?: number;
   skin: RampName;
@@ -662,7 +663,7 @@ export interface ItemDef {
    * cold legs ('legs'), half of the wind's bite ('wind'), a step in deep snow or a storm ('drifts').
    */
   keeps?: Kept[];
-  /** Worn, this kind of foe (an enemy id) sees the wearer only from half as far off. */
+  /** Worn, this kind of foe (an enemy id, or * for any) sees the wearer only from half as far off. */
   passes?: string;
   /** For arrows readied for the bow, one spent for each shot at a foe: how much harder they strike, and whether they burn. */
   arrow?: { power: number; burns?: boolean };
@@ -1083,6 +1084,8 @@ export interface TollDef {
   instead?: true;
   /** Said the first time, and once paid; with `goods` taken, `askGoods` and `paidGoods` instead. */
   ask: string; paid: string; askGoods?: string; paidGoods?: string;
+  /** Said to an offer of less than all of it (%o the offer, %n what there is), at a pass that was not made by hand. */
+  short?: string;
   /** Said to somebody with nothing they would take: `brokeHas` where the pack has something in it (%g). */
   broke: string; brokeHas?: string;
   /** Done then, after it is said: whatever else they will settle for. */
@@ -1203,6 +1206,21 @@ export interface FindDef {
   spares?: Record<string, string>[];
 }
 
+type FarLook = NonNullable<RegionDef['look']>;
+/** What past the first wall is one country's and no other's, by its look: fetched with what is under the ground. */
+export interface FartherDef {
+  /** What is put by there, in a chest or anything else. */
+  goods: Record<FarLook, { give: [string, number][]; say: string }[]>;
+  /** How each kind of find that holds something looks there, by its id. */
+  boxes: Record<string, Record<FarLook, string[]>>;
+  /** What a great landmark that is searched may give instead of what it says, one of these to each, by its kind. */
+  greats: Record<string, [string, number][][]>;
+  /** What was left behind in an empty house: for LOOK, how it is drawn, and as a thing to look at and to take. */
+  huts: Record<FarLook, { look: string; props: PropDef[]; nouns: string[]; x: number; y: number; thing: string; give: [string, number][]; took: string }[]>;
+  /** What is called out by whoever keeps a house, a ruin or a camp. */
+  keep: { roof: string[]; ruin: string[]; camp: string[] };
+}
+
 /**
  * A way down under the ground, met now and then out in the country: a barrow, a mine, a cellar.
  * Its way in stands in one cell, placed as a find is and written as one (the `way`), and is found
@@ -1242,6 +1260,8 @@ export interface VaultDef {
   variants?: Record<string, string>[];
   /** What fills in the same words once every one of `variants` has been told of somewhere else. */
   spare?: Record<string, string>;
+  /** With no way in of its own: the one under the towers of the far country that looks like this (CountryDef.look), past the first wall. */
+  land?: string;
   /**
    * The way in, out in the wild: where it stands (at the back of the picture, or on a free spot in
    * the foreground), and the door down, open while `open` holds, as a box about where it stands.
@@ -1685,6 +1705,8 @@ export interface FrontierDef {
   finds?: FindDef[];
   /** What a chest may hold besides a little silver: the things, by item id, and how they are told of ("two lumps of iron-stone"). */
   stores?: { give: [string, number][]; say: string }[];
+  /** What the far countries, by their look, have of their own of all this. */
+  farther?: FartherDef;
   /** Ways down, now and then, out in the country: each a short run of rooms under the ground. See VaultDef. */
   vaults?: VaultDef[];
   /**
@@ -1757,8 +1779,8 @@ export interface FrontierDef {
     trees: string[];
     /** Added to the description of the first place through a pass, where the country gets harder. */
     deep: Told;
-    /** Said at a way through a wall to somebody not up to what is past it, and to one who fell out there: %n the level it is fit for, %l theirs. */
-    unfit?: string;
+    /** Said at a way through a wall to somebody not quite up to what is past it, or nowhere near it; and to one who fell out there. */
+    unfit?: [string, string];
     fellUnfit?: string;
     /** How a description ends: when every side can be walked out of, and when not all can. */
     // Descriptions of the things generated country can hold. %s is filled in where it appears.

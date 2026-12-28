@@ -634,4 +634,4 @@ function jobLine(sim: Sim, typed: string, on: boolean): boolean {
 }
 
 /** What content's rules ask of all this by name. */
-greatHands.runs = { beastCast: castAbout, beastRuns: runs, beastFelled: felled, passBack };
+greatHands.runs = { ...greatHands.runs, beastCast: castAbout, beastRuns: runs, beastFelled: felled, passBack };

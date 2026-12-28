@@ -9,6 +9,7 @@ import { bandOf, countryAt, parseWild, roomOf, toward, wildId } from './frontier
 import { greatAt, greatHands, greatSpot, greatsNear, type Great } from './greats';
 import { isTop } from './land';
 import { overlook } from './outlook';
+import { mix } from './noise';
 import { all } from './rules';
 import type { Sim } from './sim';
 import { thawAt } from './thaw';
@@ -108,7 +109,8 @@ function have(sim: Sim, g: Great): void {
   if (use.boon) f[use.boon[0]] = Math.max(Number(f[use.boon[0]] ?? 0), sim.state.tick + use.boon[1]);
   const silver = use.silver ? use.silver * (1 + bandOf(c, g.X, g.Y)) : 0;
   const kit = use.kit?.find((it) => !p.inv[it]);
-  const got = [...(use.gives ?? []), ...(kit ? [[kit, 1] as [string, number]] : [])];
+  const lots = c.frontier!.farther?.greats[g.id];
+  const got = [...(lots?.[mix(g.X, g.Y, c.frontier!.seed, 4551) % lots.length] ?? use.gives ?? []), ...(kit ? [[kit, 1] as [string, number]] : [])];
   sim.say(out.filter(Boolean).join(' '));
   if (silver) sim.p.gold += silver;
   for (const [it, n] of got) sim.give(it, n);

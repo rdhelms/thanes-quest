@@ -813,6 +813,7 @@ const rules: Rule[] = [
   // Three coals from Halla's fire never get as far as the bridge.
   { enter: true, if: [{ has: 'coals' }, { flag: 'hearth.lit' }, { not: { at: ['village', 'inn', 'hall'] } }], do: [{ lose: 'coals' }, { say: "You unstop the horn to look. Halla's three coals have gone out in it, the way coals do that nobody feeds. There are fires enough in Hollowmere now. You tip them out into the snow." }] },
   { enter: true, if: [{ has: 'coals' }, { not: { at: ['village', 'inn', 'hall'] } }], do: [{ lose: 'coals' }, { say: "You unstop the horn to look. The three coals from Halla's fire are black and cold, all three, as she said they would be. You tip them out into the snow." }] },
+  { on: ['blow', 'blow windhorn'], if: [{ has: 'windhorn' }], do: [{ run: 'windhorn' }] },
   { on: ['blow', 'blow *'], do: [{ say: 'You breathe out. Your breath hangs in the air a moment, and drifts off.' }] },
   { on: ['temper', 'temper *'], do: [{ say: 'That is smith\'s work, and the only smith is Odd, in Hollowmere.' }] },
   { on: ['give sheep *'], if: [{ has: 'ewe' }, { not: { near: 'gorm' } }], do: [{ say: 'She has Gorm\'s notch in her ear, and there is nobody for a day in any direction who does not know it. She goes home to Gorm.' }] },

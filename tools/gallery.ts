@@ -41,7 +41,7 @@ if (mode === 'vaults') {
       });
     }
   for (const [k, v] of byPiece) console.log(k, v.length, v.slice(0, 4).join(' '));
-  for (const kind of ['barrow', 'mine', 'cellar', 'undercroft']) {
+  for (const kind of ['barrow', 'mine', 'cellar', 'undercroft', 'rootway', 'drowned', 'windstair', 'oldforge']) {
     const shots: Uint8Array[] = [];
     for (const [k, v] of byPiece) if (k.startsWith(kind + '.')) for (const id of v.slice(0, 3)) shots.push(shot(id, 160, 130, { gives: ['torch'], cmds: ['light torch'] }));
     sheet(`/tmp/gal/${process.env.OUT ?? "vault"}-${kind}.png`, shots, 3);

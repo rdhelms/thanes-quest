@@ -1385,14 +1385,17 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
     keptAt = [cx, cy];
     const beasts = dwellers.every((sp) => c.enemies[sp.kind]?.spec.body && c.enemies[sp.kind]!.spec.body !== 'human');
     const den = beasts && dwellers.some((sp) => sp.kind === 'bear');
-    const all = beasts ? (den ? f.keep.den : f.keep.kill) : biome === 'steading' ? f.keep.roof : biome === 'camp' ? f.keep.camp : f.keep.ruin;
+    const far = countryAt(c, X, Y) ? f.farther?.keep : undefined;
+    const by = biome === 'steading' ? 'roof' : biome === 'camp' ? 'camp' : 'ruin';
+    const all = beasts ? (den ? f.keep.den : f.keep.kill) : (far ?? f.keep)[by];
     // A warning that speaks of a bow is given only where one of them has one.
     const bow = dwellers.some((sp) => c.enemies[sp.kind]?.ai === 'archer');
     const fit = all.filter((w) => bow || !/\b(bow|arrow)\b/.test(w));
     // Nor is one that speaks of several, by one alone.
     const alone = fit.filter((w) => !/^Wolves|\bone of them\b/.test(w));
     const ways = dwellers.length > 1 || !alone.length ? fit : alone;
-    const warn = held?.warn ?? ways[Math.floor(kr() * ways.length)];
+    const drawn = kr();
+    const warn = held?.warn ?? (far && !beasts ? saidAt(ways, X, Y) : ways[Math.floor(drawn * ways.length)]);
     // Further out, some beasts do not wait to be come near. (Never those with a name of their own to be sent after, nor by a sight.)
     const odds = f.marches?.hunts ?? [];
     const hunts = beasts && !sight && stream(mix(X, Y, f.seed, 523))() < (odds[Math.min(odds.length - 1, bandOf(c, X, Y))] ?? 0);
@@ -1463,7 +1466,10 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
     band.forEach((kind, k) => {
       if (k === asks) kind = hold.toll!.keeper!;
       const off = (k - (band.length - 1) / 2) * 16;
-      const [x, y]: [number, number] = cross?.at?.[k] ?? (out === 'e' || out === 'w' ? [gx + (k % 2 ? -14 : 0) * (out === 'e' ? 1 : -1), gy + off * 0.7] : [gx + off * 1.4, gy + (k % 2 ? 6 : 0) * (out === 'n' ? 1 : -1)]);
+      // (North and south, the gap is no wider than three of them: the rest stand in a row behind, and nobody is left with their back to the rock.)
+      const back = Math.max(0, band.length - 3);
+      const [row, i] = k < back ? [back, k] : [band.length - back, k - back];
+      const [x, y]: [number, number] = cross?.at?.[k] ?? (out === 'e' || out === 'w' ? [gx + (k % 2 ? -14 : 0) * (out === 'e' ? 1 : -1), gy + off * 0.7] : [gx + (i - (row - 1) / 2) * 13, gy + (k < back ? 6 : -4 + (i % 2) * 2) * (out === 'n' ? -1 : 1)]);
       // Where they only keep their own ground beside the way, they are gone round, as anywhere in the wild.
       if (cross?.kept) {
         spawns.push({ id: `${id}:hold${k}`, kind, x: Math.round(x), y: Math.round(y), level: level + 1, respawn: f.respawn ?? 3000, post: cross.kept.post ?? 30, warn: cross.kept.warn, keeps: cross.kept.keeps });
@@ -1637,8 +1643,9 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
         const [chestLook, chestOpen] = theirs ? [one(f.text.chestKept!), one(f.text.chestKeptOpen!)] : [one(f.text.chest), one(f.text.chestOpen)];
         // One left behind is a rare thing; and what is in either is more often something to use than silver.
         const lies = !boxed && (theirs || (ends && leg!.trail.by === 'folk') || mix(X, Y, f.seed, 4531) % 100 < 45);
-        const goods = f.stores?.length && mix(X, Y, f.seed, 4537) % 100 < 82 ? f.stores[mix(X, Y, f.seed, 4543) % f.stores.length] : null;
-        const coins = goods ? Math.ceil(silver / 3) : silver;
+        const own = goodsAt(c, X, Y, 4543);
+        const goods = own ?? (f.stores?.length && mix(X, Y, f.seed, 4537) % 100 < 82 ? f.stores[mix(X, Y, f.seed, 4543) % f.stores.length] : null);
+        const coins = goods ? Math.ceil(silver / (own ? 2 : 3)) : silver;
         const opens = goods ? f.text.chestGoods!.replace('%g', goods.say).replaceAll('%s', String(coins)) : chestOpen.replaceAll('%s', String(silver));
         if (lies) things.push({ id: 'cache', nouns: ['chest'], x: at[0], y: at[1], reach: 28, icon: 'chest', try: ['open chest'], tryWhen: [{ if: [{ flag: `loot.${id}` }], try: [] }], look: chestLook, lookWhen: [{ if: [{ flag: `loot.${id}` }], look: f.text.chestEmpty }] });
         if (lies) rules.push(
@@ -1924,6 +1931,28 @@ export function chooseFind(c: Content, X: number, Y: number, biome: string, dept
   return def ? { def, roll, id: wildId(X, Y) } : null;
 }
 
+/** What is put by in this place, if it is in one of the far countries: that country's own. */
+function goodsAt(c: Content, X: number, Y: number, salt: number): { give: [string, number][]; say: string } | null {
+  const look = countryAt(c, X, Y)?.look;
+  const list = look && c.frontier!.farther?.goods[look];
+  return list ? list[mix(X, Y, c.frontier!.seed, salt) % list.length] : null;
+}
+
+/** ...and how a find that has it in it is told of there. A box that is broken open has half of the first thing left in it, and the rest comes of mending it. */
+function farWords(c: Content, X: number, Y: number, id: string): Record<string, string> {
+  const goods = goodsAt(c, X, Y, 4549);
+  const looks = goods && c.frontier!.farther!.boxes[id]?.[countryAt(c, X, Y)!.look!];
+  if (!goods || !looks) return {};
+  const said = (list: [string, number][]): string => list.filter(([, n]) => n > 0).map(([item, n]) => `${item}*${n}`).join(' ');
+  const [[first, n], ...more] = goods.give;
+  const half = Math.ceil(n / 2);
+  const silver = id === 'store' ? '' : ' silver*{half}';
+  return {
+    look: saidAt(looks, X, Y), take: said(goods.give) + silver, takeHalf: said([[first, half]]), half_: 'some of it', takeRest: said([[first, n - half], ...more]) + silver, rest_: 'the rest of it',
+    inside: `${silver ? 'Inside' : 'Under them'}: ${goods.say}.${silver && ' Below that is {half} silver.'}`, holds: goods.say, orun: `${goods.say[0].toUpperCase()}${goods.say.slice(1)}.`,
+  };
+}
+
 function placeFind(
   c: Content, chosen: { def: FindDef; roll: () => number; id: string }, level: number,
   layers: LayerDef[], props: PropDef[], things: ThingDef[], clear: (x: number, y: number, r: number) => boolean,
@@ -1957,7 +1986,7 @@ function placeFind(
   if (def.variants?.length) roll();
   const trinket = f.trinkets?.length ? f.trinkets[Math.floor(roll() * f.trinkets.length)] : '';
   const words: Record<string, string> = {
-    ...dealt(def.id, def.variants, def.spares?.length ? { ...def.spare, ...def.spares[mix(...parseWild(id)!, 4549) % def.spares.length] } : def.spare), here: id, purse: String(purse), half: String(Math.floor(purse / 2)),
+    ...dealt(def.id, def.variants, def.spares?.length ? { ...def.spare, ...def.spares[mix(...parseWild(id)!, 4549) % def.spares.length] } : def.spare), ...farWords(c, ...parseWild(id)!, def.id), here: id, purse: String(purse), half: String(Math.floor(purse / 2)),
     ...(trinket ? { trinket, trinketName: withArticle(c.items[trinket]?.name ?? trinket) } : {}),
   };
   // A variant's words may themselves hold words to fill in ("{purse} silver"): one more pass does them.

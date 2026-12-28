@@ -511,7 +511,7 @@ const store: FindDef = {
   ],
   thing: {
     nouns: ['cairn', 'menhir'],
-    look: 'A heap of stones, each as much as you could lift, fitted close so that a fox could not get its nose in: the way hunters put by what they cannot carry.',
+    look: '{look}',
     lookWhen: [{ if: [lifted], look: 'Stones, thrown about, with a hollow in the middle where something was kept. You have it.' }],
     knot: true, clue: 'look',
     try: ['lift the stones off'],
@@ -539,7 +539,10 @@ const store: FindDef = {
     { take: 'firewood*2 torch', takeHalf: 'firewood', half_: 'an armful of wood', holds: 'dry wood, and a torch', inside: 'Under them, two armfuls of split wood, bone dry, and a torch: a night\'s fire, for whoever was caught out here.' },
     { take: 'pelt snare*2', takeHalf: 'snare', half_: 'a snare', holds: 'a pelt, and two loops of wire', inside: 'Under them, a wolf pelt and two snares.' },
   ],
-  spare: { take: 'hareskin', takeHalf: 'hareskin', half_: 'a hareskin', holds: 'a hareskin', inside: 'Under them, a hareskin.' },
+  spare: {
+    look: 'A heap of stones, each as much as you could lift, fitted close so that a fox could not get its nose in: the way hunters put by what they cannot carry.',
+    take: 'hareskin', takeHalf: 'hareskin', half_: 'a hareskin', holds: 'a hareskin', inside: 'Under them, a hareskin.',
+  },
 };
 
 /** What a chest left out in the country may have in it, besides a little silver. */

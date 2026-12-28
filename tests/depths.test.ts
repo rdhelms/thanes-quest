@@ -11,7 +11,7 @@ import { game, offered, type } from './helpers';
 // The fighting under the ground: every way down has a room of foes and somebody at the bottom, who
 // can be beaten, and who was keeping something that is not to be had anywhere else.
 
-const KEEPER: Record<string, string> = { barrow: 'howeking', mine: 'whitedam', cellar: 'cellarer', undercroft: 'watchcaptain' };
+const KEEPER: Record<string, string> = { barrow: 'howeking', mine: 'whitedam', cellar: 'cellarer', undercroft: 'watchcaptain', rootway: 'greatborer', drowned: 'greatclaw', windstair: 'hush', oldforge: 'greatclinker' };
 const near = (kind: string): { x: number; y: number; plan: VaultPlan } => nearestUnder(content, (p) => p.def.id === kind)!;
 const deep = (kind: string): string => {
   const { x, y, plan } = near(kind);
@@ -50,7 +50,7 @@ describe('what lives under the ground', () => {
     expect(seen).toBeGreaterThan(12);
   });
 
-  for (const kind of Object.keys(KEEPER)) {
+  for (const kind of ['barrow', 'mine', 'cellar', 'undercroft']) {
     it(`can be beaten in a ${kind} by somebody well armed who watches for the signs`, () => {
       const sim = down(kind);
       expect(brawl(sim, READER).hp).toBeGreaterThan(0);

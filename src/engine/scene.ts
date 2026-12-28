@@ -221,7 +221,7 @@ export function lightPass(sc: Scene, lights: LightDef[], ambient: number): void 
         const f = l.i / (1 + (dx * dx + dy * dy * 2.2) / (l.r * l.r)) ** 1.25;
         tot += f;
         if (l.kind === 'warm') warm += f;
-        else glow += f;
+        else if (l.kind === 'glow') glow += f;
       }
       tot *= 1 - 0.22 * Math.pow(Math.abs(x - 160) / 160, 2.4);
       const i = y * PW + x;
