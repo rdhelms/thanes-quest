@@ -216,3 +216,10 @@ On the way a camp by the wall with nobody in it but one of the dead, walking thr
 DOESN'T FIT: TALK TO THE DEAD = "It has turned off its way to come at you." It hadn't. The next message says it "has not seen you", and it walks off.
 Then the pass. A cut in the cliff, a chain across it, a roofless stone house, three men. The board: "A CART, TWO PENCE. A BEAST, A PENNY. A SOUL ON FOOT, NOTHING." and over it in chalk, "ALL OF IT." Talk to him: "All of it. That's 203 silver and 4 red draughts. There's a man at the Ferry who buys skins. Then the chain comes down." He counted my purse. I love this. This is what a border should be: a locked door with people in it and more than one key. I can think of four ways through already: pay; hide my silver somewhere first and walk up poor; fight three men; or that other notch in the west with the shapes lying across it.
 Persona: I'm level 6 with a dead king's sword. I'm going to fight.
+
+
+### 3:39 Through the pass
+Fought them. Three at once at level 6, lost 9% health. Easier than I wanted for a border post. "The last of the reavers goes down, and nobody is minding the toll-house." The chain is down in the picture and the board knocks in the wind. The world changed because of me. 
+DOESN'T FIT (big one): the two on their feet fought me and I killed them. The boss of the three stayed SITTING ON THE CHAIN, on the ground at my feet, the whole time, and when they were both dead the button said "Pay 209 silver and 5 red draughts", and he jerked his thumb at the board and gave me the same speech. Bodies already gone. Kept shot: reaver-still-sitting.png. This was my favourite place outside the barrow and it went from drama to comedy.
+DOESN'T FIT: shot three arrows at them first. "It stops in the rock, short of them." None of the three so much as turned round, and the buttons still offered "Sleep by the fire" (their fire).
+DOESN'T FIT: READY SWORD picked the captain's sword though the last one I'd held was the king's.
