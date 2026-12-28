@@ -29,3 +29,20 @@ TOLD: wolves west of the square in pinewood; robbers three of them, in the hollo
 
 03:05 (clock 0:23). In the pinewood: a wolf and a collared grey dog running as a pair. Halla had said Toke's dog was Ash. I typed "call ash" and she came, belly to the snow, nose in my hand. THAT is why I like parsers. First real smile. (A button "Call the dog" was there too, but I'd have missed the name thing.)
 Odd: "you are noticed now. The children of Hollowmere shout about what you did last." I hadn't done anything but talk to people. Renown for conversation is a bit cheap.
+
+Clock 0:26. Took Ash to Toke. "She didn't know me... I had her clear, and I didn't draw." The bite in his hand was HIS dog. Dead good little story, two minutes long, no speech. Got the bow, no kill. This is the best early side quest I've played in a while.
+GO TO HOLLOWMERE walks you there in one go once you know the way. Good, no backtracking.
+
+Clock 0:33. The robbers: the big man won't get up, the sack never opened ("You don't eat seed"). I typed OFFER THEM WORK. Carried their words to Gorm: "What does a man who's got no field want with seed grain? ... He wants a field." Going back with his offer. Talking your way through a "kill the bandits" quest and it's better than the fight. Reminds me of the good bits of Quest for Glory.
+DOESN'T FIT: typing "offer them work" at the robbers with 0 silver: "The big man looks at the silver, and does not take it. 'And buy what with it?'" I have no silver. Only noticed it; still a hint in the right direction ("It's ground we want").
+
+Clock 0:38. Robbers sorted without a blow: "Halves," he says. "He'll be robbed." The youngest gives me her sock of silver. Gorm: "There's three more to feed now, so you'll not get the cheese." Funny and right. 57 silver, night falling. This hour is well above what I expected of a free browser game.
+Small: when I came back to the camp the line "That's near enough... We've nothing you'd want, and nothing to spare" was still at the bottom, under the scene where they accept.
+"There is nobody like that here"/"Gorm is not here" when I type too quickly as the room loads: the tool's fault mostly.
+
+Clock 0:41. Bed, torch, pot. "You sleep... under a fur that has opinions of its own... only slightly bitten." Good voice. Rested gives a learning bonus: straight from Skyrim, fine.
+TOLD: Halla, selling a torch: "There are vaults out there, they say, under the old towers." OK, that's my cue. Towers.
+Parser: "buying and selling" (the exact words of the menu) -> 'The game does not know the word "buying"'. "buy" alone silently bought an ale.
+
+03:30 (clock 0:43). Kitted out: iron sword, shield, bow, torch, red draught, pot, flint, log. 5 silver. That's "enough to survive". Off south.
+DOESN'T FIT: the bag says "For the road: ... no fires" although I carry flint and steel and the dry log that the woodpile said "is enough to lay a fire with". Only noticed.
