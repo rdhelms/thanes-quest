@@ -14,13 +14,17 @@ export const natives: NativesDef = {
   },
   odds: { beasts: 0.8, dead: 0.45 },
   fewer: 0.25,
+  heaps: [
+    { look: 'A heap of things that do not belong together: a kettle, a cartwheel, one good boot, a sword. The rock beside it has a nose.', had: 'You go through the heap. There are {n} silver in the kettle. The rock does not say anything.', left: 'What is left of the heap is mostly boots.' },
+    { look: 'A heap: four doors, a churn, half a boat, and a lot of spoons. The rock beside it has its elbow on one of the doors.', had: 'You lift the doors off one at a time. Somebody\'s purse is nailed to the back of the third, with {n} silver in it.', left: 'What is left of the heap is doors, and spoons.' },
+    { look: 'Sledge runners, stacked by size, and everything that was on the sledges in a heap beside them. The rock by the heap has moss in its ears.', had: 'You go through what was on the sledges. There are {n} silver in a mitten.', left: 'What is left is runners, and one mitten.' },
+    { look: 'Helmets, a couple of dozen, set out in rows in the snow with a stone in each. The rock at the end of the rows has a very large nose.', had: 'You tip the stones out. Under one of them, for some reason, are {n} silver.', left: 'Helmets, not in rows any more.' },
+    { look: 'A heap of bells: sheep bells, sledge bells, and one that must have come off a boat. There is moss on the rock beside it, and not on the bells.', had: 'You go through it with one hand and hold the clappers with the other. There are {n} silver in the boat\'s bell. The rock has not moved.', left: 'What is left of the heap rings if you breathe on it.' },
+  ],
   words: {
     wakes: 'It is dark, and the rock stands up.',
     light: 'The light gets to the troll. It stops where it is, and goes grey from the feet up.',
     rock: 'It is a rock. It has a nose, but it is a rock.',
-    heap: 'A heap of things that do not belong together: a kettle, a cartwheel, one good boot, a sword. The rock beside it has a nose.',
-    heapLeft: 'What is left of the heap is mostly boots.',
-    heapHad: 'You go through the heap. There are {n} silver in the kettle. The rock does not say anything.',
     robbed: 'Something has followed you, for its kettle.',
     under: 'It is under a foot of ice.',
     flung: 'The word goes through the ice, and the pike comes up with it.',
@@ -55,6 +59,12 @@ export const nativeEnemies: Record<string, EnemyDef> = {
     look: 'A rock, mossy on top, with two little firs on it and snow in its lap. It has a very large nose.',
     kills: '',
     about: ['There is a mossy rock here, sitting with its arms round its knees.', 'There are mossy rocks here, sitting with their arms round their knees.'],
+    lookWhen: [{ if: [{ any: [{ flag: 'troll.lit' }, { flag: 'beat.troll' }] }], look: 'It is not a rock. You have met one of these standing up. It will be a rock until it is dark, and not a moment longer.' }],
+    also: [
+      { look: 'A rock with a ledge on it, and under the ledge two holes, side by side. There is hair in the holes.', about: ['A tall rock is here, lying along a bank with its chin on its hands.', 'Tall rocks are here, lying along a bank with their chins on their hands.'] },
+      { look: 'A rock, grey, and green on the north side, like any other. A bird has nested on it, and has been let. Some way down is a nose.', about: ['There is a rock here, taller than the snow round it, that has been warm enough to melt a ring for itself.', 'There are rocks here, taller than the snow round them, and each has melted a ring for itself.'] },
+      { look: 'It is the size of a house and the shape of somebody thinking. The snow has not lain on the nose.', about: ['A great rock stands here on its own, leaning a little, like somebody thinking.', 'Great rocks stand here, leaning a little, like people thinking.'] },
+    ],
   },
   pike: {
     id: 'pike', name: 'black pike', nouns: ['pike'], ai: 'melee', temper: 'pike', reach: 40, girth: 22, fearless: true, firm: true, alone: true, hp: 30, dmg: 7.5, speed: 1.7, run: 2.3,

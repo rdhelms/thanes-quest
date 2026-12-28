@@ -280,7 +280,7 @@ export const farther: FartherDef = {
       'A reaver looks at you through what used to be a window, with his arms on the sill, like somebody at home. "Not today," he says. Go round.',
       '"One step," says somebody among the stones. "I\'ve a bet on it." Nobody says which way the bet goes. Keep your distance.',
       '"We don\'t want any," calls one of them, before you have said a word. Keep going, by the outside, and they will leave it at that.',
-      'They have built the wall up again, on the side you are on, a stone at a time, as high as a man\'s chest. A spear is lying along the top. Go round, and it can go on lying there.',
+      'One of them is asleep in the open, and the rest are taking turns to drop snow on him. They all stop when they see you. Go round, and they will get back to it.',
       '"Who\'s that?" says a voice. "Nobody," says another. "Tell him to go round, then." "Go round!" It seems the best thing all about.',
     ],
     camp: [

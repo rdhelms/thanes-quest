@@ -334,7 +334,7 @@ const enemies: Record<string, EnemyDef> = {
   whitehart: {
     id: 'whitehart', name: 'white hart', nouns: ['stag', 'whitehart'], ai: 'prey', hp: 13, dmg: 0, speed: 2.9,
     does: {
-      bow: [{ do: [{ set: 'hart.bowed' }], say: 'You bow. The white hart looks at you for as long as it takes, and then the great head goes down, antlers and all, and comes up again. It may only have been after something to eat.' }],
+      bow: [{ if: [{ flag: 'hart.again' }], say: 'You bow. So does it. You have both got better at this.' }, { if: [since('hart.bowed')], do: [{ set: 'hart.again' }, { give: 'shedantler' }], say: 'You bow. It has its head down before yours is up. Then it moves off a step, and where it was standing an old antler is lying, dug up out of the snow. You take it. It seems to be what is wanted.' }, { if: [{ flag: 'hart.bowed' }], say: 'You bow again. It has done its part, and goes on looking at you.' }, { do: [{ set: 'hart.bowed' }], say: 'You bow. The white hart looks at you for as long as it takes, and then the great head goes down, antlers and all, and comes up again. It may only have been after something to eat.' }],
       talk: [{ say: 'You say good day to it, there being nobody about to hear. One ear comes round to you, and stays.' }],
       pray: [{ say: 'You go down on one knee. When you look up it has come a step nearer, or the light has changed.' }],
       give: [{ say: 'You hold it out on the flat of your hand. The white hart looks at it, and at you, very kindly, and stays where it is.' }],
@@ -347,6 +347,8 @@ const enemies: Record<string, EnemyDef> = {
     spec: { body: 'deer', size: 1.4, skin: 'cream', hair: 'cream', hairStyle: 'short', tunic: 'cream', legs: 'cream', boots: 'cream' },
     look: 'A hart as white as the drifts, and half as tall again as any deer has a right to be. It lifts its head and looks straight at you, without fear, the way a king looks at somebody who has come to ask for something.',
     about: ['A white hart is standing in the snow, half as tall again as any deer, looking at you.', '%s are standing in the snow, looking at you.'],
+    aboutWhen: [{ if: [since('hart.bowed')], about: ['The white hart is here. It lifts its head, sees who it is, and goes on eating.', 'The white hart is here, and it is not alone.'] }],
+    lookWhen: [{ if: [since('hart.bowed')], look: 'The white hart, and no other: you would know it anywhere. By the look of it, it would know you.' }],
     kills: '',
     death: [{ give: 'antlers' }, { give: 'venison', n: 2 }, { set: 'hart.killed' }, { say: 'The white hart runs a dozen strides with your arrows in it, and then, quite slowly, kneels. You stand over it for a long time before you take out your knife. Hunters in this country go their whole lives without seeing one.' }],
   },

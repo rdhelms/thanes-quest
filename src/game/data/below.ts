@@ -9,6 +9,9 @@ const flag = (f: string): Cond => ({ flag: f });
 const not = (c: Cond): Cond => ({ not: c });
 const near = (id: string, d?: number): Cond => (d ? { near: id, d } : { near: id });
 const has = (id: string): Cond => ({ has: id });
+/** Something big enough to break in with, rather than cut; and how that is said of a thing. */
+const HEAVY: Cond = { any: [has('clawhammer'), has('anvilfist'), has('timbermaul')] };
+const SWUNG = (...nouns: string[]): string[] => nouns.flatMap((n) => [`attack ${n}`, `chop ${n}`, `use hammer ${n}`]);
 const knows = (k: string): Cond => ({ knows: k });
 const QUIET: Cond = { quiet: true };
 const BUSY: Cond = { quiet: false };
@@ -512,6 +515,8 @@ const spillRoom: VaultPiece = {
     { on: ['use torch tarn', 'light tarn torch', 'melt tarn torch'], if: [not(thawed), has('torch')], do: [{ run: 'pass', arg: 300 }, { set: '{room}.thawed' }, { say: 'You hold the torch to the ice and walk it along, and the ice sweats and sags and gives way a finger at a time. The torch is burned to a stub before there is a way across; but there is.' }] },
     { on: ['light', 'light tarn', 'use flint', 'use flint tarn', 'melt tarn', 'melt', 'warm tarn'], if: [not(thawed), has('flint')], do: [{ run: 'pass', arg: 400 }, { set: '{room}.thawed' }, { set: 'hero.pose', to: 'sit' }, { say: 'You take staves from a broken cask and make a fire on the ice, and move it along as the ice gives under it. It is most of an hour, and the cellar fills with steam, but the ice goes to a puddle from wall to wall.' }] },
     { on: ['melt tarn', 'melt'], if: [not(thawed)], do: [{ say: 'You have nothing to melt it with. A fire would do it, given time.' }] },
+    { on: SWUNG('tarn'), if: [not(thawed), HEAVY, BUSY], do: [{ say: 'Not with that about.' }] },
+    { on: SWUNG('tarn'), if: [not(thawed), HEAVY], do: [{ run: 'pass', arg: 120 }, { set: '{room}.thawed' }, { sound: 'break.ice' }, { say: 'You start at the near side and go across it like somebody driving fence posts. The ridges go to lumps, and the lumps go to gravel, and there is a road through it as wide as a cart.' }] },
     { on: ['chop tarn', 'attack tarn', 'dig tarn'], if: [not(thawed), { armed: false }], do: [{ say: EDGELESS }] },
     { on: ['chop tarn', 'attack tarn', 'dig tarn'], if: [not(thawed)], do: [{ run: 'pass', arg: 800 }, { set: '{room}.thawed' }, { say: 'You cut steps in it, one at a time, and then a path, ridge by ridge. It is two hours, and your arms ache, and the edge of your blade is not what it was; but there is a way across.' }] },
     { on: ['veth'], if: [not(thawed)], do: [{ say: 'VETH. The ice cracks from end to end with a noise like a shot, and stays exactly where it is, in more pieces.' }] },
@@ -543,6 +548,7 @@ const doorRoom: VaultPiece = {
     { on: ['open door', 'open lock', 'push door', 'pull door', 'enter door'], if: [not(unlocked), near('door', 60)], do: [{ say: 'Locked. Whoever has the key took it with them. A blade would get round the lock, in time; or a word that opens things.' }] },
     { on: 'veth', if: [not(unlocked), near('door', 160)], do: [{ set: '{here}.unlocked' }, { sound: 'take' }, { say: 'VETH. The lock jumps in the door like something alive, and the bolt goes back with a bang, and the door swings in on the dark.' }] },
     { on: ['chop door', 'attack door', 'chop lock', 'attack lock', 'use hatchet door', 'use hatchet lock'], if: [not(unlocked), near('door', 60), BUSY], do: [{ say: 'Not with that about.' }] },
+    { on: SWUNG('door', 'lock'), if: [not(unlocked), near('door', 60), HEAVY], do: [{ run: 'pass', arg: 40 }, { set: '{here}.unlocked' }, { sound: 'fall' }, { say: 'Three blows on the lock. At the first it rings, and at the second it rattles, and at the third it is on the floor on the other side. The door swings in on the dark after it.' }] },
     { on: ['chop door', 'attack door', 'chop lock', 'attack lock'], if: [not(unlocked), near('door', 60), { armed: false }], do: [{ say: EDGELESS }] },
     { on: ['chop door', 'attack door', 'chop lock', 'attack lock', 'use hatchet door', 'use hatchet lock'], if: [not(unlocked), near('door', 60)], do: [{ run: 'pass', arg: 600 }, { set: '{here}.unlocked' }, { say: 'You cut into the oak round the lock, a chip at a time. Good oak, and old, and it does not want to. It is the best part of an hour and a half before the lock comes away in your hand with a lump of door round it, and the door swings in on the dark.' }] },
     { on: ['knock door', 'knock'], if: [not(unlocked)], do: [{ say: 'You knock. Nobody answers. You were not expecting anybody to, and you find you had been listening all the same.' }] },

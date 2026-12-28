@@ -23,7 +23,7 @@ import { FACED, type Shell } from './shell';
 import { DAY_LENGTH, type Sim } from './sim';
 import { mainGround, showing } from './walk';
 import { countryOf } from './works';
-import type { Act, CharSpec, Dir, EnemyDef, Faces, Look, SceneDef, Shot } from './types';
+import type { Act, ActorState, CharSpec, Dir, EnemyDef, Faces, Look, SceneDef, Shot } from './types';
 
 export const SW = 320;
 export const SH = 200;
@@ -91,6 +91,9 @@ function losePoints(fb: Uint8Array, top: number, i: number, x: number, to: numbe
     if (across[x] + along[foot & 1023] > far * Math.abs(far)) fb[i + top] = pale[i];
   }
 }
+
+/** Something here that takes a whole fight to bring down, and has its name across the top of the picture. */
+const great = (sim: Sim): ActorState | undefined => sim.rs.actors.find((a) => a.kind === 'enemy' && a.act !== 'dead' && (sim.content.enemies[a.ref]?.ai === 'boss' || (a.ai.seen > 0 && !(a.ai.post > 0 && a.act === 'sit') && !!sim.content.enemies[a.ref]?.phases)));
 
 /** The points of a sprite that are drawn, each twice its place, and one more at the edge. */
 const pointsOf = new WeakMap<Sprite, number[]>();
@@ -498,6 +501,48 @@ export class Renderer {
     let [n, over] = [0, 0];
     this.eachOf(s, (i, k) => (n++, this.fb[i] !== s.at[k] && over++));
     if (over > n * 0.25) this.eachOf(s, (i, k, edge) => void (this.fb[i] = edge ? UI.white : s.at[k]));
+  }
+
+  /**
+   * What each foe has left, over its head, and over that what it is about to do. No two are put in the
+   * same place: whatever would come over another goes above it.
+   */
+  private signs(items: { y: number; draw: () => void }[], cues: { cue: string; ink: number; x: number; y: number; soon: number }[], hurts: { x: number; y: number; k: number }[], sim: Sim): void {
+    const taken: number[][] = [];
+    // The name of a great one, and its health, go across the top.
+    const roof = great(sim) ? PIC_Y + 22 : PIC_Y + 1;
+    const hit = (x: number, y: number, w: number, h: number): number[] | undefined => taken.find(([a, b, c, d]) => x < a + c && a < x + w && y < b + d && b < y + h);
+    const put = (x: number, y: number, w: number, h: number): [number, number] => {
+      let at: number[] | undefined;
+      for (let n = 0; n < 8 && (at = hit(x, y, w, h)); n++) {
+        if (at[1] - h - 1 >= roof) y = at[1] - h - 1;
+        // No more room above: to the side of it.
+        else x = x + w / 2 < at[0] + at[2] / 2 ? at[0] - w - 1 : at[0] + at[2] + 1;
+      }
+      taken.push([x, y, w, h]);
+      return [x, y];
+    };
+    const inView = (x: number, w: number): number => Math.max(this.view.x + 3, Math.min(this.view.x + this.view.w - w - 3, x));
+    for (const { x, y, k } of hurts) {
+      const [left, top] = put(x - 11, y, 22, 5);
+      // Big enough to read on a phone: what a blow took off it shows at once.
+      items.push({ y: 999, draw: () => (this.fill(left, top, 22, 5, UI.black), this.fill(left + 1, top + 1, 20, 3, UI.grey), this.fill(left + 1, top + 1, Math.max(1, Math.round(20 * k)), 3, UI.health)) });
+    }
+    // Whatever is about to land has the first of the room there is, and then whoever is open.
+    for (const { cue, ink, x, y } of cues.sort((a, b) => a.soon - b.soon)) {
+      const big = cue === '!' ? 2 : 1;
+      const [tall, long] = [big === 1 ? 12 : 18, cue.length * 8 * big - (big === 2 ? 5 : 0) + 4];
+      const over = (w: number): [number, number] => [inView(x - (w >> 1), w), Math.max(roof, y - tall)];
+      // All of it is kept in view, however little of the picture is: on a phone that is less than half.
+      // (The word is a long one: where it would come over anybody else's sign, three stars say it.)
+      const stars = big === 1 && (cues.length > 1 || !!hit(...over(long), long, tall));
+      const w = stars ? 25 : long;
+      const [wx, wy] = put(...over(w), w, tall);
+      items.push({ y: 998, draw: () => (this.fill(wx, wy, w, tall, ink), this.fill(wx + 1, wy + 1, w - 2, tall - 2, UI.black), stars ? [5, 12, 19].forEach((s, i) => this.star(wx + s, wy + (i === 1 ? 5 : 6))) : drawText(this.fb, SW, wx + 2, wy + 2, cue, ink, -1, big)) });
+    }
+  }
+  private star(x: number, y: number): void {
+    for (const [dx, dy] of [[0, 0], [1, 0], [-1, 0], [0, 1], [0, -1], [2, 0], [-2, 0], [0, 2], [0, -2]]) this.fill(x + dx, y + dy, 1, 1, dx || dy ? UI.gold : UI.white);
   }
 
   private groundShadow(sc: Scene, ax: number, ay: number, rx: number): void {
@@ -1157,6 +1202,8 @@ export class Renderer {
     };
     const wanted = dark || shell.modal ? undefined : shell.wanted;
     if (wanted) mark(wanted.x, wanted.y);
+    const cues: { cue: string; ink: number; x: number; y: number; soon: number }[] = [];
+    const hurts: { x: number; y: number; k: number }[] = [];
     for (const a of sim.leaving.length ? [...sim.rs.actors, ...sim.leaving.map((l) => l.a)] : sim.rs.actors) {
       const char = a.kind === 'npc' ? sim.content.chars[a.ref] : undefined;
       // Somebody who looks different for what has happened (no muffler, now) has a drawing for each way they look.
@@ -1189,28 +1236,16 @@ export class Renderer {
         const def = sim.content.enemies[a.ref];
         const m = a.kind === 'enemy' ? moveOf(sim, a, def) : undefined;
         const ink = cue === '!' ? (!m ? UI.gold : !met(sim, def, m) ? UI.white : m.answer === 'aside' ? UI.health : m.answer === 'guard' ? UI.gold : UI.grey) : UI.white;
-        const big = cue === '!' ? 2 : 1;
-        const tall = big === 1 ? 10 : 16;
-        const w = cue.length * 8 * big - (big === 2 ? 5 : 0);
-        // All of it is kept in view, however little of the picture is: on a phone that is less than half.
-        const wx = Math.max(this.view.x + 3, Math.min(this.view.x + this.view.w - w - 3, Math.round(a.x) - (w >> 1)));
         // (The word is long enough to come over whoever is at it, and so goes above their head as well.)
-        const wy = Math.max(PIC_Y + 1, Math.round(a.y) - Math.max(head(), big === 1 ? 41 : 0) - 2 - 8 * big + PIC_Y);
-        items.push({ y: 998, draw: () => (this.fill(wx - 2, wy - 2, w + 4, tall + 2, ink), this.fill(wx - 1, wy - 1, w + 2, tall, UI.black), drawText(fb, SW, wx, wy, cue, ink, -1, big)) });
+        cues.push({ cue, ink, x: Math.round(a.x), y: Math.round(a.y) - Math.max(head(), cue === '!' ? 0 : 41) - 2 + PIC_Y, soon: cue === '!' ? 0 : 1 });
+        // With several of them about, or in the dark, whoever is about to strike is edged in the colour of it.
+        if (cue === '!' && (this.night > 0.5 || sim.rs.actors.some((b) => b !== a && hostile(sim, b) && Math.hypot(b.x - a.x, (b.y - a.y) * 2) < 70))) {
+          const sp = this.sprite(low ? `${a.ref}-${a.ai.phase}` : a.ref, spec, a.dir, a.act, a.frame);
+          const flip = a.dir === 'left';
+          items.push({ y: a.y + 0.01, draw: () => this.eachOf({ sp, x: Math.round(a.x) - (flip ? sp.w - 1 - sp.ox : sp.ox), y: Math.round(a.y) - sp.oy - Math.round(a.ai.alt ?? 0) + PIC_Y, flip }, (i, _, edge) => void (edge && (this.fb[i] = ink))) });
+        }
       }
-      if (!dark && a.act !== 'dead' && a.hp < full) {
-        const top = Math.max(1, Math.round(a.y) - head() - 2);
-        const left = Math.round(a.x) - 11;
-        items.push({
-          y: 999,
-          draw: () => {
-            // Big enough to read on a phone: what a blow took off it shows at once.
-            this.fill(left, top + PIC_Y, 22, 5, UI.black);
-            this.fill(left + 1, top + PIC_Y + 1, 20, 3, UI.grey);
-            this.fill(left + 1, top + PIC_Y + 1, Math.max(1, Math.round((20 * Math.max(0, a.hp)) / full)), 3, UI.health);
-          },
-        });
-      }
+      if (!dark && a.act !== 'dead' && a.hp < full) hurts.push({ x: Math.round(a.x), y: Math.max(1, Math.round(a.y) - head() - 2) + PIC_Y, k: Math.max(0, a.hp) / full });
       // A blow that lands shows where it landed: a burst of white on the one struck.
       if (!dark && a.kind === 'enemy' && a.ai.flash > 0) {
         const hx = Math.round(a.x);
@@ -1227,6 +1262,7 @@ export class Renderer {
         });
       }
     }
+    this.signs(items, cues, hurts, sim);
     // In the dark you can still just make out yourself.
     if (dark) items.push({ y: p.y, draw: () => this.drawSprite(sc, this.sprite(...this.heroLook(sim), p.dir, p.act, p.frame), p.x, p.y, p.dir === 'left', 3, false) });
     if (!dark) {
@@ -1304,7 +1340,7 @@ export class Renderer {
     this.foot.set(under);
     // Come to a place with a name of its own: the name, large, across the top of the picture.
     // (Not across the health of anything that has some.)
-    const boss = dark ? undefined : sim.rs.actors.find((a) => a.kind === 'enemy' && a.act !== 'dead' && (sim.content.enemies[a.ref]?.ai === 'boss' || (a.ai.seen > 0 && !(a.ai.post > 0 && a.act === 'sit') && !!sim.content.enemies[a.ref]?.phases)));
+    const boss = dark ? undefined : great(sim);
     const ban = shell.banner;
     if (ban && !boss && shell.uiTick < ban.until && !shell.modal) {
       const { x: vx, w: vw } = this.view;
@@ -1341,7 +1377,8 @@ export class Renderer {
     if (shell.yourMove && !shell.modal && !this.bare && sim.content.fight) {
       const said = sim.content.fight.words.yours;
       const w = said.length * 8 + 6;
-      const x = this.view.x + ((this.view.w - w) >> 1);
+      // (Beside the name of anything great enough to have that up there.)
+      const x = boss ? this.view.x + this.view.w - w - 2 : this.view.x + ((this.view.w - w) >> 1);
       this.fill(x, PIC_Y + 3, w, 12, UI.gold);
       this.fill(x + 1, PIC_Y + 4, w - 2, 10, UI.black);
       drawText(fb, SW, x + 3, PIC_Y + 5, said, UI.gold, -1);
@@ -1482,7 +1519,7 @@ export class Renderer {
     // Something that takes a whole fight to bring down gets its name and its health across the top.
     if (boss) {
       const name = sim.content.enemies[boss.ref].name;
-      const w = Math.min(160, this.view.w - 16);
+      const w = Math.min(152, this.view.w - 16);
       const x0 = this.view.x + ((this.view.w - w) >> 1);
       const full = boss.ai.max ?? sim.content.enemies[boss.ref].hp;
       this.fill(x0 - 1, PIC_Y + 3, w + 2, 7, UI.black);

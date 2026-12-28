@@ -17,7 +17,7 @@ import { routeTo } from './walk';
 import type { Sim } from './sim';
 import { countryOf } from './works';
 import { beastAI } from './wildlife';
-import { AGAIN, ROOM, answers, isMan, beaten, beatenAI, begins, chases, bereft, between, cleared, comesAgain, dashes, demands, flank, handsUp, hemmed, keptOff, leftAlone, letsGo, moveOf, read, scent, shake, shown, solid, stopped, standsOff, taught, temperOf, wasted, wounded, opened, shows, windOf } from './foes';
+import { AGAIN, ROOM, answers, isMan, beaten, beatenAI, begins, chases, bereft, between, cleared, comesAgain, dashes, demands, flank, handsUp, hemmed, keptOff, leftAlone, letsGo, moveOf, read, scent, shake, shown, solid, stopped, covered, standsOff, taught, temperOf, wasted, wounded, opened, shows, windOf } from './foes';
 import type { ActorState, Dir, EnemyDef, Mod, MoveDef, Shot } from './types';
 
 /** Beasts with something to eat again look up from less far off: the thaw has given them back their deer. */
@@ -304,6 +304,29 @@ const roomFor = (def: EnemyDef, x: number): number => { const g = def.girth ? de
 /** The way to face something this far off: across, unless it is nearly straight above or below. */
 const towards = (dx: number, dy: number): Dir => (Math.abs(dx) >= Math.abs(dy) * 1.5 ? (dx >= 0 ? 'right' : 'left') : dy > 0 ? 'down' : 'up');
 
+const apart = (sim: Sim, a: ActorState): number => Math.hypot(a.x - sim.p.x, (a.y - sim.p.y) * 2);
+/** How far apart two of them stand, side by side, for there to be all of each to be seen. */
+const beside = (sim: Sim, a: ActorState, b: ActorState): number => [a, b].reduce((n, x) => { const { spec, girth } = sim.content.enemies[x.ref]; return n + (girth ?? (spec.body && spec.body !== 'human' ? 11 : 8) * Math.min(1.5, spec.size ?? 1)); }, 0);
+
+/** How long one of them waits behind another before going round to the player's other side. */
+const WAITS = 40;
+/**
+ * Where there is somebody between it and the player already, on the same side, it does not stand inside
+ * them: it waits behind, out of reach, and goes round if there is a way round and nobody there.
+ * Where it would rather be, or nothing if there is nobody in its way.
+ */
+function behind(sim: Sim, a: ActorState, stand: number): { x: number; round: boolean } | null {
+  const p = sim.p;
+  const side = Math.sign(a.x - p.x) || 1;
+  const others = sim.rs.actors.filter((b) => b !== a && hostile(sim, b) && !coming(b) && b.ai.seen > 0 && !(b.ai.post > 0) && !sim.content.enemies[b.ref]?.habit);
+  const before = others.filter((b) => (Math.sign(b.x - p.x) || 1) === side && Math.abs(b.y - a.y) < 14 && (apart(sim, b) < apart(sim, a) || (apart(sim, b) === apart(sim, a) && b.id < a.id)));
+  const next = before.sort((b, c) => apart(sim, c) - apart(sim, b))[0];
+  if (!next || Math.abs(next.x - p.x) + beside(sim, a, next) <= stand + 2) return (a.ai.held = 0), null;
+  a.ai.held = (a.ai.held ?? 0) + 1;
+  const round = a.ai.held > WAITS && !(a.ai.barred > 5) && !covered(sim) && !sim.state.flags.gentle && !others.some((b) => Math.sign(b.x - p.x) === -side && apart(sim, b) < 70);
+  return { x: p.x + side * (Math.abs(next.x - p.x) + beside(sim, a, next) + 1), round };
+}
+
 const nearest = <T extends { x: number; y: number }>(sim: Sim, list: T[]): T | undefined => {
   const p = sim.p;
   let best: T | undefined;
@@ -326,8 +349,11 @@ function turnToFoe(sim: Sim, how: 'swing' | 'guard'): void {
   if (!foes.length) return;
   if (how === 'swing') {
     const reach = swingReach(sim);
-    if (foes.some((a) => within(sim, p.dir, a, reach))) return;
-    const near = nearest(sim, foes.filter((a) => (['left', 'right', 'up', 'down'] as const).some((d) => within(sim, d, a, reach))));
+    const can = foes.filter((a) => (['left', 'right', 'up', 'down'] as const).some((d) => within(sim, d, a, reach)));
+    // (Whatever has been left open is what a blow is for, whoever else is nearer.)
+    const wide = can.filter((a) => a.ai.open > 0);
+    if ((wide.length ? wide : foes).some((a) => within(sim, p.dir, a, reach))) return;
+    const near = nearest(sim, wide.length ? wide : can);
     if (near) p.dir = towards(near.x - p.x, near.y - p.y);
     return;
   }
@@ -893,7 +919,8 @@ function enemyAI(sim: Sim, a: ActorState, def: EnemyDef): void {
       ai.cool = def.ai === 'archer' ? k.rest : 30;
       const d = a.dir === 'left' ? -5 : 5;
       const kind = def.throws ?? 'arrow';
-      sim.rs.shots.push({ x: a.x + d * 2, y: a.y, dx: d, dy: 0, from: 'enemy', kind, dmg: def.dmg * might(a) * (def.ai === 'archer' ? 1 : 0.7), life: 70, by: a.ref });
+      const slant = ai.barred > 30 ? Math.max(-2, Math.min(2, (dy * 5) / (Math.abs(dx) || 1))) : 0;
+      sim.rs.shots.push({ x: a.x + d * 2, y: a.y, dx: d, dy: slant, from: 'enemy', kind, dmg: def.dmg * might(a) * (def.ai === 'archer' ? 1 : 0.7), life: 70, by: a.ref });
       sim.sound(kind === 'arrow' ? 'loose' : `cast.${kind}`, placed(sim, a.x, a.y, 200));
     }
     return;
@@ -933,10 +960,15 @@ function enemyAI(sim: Sim, a: ActorState, def: EnemyDef): void {
 
   if (def.ai === 'archer') {
     // Never so far as the edge of the picture: with that at their back they have come to the end of giving ground.
-    const stand = Math.max(EDGE, Math.min(PW - EDGE, p.x + (a.x >= p.x ? 1 : -1) * 96));
-    if (!calm && Math.abs(dy) <= 3 && dist > 44 && !(ai.cool > 0)) {
+    // (Of two on the same side, one stands nearer, so that both are to be seen.)
+    const ahead_ = sim.rs.actors.filter((b) => b.id < a.id && alive(b) && !beaten(b) && sim.content.enemies[b.ref]?.ai === 'archer' && b.x >= p.x === a.x >= p.x).length;
+    const stand = Math.max(EDGE, Math.min(PW - EDGE, p.x + (a.x >= p.x ? 1 : -1) * 96)) - (a.x >= p.x ? 1 : -1) * 18 * Math.min(2, ahead_);
+    // (Something in the way of getting level with whoever it is: it looses from where it is, up or down the picture.)
+    if (!calm && Math.abs(dy) <= 3 || !(dist > 44)) ai.barred = 0;
+    if (!calm && (Math.abs(dy) <= 3 || ai.barred > 30) && dist > 44 && !(ai.cool > 0)) {
       a.dir = dx >= 0 ? 'right' : 'left';
       ai.draw = k.windup;
+      [ai.wind, a.act, a.frame] = [1, 'swing', 0];
       ai.mv = 0;
       const m = moveOf(sim, a, def);
       if (m) shows(sim, a, def, m);
@@ -946,8 +978,10 @@ function enemyAI(sim: Sim, a: ActorState, def: EnemyDef): void {
       // anybody coming on; and once closed with, has no room left to draw, and only gives ground
       // a step at a time.
       const back = Math.abs(stand - a.x) > 2 && Math.sign(stand - a.x) !== Math.sign(dx || 1);
+      const y = a.y;
       moveToward(sim, a, stand, p.y, back ? speed * (dist < 48 ? 0.3 : 0.6) : speed, false);
       a.dir = dx >= 0 ? 'right' : 'left';
+      if (Math.abs(dy) > 3 && Math.abs(a.y - y) < 0.05) ai.barred = (ai.barred ?? 0) + 1;
     }
     return;
   }
@@ -1037,8 +1071,9 @@ function enemyAI(sim: Sim, a: ActorState, def: EnemyDef): void {
   }
   // Wolves dart back after a bite from anyone facing them; anyone running, they stay on. Everything else presses in,
   // as near as it wants to be for what it means to do next.
-  const round = flank(sim, a);
   const stand = standsOff(sim, a, def, reach);
+  const queue = beast && def.ai !== 'wolf' ? null : behind(sim, a, stand);
+  const round = flank(sim, a) || (queue?.round ? -Math.sign(a.x - p.x) || 1 : 0);
   if (def.ai === 'wolf' && ai.cool > 8 && !fled) moveToward(sim, a, a.x - Math.sign(dx || 1) * 30, a.y + (ai.slide || 1) * 6, speed, true);
   // One holds the player's eye, and the other goes round behind.
   else if (round && Math.sign(a.x - p.x) !== round && !fled) {
@@ -1047,6 +1082,8 @@ function enemyAI(sim: Sim, a: ActorState, def: EnemyDef): void {
     // Something in the way of that: it comes straight on instead.
     if (Math.abs(a.x - x) < 0.3) ai.barred = (ai.barred ?? 0) + 1;
   }
+  // Somebody is there before it.
+  else if (queue && !fled) moveToward(sim, a, queue.x, p.y, Math.abs(queue.x - a.x) > 30 ? def.run ?? speed : speed, beast), face();
   // At a distance it comes on as fast as it can; close to, it fights at its own pace.
   else moveToward(sim, a, roomFor(def, p.x - Math.sign(dx || 1) * stand), p.y, def.run && (fled || (dist > reach + 30 && dist > stand + 12)) ? speed * (def.run / def.speed) : speed, beast);
 
@@ -1189,18 +1226,21 @@ export function updateCombat(sim: Sim): void {
     else if (def) enemyAI(sim, a, def);
     if (p.dead) return;
   }
-  // Keep attackers from standing inside one another.
-  const pack = rs.actors.filter((a) => alive(a) && !coming(a));
+  // Keep attackers from standing inside one another: whichever is further from the player gives way, outward,
+  // so that each can be seen, and what each is about to do.
+  const pack = rs.actors.filter((a) => alive(a) && !coming(a) && !(a.ai.bolt > 0) && !sim.content.enemies[a.ref]?.habit).sort((a, b) => apart(sim, a) - apart(sim, b) || (a.id < b.id ? -1 : 1));
   const sc = sim.scene();
-  for (const a of pack)
-    for (const b of pack) {
-      // Animals keep their own spacing, and birds in the air none at all.
-      if (sim.content.enemies[a.ref]?.habit || sim.content.enemies[b.ref]?.habit) continue;
-      // One standing its ground at a post is gone by, not shouldered aside, nor shouldering.
-      if (a === b || Math.abs(a.x - b.x) > 16 || Math.abs(a.y - b.y) > 5 || a.ai.post > 0 || b.ai.post > 0) continue;
-      const ny = a.y + (a.y > b.y || (a.y === b.y && a.id > b.id) ? 0.7 : -0.7);
-      if (ny > sc.walkTop + 1 && ny < footOf() - 3 && !sc.blocked(a.x, ny)) a.y = ny;
+  const free = (x: number, y: number): boolean => x > 8 && x < PW - 9 && y > sc.walkTop + 1 && y < footOf() - 3 && !sc.blocked(x, y);
+  pack.forEach((b, i) => {
+    for (const a of pack.slice(0, i)) {
+      const [dx, dy] = [b.x - a.x, b.y - a.y];
+      // One standing its ground at a post is gone by, not shouldered aside, nor shouldering; and one in the middle of something is let finish.
+      if (Math.abs(dx) > beside(sim, a, b) || Math.abs(dy) > 9 || a.ai.post > 0 || b.ai.post > 0 || b.ai.atk > 0) continue;
+      const out = b.x + (Math.sign(b.x - p.x) || Math.sign(dx) || 1);
+      if (free(out, b.y)) b.x = out;
+      else if (free(b.x, b.y + (dy >= 0 ? 0.7 : -0.7))) b.y += dy >= 0 ? 0.7 : -0.7;
     }
+  });
   rs.actors = rs.actors.filter((a) => !(a.kind === 'enemy' && ((a.act === 'dead' && a.t > 100) || a.ai.gone)));
   updateShots(sim);
 }

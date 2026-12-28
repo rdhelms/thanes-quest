@@ -464,6 +464,7 @@ const forge: VaultPiece = {
   ],
   rules: [
     { enter: true, do: [{ warm: 100 }] },
+    { on: ['take hammer', 'pull hammer', 'open hammer', 'push hammer', 'turn hammer'], if: [not(WORKED)], do: [{ say: 'It comes up off the anvil, if you mean it to. It wants something of yours under it, and then it wants bringing down. You put it back, for now.' }] },
     { on: WORK, if: [WORKED], do: [{ say: 'You have had one good heat out of it. You put your hand toward the hammer, and find that you would rather not.' }] },
     { on: WORK, if: [near('anvil', 70), BUSY], do: NOT_NOW },
     { on: WORK, if: [near('anvil', 70), { armed: true }], do: [{ run: 'handforge' }] },

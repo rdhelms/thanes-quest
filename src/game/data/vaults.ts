@@ -25,6 +25,9 @@ const flag = (f: string): Cond => ({ flag: f });
 const not = (c: Cond): Cond => ({ not: c });
 const near = (id: string, d?: number): Cond => (d ? { near: id, d } : { near: id });
 const has = (id: string): Cond => ({ has: id });
+/** Something big enough to break in with, rather than cut; and how that is said of a thing. */
+const HEAVY: Cond = { any: [has('clawhammer'), has('anvilfist'), has('timbermaul')] };
+const SWUNG = (...nouns: string[]): string[] => nouns.flatMap((n) => [`attack ${n}`, `chop ${n}`, `use hammer ${n}`]);
 const knows = (k: string): Cond => ({ knows: k });
 const QUIET: Cond = { quiet: true };
 const BUSY: Cond = { quiet: false };
@@ -101,7 +104,16 @@ const barrowWay: VaultDef['way'] = {
         { say: 'It does not move for pushing. So you cut a pine pole as thick as your arm with the hatchet, and work the end of it in behind the slab, and heave. It walks along its groove a finger\'s width at a time. It is most of an hour, and your shoulders will remember it, but there is a gap at the end of it that somebody can get through.' },
       ],
     },
+    {
+      on: ['push door', 'pull door', 'open door', 'open barrow', 'push barrow', 'use pickaxe door', 'use pickaxe barrow'], if: [found, not(opened), near('barrow', 80), has('pickaxe')],
+      do: [
+        { run: 'pass', arg: 200 }, { set: '{here}.open' },
+        { say: 'You get the point of the pick in behind the slab, and lean on the haft. It walks along its groove a finger\'s width at a time, complaining, until there is a gap at the end of it that somebody can get through.' },
+      ],
+    },
     { on: ['push door', 'pull door', 'open door', 'open barrow', 'push barrow'], if: [found, not(opened), near('barrow', 80)], do: [{ say: 'It does not move for pushing. A lever would shift it, in time: a stout pole, and something to cut one with. Or a word that pushes.' }] },
+    { on: SWUNG('door', 'barrow'), if: [found, not(opened), near('barrow', 80), HEAVY, BUSY], do: [{ say: 'Not with that about.' }] },
+    { on: SWUNG('door', 'barrow'), if: [found, not(opened), near('barrow', 80), HEAVY], do: [{ run: 'pass', arg: 100 }, { set: '{here}.open' }, { sound: 'fall' }, { say: 'It is a good slab, and it has stood there a very long time, and it takes nine blows. At the ninth a corner of it comes away as big as a cartwheel, and leaves a gap that somebody can get through.' }] },
     { on: ['attack door', 'chop door', 'attack barrow'], if: [found, not(opened)], do: [{ say: 'Stone. Anything you hit it with would lose.' }] },
     { on: ['enter barrow', 'enter door', 'climb barrow'], if: [found, not(opened)], do: [{ say: 'The slab fills the door from side to side. It has to be shifted first.' }] },
     { on: ['enter barrow', 'enter door', 'climb barrow', 'open barrow', 'open door', 'push barrow', 'push door'], if: [not(opened)], do: [{ say: 'There is no way into it that you can see, for the snow. If there is a door it is under that, at the high end, to the south. It wants digging for.' }] },
@@ -246,8 +258,10 @@ const cellarWay: VaultDef['way'] = {
   },
   rules: [
     { on: ['open hatch', 'pull hatch', 'take hatch', 'enter hatch', 'dig hatch', 'dig', 'chop hatch', 'attack hatch'], if: [dry, not(hatchOpen), near('cellar', 60)], do: [{ set: '{here}.found' }, { set: '{here}.open' }, { sound: 'take' }, { say: 'You pull the grass out of the cracks, take the ring in both hands, and lean back. The hatch comes up with a groan, and steps go down into the dark.' }] },
+    { on: SWUNG('hatch', 'tarn'), if: [not(dry), not(hatchOpen), near('cellar', 60), HEAVY, BUSY], do: [{ say: 'Not with that about.' }] },
+    { on: SWUNG('hatch', 'tarn'), if: [not(dry), not(hatchOpen), near('cellar', 60), HEAVY], do: [{ set: '{here}.found' }, { set: '{here}.open' }, { sound: 'break.ice' }, { say: 'You swing it up, and bring it down on the ring, once. The ice goes out of every crack at the same moment, and the hatch jumps in its frame like a lid on a pot. You take the ring and lean back. Steps go down into the dark.' }] },
     {
-      on: ['dig hatch', 'dig snow', 'dig', 'dig ground', 'knock hatch', 'knock ground', 'knock', 'jump', 'jump hatch', 'take snow', 'open hatch', 'pull hatch', 'take hatch', 'enter hatch'], if: [not(bared), not(dry), near('cellar', 60)],
+      on: ['dig hatch', 'dig snow', 'dig', 'dig ground', 'attack hatch', 'knock hatch', 'knock ground', 'knock', 'jump', 'jump hatch', 'take snow', 'open hatch', 'pull hatch', 'take hatch', 'enter hatch'], if: [not(bared), not(dry), near('cellar', 60)],
       do: [{ set: '{here}.found' }, { say: 'The snow rings hollow under your boot: boards. You scrape them bare: a hatch in the floor of what was a house, with an iron ring in it, and ice in every crack.' }],
     },
     { on: 'orun', if: [not(hatchOpen)], do: [{ set: '{here}.found' }, { say: 'ORUN. The snow goes clear, and under it a hatch of boards with an iron ring; and under the hatch, steps going down, and casks, and the dark.' }] },

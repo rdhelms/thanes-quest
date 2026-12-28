@@ -57,6 +57,7 @@ const FINE: [string, string][] = [
   ['not going anywhere in the morning', 'the dead'],
   ['a proper stew tonight', 'the next one there is'],
   ['In the morning you are whole again', 'slept through, as it is told'],
+  ['In the morning you are whole, and warm through', 'the same'],
   ['In the morning the fire is ash', 'the same'],
   ['put it out carefully in the morning', 'some morning, long ago'],
   ['for a crossing in the morning', 'one that never came'],

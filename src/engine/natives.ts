@@ -81,7 +81,8 @@ function settled(c: Content, X: number, Y: number, was: RoomDef, kind: string): 
   if (kind === 'pike') return { ...def, spawns: [...def.spawns!, one] };
   if (kind !== 'troll') return { ...def, spawns: [...def.spawns!, roll(3) < 0.4 ? one : { ...one, post: 44 }] };
   // By its heap, where it sits all day, and comes back to.
-  const n = c.frontier!.natives!.words;
+  const { heaps } = c.frontier!.natives!;
+  const n = heaps[(((X + 3 * Y) % heaps.length) + heaps.length) % heaps.length];
   const x = one.x < 160 ? one.x + 46 : one.x - 46;
   const [alive, had] = [{ not: { flag: `troll.${id}` } }, { flag: `heap.${id}` }];
   const silver = 24 + 8 * one.level! + Math.round(roll(4) * 12);
@@ -89,15 +90,15 @@ function settled(c: Content, X: number, Y: number, was: RoomDef, kind: string): 
   const say = (verbs: string[]): string[] => ['trollheap', 'wishes', 'treasure'].flatMap((w) => verbs.map((v) => `${v} ${w}`));
   const looked = { flag: `heap.seen.${id}` };
   const close: Cond[] = [{ near: 'trollheap', d: 44 }, { calm: true }];
-  const take: Effect[] = [{ set: `heap.${id}` }, { gold: silver }, { sound: 'take' }, { score: 3, id: `heap.${id}` }, { say: n.heapHad.replace('{n}', String(silver)) }, { chance: 0.6, do: [{ give: 'potion', took: 'And a red draught, in the boot.' }] }, { run: 'nativeRobbed' }];
+  const take: Effect[] = [{ set: `heap.${id}` }, { gold: silver }, { sound: 'take' }, { score: 3, id: `heap.${id}` }, { say: n.had.replace('{n}', String(silver)) }, { chance: 0.6, do: [{ give: 'potion', took: 'And a red draught, at the bottom of it.' }] }, { run: 'nativeRobbed' }];
   delete one.respawn;
   return {
     ...def,
     spawns: [...def.spawns!, { ...one, kind: 'trollrock', if: [alive] }],
-    things: [...def.things!, { id: 'trollheap', nouns: ['trollheap', 'wishes', 'treasure'], x, y: one.y + 6, reach: 40, icon: 'bones', look: n.heap, lookWhen: [{ if: [had], look: n.heapLeft }], try: ['search the heap'], tryWhen: [{ if: [had], try: [] }] }],
+    things: [...def.things!, { id: 'trollheap', nouns: ['trollheap', 'wishes', 'treasure'], x, y: one.y + 6, reach: 40, icon: 'bones', look: n.look, lookWhen: [{ if: [had], look: n.left }], try: ['search the heap'], tryWhen: [{ if: [had], try: [] }] }],
     rules: [
-      { on: say(['look', 'take', 'open']), if: [had], do: [{ say: n.heapLeft }] },
-      { on: say(['look']), if: [{ not: looked }], do: [{ set: `heap.seen.${id}` }, { say: n.heap }] },
+      { on: say(['look', 'take', 'open']), if: [had], do: [{ say: n.left }] },
+      { on: say(['look']), if: [{ not: looked }], do: [{ set: `heap.seen.${id}` }, { say: n.look }] },
       { on: say(['look', 'take', 'open']), if: close, do: take },
       ...def.rules!,
     ],

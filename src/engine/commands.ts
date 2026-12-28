@@ -692,7 +692,9 @@ function builtin(sim: Sim, verb: string, nouns: string[], afoot: string | null, 
         const how = lv >= 9 ? 'toughest' : lv >= 4 ? 'tougher' : lv >= 1 ? 'tough' : '';
         // Once a day of each kind is enough: after that it is known what they are like out here.
         const [told, today] = [`sized.${target.actor.ref}`, `${how}.${Math.floor(sim.state.tick / DAY_LENGTH)}`];
-        const size = sim.state.flags[told] === today ? '' : how;
+        // (Nothing is the like of which was never seen twice.)
+        const had = String(sim.state.flags[told] ?? '');
+        const size = had === today ? '' : how === 'toughest' && had.startsWith(how) ? 'tougher' : how;
         if (size) sim.state.flags[told] = today;
         // Said of a beast as "it", and of a person as a person.
         const person = !target.def.spec.body || target.def.spec.body === 'human';

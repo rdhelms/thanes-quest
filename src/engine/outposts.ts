@@ -77,7 +77,9 @@ const pieceFlag = (id: string, piece: string): string => `post.${id}.${piece}`;
 const piecesAt = (c: Content, X: number, Y: number): OutpostPiece[] => [...defOf(c).pieces, defOf(c).works[lookAt(c, X, Y)]];
 
 /** What a place that could be an outpost has to it over any other of its kind, so that one can be claimed and built there. */
-greatHands.room = (c, X, Y, def) => {
+const roomWas = greatHands.room;
+greatHands.room = (c, X, Y, was) => {
+  const def = roomWas?.(c, X, Y, was) ?? was;
   if (!siteAt(c, X, Y)) return def;
   const id = wildId(X, Y);
   const d = defOf(c);
@@ -113,7 +115,7 @@ greatHands.room = (c, X, Y, def) => {
   const door = lay.hall + Math.round(HALL_W * 0.42) + 8;
   const use = of('work').use!;
   const things: ThingDef[] = [
-    ...(def.things ?? []).map((t) => (t.id === 'tents' ? { ...t, if: [not] } : t)),
+    ...(def.things ?? []).map((t) => (t.id === 'tents' || t.id === 'lot' ? { ...t, if: [not] } : t)),
     {
       id: 'outpost', nouns: ['banner'], x: lay.flag, y: 130, reach: 400, look: w.flag, lookWhen: [{ if: [not], look: w.keep }], if: [{ any: [claimed, lay.fort ? { flag: `fort.${id}` } : calm] }],
       tryWhen: [{ if: [not, calm], try: ['claim the camp'] }, { if: [claimed, calm, { any: pieces.map((p) => ({ not: up(p.id) })) }], try: ['build up the outpost'] }],
@@ -140,7 +142,7 @@ greatHands.room = (c, X, Y, def) => {
 /** Has this been taken down, to make room: the tents, the fire that was there, and whatever stood where the building is done? */
 export function cleared(sim: Sim, id: string, p: PropDef): boolean {
   if (!sim.state.flags[`post.${id}`]) return false;
-  return p.t === 'tent' || p.t === 'campfire' || (['pine', 'deadtree', 'birch', 'boulder', 'heather', 'outcrop'].includes(p.t) && p.y > 103 && p.y < 151);
+  return p.t === 'tent' || !!p.camp || p.t === 'campfire' || (['pine', 'deadtree', 'birch', 'boulder', 'heather', 'outcrop'].includes(p.t) && p.y > 103 && p.y < 151);
 }
 
 // ---------------------------------------------------------------------------------------------

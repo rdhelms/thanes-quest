@@ -53,9 +53,9 @@ const bearhole: MouthRoom = {
   ],
   prize: {
     at: 'pack', d: 34, on: ['take pack', 'open pack', 'take treasure', 'open treasure', 'pull pack'],
-    say: 'You ease it out from under, an inch at a time. In it: {purse} silver, and a very old cheese.',
+    say: 'You ease it out from under, an inch at a time. In it: {purse} silver, and a round of white cheese that has kept very well.',
     // It is let sleep only by somebody who takes the pack while it is held, or is past minding.
-    then: [{ if: [not({ quiet: true }), CALM], do: [{ run: 'wakeMouth' }, { note: 'The paw closes on nothing, and the bear wakes up.' }] }],
+    then: [{ if: [not({ quiet: true }), CALM], do: [{ give: 'ewecheese' }, { run: 'wakeMouth' }, { note: 'The paw closes on nothing, and the bear wakes up.' }] }, { do: [{ give: 'ewecheese' }] }],
     busy: false,
   },
   rules: [
@@ -274,6 +274,7 @@ const stokehole: MouthRoom = {
 
 const HAUL = ['pull bellows', 'push bellows', 'use bellows', 'pull rope', 'blow bellows', 'pull adit', 'push adit', 'pull', 'push', 'climb rope'];
 const bellows: MouthRoom = {
+  bright: [],
   up: 56, down: 276,
   name: 'The Bellows Room',
   look: 'A bellows fills most of the floor, as long as a boat, with a beam over it and a rope on the end of the beam. It is working by itself, very slowly. There is something in the snout of it: it rattles each time it breathes out.',
@@ -288,7 +289,7 @@ const bellows: MouthRoom = {
     { id: 'bellows', nouns: ['bellows', 'rope', 'adit'], x: 226, y: 138, reach: 56, knot: true, look: 'Oxhide, and a good many oxen. If somebody were to hang on that rope, it would breathe out a good deal harder than it does.', lookWhen: [{ if: [DONE], look: 'Oxhide, and a good many oxen, going slowly up and down.' }], try: ['pull the rope'], tryWhen: [{ if: [DONE], try: [] }] },
     { id: 'bag', nouns: ['treasure', 'pack'], x: 100, y: 154, reach: 400, look: 'A leather bag, blown inside out and most of the way back.', if: [DONE, not(HAD)], try: ['take the bag'] },
   ],
-  prize: { at: 'bag', d: 46, on: ['take pack', 'open pack', 'take treasure', 'open treasure'], if: [DONE], shut: 'Whatever it is, it is stuck in the snout, and your arm will not go down there.', say: 'A smith\'s bag: {purse} silver, a file, and a note about the price of bellows.' },
+  prize: { at: 'bag', d: 46, on: ['take pack', 'open pack', 'take treasure', 'open treasure'], if: [DONE], shut: 'Whatever it is, it is stuck in the snout, and your arm will not go down there.', say: 'A smith\'s bag: {purse} silver, and a file with no teeth left in it.' },
   rules: [
     { on: HAUL, if: [DONE], do: [{ say: 'It breathes out. Nothing else comes.' }] },
     { on: HAUL, if: [near('bellows', 60)], do: [{ set: '{room}.done' }, { sound: 'fall' }, { run: 'upTheStair' }, { say: 'You hang on the rope with your feet off the floor. The bellows clear their throat, and a leather bag goes across the room and hits the wall. Then, from the stair, somebody comes up to see who is working.' }] },
