@@ -57,3 +57,16 @@ DOESN'T FIT: outside is a white-out fog ("Sound carries in it. Nothing else does
 DOESN'T FIT: LOOK at the croft speaks of "Wolf prints" to the kill but doesn't mention the wolf standing right there. Only noticed.
 
 Clock 0:55. A ruined tower one screen south of my hut. "It is pitch dark. Something nearby is breathing, and you hope it is you." Lit Halla's torch: coffins, a glowing rune on the wall, a heap of gold, and one of the dead pacing (shots/first-vault.png). WOW-ish. This is the Skyrim barrow, in pixel form, twelve minutes from town. Very derivative of that game (draugr, word wall), but I love that game.
+
+Clock 1:00. First real fight won, at 36% health, level 2. Yellow "!" = guard, red "!" = heavy, get out of the way; breath runs out and that's what nearly kills me. It tells me in words too ("reaches for you, as if you were a door"). Best thing about it: every attack has a tell and a proper answer. I like this a lot; turn-based Punch-Out.
+Tool's fault: two of the hits were mine from testing which command does what, not the game's.
+Parser: the button says "Stand, and get your breath"; typing GET BREATH says "You see nothing like that here."
+
+Clock 1:07. The crypt under the tower. A cistern blocks the floor; I pull the sluice chain and "the roar goes on down, floor after floor... you can still hear something at the bottom, filling." Uh-oh, I bet I've flooded the last floor. Lovely.
+Next floor: the watch's quarters. Typed "light fire in hearth" without any button offering it. It broke up the bunks and lit the whole room orange, one bunk is gone from the picture (shots/crypt-hearth-lit.png). That's a WOW. Best moment so far with Ash.
+Torch almost out though, I only bought one.
+DOESN'T FIT: took the gold in the first room ("You take what will carry: 40 silver"), the heap is still drawn, full size. Noticed only.
+
+Clock 1:11. Slept by the crypt hearth, made fur mittens. The making list teases: worm's tooth, troll gauntlets, lion-foot boots, boar-tusk helmet. THAT makes me want to go far away. Best advertising in the game for walking on.
+DOESN'T FIT: standing across the room from a blazing hearth, COOK HARE -> "You would want a fire for that." Had to walk up to it first; everywhere else the hero walks over by himself. Cost a minute of puzzling.
+DOESN'T FIT: "A hare gives one: snared, shot, or taken by hand while ISKA holds it." What's ISKA? Nobody has said the word to me. Reads like a leaked note.
