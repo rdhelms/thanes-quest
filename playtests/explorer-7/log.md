@@ -465,3 +465,16 @@ Would this person play the next evening: yes, gladly. First unqualified yes.
 - "The tail goes by, and takes a tree with it." There's no tree there. Still love it.
 - It turns round, you run underneath and out the back, it turns again. With the arrow keys, that worked and did what I told it. Clicking on open ground still does nothing in a fight or near one, same as at the reavers' fire.
 - "It has had enough. It breaks off, and goes south, bleeding." At just under half its health. Exactly what the lion did, the same words. And it *walked* off, down the bottom of the picture. It has wings the size of a house! Cost: I've just beaten a dragon and what I thought was "oh, this bit".
+
+### 07:40, clock 3 h 51 to 3 h 57, The Smouldered Spindles
+
+- "It has gone as far as it is going." The lion's line, third time in two evenings that a big beast has used the lion's words (asleep with one ear; broke off, bleeding; gone as far). The prints here have blood in them (e4-smouldered-spindles), which is lovely.
+- I came in *behind* the dragon and couldn't see myself at all. For a whole minute I steered a pair of boots. Didn't matter, because it doesn't seem to notice you either until you hit it. Cost: small.
+- TALK TO THE DRAGON: "It does not answer. Things rarely do." Good, that. 
+- Level 16 arrived in the middle of the fight, and filled nothing this time that I noticed.
+- "The far end of the dragon arrives, and you go some way with it. It goes through a guard. Step aside when it winds up." First half: magnificent. Second half: I HAD stepped aside when it wound up. I did it on the yellow "!", like it says, and you have to wait for the red one. TOLD, and not quite true.
+- Killed it with half my health and all five draughts unused (e4-dragon-end). First try it killed me at 93%. Second try I never looked like losing. So: deadly until you know the trick, then nearly safe. Standing behind it with a rimed sword is worth more than everything else I own.
+- "You take its head. It fills your arms." DOESN'T FIT: the lion's line again, for a head taller than I am. In the bag: "black dragon's head, 6". The lion's head was 6 too. Three lumps of iron-stone are 12. Cost: this should have been the proudest thing in my bag and it's a line item.
+- LOOK AT THE DRAGON: "The dragon, dead. It is going out, from the tail end." And in the picture the fire along its belly has gone out. That's the best sentence in the game. Tested it: take the joke out and it's still sad. Stays.
+- DOESN'T FIT: TAKE A SCALE: `The game does not know the word "scale".` The game's own word: "It breaks on the scales." SKIN THE DRAGON: "When a pelt is worth taking, you take it. You have learned not to be sentimental about what tried to eat you." That's a wolf's line. Every player alive will try to get something off a dead dragon. Cost: the win went flat about thirty seconds after it was won.
+- There was a chest under it the whole time. "Three lumps of iron-stone and two pieces of black glass, rolled in a wet hide that is now a dry one, and 40 silver." That's what the "place marked on your map" may have been about, though it said so on four screens running and nothing in my bag is a map. 40 silver for sitting on by a dragon. Black glass sounds like it's for something.
