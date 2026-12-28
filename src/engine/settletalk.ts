@@ -3,7 +3,7 @@
 // where the deer feed, who their neighbours are, what they are short of and who sends it, what was
 // done to the house and brought to the door, and by whom. Nothing is said that is not so.
 
-import { cellOf, depthOf, keeperAt, parseWild, roomOf, toward, wildId } from './frontier';
+import { cellOf, depthOf, keptAt, parseWild, roomOf, toward, wildId } from './frontier';
 import { placeNow } from './home';
 import { pointOut } from './asked';
 import { plural } from './combat';
@@ -39,7 +39,7 @@ function keptNear(sim: Sim, x: number, y: number): { what: string; id: string; w
   for (let dx = -2; dx <= 2; dx++)
     for (let dy = -2; dy <= 2; dy++) {
       const d = Math.hypot(dx, dy);
-      if (!d || (best && d >= best.d) || depthOf(c, x + dx, y + dy) < 1 || !keeperAt(c, x + dx, y + dy)) continue;
+      if (!d || (best && d >= best.d) || depthOf(c, x + dx, y + dy) < 1 || !keptAt(c, x + dx, y + dy)) continue;
       const id = wildId(x + dx, y + dy);
       if (!sim.kept(id)) continue;
       const there = roomOf(c, id)!.spawns!.filter((s) => s.post);

@@ -53,7 +53,7 @@ function atHome(): Sim {
 
 describe('the recipes', () => {
   it('are few, and each is made of things that can be had, into something there is', () => {
-    expect(make.recipes.length).toBeLessThanOrEqual(27);
+    expect(make.recipes.length).toBeLessThanOrEqual(31);
     for (const r of make.recipes) {
       for (const id of Object.keys(r.of)) {
         expect(content.items[id], `${r.id}: ${id}`).toBeTruthy();

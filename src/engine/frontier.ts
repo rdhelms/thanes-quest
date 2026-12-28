@@ -638,8 +638,24 @@ export function countryAt(c: Content, X: number, Y: number): RegionDef | null {
   const f = c.frontier;
   const d = f?.deadRoad;
   // The dead keep their road the same all the way, on both sides of it.
-  if (!f?.countries || (d?.side === 'n' && Y < 0 && -Y >= Math.abs(X) && bandOf(c, X, Y) === 1)) return null;
-  return f.countries[bandOf(c, X, Y) - 1] ?? null;
+  const band = bandOf(c, X, Y);
+  // Nor has a place that was somebody's before there were any countries: the road north, past the gate.
+  if (!f?.countries || band < 1 || (d?.side === 'n' && Y < 0 && -Y >= Math.abs(X) && band === 1) || handAt(c, X, Y)) return null;
+  return f.countries[band > f.countries.length ? outer(X, Y, f.seed, f.countries.length) : band - 1] ?? null;
+}
+
+/** How far across a stretch of one country is, out past the last of the walls that has a country to itself. */
+const STRETCH = 11;
+/** Which country a cell out there is in: they lie about in stretches, each of them against others and never against more of itself. */
+function outer(X: number, Y: number, seed: number, of: number): number {
+  const [bx, by] = [Math.floor(X / STRETCH), Math.floor(Y / STRETCH)];
+  let [near, land] = [Infinity, 0];
+  for (let v = by - 1; v <= by + 1; v++) for (let u = bx - 1; u <= bx + 1; u++) {
+    const h = mix(u, v, seed, 6451);
+    const d = Math.hypot((u + 0.2 + 0.6 * ((h & 255) / 255)) * STRETCH - X, (v + 0.2 + 0.6 * (((h >> 8) & 255) / 255)) * STRETCH - Y);
+    if (d < near) (near = d), (land = (((u + 2 * v) % of) + of) % of);
+  }
+  return land;
 }
 
 /**
@@ -726,6 +742,12 @@ export function keeperAt(c: Content, X: number, Y: number, kind = kindAt): strin
   if (q && (still() < odds || round)) return null;
   const e = c.enemies[kinds[0]];
   return e && !e.undead && e.ai !== 'prey' ? kinds[0] : null;
+}
+
+/** The same, as the place is to be found: out in the far countries some of that ground has gone to something else (natives.ts). */
+export function keptAt(c: Content, X: number, Y: number): string | null {
+  const keeper = keeperAt(c, X, Y);
+  return keeper && greatHands.ousted?.(c, X, Y) ? null : keeper;
 }
 
 const homeCache = new WeakMap<Content, Record<string, [number, number]>>();

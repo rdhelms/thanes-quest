@@ -15,7 +15,7 @@
 
 import { threat } from './combat';
 import { beaten } from './foes';
-import { cellOf, depthOf, keeperAt, roomOf, wildId } from './frontier';
+import { cellOf, depthOf, keptAt, roomOf, wildId } from './frontier';
 import { placeNow } from './home';
 import { roomOfWho } from './goals';
 import { gainSkill, practiseOnce } from './growth';
@@ -105,7 +105,7 @@ function local(sim: Sim, who: Listener): Tiding[] {
     for (let x = at.x - 2; x <= at.x + 2; x++)
       for (let y = at.y - 2; y <= at.y + 2; y++) {
         const id = wildId(x, y);
-        if ((x === at.x && y === at.y) || depthOf(sim.content, x, y) < 1 || !(sim.state.rooms[id]?.dead.length || f[`left.${id}`]) || !keeperAt(sim.content, x, y) || sim.kept(id)) continue;
+        if ((x === at.x && y === at.y) || depthOf(sim.content, x, y) < 1 || !(sim.state.rooms[id]?.dead.length || f[`left.${id}`]) || !keptAt(sim.content, x, y) || sim.kept(id)) continue;
         const name = roomOf(sim.content, id)!.name;
         const put = (s: string): string => s.replace('%p', name.replace(/^The /, 'the '));
         add(`clear:${id}`, put(d.text.clear), put(d.text.clearIs), `${name} clear gone safe empty`, 'use');

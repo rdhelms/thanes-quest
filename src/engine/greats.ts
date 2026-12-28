@@ -3,10 +3,10 @@
 // which of its country's it is goes turn and turn about, so that the next one is never the same.
 // (greatart.ts draws them.)
 
-import { bandOf, edgeOf, onDeadRoad, onlyCountry, homes } from './frontier';
+import { bandOf, countryAt, edgeOf, onDeadRoad, onlyCountry, homes } from './frontier';
 import { mix } from './noise';
 import type { Behaviour, Sim } from './sim';
-import type { Chore, Content, GreatDef, RoomDef } from './types';
+import type { ActorState, Chore, Content, EnemyDef, GreatDef, RoomDef } from './types';
 
 /** How far across a block of country with one landmark in it is, in cells. */
 const BLOCK = 7;
@@ -37,7 +37,7 @@ function siteIn(c: Content, bx: number, by: number): [number, number] | null {
   return null;
 }
 
-/** Which landmark each block of a country has: turn and turn about, going round it with the sun. And past the last country, any of them, by the block. */
+/** Which landmark each block of a country has: turn and turn about, going round it with the sun. */
 function dealt(c: Content): Map<string, Great | null> {
   const f = c.frontier!;
   const out = new Map<string, Great | null>();
@@ -68,12 +68,12 @@ function inBlock(c: Content, bx: number, by: number): Great | null {
   const had = mine.get(k);
   if (had !== undefined) return had;
   const at = siteIn(c, bx, by);
-  const all = Object.keys(c.frontier!.greats!);
-  const n = bx + 3 * by;
-  const id = all[((n % all.length) + all.length) % all.length];
+  // One of those that belong to the country it stands in, which past the last wall comes and goes.
+  const all = (at && countryAt(c, ...at)?.greats) ?? Object.keys(c.frontier!.greats!);
+  const turn = (of: string[], n: number): string => of[((n % of.length) + of.length) % of.length];
+  const id = turn(all, bx + 3 * by);
   const def = c.frontier!.greats![id];
-  const turn = 5 * bx + 2 * by;
-  const found = at && { id, def, X: at[0], Y: at[1], name: def.names[((turn % def.names.length) + def.names.length) % def.names.length] };
+  const found = at && { id, def, X: at[0], Y: at[1], name: turn(def.afar, bx + 2 * by) };
   mine.set(k, found);
   return found;
 }
@@ -115,6 +115,11 @@ export const greatHands: {
   drag?: (sim: Sim) => number;
   struck?: (sim: Sim) => void;
   tied?: (sim: Sim) => string | null;
+  /** What lives out there and nowhere else, that has a way of its own (natives.ts): its turn (`go` is the common way of taking one), and how much of a blow gets to it. */
+  own?: (sim: Sim, a: ActorState, def: EnemyDef, go: () => void) => void;
+  /** Whether whatever kept a place keeps it no longer, one of those having it instead. */
+  ousted?: (c: Content, X: number, Y: number) => boolean;
+  gets?: (sim: Sim, a: ActorState, def: EnemyDef, dmg: number, skill: string) => number;
   /** What those jobs have data call by name: a game already going has its behaviours before they come. */
   runs?: Record<string, Behaviour>;
 } = {};

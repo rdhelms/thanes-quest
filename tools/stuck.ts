@@ -300,6 +300,8 @@ const LEFT_BE: Record<string, string> = {
 };
 /** Where a great beast lies: nobody has to go there but whoever wants the beast. */
 const lair = (room: string): boolean => { const at = parseWild(room); const on = at && huntAt(content, ...at); return !!on && on.k >= on.hunt.den; };
+/** What lives in one of the far countries and nowhere else is there to be fought, or to be left: a pike has only to be stepped off the ice for. */
+const native = (kind: string): boolean => kind in (content.frontier!.natives?.kinds ?? {});
 /** What has been learnt or done elsewhere, by the time a player with no wish to fight comes back here. */
 const KNOWN: Record<string, Setup> = {
   camp: { flags: { 'thieves.asked': true, 'stores.offer': true, 'quest:stores': 1 } },
@@ -326,7 +328,7 @@ function fightsCheck(): string[] {
     const left = foes();
     const calm = left.every((a) => keeping(sim, a) || !threat(sim, a));
     const how = `${room}: ${there.join(', ')}: ${by.join(' / ') || 'no button'}${left.length ? ` leaves ${[...new Set(left.map((a) => a.ref))].join(', ')}${calm ? ', keeping to their ground' : ''}` : ''}`;
-    if (left.length && !(calm && (LEFT_BE[room] || lair(room)))) wrong.push(how);
+    if (left.length && !(calm && (LEFT_BE[room] || lair(room) || left.every((a) => native(a.ref))))) wrong.push(how);
     else if (verbose) console.log(`  ${how}`);
   }
   console.log(`fights: ${rooms.length} kinds of company.`);

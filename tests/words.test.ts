@@ -6,6 +6,7 @@ import { describe, expect, it } from 'vitest';
 import { roomOf } from '../src/engine/frontier';
 import { HOLD, HOLD_MOST } from '../src/engine/magic';
 import { Shell } from '../src/engine/shell';
+import { DAY_LENGTH } from '../src/engine/sim';
 import type { ActorState } from '../src/engine/types';
 import { behaviours } from '../src/game/behaviours';
 import { content } from '../src/game/content';
@@ -48,6 +49,8 @@ describe('ISKA', () => {
         // The player comes at it straight along the snow, from the far side of the picture.
         const { sim, a } = foe(kind, ex, ey, { x: 20, y: ey });
         if (a.ref !== kind) continue;
+        // A troll is only about in the dark.
+        if (kind === 'troll') sim.state.tick = Math.round(DAY_LENGTH * 0.7);
         const hp = sim.p.hp;
         const [x0, y0] = [a.x, a.y];
         sim.step([{ t: 'say', line: 'iska' }]);
@@ -80,7 +83,8 @@ describe('VETH', () => {
     const bad: string[] = [];
     for (const kind of KINDS) {
       const { sim, a } = foe(kind, 150, 150, { x: 120, y: 150 });
-      if (a.ref !== kind) continue;
+      // (What is a rock by day is as heavy as one.)
+      if (a.ref !== kind || content.enemies[kind].speed === 0) continue;
       const d0 = Math.abs(a.x - sim.p.x);
       type(sim, 'veth');
       for (let i = 0; i < 12; i++) sim.step();
@@ -95,7 +99,8 @@ describe('SOL', () => {
     const bad: string[] = [];
     for (const kind of KINDS) {
       const { sim, a } = foe(kind, 160, 150, { x: 120, y: 150 });
-      if (a.ref !== kind) continue;
+      // (Daylight is what a troll cannot stand, and SOL is that.)
+      if (a.ref !== kind || kind === 'troll') continue;
       const hp = a.hp;
       type(sim, 'sol');
       const struck = a.hp < hp || a.act === 'dead';

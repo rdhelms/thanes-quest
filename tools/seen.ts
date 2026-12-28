@@ -1,6 +1,7 @@
 // How well every foe shows against the snow, by day and by night and in every weather: the check
 // behind `npm run qa -- seen` and tests/seen.test.ts.
 
+import { sunk } from '../src/engine/doll';
 import { Renderer } from '../src/engine/render';
 import type { Shell } from '../src/engine/shell';
 import { DAY_LENGTH } from '../src/engine/sim';
@@ -56,6 +57,8 @@ export function seenIn(room: string, hour: number, sky: string, ats: number[], o
       const a = sim.rs.actors[0];
       a.ai.frozen = 1e6;
       a.dir = 'left';
+      // What is under the ice is seen through it, where there is any: and wherever it is, as it comes up.
+      if (sunk.has(content.enemies[id].spec.body ?? '')) a.act = 'swing';
       a.ai.max = a.hp;
       const rgb = frame(shell, renderer);
       sim.rs.actors.length = 0;

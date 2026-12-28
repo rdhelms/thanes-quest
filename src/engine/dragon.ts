@@ -7,12 +7,12 @@ import { vnoise } from './noise';
 import { R } from './palette';
 import type { Act } from './types';
 
-type Pt = [x: number, y: number, r: number];
-type XY = [number, number];
-const cell = (ramp: number, tone: number): number => 1 + ramp * 4 + tone;
+export type Pt = [x: number, y: number, r: number];
+export type XY = [number, number];
+export const cell = (ramp: number, tone: number): number => 1 + ramp * 4 + tone;
 /** What a dragon is covered with, dark to light, out of whichever ramps have the colours. */
-type Ladder = number[];
-const LADDERS = {
+export type Ladder = number[];
+export const LADDERS = {
   black: [cell(R.ink, 0), cell(R.stone, 0), cell(R.rock, 0), cell(R.stone, 1), cell(R.stone, 2), cell(R.rock, 1), cell(R.rock, 2), cell(R.grey, 3)],
   red: [cell(R.ink, 0), cell(R.fire, 0), cell(R.red, 0), cell(R.red, 1), cell(R.red, 2), cell(R.red, 3), cell(R.ginger, 3), cell(R.blush, 2)],
   pale: [cell(R.ink, 0), cell(R.stone, 2), cell(R.snow, 0), cell(R.moon, 0), cell(R.snow, 1), cell(R.moon, 1), cell(R.moon, 2), cell(R.white, 2)],
@@ -24,6 +24,8 @@ const LADDERS = {
   horn: [cell(R.ink, 0), cell(R.leather, 1), cell(R.earth, 1), cell(R.cream, 0), cell(R.cream, 1), cell(R.cream, 2)],
 } satisfies Record<string, Ladder>;
 const INK = cell(R.ink, 0);
+/** What something is covered with, where that is not the same all over: by the spot, how light it is there, and which way up it is (-1 the top of it). */
+export type Hide = (x: number, y: number, s: number, up: number) => [Ladder, number];
 
 /** A smooth way through some points, a step to a pixel or so. */
 function curve(pts: Pt[]): Pt[] {
@@ -42,7 +44,7 @@ function curve(pts: Pt[]): Pt[] {
 
 const BAYER = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5];
 
-class Beast {
+export class Beast {
   cells: Uint8Array;
   /** How far down everything is put, to leave room over it. */
   dy = 0;
@@ -70,7 +72,7 @@ class Beast {
    * A round length of dragon. `dim` is how much darker for being on the far side; `scale` how long its scales
    * are; `belly`, the plates along the underside of it, and how far up they come.
    */
-  tube(pts: Pt[], l: Ladder, o: { dim?: number; scale?: number; belly?: Ladder; up?: number; under?: 1 | -1; rings?: number; line?: boolean; hot?: Ladder } = {}): Pt[] {
+  tube(pts: Pt[], l: Ladder, o: { dim?: number; scale?: number; belly?: Ladder; up?: number; under?: 1 | -1; rings?: number; line?: boolean; hot?: Ladder; hide?: Hide } = {}): Pt[] {
     const c = curve(pts);
     const far = Math.max(...c.map((p) => p[2])) + 1;
     const run: number[] = [0];
@@ -107,7 +109,7 @@ class Beast {
         s += inLen > 0.8 - edge * 0.35 && inLen < 1.02 - edge * 0.25 ? -0.17 : inLen > 0.35 && inLen < 0.7 && edge < 0.6 ? 0.09 : 0;
         if (o.hot && v > 0.05 && inLen > 0.86 - edge * 0.3 && (Math.floor(u / n) * 7 + row * 5) % 4 === 0) return [o.hot, 0.55];
       }
-      return [l, s];
+      return o.hide ? o.hide(x, y, s, ny) : [l, s];
     }, o.line ?? true);
     return c;
   }

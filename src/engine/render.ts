@@ -3,7 +3,7 @@
 
 import { above, below, type Beyond } from './beyond';
 import { coldOn, fireLow, stage as coldStage, warmth } from './cold';
-import { breathes, charSprite, type Facing, type Sprite } from './doll';
+import { breathes, rears, sunk, charSprite, type Facing, type Sprite } from './doll';
 import { ROW, drawText, notePages, wrap } from './font';
 import { depthOf, made, parseWild, roomOf } from './frontier';
 import { ICONS } from './icons';
@@ -429,7 +429,7 @@ export class Renderer {
   /**
    * Sprite with its foot point at (ax, ay) in picture coordinates, hidden behind nearer props.
    */
-  private drawSprite(sc: Scene, sp: Sprite, ax: number, ay: number, flip: boolean, dark: number, glowOnly: boolean, solid = -1, lift = 0, veil = 0, night = 0, through = false): void {
+  private drawSprite(sc: Scene, sp: Sprite, ax: number, ay: number, flip: boolean, dark: number, glowOnly: boolean, solid = -1, lift = 0, veil = 0, night = 0, through = false, under = false): void {
     const fx = Math.round(ax);
     const fy = Math.round(ay);
     const bx = fx - (flip ? sp.w - 1 - sp.ox : sp.ox);
@@ -453,6 +453,7 @@ export class Renderer {
           if (through && (x + y) & 1) this.fb[(y + PIC_Y) * SW + x] = UI.white;
           continue;
         }
+        if (under && sc.ramp[Math.min(y, PH - 1) * PW + x] !== R.ice) continue;
         const ramp = (c - 1) >> 2;
         if (glowOnly && ramp !== R.glow) continue;
         // A pale coat goes grey against the snow as the light goes, and then the moon takes it.
@@ -1097,13 +1098,13 @@ export class Renderer {
         draw: () => {
           // Something small is not much of a shadow; and a bird high up casts none to speak of.
           const small = spec.body === 'hare' || spec.body === 'bird' || spec.body === 'fox' || (spec.body === 'rat' && (spec.size ?? 1) < 2);
-          if (!dark && lift < 10) this.groundShadow(sc, a.x, a.y, Math.round((small ? 5 : beast(spec) ? 12 : 7) * (spec.size ?? 1)));
+          if (!dark && lift < 10 && !sunk.has(spec.body ?? '')) this.groundShadow(sc, a.x, a.y, Math.round((small ? 5 : beast(spec) ? 12 : 7) * (spec.size ?? 1)));
           // A struck figure flashes a tone brighter.
           const tone = flash ? -1 : lightAt(a.x, a.y);
           // Far off in a fog or a storm, only a shape in it, or nothing; never the hero, or what is at his heel.
           const veil = key.startsWith('hero') || key === 'heel' ? 0 : this.veilAt(a.x, a.y, Math.round(a.x), Math.round(a.y), shell.uiTick, foe ? FOE_VEIL : THING_VEIL);
           // The very moment a blow lands, the one struck shows white all over: but not something that would fill the picture with it.
-          this.drawSprite(sc, this.sprite(key, spec, a.dir, a.act, a.act === 'idle' || a.act === 'sit' ? (shell.uiTick >> (a.act === 'sit' ? 4 : 3)) & 3 : a.frame), a.x, a.y, a.dir === 'left', tone, dark, white && !dark && !breathes.has(spec.body ?? '') ? UI.white : -1, lift, veil, wild ? this.night : 0, key.startsWith('hero') && showing(sc, Math.round(a.x), Math.round(a.y)) < HIDDEN);
+          this.drawSprite(sc, this.sprite(key, spec, a.dir, a.act, a.act === 'idle' || a.act === 'sit' ? (shell.uiTick >> (a.act === 'sit' ? 4 : 3)) & 3 : a.frame), a.x, a.y, a.dir === 'left', tone, dark, white && !dark && !breathes.has(spec.body ?? '') ? UI.white : -1, lift, veil, wild ? this.night : 0, key.startsWith('hero') && showing(sc, Math.round(a.x), Math.round(a.y)) < HIDDEN, sunk.has(spec.body ?? '') && (a.act === 'idle' || a.act === 'walk' || a.act === 'sit') && !((a.ai?.open ?? 0) > 0));
         },
       });
     };
@@ -1141,20 +1142,28 @@ export class Renderer {
       const full = a.kind === 'enemy' ? a.ai.max ?? sim.content.enemies[a.ref].hp : 0;
       // A foe about to do something says so: this is the moment to answer it. Large and boxed, so
       // that it reads on a phone. Red, for a heavy blow, while that is being pointed out; and one
-      // left open says that too.
-      const cue = a.act === 'dead' || dark ? '' : a.ai.wind > 0 ? '!' : a.ai.open > 0 && hostile(sim, a) ? 'OPEN' : '';
+      // whose guard is down for a moment says that too.
+      const head = (): number => {
+        if (!rears.has(spec.body ?? '')) return Math.round((beast(spec) ? 22 : 38) * (spec.size ?? 1));
+        const sp = this.sprite(a.ref, spec, a.dir, a.act, a.frame);
+        return sp.oy - Math.floor(sp.cells.findIndex((c) => c > 0) / sp.w) + Math.round(a.ai.alt ?? 0);
+      };
+      const cue = a.act === 'dead' || dark ? '' : a.ai.wind > 0 ? '!' : a.ai.open > 0 && hostile(sim, a) ? 'Staggered!' : '';
       if (cue) {
         const def = sim.content.enemies[a.ref];
         const m = a.kind === 'enemy' ? moveOf(sim, a, def) : undefined;
         const ink = cue === '!' ? (m && m.answer !== 'guard' && known(sim, def, m) ? UI.health : UI.gold) : UI.white;
         const big = cue === '!' ? 2 : 1;
+        const tall = big === 1 ? 10 : 16;
         const w = cue.length * 8 * big - (big === 2 ? 5 : 0);
-        const wx = Math.max(3, Math.min(PW - w - 3, Math.round(a.x) - (w >> 1)));
-        const wy = Math.max(PIC_Y + 1, Math.round(a.y) - Math.round((beast(spec) ? 22 : 38) * (spec.size ?? 1)) - 2 - 8 * big + PIC_Y);
-        items.push({ y: 998, draw: () => (this.fill(wx - 2, wy - 2, w + 4, 8 * big + 2, ink), this.fill(wx - 1, wy - 1, w + 2, 8 * big, UI.black), drawText(fb, SW, wx, wy, cue, ink, -1, big)) });
+        // All of it is kept in view, however little of the picture is: on a phone that is less than half.
+        const wx = Math.max(this.view.x + 3, Math.min(this.view.x + this.view.w - w - 3, Math.round(a.x) - (w >> 1)));
+        // (The word is long enough to come over whoever is at it, and so goes above their head as well.)
+        const wy = Math.max(PIC_Y + 1, Math.round(a.y) - Math.max(head(), big === 1 ? 41 : 0) - 2 - 8 * big + PIC_Y);
+        items.push({ y: 998, draw: () => (this.fill(wx - 2, wy - 2, w + 4, tall + 2, ink), this.fill(wx - 1, wy - 1, w + 2, tall, UI.black), drawText(fb, SW, wx, wy, cue, ink, -1, big)) });
       }
       if (!dark && a.act !== 'dead' && a.hp < full) {
-        const top = Math.round(a.y) - Math.round((beast(spec) ? 22 : 38) * (spec.size ?? 1)) - 2;
+        const top = Math.max(1, Math.round(a.y) - head() - 2);
         const left = Math.round(a.x) - 11;
         items.push({
           y: 999,
