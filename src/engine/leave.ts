@@ -124,7 +124,8 @@ export function leavingTick(sim: Sim): void {
     const { a, to } = l;
     const def = a.kind === 'npc' ? sim.content.chars[a.ref] : sim.content.enemies[a.ref];
     const beast = ['wolf', 'bear', 'deer', 'sheep'].includes(def?.spec.body ?? '');
-    const pace = beast ? 1.5 : 1.2;
+    // (The dead, going on, are in no more haste than they were.)
+    const pace = beast ? 1.5 : a.kind === 'enemy' && sim.content.enemies[a.ref]?.drift ? 0.6 : 1.2;
     const far = Math.hypot(to.x - a.x, to.y - a.y);
     if (far < pace + 1 || l.n++ > 400) return false;
     const [dx, dy] = [((to.x - a.x) / far) * pace, ((to.y - a.y) / far) * pace];

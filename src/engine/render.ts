@@ -11,7 +11,7 @@ import { bayer4, clamp, hash2, mix, vnoise } from './noise';
 import { PALE, EMBER_OF, MOON_OF, R, UI, blendThreshold, sceneColour, spriteColour } from './palette';
 import { hostile, keeping, postOf, threat } from './combat';
 import { scents } from './brew';
-import { known, moveOf } from './foes';
+import { met, moveOf } from './foes';
 import { ravensNear } from './wildlife';
 import { GAP, HERD, auroraNight, herdPassing } from './rare';
 import { thawAt, yearNow } from './thaw';
@@ -1152,7 +1152,7 @@ export class Renderer {
       if (cue) {
         const def = sim.content.enemies[a.ref];
         const m = a.kind === 'enemy' ? moveOf(sim, a, def) : undefined;
-        const ink = cue === '!' ? (m && m.answer !== 'guard' && known(sim, def, m) ? UI.health : UI.gold) : UI.white;
+        const ink = cue === '!' ? (!m ? UI.gold : !met(sim, def, m) ? UI.white : m.answer === 'aside' ? UI.health : m.answer === 'guard' ? UI.gold : UI.grey) : UI.white;
         const big = cue === '!' ? 2 : 1;
         const tall = big === 1 ? 10 : 16;
         const w = cue.length * 8 * big - (big === 2 ? 5 : 0);

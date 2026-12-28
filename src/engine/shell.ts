@@ -961,7 +961,7 @@ export class Shell {
   private mayWait(): boolean {
     const sim = this.sim;
     const p = sim.p;
-    if (!this.settings.waits || !this.content.fight || this.beat > 0 || this.queue.length || p.dead || p.act === 'swing' || p.slip) return false;
+    if (!this.settings.waits || !this.content.fight || this.beat > 0 || this.queue.length || p.dead || p.act === 'swing' || p.next || p.slip) return false;
     // Out of the way of a blow that is still on its way: that is an answer, and is given its time.
     if (this.stepped && p.cd.asided > 0 && fightOn(sim).some((a) => a.ai.atk > 0)) return false;
     if (this.bound || this.errand || this.rush || (!this.balked && (this.held.size || this.tapDir[0] || this.tapDir[1]))) return false;
@@ -989,6 +989,7 @@ export class Shell {
       }
     }
     if (!begun) return;
+    delete sim.p.next;
     this.beat = 0;
     this.bound = this.errand = this.rush = null;
     this.tapDir = [0, 0];
@@ -1274,7 +1275,7 @@ export class Shell {
     const live = (id: string): boolean => (room.rules ?? []).some((r) => r.zone === id && all(this.sim, r.if));
     const shut = b.careful
       ? [...(room.doors ?? []), ...(room.zones ?? []).filter((z) => live(z.id))].filter((z) => !holds(z, p.x, p.y))
-      : [...(room.doors ?? []), ...(room.zones ?? [])].filter((z) => !holds(z, b.x, b.y) && !holds(z, p.x, p.y));
+      : [...(room.doors ?? []), ...(room.zones ?? []).filter((z) => live(z.id))].filter((z) => !holds(z, b.x, b.y) && !holds(z, p.x, p.y));
     const blocked = shut.length ? (x: number, y: number): boolean => shut.some((z) => holds(z, x, y)) : undefined;
     // A walk goes round whatever is keeping its own ground, and wide of anything that has not yet
     // seen the player: going round is what they are told to do, and a tap should do it. Only
@@ -1516,9 +1517,11 @@ export class Shell {
         const name = this.sim.placeName();
         const here = e.id === this.sim.state.room;
         moved = true;
+        this.banner = null;
         cue(() => {
           // (A place only passed through in the telling is not named as the one it ended in.)
-          if (!here) return;
+          // (Nor is one that was left again before the boxes were read.)
+          if (!here || e.id !== this.sim.state.room) return;
           if (said) return this.showNote(said, READ);
           this.noteText = name;
           this.noteUntil = this.uiTick + 60;
@@ -2054,8 +2057,11 @@ export class Shell {
     };
     // (What is done at one of the great landmarks is done with what is there, whatever else has the name.)
     // In the dark there is nothing to be seen to try, only the light to make, and what the hand finds.
+    // (Many things lying in one place are taken up all together: one by one they can be had from the bag.)
+    const heaped = close.filter((t) => t.pile);
+    if (heaped.length > 1 && !hands) here.push(sim.state.flags['pack.at'] === sim.state.room ? { label: 'Pick up your pack', line: 'pick up my pack' } : { label: 'Take it all', line: 'take it all' });
     for (const t of sim.isDark() ? close.filter((t) => t.felt) : close) {
-      if (t.take && !hands) here.push({ label: `Take the ${t.nouns[0]}`, line: `take ${t.nouns[0]}` });
+      if (t.take && !hands && !(t.pile && heaped.length > 2)) here.push({ label: `Take the ${t.nouns[0]}`, line: `take ${t.nouns[0]}` });
       // (What is the answer to something is not said unasked: there is the thing to be looked at first, and then it can be thought over.)
       const see = muse.look.find((l) => l.t === t)?.word;
       if (see) here.push({ label: `Look at the ${see}`, line: `look ${see}` });
@@ -2332,12 +2338,14 @@ export class Shell {
     const back = where === 'ground' ? ':ground' : ':store';
     const from = where === 'store' && store ? ` from ${store.nouns[0]}` : '';
     const title = where === 'ground' ? 'On the ground here' : `In the ${store?.nouns[0] ?? 'chest'}`;
+    const lot = Number(where === 'ground' && rows.length > 1);
     const empty = rows.length ? '' : `\n${sim.text(where === 'ground' ? 'nothingDown' : 'storeEmpty')}`;
     this.modals.unshift({
-      k: 'list', title: `${title}${empty}\nLoad: ${loadText(sim)}`, lead: true, items: [...rows.map((r) => weighed(r.label, r.weight)), 'Back'], sel: 0, cancel: true,
+      k: 'list', title: `${title}${empty}\nLoad: ${loadText(sim)}`, lead: true, items: [...(lot ? ['Take it all'] : []), ...rows.map((r) => weighed(r.label, r.weight)), 'Back'], sel: 0, cancel: true,
       onCancel: () => this.bag(back),
       pick: (i) => {
-        const r = rows[i];
+        if (lot && !i) return this.send('take it all');
+        const r = rows[i - lot];
         if (!r) return this.bag(back);
         // A word for it that nothing else lying there answers to.
         const nouns = this.content.items[r.id].nouns;

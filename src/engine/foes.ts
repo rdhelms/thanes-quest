@@ -8,7 +8,7 @@
 // nerve it has left, `open` how long it is left open, and `bolt`, `yield` or `cow` once it has had enough.
 
 import { byFire, coming, hitEnemy, hostile, keeping, plural } from './combat';
-import { parseWild } from './frontier';
+import { parseWild, roomOf } from './frontier';
 import { regarded } from './goals';
 import { gainSkill, hasPerk, perkTells, practiseOnce } from './growth';
 import { ground, placed, underground } from './heard';
@@ -221,7 +221,10 @@ export function answers(sim: Sim, a: ActorState, def: EnemyDef): void {
 }
 
 /** What was learned by meeting it the wrong way. */
-export const taught = (sim: Sim, m: MoveDef): void => once(sim, `taught.${m.id}`, m.taught);
+export function taught(sim: Sim, m: MoveDef): void {
+  once(sim, `taught.${m.id}`, m.taught ?? (m.answer === 'guard' ? words(sim).turned : undefined));
+  sim.state.flags[`taught.${m.id}`] = true;
+}
 
 /** Is the ground here such that nothing in a hurry can stop on it: ice, or what the Frost spell has made of the snow? */
 export function slick(sim: Sim, x: number, y: number): boolean {
@@ -256,11 +259,14 @@ export function dashes(sim: Sim, a: ActorState, def: EnemyDef, m: MoveDef, land:
   for (let k = 0; k < 3; k++) {
     const [nx, ny] = [a.x + a.ai.ux * 2.4, a.y + a.ai.uy * 2.4];
     if (Math.hypot(p.x - nx, (p.y - ny) * 2) < 12 + 3 * big && Math.abs(p.y - ny) <= 8) return land(), false;
-    if (nx < 8 || nx > PW - 9 || ny <= sc.walkTop + 1 || ny > footOf() - 3 || sc.blocked(nx, ny)) {
-      const hard = solid(sim, nx, ny);
+    // (Something very big does not fit past what a wolf would slip by.)
+    const [ahead, wide] = [a.ai.ux >= 0 ? def.girth ?? 0 : -(def.girth ?? 0), def.girth ? [0, -4, 4, -8, 8] : [0]];
+    const met = wide.find((w) => solid(sim, nx + (w ? ahead / 2 : 0), ny + w));
+    if (met !== undefined || nx < 8 || nx > PW - 9 || ny <= sc.walkTop + 1 || ny > footOf() - 3 || sc.blocked(nx, ny)) {
+      const hard = met !== undefined;
       wasted(sim, a, def, m, hard ? 24 : 0);
       if (hard) {
-        sim.note(fill(words(sim)[underground(sim.state.room) ? 'crashUnder' : 'crash'], def).replace('%s', standing(sim, nx, ny)));
+        sim.note(fill(words(sim)[underground(sim.state.room) ? 'crashUnder' : 'crash'], def).replace('%s', standing(sim, nx + (met ? ahead / 2 : 0), ny + met!)));
         sim.impact('kill');
         sim.sound('fall', placed(sim, a.x, a.y, 200));
       }
@@ -457,8 +463,8 @@ export function scent(sim: Sim, a: ActorState): number {
 export const laden = (sim: Sim): number => Math.max(0, Math.min(1, (sim.load() / sim.limit() - HEAVY) / (1 - HEAVY)));
 export const asideCost = (sim: Sim): number => Math.round(ASIDE * (1 + laden(sim)));
 
-const clear = (sim: Sim, x: number, y: number, sc = sim.scene()): boolean => {
-  return x > 9 && x < PW - 10 && y > sc.walkTop + 1 && y < footOf() - 3 && !sc.blocked(x, y) && !sc.blocked(x - 4, y) && !sc.blocked(x + 4, y);
+const clear = (sim: Sim, x: number, y: number, sc = sim.scene(), edge = 10): boolean => {
+  return x >= edge && x <= PW - 1 - edge && y > sc.walkTop + 1 && y < footOf() - 3 && !sc.blocked(x, y) && !sc.blocked(x - 4, y) && !sc.blocked(x + 4, y);
 };
 
 /** Out of the way of whatever is coming: up or down the picture, or back, whichever there is room for. */
@@ -472,12 +478,18 @@ export function stepAside(sim: Sim): boolean {
   const down = laden(sim) > 0 && slick(sim, p.x, p.y);
   const n = down ? 2 : spent ? 3 : 6;
   const back = p.x >= foe.x ? 1 : -1;
-  const ways = [[0, -2], [0, 2], [back * 4, 0]].filter(([dx, dy]) => Array.from({ length: n }, (_, k) => k + 1).every((k) => clear(sim, p.x + dx * k, p.y + dy * k)));
+  // Up or down, or a long way back; or slantwise, in from the side of the picture, round whatever is in the way of that.
+  const open = (list: number[][], far: number): number[][] => list.filter(([dx, dy]) => Array.from({ length: far }, (_, k) => k + 1).every((k) => clear(sim, p.x + dx * k, p.y + dy * k, sim.scene(), Math.min(10, p.x))));
+  const inward = p.x < PW / 2 ? 2 : -2;
+  const ways = [open([[0, -2], [0, 2], [back * 4, 0]], n), open([[inward, -2], [inward, 2], [-inward, -2], [-inward, 2]], n), open([[0, -2], [0, 2], [inward, -2], [inward, 2]], Math.min(n, 5))].find((w) => w.length) ?? [];
   if (!ways.length) return sim.note(words(sim).noRoom), true;
   // Of two sides, the one the others are not on.
   const room = ([dx, dy]: number[]): number => Math.min(...foes.filter((a) => a !== foe).map((a) => Math.hypot(a.x - p.x - dx * n, (a.y - p.y - dy * n) * 2)), 200) + (dy ? (Math.sign(dy) === Math.sign(p.y - foe.y || 1) ? 6 : 0) : -80);
   const [dx, dy] = ways.sort((a, b) => room(b) - room(a))[0];
   p.sp = Math.max(0, p.sp - cost);
+  // (Whatever blow was in hand is let go, and the one after it.)
+  if (p.act === 'swing') [p.act, p.t] = ['idle', 0];
+  delete p.next;
   p.slip = { dx, dy, n };
   p.blocking = false;
   p.cd.asided = 24;
@@ -672,6 +684,46 @@ function dropPack(sim: Sim): void {
   }
   sim.sound('fall', { vol: 0.6 });
   sim.note(words(sim).pack);
+  sim.state.flags['pack.at'] = sim.state.room;
+}
+
+const MY_PACK = '(?:my|your) (?:own )?(?:pack|bag|load|things|stuff|gear|goods|belongings)';
+const THE_LOT = '(?:it )?all(?: of (?:it|them|this|that))?|everything|(?:all )?(?:the|this|that) (?:lot|stuff)|them all';
+const UP_AGAIN = '(?: (?:back|up|again|here|now|from (?:the|off the) ground|off the ground))*';
+const TAKE_UP = new RegExp(`^(?:take|get|grab|collect|gather|pick|fetch|shoulder|lift|carry|put)(?: up| back| on)* (?:(?:all )?(?:of )?(${MY_PACK})|(the (?:pack|bag))|${THE_LOT})(?: (?:back )?on)?${UP_AGAIN}$`);
+
+/** The pack put down before there is any fight for it, or taken up again with all that was in it. */
+export function packLine(sim: Sim, line: string, afoot: boolean): boolean {
+  const l = line.trim().toLowerCase().replace(/[?.!]+$/, '').replace(/\s+/g, ' ');
+  if (!sim.content.fight) return false;
+  if (/^(?:drop|throw down|throw off|put down|set down|take off|leave) (?:my|your) (?:pack|bag|load)$/.test(l)) return dropPack(sim), true;
+  const up = TAKE_UP.exec(l);
+  if (!up) return false;
+  const lies = [...(sim.rs.ground ?? [])].filter((g) => g.n > 0);
+  const at = sim.state.flags['pack.at'];
+  // ("The pack" may be somebody else's, where one is to be seen.)
+  if (up[2] && (at !== sim.state.room || sim.things().some((t) => t.nouns.includes('pack')))) return false;
+  if (!lies.length) {
+    if (!up[1]) return false;
+    const there = typeof at === 'string' && at !== sim.state.room ? roomOf(sim.content, at)?.name ?? '' : '';
+    return sim.say(there ? words(sim).packThere.replace('%s', there) : words(sim).packOn), true;
+  }
+  const far = (g: { x: number; y: number }): number => Math.hypot(g.x - sim.p.x, (g.y - sim.p.y) * 2);
+  const near = lies.reduce((a, b) => (far(b) < far(a) ? b : a));
+  if (!sim.within(near.x, near.y, 30)) {
+    if (afoot) sim.approach({ x: near.x, y: near.y, d: 24 }, line);
+    else sim.say(sim.text('notClose'));
+    return true;
+  }
+  // The light things first, so that as much as can be comes along.
+  let got = 0;
+  for (const g of lies.sort((a, b) => sim.weight(a.item) - sim.weight(b.item))) got += sim.pickUp(g.item, g.n);
+  const left = (sim.rs.ground ?? []).filter((g) => g.n > 0);
+  if (!left.length && at === sim.state.room) delete sim.state.flags['pack.at'];
+  if (got) sim.sound('take');
+  const rest = left.map((g) => sim.named(g.item, g.n)).join(', ');
+  sim.say(words(sim)[!got ? 'packFull' : left.length ? 'packPart' : 'packUp'].replace('%s', rest));
+  return true;
 }
 
 /** A light, at night, in eyes that were used to the dark. */
@@ -825,6 +877,8 @@ export function keptOff(sim: Sim, a: ActorState): void {
  * Is what answers this pointed out? When it has been taught the hard way, until it has been got right
  * once: after that the sign is the player's to read. Always, for those told outright.
  */
+/** Has the player met this one, and so knows by its mark what answers it? (Always, for those told outright.) */
+export const met = (sim: Sim, def: EnemyDef, m: MoveDef): boolean => toldOf(sim, def) || !!sim.state.flags[`taught.${m.id}`] || !!sim.state.flags[`did.read.${m.id}`];
 export const known = (sim: Sim, def: EnemyDef, m: MoveDef): boolean => toldOf(sim, def) || (!!sim.state.flags[`taught.${m.id}`] && !sim.state.flags[`did.read.${m.id}`]);
 
 /** Read right, the first time each: what a body was saying. */

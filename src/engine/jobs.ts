@@ -324,12 +324,15 @@ function onTrail(sim: Sim): void {
   else if (f.tracking === hunt.id) sim.note(rock ? w.lost : fill(w.prints, words) + (k === hunt.den - 1 ? ` ${w.near}` : ''));
 }
 
+/** Is there anything here that would not stand by? (The dead on their road, who have not turned, are no matter.) */
+const minds = (sim: Sim): boolean => sim.rs.actors.some((a) => threat(sim, a) && (!sim.content.enemies[a.ref]?.drift || a.ai.seen > 0));
+
 /** Going round the edge of the rock, for where it came down off it. Somebody who knows how to look sees it at once. */
 function castAbout(sim: Sim): void {
   const at = huntHere(sim);
   if (!at) return;
   const w = defOf(sim.content).hunt;
-  if (sim.rs.actors.some((a) => threat(sim, a))) return sim.say(w.busy);
+  if (minds(sim)) return sim.say(w.busy);
   const knows = (sim.p.skills.tracking?.lv ?? 0) >= 3;
   if (!knows) sim.passTime(300);
   sim.state.flags[`hunt.${at.hunt.id}.cast`] = true;
@@ -619,7 +622,7 @@ function jobLine(sim: Sim, typed: string, on: boolean): boolean {
   if (canFall(c, ...at) && f[`fell.${sim.state.room}`] === 2 && /^(?:empty|open|search|check|take|look in|get) .*\b(?:box|toll|chest|silver|money)\b/.test(l)) return done(empty(sim));
   const s = shelterAt(c, ...at);
   if (!s) return false;
-  const [x, busy] = [sideOf(s.at), sim.rs.actors.some((a) => threat(sim, a))];
+  const [x, busy] = [sideOf(s.at), minds(sim)];
   const act = (fn: () => void): true => {
     if (busy) return done(sim.say(defOf(c).hunt.busy));
     if (sim.within(x, 126, 62)) return done(fn());

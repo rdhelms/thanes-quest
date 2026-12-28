@@ -931,13 +931,13 @@ export interface TemperDef {
 export interface FightDef {
   tempers: Record<string, TemperDef>;
   words: {
-    waits: string; yours: string; quiet: string; noRoom: string; short: string; slips: string; stands: string; backs: string; letGo: string;
+    waits: string; yours: string; quiet: string; noRoom: string; turned: string; short: string; slips: string; stands: string; backs: string; letGo: string;
     crash: string; crashUnder: string; slid: string; slidMan: string; open: string; again: string; between: string; bolts: { beast: string; man: string };
     yields: string; yieldsBow: string; given: string[]; gone: string; never: string; cowed: string; demand: string[]; demandKnown: string; demandSpared: string; demandNamed: string;
     gives: { all: string; none: string }; shout: string; shoutTwice: string; shoutMan: string; shoutDead: string;
     torch: string; torchDead: string; torchNone: string; torchOut: string;
     meat: { one: string; done: string; none: string; man: string }; cover: string; stopped: { yours: string; theirs: string }; coverNone: string; dazzle: string; slick: string;
-    pack: string; packNone: string; spared: string[]; purse: string; purseNone: string; struck: string; handsUp: string;
+    pack: string; packNone: string; packUp: string; packPart: string; packFull: string; packOn: string; packThere: string; spared: string[]; purse: string; purseNone: string; struck: string; handsUp: string;
     look: { yields: string; bolts: string; cowed: string }; aside: string; passDriven: { wolf: string; man: string };
   };
 }
@@ -2427,6 +2427,8 @@ export interface PlayerState {
   guardT?: number;
   /** Stepping aside, or going back a step at a time: so far each tick, for so many more. */
   slip?: { dx: number; dy: number; n: number; back?: true };
+  /** Another blow asked for while the last was still being struck, and whom at: it follows. */
+  next?: { at?: string };
   /** How many times a smith has improved what is carried: each step sharpens the blade or thickens the mail. */
   temper?: { weapon: number; armor: number; rime?: boolean };
   spells: string[];

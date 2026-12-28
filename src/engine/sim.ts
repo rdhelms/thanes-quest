@@ -1087,6 +1087,7 @@ export class Sim {
     if (!def) return;
     const p = this.p;
     delete p.slip;
+    delete p.next;
     // Whoever was in the room being left is rebuilt on return, so need not be remembered (or saved).
     const left = this.state.rooms[this.state.room];
     if (this.state.room !== id) (this.talking = this.lastBy = null), (this.it = []), (this.heard = []), (this.spoken = []);
@@ -1202,7 +1203,8 @@ export class Sim {
 
   /** Has the player been sent to this place? Flags named "goal", or "goal.something", name such places. */
   sentTo(id = this.state.room): boolean {
-    return Object.entries(this.state.flags).some(([k, v]) => (k === 'goal' || k.startsWith('goal.')) && v === id);
+    // (Where something hunted was last seen to have been is only that.)
+    return Object.entries(this.state.flags).some(([k, v]) => v === id && (k === 'goal' || k.startsWith('goal.')) && !k.startsWith('goal.hunt.'));
   }
 
   /** Have the dead stopped walking? */
@@ -1243,6 +1245,7 @@ export class Sim {
         p.mdy = Math.sign(it.dy);
         // Walking takes over from going back a step at a time.
         if (p.slip?.back && (p.mdx || p.mdy)) delete p.slip;
+        if (p.mdx || p.mdy) delete p.next;
       } else if (it.t === 'attack') playerAttack(this, it.at);
       else if (it.t === 'block') {
         // Raising a guard takes a little breath, so it cannot simply be hammered.
@@ -1252,6 +1255,7 @@ export class Sim {
           if (!hasPerk(this, 'ironarm')) p.sp = Math.max(0, p.sp - 1.5);
         }
         p.blocking = it.on;
+        if (it.on) delete p.next;
       }
       else if (it.t === 'say' && it.from && it.from !== this.state.room) continue;
       else if (it.t === 'say') (this.stated = null), (this.typed = it.line), (this.far = !!it.far), this.telling(() => command(this, it.line, !!it.afoot));
@@ -1307,6 +1311,7 @@ export class Sim {
       }
       return;
     }
+    if (p.next && !(p.cd.bow > 0)) return playerAttack(this, p.next.at);
     // Out of the way of something, or going back from it a step at a time, facing it all the while.
     if (p.slip) {
       const { dx, dy, back } = p.slip;

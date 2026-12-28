@@ -268,6 +268,17 @@ describe('under the towers of the far countries', () => {
     expect(say(sim, 'blow the horn')).toContain('once already');
   });
 
+  it('can be walked straight across once the ice will bear it', () => {
+    for (const [x, line] of [[60, 'go deeper'], [160, 'go deeper'], [280, 'leave']] as const) {
+      const sim = within('drowned', 'thin', x, 134);
+      const id = sim.state.room;
+      sim.state.flags[`${id}.hard`] = true;
+      sim.step([]);
+      played(sim, line, () => sim.state.room !== id);
+      expect(sim.state.room, `${line} from ${x}`).not.toBe(id);
+    }
+  });
+
   it('can be left again by the way it was come in by', () => {
     for (const [kind, piece] of [['drowned', 'thin'], ['oldforge', 'channel']] as const) {
       const sim = within(kind, piece, 240, 134);

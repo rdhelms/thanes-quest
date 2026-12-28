@@ -11,6 +11,7 @@ import { auroraUp } from './rare';
 import { keepStill, letGo } from './magic';
 import { bandOf, holdAt, parseWild } from './frontier';
 import { all, run } from './rules';
+import { depart } from './leave';
 import { PW, footOf } from './scene';
 import { routeTo } from './walk';
 import type { Sim } from './sim';
@@ -133,6 +134,13 @@ function knock(sim: Sim, a: ActorState, dx: number, dy: number): void {
 
 /** How long something struck out of the freezing word's hold takes to come to itself. */
 const LOOSED = 10;
+
+/** One of the dead, off out of the picture: north if there is a way there, or else by the side nearer to it that has one. */
+function onAlong(sim: Sim, a: ActorState): void {
+  const { n, e, w } = sim.room.exits ?? {};
+  const east = !w || (!!e && a.x > PW / 2);
+  depart(sim, [a], () => (n ? { x: a.x, y: sim.scene().walkTop - 8 } : { x: east ? PW + 30 : -30, y: a.y }));
+}
 
 /**
  * Those who hold a pass between them, once one of them is struck: it is a matter for the whole band,
@@ -370,10 +378,12 @@ export function swingHit(sim: Sim): void {
 /** The attack key: a swing, or a loosed arrow if a bow is in hand. */
 export function playerAttack(sim: Sim, at?: string): void {
   const p = sim.p;
-  if (p.act === 'swing' || p.dead) return;
+  if (p.dead) return;
+  if (p.act === 'swing') return void (p.next = { at });
+  delete p.next;
   const w = p.weapon ? sim.content.items[p.weapon] : null;
   if (w?.kind === 'bow') {
-    if ((p.cd.bow ?? 0) > 0) return;
+    if ((p.cd.bow ?? 0) > 0) return void (p.next = { at });
     letGo(sim);
     p.cd.bow = hasPerk(sim, 'quickdraw') ? 8 : 14;
     p.sp = Math.max(0, p.sp - 3);
@@ -778,6 +788,8 @@ function enemyAI(sim: Sim, a: ActorState, def: EnemyDef): void {
       // Somebody standing in the way ahead is gone round, not through.
       const aside = Math.abs(p.x - a.x) < 44 && p.y < a.y + 14 && a.y - p.y < 60 ? (a.x >= p.x ? 40 : -40) : (own - 2) * 14;
       const pace = Math.min(0.35, speed * 0.45) * (0.6 + own * 0.1);
+      // (Caught where there is no way round at all, it goes on regardless: they never stop.)
+      if ((ai.late = (ai.late ?? 0) + 1) > 1800 && parseWild(sim.state.room) && !sim.sentTo()) return onAlong(sim, a);
       // Caught on something (a tent, a trunk), it finds its way round, and then on north.
       if (a.y < (ai.by ?? Infinity) - 0.01) [ai.by, ai.stall] = [a.y, 0];
       else ai.stall = (ai.stall ?? 0) + 1;
@@ -800,6 +812,8 @@ function enemyAI(sim: Sim, a: ActorState, def: EnemyDef): void {
       } else if (a.y > top + 1) moveToward(sim, a, a.x + aside, top, pace, beast);
       // Somebody sent to deal with them finds them still there, however long they stand and watch first.
       else if (parseWild(sim.state.room) && sim.room.exits?.n && !sim.sentTo()) ai.gone = 1;
+      // With a wall across the north of it they turn along the foot of that, and go on.
+      else if (parseWild(sim.state.room) && !sim.sentTo()) onAlong(sim, a);
       else {
         a.act = 'idle';
         a.dir = 'up';
@@ -982,7 +996,9 @@ function enemyAI(sim: Sim, a: ActorState, def: EnemyDef): void {
     if (ai.atk === windup) {
       // A quick blow turns with whoever it is meant for; a heavy one comes down where they were.
       const quick = move && move.answer === 'guard';
-      if (dist <= reach + (quick ? 14 : 6) && Math.abs(dy) <= (quick ? 13 : 9)) strike();
+      // (And one of something very big only in front of it: whoever is round behind is well out of that.)
+      const before = quick || !def.girth || Math.abs(dx) < def.girth / 2 || dx >= 0 === (a.dir === 'right');
+      if (before && dist <= reach + (quick ? 14 : 6) && Math.abs(dy) <= (quick ? 13 : 9)) strike();
       else if (move) return wasted(sim, a, def, move);
     }
     if (ai.atk >= windup + 5) {
