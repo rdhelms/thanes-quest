@@ -93,3 +93,23 @@ Clock 1:40. Bottom of the crypt: a dead watch-captain at his table, strokes on t
  - SAY YOU ARE RELIEVED: 'The game does not know the word "relieved".'  (it knows "relieve"!)
  - SALUTE and STAND DOWN: "Nobody here is waiting for you to say they may go."
 DOESN'T FIT: that last one is flatly false. He is exactly somebody waiting for that. Cost: about two minutes, and a dent in the best idea in the place. Three sensible tries, one of them half answered; I'd have loved it to work, or him to want something specific I could find. So I'll have to fight a man I'm sorry for.
+
+Clock 1:53. The captain "gets as far up again as his hands and knees, and looks past you at the stair, to see who has come to relieve him. Then he lies down." Damn. That line gets me. (And proves I read him right, which makes the "Nobody here is waiting..." answer worse.)
+Fight itself: beat him with a sliver of health, three tries' worth of tension in one. Parry, step aside, get breath. The boss' name plate covers the "Your move" sign (drawn over each other).
+Strongroom: his sword (he'd worn the grip to his hand), a 12-weight silver bar, and an alcove behind a frozen waterfall: "It would take a spring to undo it." So spring will come, and I'll have to come back. THAT is how you make me remember a place.
+53 minutes in one crypt and I didn't look at the clock once. If the far country has more of these, I'm in for the weekend.
+Weight matters: had to drop the iron sword for the bar. OK.
+
+## Retelling (clock 1:55, first real break)
+
+You walk into a frozen village where every fire but one has gone out, and the Elder picks you for an errand because nobody would miss you. I found a hunter's lost dog by remembering her name and calling her. I talked three starving robbers into farming the field they'd robbed. Then I went south over the river, "off the edge of every map but your own", thawed a box out of the ice and found children's boots in it, found the house the children had lived in, took the house, and next door there's a tower with a crypt six floors deep. I let the water out of a cistern to cross it and flooded a floor further down, and had to unplug the drain. At the bottom was a dead captain who has been waiting for his relief for a few hundred years. I couldn't relieve him. I had to kill him. I've got his sword.
+
+It looks like King's Quest, plays like a turn-based Skyrim, and it listens when you type.
+
+### Against the bar
+Nearest to wow: "The whole hall turns once round, slowly, and goes down, with a noise like a giant finishing his soup." Second: the crypt room lighting up when I burned the bunks.
+Furthest from it: the "Light the torch" button that did nothing four times while I was being hit in the dark.
+What would stay with me: the captain looking past me at the stair.
+
+### The first hour
+No price is given to me. At, say, fifteen to twenty dollars: yes, I'd have paid at the end of the first hour, no refund. The village was good, the crypt sold it.
