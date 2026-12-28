@@ -478,3 +478,26 @@ Would this person play the next evening: yes, gladly. First unqualified yes.
 - LOOK AT THE DRAGON: "The dragon, dead. It is going out, from the tail end." And in the picture the fire along its belly has gone out. That's the best sentence in the game. Tested it: take the joke out and it's still sad. Stays.
 - DOESN'T FIT: TAKE A SCALE: `The game does not know the word "scale".` The game's own word: "It breaks on the scales." SKIN THE DRAGON: "When a pelt is worth taking, you take it. You have learned not to be sentimental about what tried to eat you." That's a wolf's line. Every player alive will try to get something off a dead dragon. Cost: the win went flat about thirty seconds after it was won.
 - There was a chest under it the whole time. "Three lumps of iron-stone and two pieces of black glass, rolled in a wet hide that is now a dry one, and 40 silver." That's what the "place marked on your map" may have been about, though it said so on four screens running and nothing in my bag is a map. 40 silver for sitting on by a dragon. Black glass sounds like it's for something.
+
+### 07:44, clock 3 h 58 to 4 h 01, Reaver's Hollow
+
+- DOESN'T FIT: LOOK AROUND beside the dragon I've just killed: ash, bear prints "as wide as a plate", snow. It doesn't mention the dragon. The map hasn't marked it either. Cost: small, but this should be a landmark for ever. My map draws a skeleton in the west. This ought to be the next one.
+- LOOK AT THE BLACK GLASS: "Black glass, sharper than anything Odd ever made, and not half as patient. It could go into eight glass arrows." Good line, and tells you what it's for.
+- West to the "big voice, telling somebody else what to do": it's the reavers' camp (e4-reavers-hollow). Third one in three evenings: a green one, a red one, a brown one, a fire, two tents, a box.
+- DOESN'T FIT: SHOW THEM THE DRAGON'S HEAD: "Nobody here wants it." TELL THEM THE NEWS: the only news on the list is "Gorm has taken the robbers in", the same as last evening. TELL THEM ABOUT THE DRAGON: "You have no answer to that yourself, and there is nobody here to ask." TALK TO THEM: "There is nobody near enough to hear you." I killed a dragon in the next field, they must have heard it, I've walked in with its head in my arms, and nobody blinks. Cost: this is the biggest hole in the evening. The whole fun of killing a dragon is people's faces.
+- I looked at them, they looked at me, and I turned round. What turned me: I've fought this fire once and paid for it once, and there was nothing to tell me this one was any different. First time in four evenings I've walked away from a fire on purpose.
+- Want: that "great wall of rock across everything" which three different screens have told me about, and the squared stones under it.
+
+### 07:52, clock 4 h 01 to 4 h 09, under the wall
+
+- The Ember Stumps (e4-ember-stumps): black trees, fire in the cracks, and the whole back of the picture is a wall of rock. Four dead walkers and two hares. Another desktop picture. "Grey rock, sheer, glazed with ice where meltwater has run down it and frozen. It runs on out of sight both ways, and you can see no way up it."
+- "A burnt wood. It went all at once, and has stood ever since." Good.
+- FOLLOW THE WALKERS: "The dead do not hear you. Whatever they are listening for, it is not you." Very good.
+- Then I just stood still and watched. They walk north, they get to the wall, they stop, and they go sideways along it. Nothing in the text says so (e4-dead-along-the-wall). **That's the best bit of storytelling tonight, and it's done by four little men and no words.** They were always going north. This is what's stopping them.
+- GO NORTH: "It is a wall of rock, and nobody has ever climbed it. You can get round by the east." Now I want to climb it, obviously.
+- DOESN'T FIT: GO WEST: "A dead walker is close by, going north, and has not seen you. You stand still and let it go by." I let it go by, for a good half minute, twice. It can't go by. There's a wall. So the polite way of travelling never works again on this screen and I had to walk it with the arrow keys, round a rock the size of a loaf. Cost: two or three minutes. 
+- DOESN'T FIT: I walked straight across live embers and nothing happened, not even a word. And there are dead men with frost on them standing in it, and hares sitting in snow that isn't there ("white on white").
+- The Listening Moot (e4-listening-moot): a ring of rune stones at the foot of the wall. Name's a promise. "The snow inside the ring is unmarked. Nothing has crossed it but you." There are footprints drawn across it.
+- One place on, LISTEN: "Under the ground, feet on stone, slow and even, and no breath with them." Brr.
+- A box in the panel: "Frost: puts rime on a blade, which slows what it cuts." Now you tell me. That was the sentence I needed half an hour and one death ago.
+- And a broken tower with a stair going down in the doorway. "Whoever it guarded against has long since stopped coming, or arrived." The line's great. The tower is the one from evenings 1 and 2, broken in the same place. I said one more identical cellar and I'm gone. One look from the bottom step.
