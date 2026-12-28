@@ -295,3 +295,27 @@ AND THEN. Reeds, frozen pools, bare birches, blue ice everywhere, and a WHITE BE
 "A drift gets up. It is a bear, and it has seen you." Best monster intro in the game. And LOOK AT BEAR: "with a head like an anvil. It was asleep until you came. It would like you to know that." I laughed.
 Threw it my last strip of smoked meat, offered as a button, "Throw the bear your only food". "The snow bear takes it, and is gone with it." Bribing a bear is better than killing one.
 Retested the mouse in this fight: clicked "Stand your ground" twice, nothing. Pressed 9 for the food: worked at once. So it's not just the last fight: at "Your move" the mouse buttons don't answer, the keys do.
+
+
+### 4:52 Bearsend
+Took a lump of amber off the ice, searched some bones ("The boot you leave where it is"), 47 silver. Then west: "Trapper's Hut". "A single hut of logs stands here, a long way from any other roof." I could claim it. So I have a second house, on the far side of the second wall, and it's exactly what I wanted at exactly the right time: somewhere to dump the load and sleep. This is the best structural idea out here. A forward camp I earned by getting this far.
+Cast Mend at the roof: "The sky stops coming in." Kicked the drift out, fixed the stool, named it Bearsend. Heartwood and knuckle in the chest. Load 29 of 40.
+Inside, it's the same room as my hut at home: same bed, chimney, coats, chest, window, hole in the roof. Two hundred miles from home, somebody built the identical house and hung up the identical cloaks. A trapper's hut should have traps, pelts, a stretching frame. Nothing in it says trapper.
+DOESN'T FIT: "Give it a name" from the house menu closes the menu and tells me to type "call it". I typed the name: "The game does not know the word 'far'." In an exploring game! And "the game" has no business talking.
+Small: chest outside had "46 silver, in a stocking with the toe knotted", one minute after the bones had "47 silver in a stocking". Everyone out here banks in stockings. I have 404 silver and nobody to give it to.
+"Watch the hare": "it goes the same ways every night. A snare set on its run would take it." A tip hidden in a pretty moment. Good.
+"There is a painted pole west of here, red and white, with a bell on it." Not here, so further west. Next.
+
+Slept there. "...in a bed of your own, under a roof of your own, until it is light. You wake whole, and warm through, and for a moment you do not know where you are; and then you do." Lovely, and true of anyone who's travelled.
+
+## Retelling (4:54, at the hut called Bearsend)
+(Telling a friend.) OK so there's this snowed-in valley, winter's stuck, I came in as a nobody and everyone's cold. There's a main thing about a woman called Marta who I think traced something she shouldn't have, and I'm meant to be going up north to a gate about it. I haven't. I went the other way. South there's a cliff right across the world with one gap in it and three thugs with a chain who want ALL your money. I fought them. Behind that it's these huge woods, and there's a stone table the size of a barn with one word cut in it, and you can only read the word when the sun goes down. SOL. You say it and it's noon for one breath. And then a troll got up behind me at night and I had nothing that would touch it, and I typed SOL, and it turned to stone with its arm up. Nobody told me to. It's still standing there. I've got its knuckle.
+Then there's a giant's head sticking out of the hill. Then another cliff, another three thugs, their chief nearly had me. And behind THAT it goes marsh, all blue ice and reeds, and one of the snowdrifts got up and was a bear. I threw it my dinner. And now I've got a hut out there, fixed the roof by magic. I'm the furthest anyone's been as far as I know.
+Before all that I dug out a buried mound and there was a dead king and I kneeled to him, because the stone said to, and he let me past.
+(What I notice: all of it's mine. Nobody sent me. I can't tell my friend one thing the reavers want, or who built the walls.)
+
+### Against the bar (4:54)
+Nearest to "wow": still SOL on the troll. The drift getting up is second.
+Furthest from it: "somebody nearer level 13". And clicking a button that doesn't work with a man swinging a sword at me.
+What would stay with me: the king, the troll, the stone head at noon.
+Changes of view: I'd expected the second wall to be the first wall again. The wall was. What's behind it isn't. The country changing completely is what makes me want the third.
