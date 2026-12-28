@@ -485,3 +485,28 @@ DOESN'T FIT: followed clawed prints north and "The prints you were following are
 SAW: chest standing by itself on the hill with nobody near it: fox pelt, mittens, 39 silver. Free. All right.
 SAW: walked off the bottom of the screen by accident into this: a frozen mere, "Bubbles hang in the ice a hand down, like beads", three pale wolves on a kill with three ravens in between their legs. (shot e3-wolves-ravens) Lovely. The wolves and the ravens are both there and doing the same thing.
 TRIED: TAKE AMBER. "You would have to go right up to the fell wolf for that, and that is asking for a fight. Say it again, if you mean to." That's very fair. I mean to. Torch first, wolves don't like fire.
+
+### 0h05 to 0h10 tonight
+
+FIGHT: three fell wolves (shot e3-wolves-down). New trick: FREEZE THE GROUND. "Frost runs out from your feet, and the ground goes to glass. Whatever comes at you fast will not stop." And it didn't! Two of them came skidding on and I got "Parried! Riposte! Riposte!" and all three were on their backs. Best normal fight so far. It had a plan in it and it was mine. Ravens kept flapping across my face, which is right.
+GOT: amber, a wolf pelt, level 13. Refills you when you level in the middle of a fight, which saved me about half a bar.
+
+SAW: down the hatch. The Kept Cellar. READ CHALK: "SVEIN, ALFHILD, HERJOLF, LITTLE DIS; and under the names, BACK AT THAW. Under that, in another hand, a good deal later: CAME BACK. STILL COLD. ALFHILD."
+Oh no.
+Oh, come on. That's last night's. It's the same family with different names. Same four of them, same "little" one, same woman comes back, same casks "It is not yours. They are coming back for it", same "The seed corn is still good."
+DOESN'T FIT: this is the worst thing that's happened in three nights. Last night that chalk was the one thing in this game I'd have told somebody about. I named my house after it. Now I know it's a form with a gap in it. I'd rather they'd put it in the world once and let me miss it.
+(Tester's note: these are two borrowed saves of what may be the same world, so I may have been shown two of a small number. A player with one save would meet this whenever they found a second cellar. To this person it's just last night and tonight.)
+
+SAW: next room at least is new. "Beds carried down the steps in pieces and put together again, a table, a cradle. At the end, it was warmer down here than up there." That's good. That's a different sad thing. I'm on guard now though, and I'm reading it like a detective and not like a person.
+
+### 0h10 to 0h15 tonight: the Kept Cellar (shots e3-same-ice, e3-cellarer-again)
+
+DOESN'T FIT: LOOK AT TABLE: "a bowl on it, and a spoon in the bowl". There's a cup and a candle on it in the picture, no bowl.
+SAW: the same wall-to-wall ice, blue ridges, the same words.
+TRIED: something else this time, for fun. MELT ICE WITH TORCH: "the ice sweats and sags and gives way a finger at a time. The torch is burned to a stub before there is a way across; but there is." Good! It costs you the torch. That's a proper answer, so there are at least two ways past and one's dearer.
+DOESN'T FIT: CHOP STEPS IN THE ICE WITH MY SWORD: "You hit the steps. It rings... a pale mark on the stone". It thought I meant the stairs.
+SAW: six cellar rats, each the size of a cat. The hole in the wall. Every word the same. Fought them because they were in the way. (have to, not want to)
+DOESN'T FIT: FREEZE THE GROUND, which won me the wolf fight: "The ground was hard already. Now it rings." Took the mana and did nothing.
+HEARD: "It had swallowed some silver." All right, that explains rats with money. New line.
+SAW: I said to myself, if there's a nest in the next room I'm off. There was a nest in the next room. THE CELLARER, same three casks on the same three spots.
+STOPPED HERE AND TURNED ROUND. I had two thirds of my health and six draughts and could have had him. But he's not THE Cellarer any more. He's a Cellarer. And I don't want to see that cradle again with the fire laid, I really don't. I'd rather keep the one I had. What turned me back wasn't danger. It was knowing.
