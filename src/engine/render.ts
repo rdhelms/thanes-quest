@@ -92,6 +92,9 @@ function losePoints(fb: Uint8Array, top: number, i: number, x: number, to: numbe
   }
 }
 
+/** The points of a sprite that are drawn, each twice its place, and one more at the edge. */
+const pointsOf = new WeakMap<Sprite, number[]>();
+
 export class Renderer {
   readonly fb = new Uint8Array(SW * (PIC_Y + PH + ROOM));
   private pics = new Recent<Uint8Array>(24);
@@ -474,10 +477,21 @@ export class Renderer {
     this.eachOf(s, (i, k) => void (s.at[k] = this.fb[i]));
   }
   private eachOf({ sp, x, y, flip }: { sp: Sprite; x: number; y: number; flip: boolean }, f: (i: number, k: number, edge: boolean) => void): void {
-    const has = (i: number, j: number): boolean => i >= 0 && i < sp.w && j >= 0 && j < sp.h && !!sp.cells[j * sp.w + (flip ? sp.w - 1 - i : i)];
-    for (let j = Math.max(0, PIC_Y - y); j < sp.h && y + j < PIC_Y + PH + this.low; j++)
-      for (let i = Math.max(0, -x); i < sp.w && x + i < SW; i++)
-        if (has(i, j)) f((y + j) * SW + x + i, j * sp.w + i, !has(i - 1, j) || !has(i + 1, j) || !has(i, j - 1) || !has(i, j + 1));
+    const { w, h, cells } = sp;
+    const foot = PIC_Y + PH + this.low;
+    // (Which points there are, and which of them are at the edge, is worked out once for a sprite.)
+    let points = pointsOf.get(sp);
+    if (!points) {
+      points = [];
+      for (let k = 0; k < w * h; k++) if (cells[k]) points.push(k * 2 + (k % w && (k + 1) % w && cells[k - 1] && cells[k + 1] && cells[k - w] && cells[k + w] ? 0 : 1));
+      pointsOf.set(sp, points);
+    }
+    for (const v of points) {
+      const k = v >> 1;
+      const j = (k / w) | 0;
+      const sx = x + (flip ? w - 1 - (k - j * w) : k - j * w);
+      if (sx >= 0 && sx < SW && y + j >= PIC_Y && y + j < foot) f((y + j) * SW + sx, k, (v & 1) > 0);
+    }
   }
   private shownThrough(): void {
     const s = this.shape!;
@@ -1262,7 +1276,7 @@ export class Renderer {
       const shake = st8 >= 3 ? ((shell.uiTick >> 1) & 1 ? 1 : -1) : st8 >= 2 && shell.uiTick % 14 < 4 ? (shell.uiTick & 1 ? 1 : -1) : 0;
       person(...this.heroLook(sim), shake && p.act !== 'walk' ? { ...p, x: p.x + shake } : p, p.hurtT > 0 && !!(shell.uiTick & 2));
       // Behind something as big as a house, too, they are a shape seen through it.
-      const foes = sim.rs.actors.filter((a) => a.kind === 'enemy' && a.y > p.y && (sim.content.enemies[a.ref]?.spec.size ?? 1) > 1.4 && Math.abs(a.x - p.x) < 90);
+      const foes = sim.rs.actors.filter((a) => a.kind === 'enemy' && a.y > p.y && (sim.content.enemies[a.ref]?.spec.size ?? 1) > 1.4 && Math.abs(a.x - p.x) < 12 + 22 * (sim.content.enemies[a.ref].spec.size ?? 1));
       if (foes.length) {
         const sp = this.sprite(...this.heroLook(sim), p.dir, p.act, p.act === 'idle' ? (shell.uiTick >> 3) & 3 : p.frame);
         items.push({ y: p.y + 0.55, draw: () => this.stood(sp, p.x, p.y, p.dir === 'left') }, { y: 995, draw: () => this.shownThrough() });

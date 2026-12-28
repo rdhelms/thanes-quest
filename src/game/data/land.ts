@@ -184,6 +184,8 @@ export const land: LandDef = {
     ],
     say: {
       river: 'A river, frozen hard.',
+      fumes: 'Smoke, out of the ground, with no chimney to it and nobody minding it. It smells of struck flint.',
+      cracks: 'There is red at the bottom of them, a good way down, and it brightens and dulls, as if something there were asleep. You can put a foot across.',
       hot: 'Hot water comes up through gravel at the bottom of the pool, with a string of bubbles in it. The ground is bare and warm for a yard all round.',
       moss: 'Moss, green as summer, all round the edge of the hot water. It does as it likes here, whatever the month.',
       bathe: 'You take off what you can bear to and get in. It is hot enough to make you swear. You lie there until your fingers wrinkle, and get out warm to the bone.',

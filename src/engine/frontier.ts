@@ -1937,7 +1937,8 @@ export function chooseFind(c: Content, X: number, Y: number, biome: string, dept
 function goodsAt(c: Content, X: number, Y: number, salt: number): { give: [string, number][]; say: string } | null {
   const look = countryAt(c, X, Y)?.look;
   const list = look && c.frontier!.farther?.goods[look];
-  return list ? list[mix(X, Y, c.frontier!.seed, salt) % list.length] : null;
+  // (Dealt round, not thrown for: no two places within a short walk of each other have the same.)
+  return list ? list[(((X + 3 * Y + salt) % list.length) + list.length) % list.length] : null;
 }
 
 /** ...and how a find that has it in it is told of there. A box that is broken open has half of the first thing left in it, and the rest comes of mending it. */
