@@ -170,3 +170,47 @@ Bigger by one big man. Twenty minutes apart, two ridges apart. First copy of the
 "A long line of deer, nose to tail... You stop to count them, and give it up." Lovely, though I'm
 standing in front of a drawn bow at the time.
 
+**20:40** (0h46) Second camp: this time the game did what it warned, they came at me the moment I
+broke the hasp (four bits of amber "each with half of something with legs in it": ha). So the first
+camp's axeman was a fluke or a bug. Three men incl. an axe chief, who "hooked your guard down from the
+top. Step aside from an axe that reaches." One fair surprise and then I read him: "brings the haft up,
+short" = guard, "Parried!", dead in two. The horn blade is a killer. Fair fight, third health gone.
+All three stand inside each other when they gang up; I couldn't see who had the ! over him.
+"There is a row of boots by the fire, drying, and a row of reavers behind them, in their socks": very
+funny, and they're drawn in boots with axes. DOESN'T FIT, but I forgive it.
+
+**20:44** (0h47) SEARCH THE CHIEF: "in a good cloak that was not made for him. On a thong round his
+neck is a ring of iron door-keys, a dozen of them, for a dozen doors." Oh. OH. So that's what the first
+robber's key was. They keep the keys of the houses they've emptied. That got me, a cold little feeling,
+and nobody said it out loud. Changed how I saw the key at the first camp; I'd thought it was a tease.
+Best bit of storytelling tonight. (I'd still like to be able to take one home and hang it up.)
+Now east: the fir like a mast. Want to.
+
+**20:55** (0h48) Climbed the great fir: "At the top it sways, and you hold on, and look." And then I
+opened the map. `e1-map-after-fir.png` The whole valley had inked itself in: peaks, stone rings, two
+cottages, a frozen waterfall, and LAST FIRE, my outpost, with its own little palisade and flag. That
+is a real "oh!" and it made me want to go everywhere at once. Skyrim's map never felt like mine.
+Would have loved to SEE the view from up there, one picture, instead of a box of words over the trunk.
+"And further off:" opens with an "and", as if a nearer list had been cut.
+Going to the ring of stones next door, then calling it a night, probably.
+
+**21:08** (0h52) Ring of stones: knelt, wounds went, "Might". A line at the bottom said "There is a
+painted pole north of here, red and white, with a bell on it." Who wouldn't go. It's a BUS STOP. A
+sledge bus stop with a letter box in the middle of nowhere. `e1-half-way-shelter.png` "You ring the
+bell. It is a good bell." I grinned. This country has jokes and I like its company.
+Two small black and white animals romping by the sledge read as sled dogs; LOOK AT DOGS: "You see
+nothing like that here." The words say "Five ptarmigan are walking about on the snow". If those are
+ptarmigan they don't look it. DOESN'T FIT (only noticed). LOOK AT BOX, the letter box: gives me the
+shelter instead. READ RUNES at the stones prayed; it never told me what they say.
+Sledge job: smoked fish to Three Bells Shelter, "a long way to the north", 46 silver, "within the
+day, and wolves can smell it." TOLD. Three choices, one of them "Open it, and help yourself". I need
+two wolf pelts for my house, so wolves is a feature. Taking it, though it's nearly an hour. Want to.
+
+**21:16** (0h53) Hauling the sledge north; it's drawn behind me on its rope. Passed a stag standing on
+a frozen stream. `e1-stag.png` Gorgeous.
+And then robbers' camp number THREE, same trio exactly (axeman, archer, axe chief), same two tents,
+same twigs. "I'd get up, but I've only just got warm. Don't make me." The line is funny; the camp I
+could draw from memory. That's three in half an hour's walking. Not fighting them again: I'm "keeping
+my distance". Have seen this before is the first thing that has made the country feel small tonight.
+"Tip: CAST WARD to use it": I've cast it twice.
+
