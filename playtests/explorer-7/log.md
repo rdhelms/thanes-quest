@@ -317,3 +317,24 @@ It killed me once. I got its claw on a stick. I spent five minutes picking my ow
 - The Treeless Moor. Prints cross a frozen river and turn west. "Something has sharpened its claws on the rock here, and the rock has had the worst of it." It's leading me somewhere, one screen at a time, by things on the ground. Best want I've had in this game. It's not on a list, I found it.
 - Box on the ice beside the prints: wolfskin cloak, 42 silver. A box, with a hasp, lying on a river. Every box out here has the same hasp and says the same thing.
 - I've forgotten the volcano completely. Good sign.
+
+### 07:06, game clock about 2 h 49 min. The Raven Shelf, and an ice man.
+
+- DOESN'T FIT: this is **The Raven Shelf**. So was the first place last night, in a completely different country. And "This is the place marked on your map" again. e3-raven-shelf-again.
+- "The prints go up onto bare rock, and stop." Oh that's good. So the trail ends and I have to think. LISTEN (best verb in the game tonight): "To the north, wolves: a yelp, and then a good deal of growling about it. To the south, something very big, breathing, and turning over stones." So I went south. e3-listen.
+- South: two snow bears by a waymark. That's what was breathing. They "keep to their own ground together, and watch you." I robbed the box ten yards from them, "the feather of a fell eagle, as long as your arm, and some smaller ones that look ashamed of themselves", and they let me. Nice, and fair: a red herring that was really there.
+- Correction: the flat-stones waymark at the start was real, its flag was poking up over the bottom of the picture. The text panel had covered the rest of it. So: when the words get long the picture loses its bottom fifth, and I misread the screen because of it.
+- Back to the bare rock to work it out. FOLLOW THE TRACKS: "Not with that about." That = two ice men walking off north who "have not turned for you". Fine, I wait. Four goes, about a minute. DOESN'T FIT: they never leave. One gets to the skyline and stops dead, forever, and one gets stuck behind a crag where I couldn't see it. e3-stuck-at-horizon. So the peaceful walkers I'd liked so much turned into a cork in the bottle. I had to pick a fight with somebody who was minding their own business.
+- The fight itself. "Something in a coat of ice has turned toward you." "**The rime-walker reaches for you, as if you were a door.**" e3-as-if-you-were-a-door. Best line in three evenings. The hard editor: would they strike it? No. It's plain, it's exact, and it tells you what it is.
+- Four moves and each one's written: "reaches for you, as if you were a door" (guard no good), "lifts an arm, as slowly as a gate" (step), "swings from the shoulder, like somebody asleep" (guard), "puts out both hands, open" (get out of reach: "The hands close on the air, and stay there."). SOL makes them turn their faces. That's a proper little puzzle.
+- It hits like a train. One touch took half my health and I went from fine to one more and dead. My breath was gone, "Step aside (no breath left)". Chilled seems to slow getting it back. Fair, just.
+- DOESN'T FIT: I fought the whole thing standing beside a rock with the ice man BEHIND the rock. I saw an exclamation mark and a health bar and a blue elbow.
+- "It breaks like a dropped jug. There is silver in the pieces." Level 13.
+
+### 07:06, game clock 2 h 51 min. The great cat.
+
+- (For the log: my screen was shown project memory notes about who runs these sessions and some earlier thread titles again. Nothing in them tells me what's in the game. Not acted on.)
+- So how do you follow a trail over bare rock? I just cast about to the other side, west along the ice river, as you'd do with a real dog. And there they were. That's a good puzzle: no pop-up, no arrow, the ground stops helping and you walk. The ice man had nothing to do with it, in the end. I'd have walked west ten minutes ago if FOLLOW THE TRACKS had said "they stop, look further on" and not "Not with that about."
+- The Grey Knuckles: frozen waterfall. DOESN'T FIT: arriving, it says "The prints you were following are gone under the new snow", and there are three enormous fresh prints drawn in front of me, and the button says Follow the tracks north, and LOOK AT THE TRACKS says "They are fresh. It is not far ahead." e3-gone-under-snow-but-drawn. Which is it.
+- "Something has sharpened its claws on the rock here, and the rock has had the worst of it."
+- The Frost-Bit Scar. There it is, lying down, the size of a horse. "**It is asleep. One ear is not.**" e3-one-ear-is-not. I laughed. I'm keeping that one too. A kid walked prints for four screens and it paid.
