@@ -844,3 +844,165 @@ Then the other kind. The second cellar being the first cellar. The second troll 
 People: I hardly met any. Robbers, some of them better company than the honest folk. "All of it. Every coin you have." Somebody called Odd who I take it is the smith at home, because the game kept telling me what he'd think. Nobody I'd know again. That's not a complaint exactly, I was miles from anywhere, but four nights is a long time to talk to nobody.
 
 What I still wonder: who built a forge from the top down and left the fire in. Who the kept room was for and whether they got back. What the stone ring wants when all its shadows point at the cairn. What's in the broken castle. What the hammer's like. What the dead walkers are walking to, because they all seem to be going the same way and they don't look round. I'd have liked to follow one.
+
+## A last retelling
+
+It's a new game that looks like an old one. You type if you like, press buttons if you don't. You're a thane in a frozen country and it's enormous, and the whole trick of it is that you climb a hill and it tells you there's a black smudge on the ground to the south, and that's your evening gone.
+
+I had four goes at it. First night I beat up some robbers and got a market stall out of it, found a bear asleep on somebody's rucksack, killed a beetle the size of a car, and turned a troll to stone by shouting the sun at it. Second night I went into the roof of a house that's under a frozen lake, and a boat fell on some dead men, and then I found a cellar where a family had hidden and one of them had come back. There's a room at the bottom with a fire laid in it. It says "for whoever is first back, light it". I lit it.
+
+Third night started badly. It was the same cellar. Same rats. And then I found a dragon's bones, bowed to a stag that bowed back, fought my way through a gap in a cliff, and there was a burnt country on the other side.
+
+And the fourth night I went into that burnt country, found a chimney, climbed in at the bottom of it, froze a river of lava and walked over it, and fought a stove. It's got feet and it hits you with an anvil. It took me two goes and I got it with my last breath, and it sat down against the wall and it was just a stove. I've got its anvil on a stick.
+
+Is it good? When it's showing you a thing for the first time it's as good as anything I own. When it's showing you a thing for the second time it uses the very same words, and it goes flat as a board. And every now and then you have the exact right idea and it says no.
+
+## What didn't fit
+
+Most costly first. Kinds: SAME (seen before, same words), FALSE NO (a sensible thing refused, or a wrong answer), PROMISE (hinted at and not there), PICTURE (words and picture disagree), CONTROLS, FIGHT (couldn't read it), WORDS (said the wrong thing for where I was), SMALL.
+
+**The ones that hurt**
+
+1. SAME. Kept Cellar, evening 3. "SVEIN, ALFHILD, HERJOLF, LITTLE DIS; and under the names, BACK AT THAW... CAME BACK. STILL COLD. ALFHILD." The night before: "KNUT, SAEUNN, HEDIN, LITTLE YRI", and SAEUNN. Same ice, rats, hole, casks, Cellarer. Cost: the best story in the game, retroactively, and I turned round and left. `e3-same-ice` `e3-cellarer-again` `e2-kept-room`
+2. PROMISE / FALSE NO. The Walking Forge, belly open, "breathes in, and the fire in its chest roars". CAST FROST INTO ITS CHEST: "Frost feathers over the chest, and creaks, and is only frost." Same for the bars. Cost: the best idea I had all night, in the best fight. `e4-belly-open` `e4-only-frost`
+3. SAME. White hart, Grandmother's Span, evening 4: every word as on evening 3, with the same man in ice and the same cairn beside it. Cost: my best story from the night before. `e3-white-hart` `e4-second-hart`
+4. FALSE NO. PICK UP PACK, my own pack, a third of my health left: "Stiff as a board, and frozen fast to whatever is underneath. You let go before anything tears." Evening 1 as well, out of a fight. TAKE MY PACK worked. Cost: three moves and my trust. `e3-pack-frozen-down`
+5. CONTROLS. The number keys move. Drop the pack or drink the last draught, and 6 stops being Strike and 8 stops being Step aside. Twice, both times in the hardest fight of the evening. `e3-numbers-moved` `e4-keys-moved-in-boss`. Same family: the Step aside button slid from under the mouse and I got "You stand where you are, and breathe." `e1-camp-step-aside`
+6. SAME. Second troll, three screens and four minutes after the first, evening 1: "It has a very large nose." "The rock does not say anything." `e1-mossy-rock` `e1-second-rock`
+7. PROMISE. Quiet Moot, evening 3: SOL at night and the stones "throw their shadows inward, every one of them, to the cairn in the middle". Five tries at the cairn, nothing, and no hint whether there's anything. Same at the Silent Quorum on evening 4. `e3-moot-night-numb`
+8. FALSE NO. The maul, evening 2. HIT HATCH WITH MAUL: "You kick the hatch... and now your foot hurts." SMASH ICE WITH MAUL: "You bring your heel down hard on the ice." The prize I'd just won, ignored twice in five minutes. `e2-hatch`
+9. PROMISE. The tower, evening 3. Five minutes' fight for a fort with a door you can see into, and "There is a dry room under the tower" and I'm back outside. No inside. `e3-tower`
+10. SAME. Every house is one room. Hut (2), Trapper's Rest (3), Sturla's brick kiln (4): box bed, two cloaks, hole in the same bit of roof, broken stool. `e2-my-hut` `e3-trappers-rest-inside` `e4-same-room`
+11. SAME. Robbers' camp, three times in 40 minutes on evening 1. Two tents, twigs, chest, the same three men.
+12. FIGHT. Everybody stands in one spot. Axemen (1), crayfish (2), shield chiefs (3), clinkers (4): bars, marks and "Staggered!" stacked up and hiding one another, so I can't tell who's swinging. In all four evenings. `e3-two-chiefs-one-spot` `e4-two-marks-stacked` `e4-staggered-under-mark`
+13. FIGHT. The Walking Forge's name bar covers the mark over its head, and "Staggered!". The one fight where the signs matter most is the one where you can't see them. `e4-anvil-over-chimney` `e4-parried-an-anvil` (Smaller, evening 1: the Old Borer's name plate sits on "Your move".)
+
+**The ones that annoyed**
+
+14. FALSE NO. "It could not be any colder": CAST FROST ON THE HEARTH, said of the Walking Forge, which is on fire. `e4-could-not-be-colder`
+15. FALSE NO. Grumbler: "Your boots start to smoke before you are halfway up." Frost on my boots and a ward, and it's the same line. "the my boots". "It falls short of the volcano by some miles", with my nose against it.
+16. PICTURE. Woods with no trees, three on evening 3. Hogni's Brake: "Pines, close together, and dark between the trunks", on a bare white slope.
+17. FALSE NO. "A lever would shift it", and then: "The game does not know the word 'lever'." Nor 'pry'. Barrow, evening 3. `e3-barrow-door`
+18. FIGHT. Two archers never fired in nine minutes, stood against the cliff. Then with both their chiefs dead: "All of it. Every coin you have." `e3-all-of-it-again`
+19. FALSE NO. The robbers' heaps: beat them, and "You see nothing like that here", or "You think about carrying the things off, and cannot see how it would be done."
+20. PICTURE. The dead forge vanished about a minute after it fell. LOOK still says "with its knees up, going cold". `e4-is-a-forge` `e4-forge-gone`
+21. WORDS. "You have never seen one like it, and you would as soon not have." First time, brilliant. Then said of dead walkers I'd met twice, and of ash wolves. Rubber stamp.
+22. FIGHT. Fights the wrong way round for size. Millclaw: a minute, not a scratch. Cinderback: 40 seconds, not a scratch. Three men with pikes killed me, two with shields took nine minutes.
+23. FIGHT. Third robbers' camp: I was told to keep my distance and typed N, and N walked me straight past him. That fight killed me on evening 1.
+24. CONTROLS. DROP PACK takes the draughts with it and doesn't say.
+25. CONTROLS. "Raise your guard" lit up with a blue edge while the mark was red. I took it for advice and died. (Evening 1.)
+26. WORDS. SOL wipes out the dead and says nothing but "The wind is getting up". No line for the death. And on evening 4 it hardly scratched one.
+27. FIGHT. Ice on the ground stopped one charge and not the next, across the same ice. And FREEZE THE GROUND indoors takes the mana for "Now it rings".
+28. FALSE NO. LOOK AT COAL: "You see nothing like that here." It's in the bag as "live coal".
+29. FALSE NO. The mill cupboard, evening 2: five ways to open it, "nothing about the cupboard to open or shut." TAKE GOLD. `e2-mill`
+30. FALSE NO. READ RUNES / READ STONES / READ MARKS, three nights. They're drawn on. Never says what they say; one time it made me pray.
+31. FALSE NO. "Asking for a fight. Say it again, if you mean to": said by a man who let me rob him (1), then said by one who didn't. I stopped believing it.
+32. WORDS. SLEEP beside my own fire, and beside a hot spring with "Warmed" up: "Lie down out here without a fire... For a bed, the inn has one."
+33. FALSE NO. DIG IN THE SQUARE OF SNOW: "there is nothing there but more of it." DIG THE FLAT SNOW: boards. (Evening 3.) If I'd not dug one before I'd have walked away.
+34. FALSE NO. CLIMB DOWN THE RUNGS: "There is no climbing the rungs", which it had just told me about. (Evening 4.)
+35. WORDS. The hammer in the forge: LOOK AT ANVIL says you can lift it if you mean it, TAKE HAMMER says "It is fast where it is". And it isn't drawn.
+36. WORDS. READ NOTE, "a note about the price of bellows": "Nobody has written anything there."
+37. PICTURE. Molten rock down the walls and the room goes pitch black when my light runs out. `e4-dark-with-lava`
+38. WORDS. "It stops in the wall, short of them", at an open floor with a slag heap on it. `e4-stops-in-the-wall`
+39. WORDS. "They have built the wall up again, on the side you are on." Twice on evening 2, no wall, no they. `e2-wall-line`
+40. WORDS. Lines arriving late. Level 13 announced ten minutes on, level 16 twenty minutes on, level 10 again after I died.
+41. No way to tell whether a weapon's any better. Borer's horn, longsword, watch-captain's sword, the sword after I sharpened it.
+42. FALSE NO. The bear, evening 1: "It was asleep until you came", still asleep. PUT MEAT DOWN: "You are not carrying that", with three strips in the bag.
+43. FALSE NO. THROW CHEESE, "a very old cheese" I'd just been told I had: "You are not carrying that."
+
+**Only noticed**
+
+PICTURE: no fallen tree at Osk's Rows; log hut that's a round thatched house, no chimney outside and one inside (2); bowl and spoon that are a cup and candle (3); palisade on the map that's a tower (3); Cellarer "with its back to you", facing me (2); I swing a maul and it draws a sword (2); robbers "in their socks" in boots (1); ptarmigan or dogs (1); rat's glowcaps giving no light (2); bear "lies down a good way off", standing next to me (3); hero drawn inside the cinderback's neck (4); three dead clinkers gone when I came back (4).
+WORDS: "there is nobody here to ask", next to an axeman; "for the snow to begin settling on you", underground; "a wolf's nose", about a man; "put you down somewhere else", hadn't moved; antler taken for the dragon's bones; "trunk" taken for a tree; "colder", in a hot pool; "Odd is quietly proud of it", about bandits' loot; "The nearest goes for it", one bear; the forge room's hearth described twice over. PINE RESIN ON FIRE: "nowhere here to keep things safe".
+CONTROLS: clicking the floor doesn't walk; three buttons under More that did nothing when clicked (1); "Take smokedmeat", "Take the rimeice".
+TRAIL: clawed prints "gone under the new snow" under a blue sky (3). WAIT that skips the rest of the night (1). TELL NEWS that made me renowned to a man robbing me (1).
+
+**What I was TOLD, and how it came out**
+
+- True, and lovely for it: old walls two ridges north; "over the next rise, east" (robbers); wolves can smell the fish; "arms round its knees" (troll); "a row of white posts" (dragon); "a black hill with smoke" (Grumbler); the lazy wolf tracks; "not easy to be sure which are only heaps"; "Give it something to hit" (borer).
+- False: "asking for a fight" (first camp); "nothing there but more of it"; "falls short by some miles"; "could not be any colder"; "never seen one like it"; "Give it something to hit" for the Cellarer, who walked through the cask and hit me anyway, twice.
+- Never checked: the slab at Hogni's Brake wants an axe and a pole, "or a word that pushes"; something under the cairn at the Moot; the keys on reavers' necks fitting the iron lock in the cellar; ravens with something dead under them; the Howling Pass; the smoke "as if somebody lived in a drift"; "You are not up to the country past this wall" (evening 4's burnt country was hard but I was up to it); the castle six south of Grumbler.
+
+## Puzzles
+
+In order. I never opened the hint book. I looked at it as "the internet" and didn't want it. The one place I nearly did was the barrow slab, and there the game had already told me the answer; what I lacked was the axe, and "where's an axe" isn't a clue.
+
+| What | How I knew | How I got past | Fair? | What it should have taken |
+|---|---|---|---|---|
+| Sleeping bear on a pack (1) | saw it | pulled the pack out slowly, bear woke, threw it meat | Yes, lovely | the cheese; meat put down beside it first |
+| Root wall (1) | text | cut it with the sword | Yes, easy | |
+| Reavers in the way (1) | they killed me | asked, paid 15 silver | Yes, and funny | |
+| Mossy rock (1) | "arms round its knees" | waited for night, SOL | Yes. Best of the first night | giving it the knuckle |
+| Black ice (2) | LOOK said lie flat | froze it thicker | Yes, two answers | |
+| The mill (2) | bar, water, something gold | pulled the bar, then fought the word "cupboard" | Puzzle yes, words no | OPEN / SEARCH CUPBOARD |
+| Frozen hatch (2) | "lies flatter and squarer" | SOL | Yes | the maul |
+| Ice wall (2, 3) | in the way | SOL; a torch the second time, and it costs you the torch | Yes, and good that they differ in price | the maul; salt |
+| Iron lock (2) | keyhole like the reavers' keys | froze it, hammered it, an hour and a half | Yes. It said no, then let me be stubborn | |
+| Bear on the ice (3) | saw it | threw it meat | Yes | |
+| Barrow slab (3) | long low mound; dug | didn't. No axe | Fair, a pain | PRY and LEVER, its own word |
+| Cairn in the ring (3, 4) | shadows all point at it | didn't. Five tries | No | any answer that says warm or cold |
+| Thieves' Pass (3) | "All of it" | fought, nine minutes | Yes, too long | |
+| Grumbler (4) | boots smoke | didn't | No. It names the trouble and refuses the cure | frost on boots, ward |
+| The bellows (4) | rattles; LOOK hinted at the rope | hung on the rope | Yes, and a joke | reaching into the snout |
+| River of lava (4) | in the way; column leaning | froze it. There's a column to push over as well | Yes. The best puzzle in the game, two ways and one's mad | |
+| The Walking Forge (4) | learned it by being hit | shield the low ones, two steps from the high one, side from the fire | Mostly. Its marks are hidden | frost in the open furnace |
+
+What they've got in common when they work: I already owned the answer and had to notice. When they don't, it's never that they're hard. It's that I had the right thing in my hand and it wouldn't take it.
+
+## Against the bar
+
+The owner wants it deep, vast, a "wow", good enough to pay for, with typing optional and the richer way to play.
+
+**Where it got there.**
+- Wow: SOL on the troll (1). The boat (2). LIGHT IT (2). The hart (3, first time). Putting out the cinderback; walking on the lava; the Walking Forge getting up and sitting down (4). That's seven in five and a bit hours. Most games I've paid sixty for don't manage three.
+- Vast: yes. The view from a high place, then the map drawing itself in. It worked on me every single night.
+- Four different places? Three out of four. The forest, the frozen lake and the burnt country are places of their own. The brown fells of evening 3 felt like a corridor between the second and the fourth until the dragon.
+- Typing: BOW, frost on the lava, SOL. None was on a button. That's what typing's for, and it's better here than in the games it takes after.
+- Family friendly: yes. The death lines are the funniest thing in it.
+
+**Where it fell short.**
+- Deep. It has one very good example of a lot of things, and then a second example that's the first one again, to the letter. That's when vast turns into big.
+- It says no to the best ideas. Usually because one word was left off or the thing's drawn but not known.
+- The fights are good one against one and a scrum with three.
+- People. I met robbers. In four evenings nobody told me anything I'd remember them for. (The story folk may be elsewhere; I was told that story wasn't mine.)
+- Silver. I had 1,314 by the end and never once wanted anything it could buy. Nothing up there to spend it on but a stall and 15 silver to move some robbers on.
+
+**The one change:** the second time I meet something, it should know there was a first time. Different words, a different layout, or it remembers me. If they can't do that, let there be one. One cellar. One hart that bows. I'd rather walk an hour and find nothing than find that again.
+
+## Against the alternatives
+
+An evening, and what I'd put on, best first:
+
+1. **Elden Ring.** Still. Nothing here fights like that, and when Elden Ring shows me a thing twice it puts it somewhere that changes it. But the Walking Forge is a boss I'd be happy to meet in it.
+2. **This.** For the fourth evening it'd go first. For the first half of the third it'd go last.
+3. **An old Sierra game.** I love them and I know where everything is. This has the jokes and the pictures and is kinder, and it's got room in it. What Sierra had over it is that every screen was made once.
+4. **Skyrim.** I've four hundred hours in it and I've seen its cellars too. This does the thing on the horizon as well as Skyrim does, and writes far better. Skyrim has people in it, and a horse.
+
+## A public review
+
+**Recommended.** 5.3 hours on record.
+
+Looks like 1989, plays like you've been given the keys to a country. Climb something, see something odd, go there. You can do it all with buttons but type things, honestly, just try things: I froze a river of lava because I had a frost spell and it seemed worth a go, and then I walked over it.
+
+There's a boss in this I won't spoil. It's a stove.
+
+It's very funny and now and then it isn't, and there's a room at the bottom of a cellar that got me.
+
+Against it: it repeats. You'll find the best place you've ever found, and then you'll find it again with the names changed. All the houses have the same inside. In a fight with three of anything you can't see a thing. And sometimes you'll have exactly the right idea and it'll tell you no.
+
+Buy it anyway. Go in every hole.
+
+## Paying
+
+$20: yes, and I'd not feel done. I'd have said $10 for the first forty minutes, and $30 after the fourth evening. If somebody'd shown me only evening 3 up to the dragon, I might have asked for it back.
+
+Tell a friend: yes, and I know which friend. "You know King's Quest? Imagine that, but it's the size of Skyrim and it lets you. I killed a stove." I'd tell them to start by climbing the big tree, and I'd say nothing at all about the cellar, except that if they find one, stop at one.
+
+## Anything else
+
+- **Best loot:** the anvil hammer, the live coal, the millclaw maul. All three are bits of the thing that nearly killed you, and all three say what they're like and not what number they are. I'd still like a number.
+- **Best small thing:** wolf tracks that turned out to be the wolves I'd just killed.
+- **The narrator** is the best thing in the game and also has a habit: says a thing, then takes half of it back. "Or means to." "Or believed they did." A hard editor would leave about one in three. The lines that got me are the plain ones: LIGHT IT. STILL COLD. The whole of the anvil. And is a forge.
+- **SOL** solves too much. It's a weapon, a lamp, a key, a rope-burner and a weather spell, it's free, and it's back in 23 seconds. Evening 4 was better partly because it was no use there and I had to think.
+- **Things I can't judge.** I couldn't hear it. There may be sound that tells you when to step. And I had the fights stopped between moves and could look at every picture for as long as I liked, and I still couldn't tell who was swinging in a crowd. Somebody quicker than me might read it by movement, somebody slower might not have a hope. I sometimes gave several moves at once, so a few of the hits I took are mine and not the game's.
+- **About the four saves:** each was a separate game handed to me. Somebody with one game might meet these repeats weeks apart or not at all. The second troll and the three robbers' camps were all inside one evening, though, so it isn't only that.
