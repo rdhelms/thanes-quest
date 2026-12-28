@@ -362,3 +362,14 @@ It killed me once. I got its claw on a stick. I spent five minutes picking my ow
 - The button menu says "Pay them to leave here", same as this afternoon's camp, and the same green-hooded pair, same red one, same tents. I've been to this camp. I like the lines better than the place.
 - "The sword has stopped feeling like something you are carrying, and begun to feel like something you are doing." Good way to say my swordsmanship went up.
 - I'm not fighting four in a blizzard and I'm not paying twice in a night. I own Thirty Mice just up the way. Going home to hang up a head.
+
+### 07:18, game clock about 3 h 14 min. The reavers' fire, and dying.
+
+- They said "Go round." I typed GO EAST. It walked me straight through the middle of their fire, and that was that. DOESN'T FIT: they'd just told me, and I'd no way to say "go round". I'd have expected the walk to go round.
+- The fight: four of them, me and a fire, all in one heap at the right of the screen in a blizzard at midnight. I could not tell who was who. The bars and exclamation marks sit on top of each other. DOESN'T FIT, sort of; it's also why it felt like a real brawl. The chief's lines carried it: "takes a grip with both hands, over the head", "swings the blade right back, both feet planted", "steps in, point first", "cuts at you, short and quick". I could tell the slow ones from the quick ones by the words alone. That's good design.
+- FREEZE THE GROUND: "Frost runs out from your feet, and the ground goes to glass. Whatever comes at you fast will not stop." Then I dodged: "**Your boots go from under you on the ice, with all that on your back.**" My own ice, and the lion's head on my back. I laughed out loud. So I dropped the pack and dodged properly. That's as good as anything in Elden Ring, that it all hangs together like that.
+- One hit from dead, I put Mend on and went up a level in the same breath, full health. e3-blizzard-fight.
+- And then, out of breath, three exclamation marks over me, I said SOL. "**For a moment the sun shows through the storm, a pale coin, and the snow goes gold in it. SOL. For a moment it is noon here, whatever the hour.**" And it WAS. The whole country lit up, mountains and all, at midnight. e3-noon-at-midnight. WOW. That's it. That's the thing I'd tell somebody. And when it faded the storm had thinned and there was an aurora. e3-aurora-after.
+- And I died anyway, the chief on a sliver. "The chief wipes his blade on your cloak, decides he likes the cloak, and takes that as well." Good. "You were a long way out past what you are up to yet. Come back stronger." Not good, and not true, I was one hit off. The first two sentences want to be the whole thing.
+- What killed me: no breath. Once you're empty in the cold it never comes back; STAND gave me nothing I could see, blows go weak, and there's no way out. It was my own fault for swinging at everything.
+- Going again, once.
