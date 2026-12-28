@@ -307,3 +307,27 @@ SAW: The Broken Cellar, and it isn't a cellar. The gable end of a great hall sti
 HEARD: "Toll," says the chief. "It's whatever you've got. Today that's all of it." Good.
 DOESN'T FIT: having said that, they watched me break open their chest and take a quilt and 23 silver, and didn't move. Same as last night.
 DOESN'T FIT: then a line came up at the bottom: "They have built the wall up again, on the side you are on, a stone at a time, as high as a man's chest. A spear is lying along the top." There's no wall here. I don't know who "they" are. I think it's about somewhere else. (still with the wrong screen under it)
+
+### 0h05 to 0h08 tonight: the Drowned Loft
+
+SAW: inside, "You are standing in the roof of a great hall, on the lake that filled it." A rowing boat slung from the rafters, "out of the way of a flood that came a good deal higher". Under it a dead man "waiting for the water to go down". (shot e2-loft) That's an entire story in three sentences and I read all of it, me, who skips.
+SAW: "One of them under the boat turns its head." Nice and nasty.
+WOW: said SOL, because it worked on the troll and these are dead things. It burned them, and ALSO burned through the ropes, and the boat came down on all three. "The ropes go up in two bright lines. The boat does not." (shot e2-boat-falls) I didn't plan that. I'd seen the boat, I'd seen the ropes, and I didn't put it together until it was falling. Tonight has beaten last night's troll in five minutes.
+Fight after that was short: all three down to a third of their health. Gold mark, guard, strike back. I've got the hang of it now. Level 13.
+DOESN'T FIT: LOOK twice while the first box was still open gave me the same long paragraph twice. My impatience, partly.
+
+### 0h09 to 0h12 tonight: the Drowned Hall
+
+SAW: next floor down, the hall proper, all blue ice with carved pillars in it. Floor gone in the middle, black ice over the hole. (shot e2-drowned-hall)
+TRIED: LOOK AT ICE. "Lying flat, a person might be spread thin enough." So the answer is CRAWL, which it all but tells me. I had a Frost spell, so CAST FROST ON ICE instead. "The black goes grey, and the grey goes white... It would bear a horse." The picture changed too. (shot e2-frost-ice) Full marks. That's the sort of thing you hope the parser will take and it never does.
+DOESN'T FIT: clicking on the floor doesn't walk you there. Tried four times, two screens. It's a mouse on a laptop; I expected it to.
+DOESN'T FIT: a fishing net hung over the doorway in the loft: LOOK AT NET, "You see nothing like that here." The blue and white heap on this floor: not a coat, not a bundle. Can't find out what it is.
+DOESN'T FIT: LOOK IN BOAT, "with everything that was in it lying against the strakes." TAKE ALL, "Take what, exactly?" You tell me.
+
+### 0h12 to 0h16 tonight: the mill
+
+SAW: "There is a mill down here, of all things." A wheel twice my height still going round, a real waterfall next to it, an iron bar, and something behind the water. (shot e2-mill) It's a Sierra screen. I just sat and looked.
+HEARD: LOOK AT WATER: "You could put an arm in. You would get back what it felt like giving you." Best line in the game so far. I didn't put an arm in.
+DOING: PULL BAR. The wheel slows, the water goes to strings, then drops. Cupboard with something gold in it. The picture changes with each bit.
+DOESN'T FIT: then I had to fight the words. OPEN CUPBOARD, LOOK IN CUPBOARD, SEARCH CUPBOARD, LOOK AT CUPBOARD, REACH INTO CUPBOARD: all five got "There is nothing about the cupboard to open or shut." TAKE GOLD did it, a guess from the picture. The buttons didn't offer it from across the room. That's the 1989 bit I didn't miss.
+WON: 171 silver "bright as fish", and amber worn to an egg. Two rooms, two puzzles, both used what I had. This place is a proper little dungeon and not a hole with a beetle in it.
