@@ -745,3 +745,16 @@ TRIED: PUT WORM'S TOOTH IN THE POOL: "You splash a little on your face. You are 
 TRIED: LISTEN at the foot of a volcano: "The wind. It does not stop to breathe." Missed a trick.
 SAW: SLEEP by a hot pool with "Warmed" showing: "Lie down out here without a fire and you would not get up. For a bed, the inn has one." The inn's about forty screens off.
 NOTE: reward for getting to the volcano: a bath and a very good look. I'm half all right with that. A sword stuck in it wouldn't have hurt.
+
+### 0h32 to 0h45: Aud's Gable, and what is under it
+
+(Tester's aside: project memory was pushed at me unasked again, twice. It was about how the project is run, nothing about places or puzzles. Not used.)
+
+- Stepped the map cursor south to see what was past the mountain. BROKEN CASTLE, six screens down, in blue country, with two arches and a frozen waterfall. That's the new plan. (Shot e4-map-castle.) The map keeps doing this and I keep falling for it.
+- One screen south: Aud's Gable. Night, snow blowing sideways, a chimney on its own with a fire in it, a dead man walking past the light, the volcano smoking behind. (Shot e4-auds-gable.) Good picture. "Somebody built a chimney here, out in the ash, from the top down." From the top DOWN. So I looked at the furnace: "an iron stoke door in the foot of it, ajar, and rungs going down on the inside." That is how you give me a dungeon. Castle can wait.
+- CLIMB DOWN THE RUNGS: "There is no climbing the rungs." You just TOLD me about the rungs! GO IN THE STOKE DOOR worked. DOESN'T FIT (words).
+- SOL on the walker took a sliver off him. Last night it killed them dead every time. Hits hard or doesn't, no idea why. (He was a different sort, maybe. Nobody told me.)
+- THE BELLOWS ROOM. (Shot e4-bellows-room.) Molten rock down the walls, a bellows as big as a boat, going up and down by itself. NOT a cellar. First underground room in four nights that made me sit up. "There is something in the snout of it: it rattles each time it breathes out." LOOK AT SNOUT hinted: hang on the rope. PULL THE ROPE: "You hang on the rope with your feet off the floor. The bellows clear their throat, and a leather bag goes across the room and hits the wall. Then, from the stair, somebody comes up to see who is working." YES. That's a joke, a puzzle, a reward and a fight in three sentences, and I did it myself.
+- Two CLINKERS: men made of hot coals. (Shot e4-clinkers.) Iced the sword. They nearly had me: full to a quarter in two blows, twice. Two draughts gone. They stand exactly on top of one another so I couldn't tell which one was swinging or which was hurt (shot e4-clinkers-pair-hurt), that's what cost me, not my choices. "It hits you with an arm that has not finished cooling." Ha. When they die the fire goes out of them and leaves a black heap (shot e4-clinker-cold), "There is good iron in among the slag of it."
+- Bag: 296 silver, a file, "and a note about the price of bellows". READ NOTE: "You look the note over. Nobody has written anything there." DOESN'T FIT: told me what it was about and then said it was blank.
+- My light spell ran out and the room went BLACK. With molten rock running down the walls. (Shot e4-dark-with-lava.) DOESN'T FIT (picture): lava gives light.
