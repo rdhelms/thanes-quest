@@ -49,7 +49,7 @@ export function setupAccount(shell: Shell, store: Store): void {
       <label class="tick" data-view="in"><input id="ac-news" type="checkbox" /> Email me now and then about new things in the game</label>
       <p class="what"></p>
       <p class="err" role="alert" hidden></p>
-      <div class="more" data-view="in"><button type="button" class="link out">Sign out</button><button type="button" class="link gone">Delete my account</button></div>
+      <div class="more" data-view="in"><button type="button" class="link leave">Sign out</button><button type="button" class="link gone">Delete my account</button></div>
       <div class="more" data-view="code"><button type="button" class="link again">Use another address, or send another code</button></div>
       <div class="buttons"><button type="button" class="cancel"></button><button type="submit" class="send"></button></div>
     </form>`;
@@ -117,9 +117,10 @@ export function setupAccount(shell: Shell, store: Store): void {
     what.hidden = !w;
     [send.textContent, cancel.textContent, cancel.hidden] = [go, no, !no];
     ready();
-    const first = v === 'email' ? email : v === 'code' ? code : send;
-    if (open) first.focus({ preventScroll: true });
+    if (open) first().focus({ preventScroll: true });
   };
+  /** What the keys go to, to begin with. */
+  const first = (): HTMLElement => (view === 'email' ? email : view === 'code' ? code : send);
   const said = (): void => {
     const words = `Signed in as ${shell.account.email}. ${safe()}`;
     if (lead.textContent !== words) lead.textContent = words;
@@ -139,6 +140,9 @@ export function setupAccount(shell: Shell, store: Store): void {
       busy = false;
       if (send.textContent === words) send.textContent = was;
       ready();
+      // (A button that was still could not be given the keys, and what had them may be out of sight.)
+      const has = document.activeElement;
+      if (open && !(root.contains(has) && has?.getClientRects().length)) first().focus({ preventScroll: true });
     }
   };
   const refused = (is: Record<string, unknown>): void => wrong(WHY[String(is.why)] ?? LOST);
@@ -188,7 +192,7 @@ export function setupAccount(shell: Shell, store: Store): void {
     keep((asked = null));
     show('email');
   });
-  $('.out').addEventListener('click', () => void during('Signing out…', async () => {
+  $('.leave').addEventListener('click', () => void during('Signing out…', async () => {
     // (What was played last goes to the account first.)
     await sync.send();
     const { status } = await ask('POST', '/signout');
@@ -216,7 +220,7 @@ export function setupAccount(shell: Shell, store: Store): void {
   root.addEventListener('keyup', (e) => e.stopPropagation());
   root.addEventListener('pointerdown', (e) => e.target === root && e.preventDefault());
   document.addEventListener('focusin', (e) => {
-    if (open && e.target instanceof Node && !root.contains(e.target)) (view === 'code' ? code : view === 'email' ? email : send).focus();
+    if (open && e.target instanceof Node && !root.contains(e.target)) first().focus();
   });
 
   // On a phone the keyboard takes half the screen: the box keeps to what is left of it.

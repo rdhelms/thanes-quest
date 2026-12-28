@@ -33,7 +33,7 @@
   min-width: 92px; min-height: 40px; padding: 0 16px; font: 600 15px/1 ui-monospace, Menlo, Consolas, monospace; border-radius: 2px;
   cursor: pointer; touch-action: manipulation; -webkit-tap-highlight-color: transparent;
 }
-.letter [hidden] { display: none; }
+.letter [hidden] { display: none !important; }
 .letter .in { display: flex; flex-direction: column; gap: 4px; }
 .letter .tick { display: flex; align-items: center; gap: 9px; min-height: 32px; cursor: pointer; }
 .letter .tick input { flex: none; width: 18px; height: 18px; margin: 0; accent-color: #0b0d16; }

@@ -175,7 +175,7 @@ export class Sync {
 
   /** Bring both sides level: one at a time, however often it is asked for. */
   look(): Promise<void> {
-    this.lookedAt = this.now();
+    this.lookedAt = this.sentAt = this.now();
     this.due = Infinity;
     return this.next(async () => {
       if (!this.shell.account.email) return;
@@ -299,6 +299,14 @@ export class Sync {
       this.step(slot, { rev: body.rev, mark: mark! });
       return this.shell.retitle();
     }
+    // (Two devices have each put a game by in the same place: there is room for both, and nothing to ask.)
+    if (KEPT.includes(slot)) {
+      const ours = this.read(slot)!;
+      this.write(slot, body.body);
+      this.step(slot, { rev: body.rev, mark: mark! });
+      const to = this.aside(ours);
+      return this.put(to, this.mine.steps[to]?.rev ?? 0, true);
+    }
     this.waiting[slot] = { ...there, behind: untouched && !!mine };
   }
 
@@ -368,10 +376,11 @@ export class Sync {
   }
 
   /** Put a game by, in the first place for it that is free; or with none, in the one put by longest ago, which the account still has. */
-  private aside(body: string): void {
+  private aside(body: string): string {
     const at = (k: string): number => (JSON.parse(this.read(k)!) as { at?: number }).at ?? 0;
     const free = KEPT.find((k) => !markOf(this.read(k)) && !this.mine.steps[k]) ?? [...KEPT].sort((a, b) => at(a) - at(b))[0];
     this.write(free, body);
+    return free;
   }
 }
 
@@ -385,6 +394,8 @@ export function keepInStep(shell: Shell, store: Store): Sync {
   };
   document.addEventListener('visibilitychange', () => (document.hidden ? away() : sync.back()));
   window.addEventListener('pagehide', away);
+  // (Looked away from, though still on the screen: they may be on their way to another device.)
+  window.addEventListener('blur', away);
   window.addEventListener('online', () => sync.back());
   return sync;
 }

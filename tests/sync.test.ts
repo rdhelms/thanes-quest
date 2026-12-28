@@ -229,6 +229,24 @@ describe('games kept in step', () => {
     expect(b.question()).toBeUndefined();
   });
 
+  it('are put by on two devices side by side, with nothing asked about it', async () => {
+    const [a, b] = await parted();
+    b.choose('The one on this device');
+    await b.sync['line'];
+    // The first has not heard of any of that, and has put nothing by itself.
+    a.play(1000);
+    await a.wait();
+    await a.wait();
+    a.choose('The other one');
+    await a.sync['line'];
+    a.shell.modals = [];
+    await a.wait();
+    expect(a.question()).toBeUndefined();
+    expect([a.score(), a.score('Kept 1'), a.score('Kept 2'), a.score('Kept 3')]).toEqual([11, 101, 1101, undefined]);
+    expect([held(), held('Kept 1'), held('Kept 2'), held('Kept 3')]).toEqual([11, 101, 1101, undefined]);
+    expect(a.sync.behind).toBe(false);
+  });
+
   it('are never asked about in a fight, or over anything being read', async () => {
     const [a, b] = await parted();
     b.choose('The one on this device');

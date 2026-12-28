@@ -17,7 +17,7 @@ npm run dev
 Then open the address Vite prints (normally http://localhost:5173/).
 
 A built copy is hosted at https://thanes-quest.daventry.io. Saves are kept by the browser, for
-the address they were made at.
+the address they were made at, and in the player's account if they make one (see [Accounts](#accounts)).
 
 A push to `main` goes live by itself: Cloudflare runs the tests and builds it
 (`npm test && npm run build`), then deploys it (`npx wrangler deploy`). A failing test stops the
@@ -63,8 +63,8 @@ deploy, and what is live stays. `npm run deploy` still publishes by hand, withou
   read, use, ready, wear, take off, drop, or put in a chest. The bag also lists what lies on the
   ground where you stand, and what is in the chest there, to take back.
   **Esc** opens the menu (bag, map, quests, character, journal, save, restore, settings, how to
-  play, send feedback, start again; the settings are music, sound effects, how walking works, whether fights
-  wait for you, whether they and the cold are fair or gentle, and whether anonymous play statistics are sent). Whatever the menu opens comes back to the menu when it is closed; Resume,
+  play, account, send feedback, start again; the settings are music, sound effects, how walking works, whether fights
+  wait for you, whether they and the cold are fair or gentle, and whether anonymous play statistics are sent, with the privacy page under them). Whatever the menu opens comes back to the menu when it is closed; Resume,
   or Esc on the menu itself, goes back to the game.
 - **Typing is the richer way to play.** It reaches everything the buttons do and a great deal
   they do not: things to ask about that no menu lists, things to try that nothing offers, and
@@ -573,6 +573,8 @@ src/touch.ts         on-screen controls for phones and tablets; pointing at the 
 src/music.ts         synthesiser and sequencer that plays the tunes
 src/stats.ts         anonymous play statistics, crash reports and feedback (see "Play statistics")
 src/feedback.ts      the box a player writes feedback in
+src/account.ts       the box for making an account and signing in to it (see "Accounts")
+src/sync.ts          saved games kept in step between this browser and the player's account
 src/engine/          the engine; nothing in here knows about this particular game
   sim.ts             the simulation: state, the tick, rooms, movement
   combat.ts magic.ts fighting, skills, spells, runewords
@@ -642,6 +644,37 @@ art-test/            the original three-style art comparison (reference only, no
 worker/              the Cloudflare Worker in front of the files, which takes in play statistics, and
                      sends the script as the build squeezed it (vite.config.ts leaves a .br beside it)
 ```
+
+## Accounts
+
+Nobody needs one. An account keeps a player's saved games safe and lets them go on from another
+device. It is offered once, at a quiet moment after Marta sends the player to Runa, and after that is only in the
+menu, on the title screen, and typed (`account`, `sign in`). Signing in is an email address and a
+six-figure code sent to it: there is no password. `public/privacy.html` tells players what is kept;
+keep it true.
+
+- **In the game** (`src/sync.ts`). The browser's own copy is still the one played from, so the game goes on
+  with no connection. The latest game, the three slots and any `Kept` ones are sent about once a minute and
+  when the page is put away, and fetched when it is opened or come back to. When two devices have both gone on
+  from the same game, the player picks one, and the other is kept under Restore as `Kept 1` to `Kept 9`.
+- **On the server** (`worker/account.ts`, tables in `worker/migrations`). A D1 database,
+  `thanes-quest-accounts`, holds addresses, sessions, saves and the last five versions of each. Codes
+  and session keys are kept only as hashes. The limits on codes, tries and saves are at the top of the
+  file; the hundred codes a day are because the emails share daventry.io's monthly allowance.
+- **Setting it up.** A new migration is put on by hand before the build that wants it:
+  `npx wrangler d1 migrations apply thanes-quest-accounts --remote`. The Worker has two secrets (`npx wrangler
+  secret put`): `CODE_KEY`, a long random string, and `OWNER_EMAIL`, who is told of each new account.
+  Without `CODE_KEY` the game has no accounts, and plays as it does without.
+- **On your own machine**, put `CODE_KEY=local` and `DEV_MAIL=log` in `.dev.vars`, apply the migrations
+  with `--local`, then `npm run build && npx wrangler dev`: emails are printed instead of sent. (`npm run dev` has no accounts.)
+- **Who has one**, and how far they have got:
+
+```bash
+npx wrangler d1 execute thanes-quest-accounts --remote --command "SELECT u.email, datetime(u.made / 1000, 'unixepoch') AS made, datetime(u.seen / 1000, 'unixepoch') AS seen, u.news, s.label FROM users u LEFT JOIN saves s ON s.user = u.id AND s.slot = 'auto' ORDER BY u.made"
+```
+
+`news` is 1 for somebody who asked to hear about new things in the game. Nothing is sent to them yet; what is
+sent must have a way to stop it.
 
 ## Play statistics and feedback
 
