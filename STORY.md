@@ -735,7 +735,17 @@ half beaten, he loses it, and is quicker. ORUN shows older strokes under his on 
 second captain, and nobody came for the first one either. After the thaw he is gone, his arms are
 laid out clean on the floor, and there is one more word on the bark: RELIEVED.
 
-**Under the far towers.** In each of the four far countries the stair comes out somewhere that nobody
+**The ways down in the far countries.** There are no towers over these. In the Tall Woods a great tree
+has gone over and left a hole under its roots, where a white bear sleeps with a paw on a trapper's pack,
+or reavers keep house and have pushed their box up against what comes out of the back wall. In the
+Thousand Meres the end of a roof stands up out of the ice; in the loft of it a boat hangs over the
+heads of the dead who are waiting for the water to go down, or nets have frozen as they hung. In the
+Bare Fells a rock is split from top to bottom: three men froze in it with a rope still wound round the
+wrist of one of them, or it is full of reindeer that fell, and one rider. In the Cinder Country a
+chimney stands by itself, and the dead hold their hands out to the grate at the foot of it, or a
+bellows works with nobody at it.
+
+Under each the way comes out somewhere that nobody
 built, or that somebody built and something else has had since. In the Tall Woods it is the Rootway:
 tunnels as smooth as a pipe, eaten through earth and roots by beetles as big as calves, with a pack
 left against the wall long enough to have a row of mushrooms up it. In the Thousand Meres it is the

@@ -302,7 +302,7 @@ export function drift(sim: Sim): number {
 }
 
 /** What stands up high enough to keep the wind off whoever is close under it. */
-const WALLS = ['hall', 'tollhouse', 'tower', 'crag', 'bole', 'columns', 'greatfir', 'stonehead', 'iceship', 'ruinfort', 'greatfall'];
+const WALLS = ['hall', 'tollhouse', 'tower', 'rootplate', 'gable', 'cleft', 'stack', 'crag', 'bole', 'columns', 'greatfir', 'stonehead', 'iceship', 'ruinfort', 'greatfall'];
 /** What was last found of it, for each game: where it was looked for, and the answer. Asked every tick. */
 const lee = new WeakMap<Sim, { at: string; is: boolean }>();
 /** Is the player close under a wall, out of the worst of the wind? */

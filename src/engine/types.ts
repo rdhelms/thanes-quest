@@ -4,6 +4,7 @@
 import type { Choices } from './raise';
 import type { CountryDef } from './country';
 import type { Behind, FaceSpec, Mood } from './face';
+import type { MouthDef } from './mouths';
 import type { Sim } from './sim';
 import type { RampName } from './palette';
 import type { TuneDef } from './tune';
@@ -1709,6 +1710,8 @@ export interface FrontierDef {
   stores?: { give: [string, number][]; say: string }[];
   /** What the far countries, by their look, have of their own of all this. */
   farther?: FartherDef;
+  /** The way down each of them has, in place of a tower with a vault under it (mouths.ts). */
+  mouths?: { of: Record<string, MouthDef>; words: Record<string, string> };
   /** Ways down, now and then, out in the country: each a short run of rooms under the ground. See VaultDef. */
   vaults?: VaultDef[];
   /**

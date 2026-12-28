@@ -217,7 +217,7 @@ describe('under the towers of the far countries', () => {
         const last = vaultRoomId(x, y, plan.order.at(-1)!);
         const tap = (line: string): void => {
           let n = 0;
-          sim.rs.actors = sim.rs.actors.filter((a) => a.ref !== 'wight');
+          if (sim.state.room.startsWith('crypt')) sim.rs.actors = [];
           nobodyBelow(sim);
           const out = played(sim, line, () => ++n > 500);
           sim.p.hp = sim.p.maxHp;
