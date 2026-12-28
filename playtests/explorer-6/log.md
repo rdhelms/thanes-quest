@@ -616,3 +616,44 @@ It's one of those old type-what-you-want adventures except the world just keeps 
 There's a wall of mountains, and a gap, and somebody holding the gap. Then another country. Then another wall. I did four. First it's tall woods and trolls, and one caught me at night and I kept it busy till the sun came up and it went to stone. Then it's frozen lakes, and I followed blood in the snow after a bear for half an hour, and a fish under the ice killed me. Then brown moors, with an arch and eagles and a dead dragon. Then it's on fire. And I climbed anything I could climb, because from the top you see a shape, and you go to the shape.
 Hardly anybody lives out there though. It's bandits, in the same hut. And whatever you dig up, it's berries. I got the best bits by looking and asking, not by winning anything.
 How does it end? Don't know. I was looking at a volcano when I had to stop.
+
+
+## What didn't fit
+Correction to 8:19 first: paid 8 and got 75, paid 10 and got 32, so the profit was 89 silver, not 97.
+Costliest first. (K) = kind: words vs picture, said vs done, repeat, rule, controls, timing.
+
+1. **Fights ignore the mouse.** Notch 4:37, snow bear 4:41, white bear 5:11, vault guardroom 5:35. (controls) At "Your move", clicking "Drink a draught", "Strike", "Stand, and get your breath", "Stand your ground" lit the button and did nothing; it took once in five fights. Number keys and typing always work. Cost: three draughts' worth of panic, nearly a death. *I can't tell whether it's the game or the test browser, so check it by hand before anything else.*
+2. **The same vault.** Fallen Ward, 5:32 to 5:35, against the first crypt, 1:07 to 1:36. (repeat) Same cistern, chain and paragraph ("the roar goes on down, floor after floor..."), then the same guardroom. Cost: I walked out at full health, and at 8:19 and 8:22 walked past two more trapdoors ("the snow lies flatter and squarer in one place than anywhere else", twice, word for word). Shot: second-cistern.
+3. **Loot stops at the first wall.** Everywhere south. (rule) Past the fourth wall, under ice I'd fought two of the dead for: "Two twists of dried crowberries, and two reed roots tied together with a thread." The longship: nails, cloth, 42 silver. An eagle's chest: smoked meat, 26 silver. Same sword from 1:53 to the end, same bow from 0:26. The exceptions are the best things out there: SOL, Ward, Frost, star-iron. Shots: wave-horse, cinder-tower-walkers.
+4. **The same bandits in the same hut.** 6:50, 7:09, 8:10, 8:15. (repeat) "This roof's ours... and we're not sharing it", word for word twice; same price, same box on the lawn holding more than they'd just taken to leave (75 silver, then 32). Cost: it spoiled Eight Silver after the fact. Shots: bandit-hut, second-bandit-hut.
+5. **Level numbers.** Notch "nearer level 13. You are level 7", Howling Pass "17... 9", Thieves' Gate "21... 11", and the death message at 6:13. (rule, tone) Wrong three times out of three as a warning at the wall itself, and it breaks the spell each time. It was right about the ground past the fourth wall. Shot: level-13-warning.
+6. **Drop your pack, then pick up seventeen things.** Howe-king, 3:12. (rule) About 8 minutes. TAKE PACK, TAKE ALL, PICK UP EVERYTHING all refused.
+7. **Enemies queue.** Toll-House boss sat on his chain while two men died (shot: reaver-still-sitting); the Notch chief died while his archer watched; five wolves in Howling Pass came one at a time. (said vs done) Cost: no pass ever felt like a pass.
+8. **A wolf stuck in the rock.** Howling Pass, 6:31 to 6:40. (said vs done) It couldn't be hit from beside it, didn't attack, and the gap stayed shut: "They will not let you by... something with teeth is there first", with nothing in the gap. Killed at last by arrow from one spot. About 9 minutes. Shots: wolf-in-the-rock, pass-will-not-open.
+9. **The bag at the worst moments.** The making room menu puts "Put down the watch-captain's sword" first, under Enter. Three wolf pelts (9) went in unannounced and then a flask wouldn't fit. I left a dragon's tooth behind for want of room. (controls, rule)
+10. **"Light the torch" dead in a fight.** Crypt, 1:24. (controls) Four tries, no message, about 3 minutes and a quarter of my health in the dark.
+11. **OFFER 100 SILVER = all 844.** Thieves' Gate, 7:43. (said vs done) Checked twice. ASK ABOUT THE TOLL there: "there is nobody here to ask", with four men in front of me.
+12. **The captain who can't be relieved.** 1:40. SALUTE, STAND DOWN: "Nobody here is waiting for you to say they may go." He is. (said vs done) Cost: the best idea in the crypt.
+13. **BURY THE KING / PUT STONE ON THE KING.** 3:12. Snow and wind, four halls underground. (words vs place)
+14. **Every hut is the same wreck inside**, home, Bearsend, Eight Silver, the Lee Croft; only the curtain changes. And a sound hut full of men gets a hole in the roof the moment I claim it. (repeat, words vs picture) Shots: my-hut-blue-window, eight-silver-corners.
+15. **LISTEN at the Listening Ring** gives the all-purpose wind line. 8:06. Shot: listening-ring.
+16. **Hares.** "white on white. Only the black tips of its ears give it away." Eight times or more. Also the musk oxen "with their heads together, steaming" (three), the "long bald hill" screen, "Something comes to the edge of the light once" (two camps). (repeat)
+17. **"You have never seen one like it, and you would as soon not have"** about snow bear, dead walkers, more dead walkers. Fourth time, forty dead later. (said vs done)
+18. **Late messages.** "Relieved of Duty" at my own chest; "You are now level 9" half an hour on; "Heavy Shot" in a screen where I'd shot nothing; "The prints you were following are gone" on a screen with fresh blood, and on one with nothing to follow. (timing)
+19. **"This is the place marked on your map"**, Bent Bay and twice after, with no mark I knew of. (said vs done)
+20. **The great bear leaves nothing.** No pelt ("When a pelt is worth taking, you take it"), body gone in two minutes, while an ordinary eagle lies there properly. (said vs done)
+21. **LOOK sees through fog**, three times: "nothing to be seen beyond a few strides" and then wolves, kettles and gaps miles off. (words vs words)
+22. **Things drawn that LOOK never mentions**: the troll's hoard, the stone troll, runes on the vault arch ("Nobody has written anything there"), the gold and green rune. LOOK AT SHIP describes firs. (words vs picture) Shots: troll-turned-to-stone, wave-horse.
+23. **FEEL THE GROUND in the Cinder Country**: "Frozen hard", beside "the ground under it is warm". Also "Chilled" while standing by lava. Shot: cinder-country.
+24. **READ STONE** prays at one ring, describes at another, and never reads. 2:35, 8:02, 8:22.
+25. **Keys on dead men's necks you can't take.** 4:41.
+26. **Names have to be exact.** BEAR'S HEAD fails, WHITE BEAR'S HEAD works; NAME HUT fails, NAME THE HOUSE works; "far" and "pole" unknown just when the game has asked me for them; THREATEN unknown.
+27. **GO TO** walks to some places I've been and only gives distances for others.
+28. **Empty camps**: the fire's burning and the pot's frozen to the bottom. 7:33. Shot: empty-camp-burning-fire.
+29. **Storm-sitting till Numb filled my health.** 6:44.
+30. **EAST took me NORTH** once, 8:13, from the runestones to the Chimney Organ.
+31. **Small**: pale blue book drawn red; grey rag drawn bright red; ravens on a kill under three wolves; "take your glove off" with none on; the bow and the shield both in hand; "Sit and rest an hour" offered beside a wolf; ice squares stuck in the picture's corners.
+
+### TOLD that was false or never checked
+False or wrong: "somebody nearer level 13 / 17 / 21", as above. "What saw you back there has come on after you, following your track" (6:00): nothing came.
+Never checked: the black hill with smoke (two or three screens off when it stopped); the crypt alcove that "wants a spring"; the stone by the old watchtower; the stone on the bare ridge; the Ferry man who buys skins; the kettle-or-helmet cairns; the Gate in the north; ravens over a gap by Bent Bay; the painted pole with a bell; the sledge under the ice; the stone circle north of the Notch; the broken tower north-west of the Ribs; whether the bottle mends the girl.
