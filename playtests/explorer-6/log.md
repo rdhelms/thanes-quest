@@ -565,3 +565,12 @@ A stone ring called the Listening Ring, on lava, under green sky. LISTEN: "The w
 And next door the glow: "Something came down out of the sky here, and the ground has not got over it." A fallen star, still red in the cracks, aurora, moon, white flowers open to the night. (kept: fallen-star) TOUCH STAR: "You take your glove off, hold your hand near it, and put your glove back on." HA. (I'd taken my mittens off a while ago. DOESN'T FIT, tiny.) CHIP AT THE STAR: "You hit it, and it rings, and you hit it where it rang. A piece as big as a loaf drops off. You carry it wrapped up, because it is still hot."
 STAR-IRON. I have a lump of star-iron. THERE's the loot. You don't put that in front of somebody who played Skyrim without there being a sword in it. I want a smith. First time in four hours I've had a reason to go home that wasn't the girl.
 CAST FROST AT STAR (red hot iron, ice spell, tell me you wouldn't): "It goes up, and some time later a very small amount of snow comes down." Funny, but not what I aimed at.
+
+
+### 8:14 South and east through the cinders, night
+Procession over the lava: two in ice, three black dead with them, going north under the green light "at the pace of people with a long way still to go". I just stood there. That's a picture I'll remember. They're all going the way I came from.
+Black rock "in columns, as neat as stacked logs", called the Chimney Organ; that's basalt, I've been to one of those. Musk oxen again ("standing on the warm ground with their heads together, steaming", second time word for word).
+Climbed in the dark: "In the dark, there is mostly the shape of things. There is a light four ridges south and two ridges west. There is a light three ridges south." Good: lights at night are a reason to climb at night.
+And then those same three men AGAIN. Two green archers, one swordsman, fifty ridges from anywhere, on ground that's on fire. New greeting ("There's nothing here for you but what we'd put in you"), new answers ("For eight silver, we were never here. You'll be sorry you asked, when you've slept here"), good lines, same three men, same eight silver. DOESN'T FIT. Nobody but bandits lives out here. Who are they robbing? Where's anybody who belongs to this place?
+DOESN'T FIT: news told, "Is that true?", then ask him one question and he's "Put it all down and walk on" with an arrow nocked, then back to being pleasant.
+DOESN'T FIT: typed EAST at the stones and came out NORTH, back at the Organ.
