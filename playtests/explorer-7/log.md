@@ -548,3 +548,36 @@ Would this person play the next evening: yes, gladly. First unqualified yes.
 - DOESN'T FIT: it put the hammer in my hand without asking, five minutes after I'd forged my sword on purpose, and gave me no way to compare them.
 - Hit nothing with it: "There is nothing here that needs hitting. Give it time." Hit the anvil with it: "It rings, a long clear note, and something a good way off stops to listen." THAT. I went cold. That's worth typing for. LOOK IN THE HEARTH, though: "You see nothing like that here," in front of a hearth, whose bottom I'd just had my arm in.
 - One try, about seven minutes, finished at two thirds health with a potion. Fair, and the first boss here I'd call *designed*.
+
+### 07:58, clock 4 h 34 to 4 h 39, trying to go home
+
+- Three rooms back out, all empty. Then the undercroft with the light gone: "It is pitch dark. Something nearby is breathing, and you hope it is you." And two little green eyes. Good line, and the eyes do it without the line. (e4-eyes-in-undercroft)
+- Three dead men stood a yard from me with a light on, while I swung a hammer at nothing three times. They didn't stir until I hit one. DOESN'T FIT. Either they're asleep, and say so, or they come.
+- The hammer that "nothing in the world likes being hit with" takes about a quarter off a rime-walker. As far as I can see that's my sword. DOESN'T FIT.
+- GO OUT walked me toward the two on the left, twice, away from the only door that has stairs in it. The stairs up to the light turn out to be the stairs *down*, and "out" is a black arch past the dead men. It's the third time I've stood in this exact room and I still didn't know which door was which.
+- "The dead walker lifts an arm, as slowly as a gate." "swings from the shoulder, like somebody asleep." Those are good, and I've now read the first one on three evenings.
+- SOL: "The dead flinch from it as from a blow, and turn their faces away." They back into the arch I need and stand there with their faces to the wall. (e4-faces-to-the-wall) Creepy, a bit sad, and in my way. I'd done what I came for. Quit.
+
+## Stopped (evening 4)
+
+Clock 4 h 39 min (1 h 8 min this evening). I was in the third copy of the undercroft on the way back up to the snow with an anvil hammer and a dragon's head on my back. I stopped because I'd got to the bottom of the forge, which is the natural end of the night, and the only thing left between me and bed was a room I've already fought through twice. If it had been a new way out I'd have walked out to see what the sky was doing. Yes, I'd reopen it tomorrow. I want to know what stopped to listen.
+
+## Retelling (evening 4)
+
+"So it's snowing, right, it's always snowing, and I come over this cliff and the snow's *melted* in a stripe. Footprints, melted. So I follow them, past these iron posts with fire in the cracks, and a wood that's all burnt matches, and there's a DRAGON asleep in a field. Just there, on the map, nobody told me. So I creep round behind it, because I'd iced my sword earlier, and I give it one and it wakes up and bites me in half. Second go I got it. It ran off on *foot*, with its wing dragging, and I ran after it through the burnt trees and finished it, and the game says 'The dragon, dead. It is going out, from the tail end.' And I've got its head in my bag.
+
+Nobody I met cared, mind you. I went up to a camp of bandits with a dragon's head and they told me they didn't want it.
+
+Then I found where all the dead men are walking to. I've been seeing these dead men all week, all going north. And they get to this enormous wall and they just... shuffle along it. Nobody says anything about it. It's horrible. It's great.
+
+And under a tower there's a forge with a river of lava in it, and I thought, hang on, I've got a frost spell, and I typed 'freeze the lava', and it *worked*, I walked over it. And at the bottom there's a stove. And the stove stands up. It's got an anvil for a hand. I parried an anvil! And when you beat it it just sits down again and it's a stove. And I hit the anvil with my new hammer and it says something a good way off stopped to listen. So now I don't want to go to bed."
+
+### Against the bar
+
+- **Nearest to "wow":** cresting the Scorched Field and the dragon being *there*, asleep, black, the width of the screen, with nobody having told me. FREEZE THE LAVA working is a very close second, and it's the one I'd tell a friend who writes games.
+- **Furthest from it:** the undercroft, third time, same coffin, same two urns, same rune, same yellow heap, same doors; and right behind it the bandits not wanting to hear about the dragon.
+- **What would stay:** the dead arriving at the wall and shuffling along it. And the note.
+
+- **Best thing:** the walk from the melted stripe to the sleeping dragon. Ten minutes of being told by the ground, and it paid.
+- **Worst thing:** the same undercroft for the third evening of four, in the evening that had the least need of padding.
+- **Would they play another evening:** yes, and this is the first time I've had a reason I could say: something stopped to listen.
