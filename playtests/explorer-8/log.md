@@ -729,3 +729,19 @@ SAW: the white hart. Again. With a man in a coat of ice walking past it. Again. 
 TRIED: LOOK: "the way a king looks at somebody who has come to ask for something." BOW: "looks at you for as long as it takes, and then the great head goes down..." Every word the same. Ten renown, same.
 DOESN'T FIT: this is the costliest one in four nights. Last night this was the best thing that's happened to me in the game. I told it as a story. Now I know there's a hart that bows to people the way there's a machine that sells crisps. It's not that it came back, I'd have LOVED it to come back. If it had known me! "It has seen you before." One line!
 (To be fair to it: these are four different saves I've been handed, so this hero may never have met one. If this had been one long game I can't say it'd have done this. But that's how it was to sit through.)
+
+### 0h26 to 0h32: Fat Mord's Gathering, and Grumbler (shots e4-grumbler, e4-grumbler-night)
+
+SAW: "Fat Mord's Gathering": another ring, same one, same cairn. The name's funny. Walked by.
+SAW: GRUMBLER. A volcano, a proper cone, fire at the lip and running down, green steaming pool at its foot, the ground cracked with red. I've been walking to that for half an hour because I saw it from a hill, and it's BETTER than the map said. Best single picture in the game.
+SAW: LOOK AT VOLCANO: "Now and then it clears its throat." CLIMB THE VOLCANO: "Your boots start to smoke before you are halfway up." DRINK FROM THE POOL: "Eggs. Old ones." BATHE: "You get in by inches, saying things as you go. After a while you stop saying them." Four for four. Whoever wrote these is having fun and so am I.
+SAW: LOOK AT CRACKS: "There is red at the bottom of them, a good way down, and it brightens and dulls, as if something there were asleep. You can put a foot across." Shiver.
+TRIED: waited for night there because I wanted to see it. Northern lights over a volcano. I just sat. In a game with no music on. That's worth twenty quid to look at.
+TRIED: getting up it. Boots smoke, so: CAST FROST ON MY BOOTS: "Frost feathers over the my boots, and creaks, and is only frost." CLIMB: same boots line. CAST WARD, CLIMB: same. CAST FROST ON VOLCANO: "It falls short of the volcano by some miles."
+DOESN'T FIT: that last one's plain false, I'm stood against it. And "the my boots". And the big one: the line about the boots told me what's wrong, and I've a spell for exactly what's wrong, and the game didn't let it count. "Smoke before you are halfway up" is a clue in any Sierra game ever made. If there's nothing up there it should say so. There ought to be something up there. IT'S A VOLCANO.
+TRIED: THROW COAL IN: "You are not carrying that." LOOK AT COAL: "You see nothing like that here."
+DOESN'T FIT: my bag says "live coal". So the best bit of loot in the game answers to nothing, because I left off the word live. False no.
+TRIED: PUT WORM'S TOOTH IN THE POOL: "You splash a little on your face. You are now awake, and colder." Colder? It's a hot spring! It says Warmed at the bottom of the screen!
+TRIED: LISTEN at the foot of a volcano: "The wind. It does not stop to breathe." Missed a trick.
+SAW: SLEEP by a hot pool with "Warmed" showing: "Lie down out here without a fire and you would not get up. For a bed, the inn has one." The inn's about forty screens off.
+NOTE: reward for getting to the volcano: a bath and a very good look. I'm half all right with that. A sword stuck in it wouldn't have hurt.
