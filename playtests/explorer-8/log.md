@@ -294,3 +294,16 @@ Yes, and I wouldn't ask for it back. Nearly didn't say yes: up to about 0h40 it 
 - **Best:** the sun-word and the troll.
 - **Worst:** things repeat too close together, word for word (robbers' camp three times, troll twice, stone ring twice).
 - **Next evening?** Yes. Tomorrow, without being reminded.
+
+# Evening 2
+
+(Tester's note: fresh server and browser, evening-2.json. Title said "Continue: The Quiet Stones, 493 renown", top line says Level 12.)
+
+### 1h13 to 1h18 on the clock (0h00 to 0h05 tonight)
+
+SAW: stone ring again, but this one's drawn bigger and with proper carvings. Knelt from habit. A different blessing: "No dark is going to trouble you for some time." I take that as a hint to go down a hole.
+TOLD: "Runa's black bottle is for the girl in the Elder's hall. If she can swallow it, it will mend her." I've got medicine for a dying girl in my bag and I'm about to go caving. Skyrim does that to me as well.
+SAW: The Broken Cellar, and it isn't a cellar. The gable end of a great hall sticking out of the ice with horse heads on the ridge, "There is no house under it that you can see", and a black loft door just at snow level. (shot e2-pikemen) That's the best "come in here" I've had yet. Three men stand by it, but new ones, blue coats and long pikes.
+HEARD: "Toll," says the chief. "It's whatever you've got. Today that's all of it." Good.
+DOESN'T FIT: having said that, they watched me break open their chest and take a quilt and 23 silver, and didn't move. Same as last night.
+DOESN'T FIT: then a line came up at the bottom: "They have built the wall up again, on the side you are on, a stone at a time, as high as a man's chest. A spear is lying along the top." There's no wall here. I don't know who "they" are. I think it's about somewhere else. (still with the wrong screen under it)
