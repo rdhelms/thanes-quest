@@ -706,3 +706,26 @@ DOESN'T FIT: the big one so far. Outside: a round brick kiln. Inside: my hut. Sa
 NOTE: buttons say "Take smokedmeat", and last night "Take the rimeice". One word each. Looks unfinished.
 SAW: "There is a paler patch on the wall where something used to hang." Nice. "They took what they could carry" is last night's line again.
 TRIED: LIGHT THE FIRE. No wood. There's a stack of it outside the door as big as me. Fair enough, it's my own two legs.
+
+### 0h16 to 0h26: Ingolf's Doorstep, Vigdis's Barrens, Bera's Uprights (shots e4-five-more-wolves, e4-three-staggered, e4-ember-beast, e4-fire-breath, e4-put-it-out)
+
+SAW: FOLLOW THE TRACKS / LOOK AT TRACKS: "three wolves, single file, each set down in the last one's steps. The prints are deep and lazy. They have eaten well, and are going back to something... Whatever they are going back to lies over the next rise, north." I'd just come from there! It was true! It was the three I'd killed! That's how you make a country feel alive. It didn't need to tell me, it let me work it out.
+DOESN'T FIT: small. READ RUNES on standing stones with runes on: "with a rune cut in each." I can see that. What's it SAY? Third set of stones that won't be read.
+SAW: glowing cracks in the ground on the next screen. Gorgeous. And five more wolves over another dead deer, two screens from the last three wolves over a dead deer. So I went "no" and walked round.
+SAW: this time they minded. "Four ash wolves have seen you, and are coming."
+SAW: ice, frosted sword, four wolves, not one scratch on me. Two "Staggered!" boards up at once, wolves sliding past on both sides. That's the best I've felt in a fight in four nights. I KNOW things now: freeze first, frost the blade, wait for the gold mark, answer it. The game taught me that without a lesson.
+SAW: next screen. A thing. As big as the house. Black slag hide with fire in the cracks, horns, spikes. I said a word my mother wouldn't like. "The cinderback lifts its head, and its throat begins to glow." So I stepped aside, and it breathed fire where I'd been.
+TRIED: FROST on it. IT WENT OUT. The whole beast goes from orange to black in the picture, and it steams, and "hisses, and goes dark all over. Its crust begins to crack." 
+FELT: WOW. Out loud. That one's a wow, no "nearest to". I thought of it, I did it, and the picture changed because of what I'd thought.
+SAW: "There is one coal in it still alight. You roll it out in the snow, and it stays alight." That's the best loot line I've ever been given. I've a live coal in my bag from inside a monster.
+DOESN'T FIT: it's over too fast. Biggest thing I've ever met here, one frost and six swings, about forty seconds, no scratch. Two men with shields took me nine minutes last night. Those are the wrong way round. Let it light itself again! Once, at least!
+DOESN'T FIT: LOOK AT it alive gives one line: "A beast the size of a cart, with black slag for a hide and a fire burning under it." The wolves got three. (Good line though.)
+NOTE: standing inside its neck while I hit it. My lad's drawn in the middle of its shoulder.
+SAW: the chest behind it: "one tooth, as long as your hand." That's a dragon's tooth, I know that tooth, I pulled one out last night. OK so it's a thing you find. It was better when it was the one I pulled.
+
+### 0h26: Grandmother's Span (shot e4-second-hart)
+
+SAW: the white hart. Again. With a man in a coat of ice walking past it. Again. With a cairn and a red flag beside them. Again.
+TRIED: LOOK: "the way a king looks at somebody who has come to ask for something." BOW: "looks at you for as long as it takes, and then the great head goes down..." Every word the same. Ten renown, same.
+DOESN'T FIT: this is the costliest one in four nights. Last night this was the best thing that's happened to me in the game. I told it as a story. Now I know there's a hart that bows to people the way there's a machine that sells crisps. It's not that it came back, I'd have LOVED it to come back. If it had known me! "It has seen you before." One line!
+(To be fair to it: these are four different saves I've been handed, so this hero may never have met one. If this had been one long game I can't say it'd have done this. But that's how it was to sit through.)
