@@ -687,3 +687,39 @@ In order. "Fair" means I could have known.
 24. **Thieves' Gate.** Paid all of it, got half back for my name. Fair; haggling should work.
 25. **The frozen dead by the tower.** SOL, step back, shoot. Fair, and properly dangerous. Too long.
 Never needed the hint book.
+
+
+## Against the bar
+**Where it gets there.** The Ribs. The troll. The walk to the ship under the lights and SOL lighting the lake from below. The first eagle. Stepping through the fourth gap onto black ground with fire in it. Hare's prints that stop. The last keeper's name. Those are "wow" without me being kind, and all of them but the last are far from home, none of them has anyone telling you to go, and most came from looking up at the skyline and walking.
+**Is it worth going further?** Yes, and it got better, which I didn't expect: the fells (6:41 on) are the best country in the game, and the cinders looked better still. Each wall opened on ground that looked like nowhere before it. That's five kinds of country and I could tell you which one any screenshot came from.
+**Where it began to feel the same.** First at 5:35, at the second cistern. Then for good at about 7:09, at the second hut of bandits. The land never repeats itself much; what's IN it does. Huts, vaults, camps, gap guards, chests, hares. By the cinders I was admiring the view and skipping the contents.
+**Did getting stronger let me go further?** Only partly. In the crypt, yes, I felt every level. Out here the levels went by (7 to 12) and what let me through was SOL, a bow, draughts, and in the end money and a reputation. Fine by me, but then the numbers on the boxes are nonsense. My gear never changed, and that's the bit of growing stronger I missed.
+**How hard.** Swings about. Toll-House and wolves: too easy. Crypt, Notch chief, pikes, frozen dead: right. One death in eight hours, deserved. Nothing was ever unfair.
+**Where it falls short.** Nobody lives out there. Four countries and the only people are bandits. Nobody to tell about the dragon. And hardly anything to bring home till the star-iron. And the main story just waits: the girl's medicine was in my bag for over four hours of play and nobody minded.
+
+**The one change.** Make what you find out there as different as the land it's in. If I walk to the fourth country, one thing in each country should be there and nowhere else, and change what I can do or what somebody says to me: a person, a blade, a word. SOL did that and it carried me three countries. One of those per country, in place of the third vault and the fifth hut, and I'd never go home.
+
+## Against the alternatives
+Nobody told me the price or what's on the other shelf, so these are what I'd really pick from on a free weekend:
+1. **Skyrim**, still, for wandering. The mountain you see is the mountain you climb, and there's usually somebody up it with a grievance.
+2. **This.** Better sentences than Skyrim by miles, and better at letting me DO the odd thing. It's second because Skyrim's caves run out of ideas at hour thirty and these did at five.
+3. **An old Quest for Glory or King's Quest again.** Fonder of them, but I know where everything is, and they'd never have let me name the hut.
+4. **Another map-with-icons open world.** I'd take one eagle over two hundred question marks.
+
+## Review
+**Recommended.** 8.4 hours played.
+You type things and it answers. I looked behind a waterfall because that's what you do, and there was something behind it. I paid three bandits eight silver to leave a hut and named the hut Eight Silver. I saw a row of bent white posts on the horizon and an hour later I was walking down the inside of a dragon.
+The village story's good and I barely touched it. Go south. Each time you get over the mountains it's a different world, and the last one I saw was on fire.
+Grumbles: use the keyboard in fights, the mouse didn't work for me. The dungeons repeat. The treasure's rubbish, it's all in the looking. And whoever wrote the box that says "nearer level 17" should be made to read the rest of the game.
+
+## Paying
+I was never given a price. At fifteen to twenty dollars, yes, and I'd have said so at the end of the first hour and I'd say it now. At forty I'd want people out there and dungeons that don't repeat.
+Would I tell a friend? Yes, and I know what I'd say: "Ignore the plot, go south, and when you find the stone table wait till it's dark."
+How sure am I? I liked writing about this game, and that makes me kinder to it than a real Saturday would. The plain evidence for "yes" is that I kept choosing to go on, three times over a wall I was told I wasn't ready for. The plain evidence against is that I walked past three dungeons.
+
+## Anything else
+- **What I can't judge:** sound and music (I heard none), how it feels at normal speed under real hands, whether movement is smooth, and whether the mouse fault is the game's or my test browser's. I also skipped past a few messages by pressing Enter too soon, so "it never said" may sometimes be me. I only checked that once, at Thieves' Gate.
+- **What nobody has tested in this run:** the smoking hill and the ground beyond, the far country north, east and west of home, anything past level 12, the main story after Runa.
+- **What I was shown that I shouldn't have been:** the project's notes came up again on screen during this sitting (names of recent work: landmarks, outposts, jobs from the world, natural-looking regions). I'd already met all of those things in play by then, but a tester who hadn't seen it would be a cleaner test.
+- I used a small script to repeat plain fighting moves (guard on yellow, get away on red, otherwise hit). A person would have done the same by hand, more slowly and probably with more swearing, so fights may be a bit harder or duller than I say.
+- What was found by myself, how, and whether it was worth it: my hut and the boots (walking, yes); the crypt (a tower, very); the mound (two hints and a cairn, very); wishing stones (typing, yes); SOL (one word under a table, best thing in the game); the troll (blundering, yes); the head (skyline, yes); Bearsend (walking, yes); the white bear (tracks, yes); second vault (a tower, no); the Old Ring (climbing, yes, it started everything after); the ship (skyline, the walk yes, the hold no); the arch (skyline, yes); Eight Silver (asking, yes); behind the waterfall (typing, yes); Frost under the stones (LOOK, yes); the Ribs (skyline, yes yes); the star (skyline, yes).
