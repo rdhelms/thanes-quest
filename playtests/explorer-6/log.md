@@ -262,3 +262,14 @@ Kept shot: stone-head.png. Two pairs of wolves on the way, both over in a few ex
 The face on the horizon: "A head as big as a barn lies here, up to its mouth in the snow, with its eyes shut." LOOK: "One side of the brow is worn as smooth as a doorstep, by hands." TALK: "Nothing. But it is the kind of nothing that is listening." So I put my hand on the brow like everybody else did: "The stone is warm. It breathes in, or the wind does." Healed, and strengthened. Great picture. TOLD (a round stone with a face, seen from three screens off) = true.
 What makes the far country work is that each thing I can see on the horizon turns out to be there and be worth the walk.
 DOESN'T FIT: the troll dropped a "troll's knuckle" into my bag and nothing told me. I found it in the inventory two screens later.
+
+
+### 4:26 The second wall, Thieves' Notch
+Kept shot: level-13-warning.png.
+South of the head, another cliff. A dead hunter's bundle hung up a pine on a cord: "the way a hunter hangs meat where wolves cannot reach it... Nobody has come back to take it down." SHOOT CORD just worked. 30 silver and venison. That's what typing is for.
+Slept by a fire against the wall, woke in "the grey of the morning". Three of the dead walking north "with snow on their shoulders, and have not looked round at you". I attacked one for the fun of testing the king's sword. It took five cuts. These are tougher than the ones at home. The cold got to me for the first time ("out here it only gets in further"), and the warmth draught fixed it. So brewing matters out here. Good.
+Then the second pass, and as I walked onto the screen a box came up: "The country past this wall is for somebody nearer level 13. You are level 7."
+DOESN'T FIT, and it hurts: that's a spreadsheet talking. After "Whoever goes south goes under that chain" and "ALL OF IT", the game stops, clears its throat and quotes me a level number. The dead being visibly bigger here, and the red-hooded chief, already told me. In Skyrim a giant tells you by sending you into the sky. If you must warn me, let one of the three say it. I'd rather find out.
+Fair point the other way: it's a warning, not a lock. It's honest and it isn't stopping me. I did want to know.
+DOESN'T FIT: the place is called "Thieves' Notch". TALK TO THIEVES = "The thieves are only part of the scenery. Leave it be."
+And it's the Toll-House again: cliff, gap, three armed men, "Pay the toll". The first one had the board and the chalk. Watching whether this one has anything of its own.
