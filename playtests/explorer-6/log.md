@@ -478,3 +478,23 @@ DOESN'T FIT: sitting out a storm until I'm numb also filled my health bar to the
 From up there: "a glow on the ground, like a fire with no smoke to speak of" SW, the white posts W, "a long way south, a black hill with smoke coming out of it."
 A black hill with smoke coming out of it. In the endless winter. Right. That's where I'm going. Nobody told me to.
 Would rather SEE it, mind. It's a box of words over the picture, and the picture's still the arch.
+
+
+### 6:53 The hut nobody died over
+Walked back past the wolves (still on their kill, still let me by; ravens "squabbling over it" while the wolves are standing on it, DOESN'T FIT, small). Cast SOL at the arch for the hell of it, being numb: "Noon, for a breath, over the whole fell: your shadow drops black and hard at your feet, and every crust of snow shines. Then it is winter again, and your eyes take a while to agree." And it WARMED me a step. Best thing the spell's done, and I'd not have found it by button.
+Then a hut with three bandits outside. "This roof's ours," one calls, "and we're not sharing it." Didn't attack me. I've been 750 silver heavy for three hours with nothing to spend it on, so OFFER SILVER TO BANDITS.
+"To go?" They look at each other. "Eight. Silver, and counted out. One snowdrift's much like another."
+Laughed out loud. And there's a button, Tell them the news, and the only news I've got is that Gorm the farmer took in the grain robbers and they're sowing at halves. So I tell three bandits, thirty-odd ridges from the farm. "The bandit looks at you differently."
+That's the whole thing. That's the best minute of this game. Then "You put down eight silver where they can see it, and stand back. One of them bites a coin, out of habit. They go off a few at a time, and the last of them lifts a hand, not very high." NOT VERY HIGH. Okay.
+First time silver has mattered out here, first time I've been asked who I am instead of what level I am.
+(They seemed to know who Gorm was. At this distance? Let it go.)
+
+
+### 7:02 Eight Silver
+Claimed it. "You walk round it once, and put your hand flat on the door." The second I did, a hole appeared in the roof. DOESN'T FIT: three bandits were living in a sound dry hut and it fell in when I took the deeds. Inside it's the same wreck as the other two, same stool, same drift. Third time. (kept: eight-silver-corners, also there are odd white squares of ice stuck in the four corners of the picture as you thaw.)
+Roof mended by MEND, roof patched outside in new yellow thatch: good, I can see it. Smoke comes out of the chimney hole. Good.
+NAME HUT EIGHT SILVER: "What do you want to do with it?" NAME THE HOUSE EIGHT SILVER works.
+HANG BEAR'S HEAD: "Not here, at any rate." DROP BEAR'S HEAD: "You are not carrying that." It's "white bear's head", and then "You hang the head on the wall. Its eyes follow you about the room." Two wrong answers before the right one. DOESN'T FIT.
+"You lay the pelt by the bed, where your feet go in the morning." That's a home. Lovely.
+DOESN'T FIT, and I laughed: opened the bandits' chest and there's 75 silver in it. "Nobody here came by any of it honestly." They took eight silver to go and left seventy-five in a box on the lawn.
+Wanted to know what's in my bag before I found I was full: I'd had three wolf pelts put in it without being told, nine weight. That's why I couldn't lift a flask.
