@@ -173,3 +173,22 @@ DOESN'T FIT: GO TO THE WIDE SHOULDER, an hour after I'd stood there and dug it o
 DOESN'T FIT: a second cairn stands at the mound itself and points north-east with the same "little helmet. Or a kettle". So was the first cairn pointing here at all? Unclear.
 Live world bit: a fox stalked and took a hare while I was reading the cairn. "The fox comes down on the hare before it can get going, and that is that."
 Now Chilled from an hour of levering. Good, there's a cost.
+
+
+### 2:55 The Long Barrow
+This is a proper Skyrim barrow and it isn't a copy of the crypt I did an hour ago. Different walls (raw standing stones, roots, one shaft of daylight), different idea. First hall: the dead on shelves, and "On each chest is a flat stone, as much as a grown person can lift. One shelf is bare, with its stone lying on the floor in front of it." I sat up. Nobody says it. The stones are there to keep them in.
+Next hall: paving worn hollow by feet, "all but one, near the way on, that nobody has worn at all". Trap. "Feet went round it, for as long as there were feet. You will go round it too." Fair, clever, and readable by anyone. "nothing happens, which is what you wanted to happen."
+Lower: a hall where every shelf is empty and the stones are "a good way out from the wall, as if they had been thrown there." Two of them standing about. Shot, parried both with one guard, cut down, 0 damage. At level 5 with the captain's sword I'm clearly stronger than I was in the crypt.
+
+
+### 3:12 The howe-king
+Kept shot: howe-king.png, howe-king-fight.png.
+Bottom of the barrow. "A dead man sits in the stone chair with a crown on and a sword over his knees. He is waiting to see what you will do." On the floor, the biggest slab of all, "as big as a door, broken in two". That's the payoff to the stones upstairs and nobody had to say it.
+I didn't swing first. I talked: "He looks at you as if you had come about something, and he had already decided." I knelt: "You go down on one knee. He waits until you have finished. It is what he was used to." That's the best single line in the game so far. That's writing.
+Then I tried to walk past him and he got up. Real fight: he called two more up off the shelves halfway through, I ran flat out of breath, went to 55% health and landed the last cut on empty. "Whoever else had got up lies down again." Loot: his sword. "It was made for the sun, and it is as cold as a well." Level 6, mid-fight.
+Nearest to "wow" so far, all of it, kneeling to the last hit.
+Then the game spent all of that goodwill:
+DOESN'T FIT (costly, about 8 minutes): the fight offers a button "Drop your pack". I pressed it, it helped. Afterwards TAKE PACK = "You see nothing like that here." TAKE ALL = "Take what, exactly?" PICK UP EVERYTHING = same. My whole kit is 17 separate things on the floor and I picked them up one at a time, four draughts one by one, by typing. The bag menu is worse, about four key presses each and it throws you out to the top each time.
+DOESN'T FIT: one of the buttons for that says "Take the brewwarm".
+DOESN'T FIT: PUT STONE ON THE KING, the obvious thing after an hour of being taught that stones keep them down: "You put your back to the stone, out of the wind, and get your breath." BURY THE KING: "The ground is as hard as iron... put a little snow over the face with your hand. It will blow off again by morning." We're four halls underground. There's no snow, no wind, and there's a stone made for the job lying next to him. Biggest missed chance in the place.
+DOESN'T FIT: kneeling to him changed nothing that I could see. He killed at me the same.
