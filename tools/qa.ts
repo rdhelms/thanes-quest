@@ -33,7 +33,7 @@ import '../src/game/all';
 import { tellings } from '../src/engine/glimpse';
 import { glimpses } from './glimpses';
 import { HOURS, foes, seenIn, skies, type Seen } from './seen';
-import { DECENT, NOVICE, READER, SURE, TAPPER, brawl, type Skill } from './brawl';
+import { DECENT, LIVELY, NOVICE, READER, SURE, TAPPER, brawl, type Skill } from './brawl';
 import { jobsReport } from './jobs';
 import { strayReport } from './stray';
 import { thawReport } from './thawed';
@@ -147,8 +147,10 @@ function fights(): void {
   const rooms = named.length ? named : ['pinewood', 'ridge', 'tower', 'camp', 'hangtree', 'dolmen', 'northgate', 'wild_2_1', 'wild_1_-2', 'wild_3_1', 'wild_3_0', 'wild_4_1', 'wild_-4_2', 'wild_1_-5', 'wild_6_2', 'wild_-6_-3', 'wild_9_0', 'wild_0_9'];
   const row = (cells: string[]): void => console.log(cells.map((c, i) => c.padEnd(i ? 17 : 12)).join(''));
   // GENTLE=1: fights set to gentle, as the settings allow. TAPPER=1: a third player, slower still.
-  for (const who of process.env.TAPPER ? [TAPPER, NOVICE, DECENT, SURE, READER] : [NOVICE, DECENT, SURE, READER]) {
-    console.log(`\n${who === TAPPER ? 'TAPPER: slower, never guards or drinks' : who === NOVICE ? 'NOVICE: slow, never guards' : who === READER ? 'READER: answers each sign as it should be' : who === SURE ? 'SURE: reads the signs, one in four wrongly' : 'DECENT: guards when a blow is coming'}${process.env.GENTLE ? ', gentle' : ''}   (wins/10, health left, seconds)`);
+  // PAUSE=1: fights that pause until the player acts, as the settings allow, and the two who play that way.
+  const live = !process.env.PAUSE;
+  for (const who of [...(process.env.TAPPER ? [TAPPER] : []), NOVICE, DECENT, ...(live ? [LIVELY] : [SURE, READER])]) {
+    console.log(`\n${who === TAPPER ? 'TAPPER: slower, never guards or drinks' : who === NOVICE ? 'NOVICE: slow, never guards' : who === READER ? 'READER: answers each sign as it should be' : who === SURE ? 'SURE: reads the signs, one in four wrongly' : who === LIVELY ? 'LIVELY: answers the signs, half a second late, one in seven wrongly' : 'DECENT: guards when a blow is coming'}${process.env.GENTLE ? ', gentle' : ''}   (wins/10, health left, seconds)`);
     row(['room', ...KIT.map((k) => k.name)]);
     for (const room of rooms) {
       const def = roomOf(content, room)!;
@@ -160,6 +162,7 @@ function fights(): void {
         let parries = 0;
         for (let seed = 1; seed <= 10; seed++) {
           const sim = new Sim(content, { behaviours, seed });
+          sim.live = live;
           for (const it of kit.items) sim.give(it);
           sim.give('potion', 2);
           sim.p.maxHp = sim.p.hp = kit.hp;

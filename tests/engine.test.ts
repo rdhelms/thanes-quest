@@ -2468,8 +2468,6 @@ describe('shrines of different kinds', () => {
 describe('fighting from the keyboard', () => {
   it('parries when Shift goes down as the warning shows, all the way through the key handling', () => {
     const shell = new Shell(content, memoryStore(), false, behaviours);
-    // (With fights set not to wait.)
-    shell.settings.waits = false;
     shell.modals = [];
     const sim = shell.sim;
     sim.enterRoom('camp', 200, 150);

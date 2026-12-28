@@ -123,6 +123,8 @@ export class Sim {
   /** Whoever is on their way out of the picture (see leave.ts). */
   leaving: Leaving[] = [];
   private scenes: Pictures = new Recent<Scene>(SCENES);
+  /** Fights run on whether or not the player does anything about them (the shell says which: src/engine/shell.ts), so each blow is shown for longer. */
+  live = false;
   /** The picture the player was last stood in: when it changes round them, they are stood clear of whatever arrived. */
   private sceneWas = '';
 

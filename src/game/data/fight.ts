@@ -57,7 +57,8 @@ export const fight: FightDef = {
     },
   },
   words: {
-    waits: 'The fight waits for you: nothing moves until you do.\n\nWatch what they do before they strike, and choose. A raised guard turns a quick blow. A heavy one goes through it, so step aside.\n\nThe ! over them is white for a blow you have not met before. After that it is gold for one to guard against, red for one to step out of the way of, and grey for one that is all show, and wants only standing up to.\n\nMuch of what looks like a fight can be ended without one.\n\n(In Settings, fights can be set not to wait.)',
+    waits: 'This fight pauses until you act: nothing moves until you do. (Settings can turn that off.)',
+    how: 'Watch what they do before they strike. A raised guard turns a quick blow. A heavy one goes through it, so step aside.\n\nThe ! over them is white for a blow you have not met before. After that it is gold for one to guard against, red for one to step out of the way of, and grey for one that is all show, and wants only standing up to.\n\nMuch of what looks like a fight can be ended without one. If they come too hard, Settings can make fights gentler.',
     yours: 'Your move',
     quiet: 'There is nothing near enough to need that.',
     roused: { man: 'There is a shout, and the rest of them come at you.', beast: 'The rest of them are up, and coming.', dead: 'All the others turn round.' },

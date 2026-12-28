@@ -1,7 +1,7 @@
 # Thane's Quest
 
 An open-world action RPG inside an early typing-adventure shell. You walk a small frozen valley,
-fight foes who wait for your move, and do everything by clicking, tapping or pressing a number. Or by
+fight foes who show what they are about to do, and do everything by clicking, tapping or pressing a number. Or by
 typing, which does all of that and a good deal more.
 
 Everything in it is original: the world, names, characters, art, sound and text. It is free to use,
@@ -147,8 +147,7 @@ snow, and it is a moment getting up. A beast that has been burnt, or that comes
 near a fire, gives way before it. Gentle fights (in Settings, which keep whichever game is taken up) take about two thirds off every blow you take
 and add half to every blow you land, and nothing follows you out of the screen you walk off.
 
-A fight waits for you: nothing moves until you do (a setting turns that off, for whoever would rather
-fight in real time). Before a foe does anything it shows a `!`, and a line says what its body is
+Fights are in real time (a setting, off to begin with, pauses them until the player acts). Before a foe does anything it shows a `!`, and a line says what its body is
 doing. A quick blow is met with a guard. A heavy one (a leap, a charge, an overhead swing, the hands
 of the dead) goes through a guard, so step aside. A bear that rears and roars is bluffing: stand.
 Answered right, a foe is "Staggered!" and the next blow counts for more; but some come straight back with

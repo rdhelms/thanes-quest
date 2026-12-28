@@ -2,7 +2,7 @@
 
 import { describe, expect, it } from 'vitest';
 import { hitEnemy, hostile } from '../src/engine/combat';
-import { asideCost, beaten, fightOffers, fightOn, shake, temperOf } from '../src/engine/foes';
+import { LIVE, asideCost, beaten, fightOffers, fightOn, shake, temperOf } from '../src/engine/foes';
 import { Shell } from '../src/engine/shell';
 import type { Sim } from '../src/engine/sim';
 import type { ActorState, SimEvent } from '../src/engine/types';
@@ -261,18 +261,18 @@ describe('what is offered in a fight', () => {
   });
 });
 
-describe('a fight that waits', () => {
-  const playing = (): Shell => {
-    const kept = new Map<string, string>();
+describe('a fight', () => {
+  const playing = (pause = false, kept = new Map<string, string>()): Shell => {
     const shell = new Shell(content, { get: (k) => kept.get(k) ?? null, set: (k, v) => void kept.set(k, v) }, false, behaviours);
     shell.modals = [];
     shell.sim.state = face('wolf', 40).sim.state;
     shell.sim.state.flags['hint.fight'] = true;
+    if (pause) shell.settings.pause = true;
     return shell;
   };
 
-  it('holds the world still until the player does something, and again when a foe begins something', () => {
-    const shell = playing();
+  it('that pauses holds the world still until the player does something, and again when a foe begins something', () => {
+    const shell = playing(true);
     shell.tick();
     const at = shell.sim.state.tick;
     for (let i = 0; i < 100; i++) shell.tick();
@@ -284,8 +284,8 @@ describe('a fight that waits', () => {
     expect(shell.sim.rs.actors[0].ai.atk).toBeGreaterThan(0);
   });
 
-  it('meets a quick blow with one press of Guard, held or not', () => {
-    const shell = playing();
+  it.each([true, false])('meets a quick blow with one press of Guard, held or not (pausing: %s)', (pause) => {
+    const shell = playing(pause);
     const wolf = (): ActorState => shell.sim.rs.actors[0];
     wolf().ai.plan = 0;
     for (let i = 0; i < 300 && !(wolf().ai.atk > 0); i++) shell.yourMove && shell.submit('stand your ground', 'offered'), shell.tick();
@@ -297,8 +297,8 @@ describe('a fight that waits', () => {
     expect(shell.sim.p.blocking).toBe(false);
   });
 
-  it('goes at a foe out of reach with one press of Hit, and strikes it', () => {
-    const shell = playing();
+  it.each([true, false])('goes at a foe out of reach with one press of Hit, and strikes it (pausing: %s)', (pause) => {
+    const shell = playing(pause);
     const wolf = shell.sim.rs.actors[0];
     wolf.ai.open = wolf.ai.stun = 60;
     shell.keyDown('Control');
@@ -306,13 +306,71 @@ describe('a fight that waits', () => {
     expect(shell.sim.rs.actors[0].hp).toBeLessThan(content.enemies.wolf.hp);
   });
 
-  it('does not wait for whoever has asked it not to', () => {
-    const shell = playing();
-    shell.settings.waits = false;
+  it('runs on by itself, unless it has been set to pause, whatever a game kept from before says', () => {
+    const shell = playing(false, new Map([['thanes-quest:settings', JSON.stringify({ music: false, waits: true })]]));
+    expect(shell.settings.music).toBe(false);
     shell.tick();
     const at = shell.sim.state.tick;
     for (let i = 0; i < 50; i++) shell.tick();
     expect(shell.sim.state.tick).toBe(at + 50);
+    expect(shell.yourMove).toBe(false);
+  });
+
+  it('is set to pause, and not to, by a plain switch in Settings', () => {
+    const shell = playing();
+    const row = (): string => {
+      const m = shell.modal!;
+      if (m.k !== 'list') throw new Error('no settings');
+      m.sel = m.items.findIndex((i) => i.startsWith('Pause fights'));
+      return m.items[m.sel];
+    };
+    (shell as unknown as { settingsMenu(): void }).settingsMenu();
+    expect(row()).toBe('Pause fights until I act: off');
+    shell.press();
+    expect(row()).toBe('Pause fights until I act: on');
+    expect(shell.settings.pause).toBe(true);
+    shell.press();
+    expect(shell.settings.pause).toBe(false);
+  });
+
+  it('is not stopped by a draught drunk in the middle of it, which is still told', () => {
+    const shell = playing();
+    shell.tick();
+    shell.sim.give('potion', 1);
+    shell.sim.drain();
+    shell.sim.p.hp = 10;
+    shell.submit('drink potion', 'offered');
+    const at = shell.sim.state.tick;
+    const seen: string[] = [];
+    for (let i = 0; i < 200; i++) shell.sim.p.hp = Math.max(shell.sim.p.hp, 11), shell.tick(), seen.push(shell.noteText);
+    expect(shell.modals).toEqual([]);
+    expect(shell.sim.state.tick).toBe(at + 200);
+    expect(shell.sim.p.inv.potion ?? 0).toBe(0);
+    expect(seen.join(' ')).toMatch(/wounds ease/);
+  });
+
+  it('is begun, the first time, with a word on how to fight', () => {
+    const shell = playing();
+    delete shell.sim.state.flags['hint.fight'];
+    shell.tick();
+    const m = shell.modal;
+    expect(m?.k === 'msg' && m.text).toMatch(/before they strike/);
+    for (let i = 0; i < 20 && shell.modal; i++) shell.press();
+    for (let i = 0; i < 20; i++) shell.tick();
+    expect(shell.modal).toBeUndefined();
+  });
+
+  it('shows each blow for longer when it does not pause', () => {
+    const wind = (live: boolean): number => {
+      const { sim, foe } = face('wolf', 40);
+      sim.live = live;
+      foe.ai.plan = 0;
+      let n = 0;
+      for (let i = 0; i < 300 && !(n && !(foe.ai.wind > 0)); i++) sim.step([]), foe.ai.wind > 0 && n++;
+      return n;
+    };
+    expect(wind(true)).toBeGreaterThanOrEqual(LIVE.least - 1);
+    expect(wind(true)).toBeGreaterThan(wind(false));
   });
 });
 

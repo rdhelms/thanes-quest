@@ -33,6 +33,14 @@ describe('the row over the sword', () => {
     }
   });
 
+  it('keeps what is wanted in a hurry at the foot, and moves nothing else for it', () => {
+    const at = (was: (string | null)[], want: string[]) => places(was, want, 3, 'step aside');
+    expect(at([], ['step aside', 'yield'])).toEqual([null, 'yield', 'step aside']);
+    expect(at([null, 'talk', 'look'], ['step aside', 'talk'])).toEqual([null, 'talk', 'step aside']);
+    expect(at([null, 'yield', 'step aside'], ['yield', 'stand'])).toEqual([null, 'yield', 'stand']);
+    expect(at(['shout', 'yield', 'stand'], ['step aside', 'yield', 'shout', 'stand'])).toEqual(['shout', 'yield', 'step aside']);
+  });
+
   it('means what was there when the finger set out, for a moment after it changes', () => {
     const s = new Steady();
     s.shown(0, [at('take', 500)]);
