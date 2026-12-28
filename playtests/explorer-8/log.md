@@ -413,3 +413,56 @@ TRIED: PUT THE SILVER BACK. "You think about it, and it stays in your purse." It
 SAW: slept in their chair. "In the morning the fire is ash. You sweep the hearth, and lay another fire, as you found it, for whoever is first back after you." I'd tell somebody at work about that.
 DOESN'T FIT: the room's pitch black afterwards though there are glowcaps in it that were "giving off a little light".
 GOT: 162 silver, and a wolf-tooth token. I've 1,048 silver and nobody to spend it on.
+
+### 0h58 to 1h02 tonight: Smoke-Hole Hold
+
+SAW: came up out of the hatch and four of the dead were standing right on top of me. TALK TO THE DEAD: "It does not answer. It has turned off its way to come at you." Then it didn't come at me. It just stood there.
+DOING: FOLLOW THE TRACKS. I thought they were the dead men's tracks. They were robbers' boot prints. "Whatever was in the sack is here somewhere." What sack? (Borrowed save, so maybe I was told. But it's not much of a sentence for somebody who's been away a week.)
+SAW: a round thatched house and three men. "Pay them to leave": "Is that all you came for? For twenty-three silver, we were never here. One snowdrift's much like another." New words from last night's, good. I've 1,048 silver. Twenty-three is nothing. That's not a choice, that's a toll.
+DOING: wanted to try the knife, so I went for them. Now the button says "Give them 524 silver to stop". Ha!
+FIGHT: the knife's a different game. Quick, two or three stabs in every opening, and I killed two archers and a pikeman and lost a quarter of my health. The same three men killed me an hour ago with the axe. So the loot matters and it changes how I play. That's what I want from loot.
+DOESN'T FIT: the archer's body had 3 silver, the other archer 3, the pikeman 3.
+
+### 1h02 to 1h10 tonight: a house (shots/e2-my-hut.png, e2-back-at-thaw.png)
+
+(Tester's note: project memory notes were pushed at me again, unasked, about how sessions on the game are run. Nothing in them about places or answers. I haven't acted on them. I re-read the two briefs, which I'm allowed.)
+
+SAW: broke the hasp on their chest: salted char, good cloth, 23 silver. So that's "whatever was in the sack". Still don't know whose it was. 23 silver was also in the pikemen's chest, and 23 is what these men wanted. Twenty-three, twenty-three, twenty-three.
+DOING: CLAIM THE HUT. "You walk round it once, and put your hand flat on the door. It wants everything doing to it." 
+SAW: inside there's a hole in the roof with sky in it and a snowdrift under it. SWEEP THE SNOW OUT and it went. FIX THE STOOL and there's a stool. PATCH THE ROOF wants wood. DO UP THE HOUSE is a big list: walls, floor, furniture, curtain, bedroom, workshop. I can feel an evening disappearing into this. I had Hearthfire. I know what I'm like.
+DOING: CALL IT BACK AT THAW, off the chalk. "It is as good a name as any, and better than most." Then the map has BACK AT THAW on it in red capitals. That got me a second time.
+SAW: finally emptied the bag. The tome and the spare sword are in the chest.
+DOESN'T FIT: LOOK outside says "A log hut stands here". It's a round thatched wattle house. Then inside it's a square room with a chimney and a glass window. And no chimney outside.
+DOESN'T FIT: PUT SWORD IN TRUNK: "You hit the trunk, and get what it was holding down the back of your neck." It thought I meant a tree. It's a trunk in the picture. CHEST worked.
+DOESN'T FIT: "You're told: This house is yours... sleep". SLEEP: "Not in a cold hut. Light the fire first." Fair, but I've no wood, and I've been under a tree in a blizzard.
+TOLD, never checked: three places the map or the text pointed at tonight: ravens "and something dead under them" to the west; the Howling Pass; reavers with keys round their necks.
+WORDS: I've started hearing the narrator's trick. It says a thing and then takes half of it back. "Struck harder for it, or believed they did, which in a fight comes to the same thing." "As good a name as any, and better than most." "Runs in under your guard, or means to." I like it, but it's in everything, and the rat, the knife and the hut are all described by the same dry person. The plain lines are the ones that got me: LIGHT IT. STILL COLD.
+
+## Stopped
+
+2h23 on the clock, so 1h10 tonight, in my own front room at Back At Thaw with no firewood. I stopped because I'd got a house and put the bag down, and that's bedtime. I'd have been happy to stop ten minutes earlier too, in the good chair. Nothing drove me off tonight.
+
+## Retelling
+
+Right, so this one starts in the snow by some standing stones and there's the end of a roof sticking out of a frozen lake. Just the gable. You go in through the loft door and you're in the rafters of a drowned hall, with a rowing boat hung up in the roof over a dead man who's still waiting for the water to go down. And there are dead things under it. So I said the sun word at them and it burnt the ropes and the boat fell on them! I hadn't even thought of it.
+
+You go down and down, there's black ice, I froze it thicker with a spell and walked over, and at the bottom there's a great big crab which was a bit of a pushover to be honest, but you get its claw for a hammer.
+
+Then outside in a blizzard I got killed by three blokes with pikes. Went to bed under a tree in a quilt I'd nicked. And in the morning there's this line of dead people walking north in the fog, and they don't look at you. They don't even attack you. And right where they're walking there's a hatch under the snow.
+
+So the cellar. Somebody's chalked the family's names on the beam and "back at thaw". And under it, later, "came back, still cold". Then rats, then a huge rat sat on a nest made of their curtains, and it's called the Cellarer, and it nearly had me. And behind the last door there's a room with the fire laid and a cradle made up, and it's written on the hearth: for whoever is first back, light it. So I lit it. Then I robbed them, because the game makes you, and slept in their chair, and in the morning your man sweeps up and lays the fire again for the next person.
+
+I don't even like story in games. Then I took a house off some bandits and I called it Back At Thaw.
+
+### Against the bar
+
+- **Nearest to wow:** two, and they're different sorts. The boat coming down on the dead men (the game being clever), and FOR WHOEVER IS FIRST BACK. LIGHT IT (the game being good). If you made me pick, the second. Nobody explained it to me.
+- **Furthest from it:** the hatch and the ice ignoring the hammer I'd just won, and heeling them instead. And three men by a chest, again.
+- **What would stay with me:** the cradle with the fur turned back. The shoes it didn't take.
+- **Hard editor:** they'd cut "warm, the way it was meant to be when somebody came back to it" after lighting the fire. I'd got there already.
+
+### Three lines
+
+- **Best:** the kept room at the bottom of the locked cellar.
+- **Worst:** the best thing I owned, the maul, didn't exist when I pointed it at a hatch and at a wall of ice.
+- **Next evening?** Yes, and I'd be cross that it's a different save, because I want to put a roof on that house.
