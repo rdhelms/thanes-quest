@@ -192,3 +192,27 @@ DOESN'T FIT (costly, about 8 minutes): the fight offers a button "Drop your pack
 DOESN'T FIT: one of the buttons for that says "Take the brewwarm".
 DOESN'T FIT: PUT STONE ON THE KING, the obvious thing after an hour of being taught that stones keep them down: "You put your back to the stone, out of the wind, and get your breath." BURY THE KING: "The ground is as hard as iron... put a little snow over the face with your hand. It will blow off again by morning." We're four halls underground. There's no snow, no wind, and there's a stone made for the job lying next to him. Biggest missed chance in the place.
 DOESN'T FIT: kneeling to him changed nothing that I could see. He killed at me the same.
+
+
+### 3:18 The last room
+Kept shot: last-room-stone-held.png.
+Behind the king: "On the floor in the middle somebody lies on their back with a stone on their chest, held there with both hands." And: "There was nobody left to lay them on a shelf, or to lay the stone for them." On the wall a list of names, each cut by a different hand, SKULI, YRSA, FINN, and then HER, and the rest only scratched for the chisel to follow. The last keeper buried herself and started her own name and couldn't finish it. The game put a button there: "Finish the name". I did. "It takes a while, and it is not good cutting either. You lay the tools down again side by side, the way you found them."
+That got me. I skim story and I read every word in this room twice. That's the wow. Bigger than the boss.
+It also gave 18 renown for it and nothing popped up to congratulate me, which is right.
+Second thing: one of the dead stands against the north wall listening to it. "They are listening to the wall." I listened: "a long way off in the stone, something like a stone settling." A hook, north. Theory: whatever makes the dead get up is north, and maybe that's the same thing as the winter.
+Loot: 43 silver and a moon-silver brooch.
+
+
+### 3:26 The wall
+"You'll be back," says Runa. "They all are. Usually carried." Told her the last name is cut: "The barrow's last name is cut? That's better than willow bark." 
+DOESN'T FIT: that's a stock reply with my news poured in. It's the best thing I've done in the game and she's the one who told me about the mound. Also TELL RUNA ABOUT THE KING = "If it doesn't grow, I've no opinion about it."
+Went south from her place, and hit it: "To the south the land goes up in a wall of grey rock, sheer and glazed with ice, higher than the tallest pine. An old road goes into a notch in it, to the west, and grey shapes lie across the mouth of the notch. There is a roofless house at the foot of it, to the east, with smoke going up from inside the walls." SOUTH: "It is a wall of rock, and nobody has ever climbed it." TOLD (wall of rock across the south) = true, and it's further in than I'd been told at the croft or thereabouts.
+That's a good border. It's not an invisible wall, it's a cliff, and it hands me two questions at once, left and right. Going to the smoke first.
+
+
+### 3:32 The Toll-House
+Kept shot: toll-house.png.
+On the way a camp by the wall with nobody in it but one of the dead, walking through: "It walks as if the ground were sloping up in front of it and had been for years." It isn't hostile. "You stand still and let it go by." It's going north. So are the ones in the barrow, listening at the north wall. The dead are all heading north. I'm doing the sum and nobody's saying it. Great.
+DOESN'T FIT: TALK TO THE DEAD = "It has turned off its way to come at you." It hadn't. The next message says it "has not seen you", and it walks off.
+Then the pass. A cut in the cliff, a chain across it, a roofless stone house, three men. The board: "A CART, TWO PENCE. A BEAST, A PENNY. A SOUL ON FOOT, NOTHING." and over it in chalk, "ALL OF IT." Talk to him: "All of it. That's 203 silver and 4 red draughts. There's a man at the Ferry who buys skins. Then the chain comes down." He counted my purse. I love this. This is what a border should be: a locked door with people in it and more than one key. I can think of four ways through already: pay; hide my silver somewhere first and walk up poor; fight three men; or that other notch in the west with the shapes lying across it.
+Persona: I'm level 6 with a dead king's sword. I'm going to fight.
