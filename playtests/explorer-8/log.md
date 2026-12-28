@@ -99,3 +99,26 @@ DOESN'T FIT: STAND STILL in the hollow: "for the snow to begin settling on you a
 anything". I'm underground. Outdoors line, wrong room. Dented the best moment a bit.
 ("daylight stops half way across it" at nightfall in a snowstorm: only noticed.)
 
+**18:58** (0h26) LOOK AT BEAR: "It was asleep until you came." No it wasn't, it IS asleep, I can see
+it. DOESN'T FIT. GIVE MEAT TO BEAR: "It looks at the meat, and at the hand it is in, and stays where
+it is." Still asleep! DOESN'T FIT. PUT MEAT DOWN BY THE BEAR: "You are not carrying that", three
+strips of smoked meat in the bag. DOESN'T FIT. So was feeding it the answer or not? Can't tell.
+TAKE THE PACK: same "asking for a fight, say it again" as the axeman, who was a pushover about it.
+I no longer believe that warning. Leaving the pack for the way back.
+Deeper: the Rootway, "The builders dug down, and met the trees coming the other way." Good line, hard
+editor keeps it. Way on grown over "as close as a basket". CUT THE ROOTS with the sword: worked first
+time, and it even earned a perk. Fair, quick, felt clever for half a second. Not a hard puzzle.
+
+**19:08** (0h29) Two beetles as long as I am, eating the wall, with lit mushrooms on their backs.
+`e1-borers.png`. Proper creatures, not another wolf. And the fight taught me itself: first one flattened
+me and the words said "The horns close on you, and you are briefly a tree. It cannot turn once it is
+going. Step aside, or give it a root to hit." So I stepped aside twice and BOTH of them went past into
+the wall, two "Staggered!" stacked up. That's a good fight. Hard red ! for the big one, white ! for the
+quick one. Never really in danger though; ward plus one hit cost me a sliver.
+DROP PACK: "heavy pack" makes dodging dearer, so I typed DROP PACK and my things were all over the
+floor, drawn, and the hero had no pack on. Delightful. The two pressed buttons for it (Drop your
+pack, Cast Ward, hidden under More) did nothing at all when I clicked; typing/number keys worked.
+"It is old, and scarred, and bigger again. Think before you close with it.": word for word what it
+said about the bear. Stock line, spotted in five minutes.
+DOUSE TORCH: "You try it. Nothing comes of it." Shrug.
+
