@@ -366,3 +366,22 @@ Dead bear drawn on its back with four legs in the air like a cartoon, straight a
 A third wall of rock already, five ridges from the second. "A kettle is steaming over a fire at the foot of it, a long way to the north-east, and there are men round it. There are wolves in a gap in it, a long way to the west." So: gap east with men, gap west with wolves. That's a choice between two doors told as things I can see. Good. (It's also exactly how the first two walls worked, so I now know the pattern: wall, five ridges, wall.)
 Three of the dead and "something in a coat of ice", all walking north, "and has not turned for you". It "has the walk of somebody who has been going to the same place for a long time and is no nearer." Oh that's good. The further south I go the more of them there are and they're ALL going north. So north is where it is. I keep walking away from the plot and the plot keeps walking past me.
 DOESN'T FIT: the end of that same text: "You have never seen one like it, and you would as soon not have." I've killed ten. And it's word for word what it said about the snow bear.
+
+
+### 5:32 The Nameless Vault (under the Fallen Ward)
+Pitch dark: "Something nearby is breathing, and you hope it is you." Lit my one torch. A green rune the size of a man on the wall and gold on the floor. LOOK said "a low chamber of coffins and dust" and never mentioned either of them.
+DOESN'T FIT: there are five glowing runes round the arch I came in by. READ ARCH: "You look the arch over. Nobody has written anything there."
+Took the gold (196). "The last coin is hardly in your pack when stone grinds on stone behind you. The lids are moving." Yes! Classic. Three of them out. I warded up, said SOL, swung... and they did nothing. "walking up and down in the dark, from wall to wall, and have not turned for you. Something in a coat of ice is standing in the dark with its face to the wall."
+Two feelings. That last image is properly frightening. But the trap was a cheat: they get up because I robbed them and then don't care that I robbed them. SOL scorched them all and they didn't care about that either.
+(My theory still: the living aren't interesting to them. They want north.)
+
+
+### 5:35 The same cistern
+Oh no. The second floor is the cistern. Same tank, same board "shod with iron", same chain, same ice on the spout. And then the same words, exactly: "the roar goes on down, floor after floor, further than you had thought there was to go; and a good while after the tank is empty you can still hear something at the bottom, filling."
+DOESN'T FIT, the most costly of the trip. At 1:36 I called this the best dungeon puzzle in years. It was, once. I know there'll be a drowned hall below with a drain in the middle. Finding it twice makes the first one worth less: I stop thinking somebody made that room and start thinking a dice roll did. In Skyrim I also learned to see the draugr-crypt kit, and that was at thirty hours, not five.
+Kept shot: second-cistern. Going on down to see how much more is the same.
+
+Next floor: "Where the watch turned out: a long bare room on two pillars". Same guardroom, same three fat sacks of grain, but four dead instead of two. "The dead bowman draws, without any breath to hold." (That's superb.) I know where this goes: drowned hall, captain. I turned round and walked out, at full health, at level 9, with loot below. That's what a repeated dungeon costs you: I skipped content because I'd read it.
+On the way back up the three who'd climbed out of the coffins had vanished, lids shut, and the gold heap I took is still lying there drawn on the floor.
+Mouse: clicked "Stand your ground" at the start of that fight: nothing happened again. Four fights, and it's worked once.
+Outside there are two gaps to pick from: wolves (west), men with a kettle (north-east). I've met men in a gap twice. West.
