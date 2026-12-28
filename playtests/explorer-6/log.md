@@ -574,3 +574,38 @@ Climbed in the dark: "In the dark, there is mostly the shape of things. There is
 And then those same three men AGAIN. Two green archers, one swordsman, fifty ridges from anywhere, on ground that's on fire. New greeting ("There's nothing here for you but what we'd put in you"), new answers ("For eight silver, we were never here. You'll be sorry you asked, when you've slept here"), good lines, same three men, same eight silver. DOESN'T FIT. Nobody but bandits lives out here. Who are they robbing? Where's anybody who belongs to this place?
 DOESN'T FIT: news told, "Is that true?", then ask him one question and he's "Put it all down and walk on" with an arrow nocked, then back to being pleasant.
 DOESN'T FIT: typed EAST at the stones and came out NORTH, back at the Organ.
+
+
+### 8:19 The Lee Croft
+Hut four. Bandit group four (four of them this time, one in red). "Nobody speaks for a while. Then one of them shrugs. 'Ten silver, and it's yours. The mice go with it.'" You see the trouble: every line's a good line. The mice go with it! And it's the fourth time I've done this and I know there's a box on the lawn with more in it than I'm paying. There was: 32 silver. I've made 97 silver profit buying bandits out of houses.
+Inside: my wreck again. The curtain is red instead of blue. That's the difference between home and the far side of the burning country, a curtain. DOESN'T FIT.
+"sleep until it is light, with snow coming down through the roof at the far end and hissing in the fire. You wake whole and warm, all but your nose." Lovely.
+There's a ruin one north where "the snow lies flatter and squarer in one place than anywhere else". That'll be a trapdoor, and that'll be the cistern and the guardroom again. I haven't lifted it. That tells you something: it's the first secret I've walked past on purpose.
+
+## Retelling (8:19, in a hut on lava)
+So you know how I said I'd got to a ship in the ice and it was a bit nothing? Okay. So I went over the next wall, there was a wolf pack in the gap which was a bit rubbish, but on the other side it's all brown moor and there's this storm, and this HUGE stone arch comes out of it. I'd seen it from a hill the day before. You can't climb it in the storm so I sat under it till I froze, and in the morning I climbed it and I could see smoke coming off a black hill, miles south. So obviously.
+On the way there's three bandits in a hut, and I'm sick of fighting so I said how much to go away, and they said eight silver. And I named the hut Eight Silver. There's an eagle as big as a house. There's a waterfall and I looked behind it and there WAS something behind it. And then these white posts I'd been looking at for an hour, it's the ribs of a dragon. Nothing happens. You walk along it, "from the tail to the teeth", and the game says you're glad to be going that way and not the other.
+Then there's a gang at the next wall who want every coin you've got, and they give you half back because they've heard of you. And the other side is lava, and the northern lights over it, and a load of dead people walking through it going the other way. I found a fallen star. I've got a piece in my bag. I've still not got to the hill with the smoke.
+The story? There's a sick girl. I've got her medicine. I know, I know.
+
+Against the bar. Nearest to wow: the Ribs, then the eagle, then walking through the fourth gap onto black ground. Those three I'd show somebody. Furthest from it: the bandits, fourth time; the inside of the huts; crowberries in a box at the end of the world. What stays: "glad to be going that way and not the other", and the hare's prints that stop. In the last two hours it's been a better game than in the six before.
+
+
+### 8:22 The Last Marker
+From the Cooled Palings (columns again, "Rock that ran once, and stopped. You can see which way it was going": beautiful) LOOK says "To the south-east you can see a black hill with smoke coming out of it." Close now. One south: runestones, four of the dead walking north past me. LOOK AT DEAD: "Its eyes are on the north, and on nothing nearer. You have never seen one like it, and you would as soon not have." DOESN'T FIT: I've seen forty.
+READ STONE: "Old stones, set upright, with a rune cut in each." Yes, I can see that. DOESN'T FIT: at the Listening Ring the same words made me pray.
+"Among the footings of a fallen house, the snow lies flatter and squarer in one place than anywhere else." Word for word what the Forgotten Vigil said three screens ago. Not lifted. Was going to, for fairness.
+
+## Stopped
+8:22 by the clock. Standing at the Last Marker, two or three screens from the smoking hill, saved in slot 1, about to dig up a square of snow and then go on to the hill.
+Why: NOT the game. The game server and the browser both reached the two-hour limit of the machine this is played on, and I was told not to start them again. So this is where the weekend was cut off, not where I put it down.
+Would I open it again tomorrow without being asked? Yes, straight away, and not out of duty: I want to see the hill, and I want to find a smith who'll take star-iron. I can't, so the rest is written from here. Honest guess at where I'd have stopped by myself: at the smoking hill if it was good, plus the walk home with the iron. If the hill had been a sixth hut with bandits, there and then.
+What this means for anyone reading: nobody has tested the smoking hill, the country past it, the far north, or anything at level 13 and up. The story isn't finished either.
+
+## From memory
+(Written before reading back over the log.)
+What I remember, in the order it comes: the dragon's ribs and "glad to be going that way and not the other". The eagle filling the sky. The arch coming out of the storm. Lava with the northern lights over it and the dead walking through. "Eight. Silver, and counted out." Hare's prints that stop, with two fans in the snow either side. The troll turning to stone at sunrise. Ash the dog coming when I called her name. Looking behind the waterfall and something being there. "We've heard of you." The great bear's blood trail. The fallen star.
+Who I remember: Ash. Gorm, because of the robbers. Runa who gave me the bottle. Halla. Toke's name but not what became of Toke. Marta, sort of. The girl, who I have let down. Past the first wall I don't remember one person by name because there isn't one.
+What it's about, one go: the winter won't end and the dead are walking north to whoever's keeping it, and somebody at home started it out of grief, I think. I think. I went the opposite way to the dead for four hours and never got told I was wrong to.
+What annoyed me, without looking: the bag. My sword being first on the list of things to put down. Wolves queueing. The mouse not working in fights. The level boxes. The same wreck inside every hut. The same vault. The same hares.
+What I've forgotten: what half my bag is for (rimeice? frostcap? wolf's-beard?). What the perks were except Head Down.
