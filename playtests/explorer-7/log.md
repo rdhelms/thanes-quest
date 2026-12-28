@@ -211,3 +211,10 @@ Not quite, not at the hour. At forty minutes I would have said it was a pretty t
 - The fight is the best ordinary fight so far. "Reaches, as if for a mussel": quick, so guard. "Lifts a claw over its head": step. I guarded the second one to see: "The claw shuts. Some of you was in it. A guard is no use against that. Step out of its way." Told me my mistake in the same breath as the joke. Next time I stepped: "The claw goes into the floor and sticks." Perfect, and I could see all of it coming. Two of them, about right.
 - After the claw stuck I pressed Strike and nothing happened: no hit, no miss, no word. Same as with the beetle.
 - And I pressed Strike when the last one had just died and got Look around. The keys again.
+
+### about 1 h 51 min: The Millclaw
+- "The hall ends in the biggest room of it. The roof is all ice, and green, with the day a long way up in it." I closed the box and THERE it is, wider than half the screen, claws folded, eyes on stalks, and its name comes up: The Millclaw. Shot e2-the-cottage. That is a wow. No qualification. Best single picture in the game, and it was built up to over three rooms by shells.
+- "Something the size of a cottage is sitting among the shells with its claws folded." Folded. Like somebody after dinner. Would keep every word.
+- DOESN'T FIT: "There are pine trunks lying about the floor, cut through as clean as cheese". A clue, a good one, and not one trunk is drawn.
+- And "Sit and rest an hour" is on the buttons again, in front of it.
+- LOOK AT THE MILLCLAW: "Each of its claws is the size of a millstone, and as heavy, and it shuts them in front of it like a pair of doors. There are pine poles about the floor that it has cut through, to see if it could." Ha. So: wait till the doors are open. I think I have just been told how to win.
