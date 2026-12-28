@@ -105,6 +105,8 @@ export const greatHands: {
   enter?: (sim: Sim) => void;
   about?: (sim: Sim) => string;
   line?: (sim: Sim, line: string, afoot: boolean) => boolean;
+  /** A line about the player's own pack, let fall (letfall.ts). */
+  pack?: (sim: Sim, line: string, afoot: boolean) => boolean;
   spy?: (sim: Sim, X: number, Y: number) => string;
   seen?: (c: Content, X: number, Y: number, reach: number) => [number, number][];
   /** What an outpost could make of a place (outposts.ts); and is one with a wall to it near enough by that nothing hunts here? */

@@ -52,3 +52,18 @@ describe('a pack put down', () => {
     expect(say(sim, 'pick up my pack')).toMatch(/let it fall at \w/);
   });
 });
+
+describe('ice, thrown', () => {
+  it('is a shock to something with a fire in it, the first time', () => {
+    const sim = laden();
+    sim.spawn('clinker', 190, 140);
+    const foe = sim.rs.actors.find((a) => a.ref === 'clinker')!;
+    foe.ai.post = 0;
+    sim.give('rimeice', 2);
+    for (let i = 0; i < 60; i++) sim.step([]);
+    const was = foe.hp;
+    expect(say(sim, 'throw the rime ice at it')).toMatch(/pane of glass/);
+    expect(foe.hp).toBeLessThan(was);
+    expect(sim.p.inv.rimeice).toBe(1);
+  });
+});

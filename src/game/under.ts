@@ -22,6 +22,7 @@ import '../engine/nativeart';
 import '../engine/natives';
 import '../engine/mouthart';
 import '../engine/mouths';
+import '../engine/letfall';
 import '../engine/moved';
 import { forget } from '../engine/frontier';
 import type { Content } from '../engine/types';

@@ -8,7 +8,7 @@
 // nerve it has left, `open` how long it is left open, and `bolt`, `yield` or `cow` once it has had enough.
 
 import { byFire, coming, hitEnemy, hostile, keeping, plural } from './combat';
-import { parseWild, roomOf } from './frontier';
+import { parseWild } from './frontier';
 import { regarded } from './goals';
 import { gainSkill, hasPerk, perkTells, practiseOnce } from './growth';
 import { ground, placed, underground } from './heard';
@@ -31,15 +31,15 @@ const HEAVY = 0.7;
 /** How much of a torch one swing of it burns, in ticks. */
 const SWUNG = 400;
 
-const words = (sim: Sim): FightDef['words'] => sim.content.fight!.words;
+export const words = (sim: Sim): FightDef['words'] => sim.content.fight!.words;
 const defOf = (sim: Sim, a: ActorState): EnemyDef => sim.content.enemies[a.ref];
 const The = (def: EnemyDef): string => plural(def.name, 1).replace(/^An? /, 'The ');
 const the = (def: EnemyDef): string => The(def).replace(/^The /, 'the ');
-const fill = (text: string, def: EnemyDef): string => text.replace('%a', The(def)).replace('%n', the(def));
+export const fill = (text: string, def: EnemyDef): string => text.replace('%a', The(def)).replace('%n', the(def));
 const pick = (sim: Sim, list: string[]): string => list[Math.floor(sim.rand() * list.length)];
 const isBeast = (def: EnemyDef): boolean => !!def.spec.body && def.spec.body !== 'human';
 export const isMan = (def: EnemyDef): boolean => !isBeast(def) && !def.undead && def.ai !== 'boss';
-const off = (sim: Sim, a: ActorState): number => Math.hypot(sim.p.x - a.x, (sim.p.y - a.y) * 2);
+export const off = (sim: Sim, a: ActorState): number => Math.hypot(sim.p.x - a.x, (sim.p.y - a.y) * 2);
 const until = (sim: Sim, flag: string): boolean => Number(sim.state.flags[flag] ?? 0) > sim.state.tick;
 /** Said once in a game: what is learned the hard way. */
 const once = (sim: Sim, flag: string, text: string | undefined): void => {
@@ -525,22 +525,6 @@ function closeIn(sim: Sim): void {
   sim.walk(foe.x + (sim.p.x >= foe.x ? 1 : -1) * (12 + (defOf(sim, foe).girth ?? 0) / 2), foe.y);
 }
 
-/** Ice, thrown at something with a fire in it. */
-function throwIce(sim: Sim): void {
-  const w = words(sim).ice;
-  if (!((sim.p.inv.rimeice ?? 0) > 0)) return sim.note(w.none);
-  const foe = fightOn(sim).sort((a, b) => off(sim, a) - off(sim, b))[0];
-  const def = defOf(sim, foe);
-  sim.lose('rimeice');
-  sim.sound('break.ice');
-  const hot = !!def.hot;
-  sim.note(fill(hot ? w.hot : w.cold, def));
-  // (It is a shock to it the first time.)
-  const first = hot && !(foe.ai.iced > 0);
-  hitEnemy(sim, foe, first ? 22 : hot ? 12 : 7, 'archery');
-  if (first && hostile(sim, foe)) [foe.ai.atk, foe.ai.open, foe.ai.stun, foe.ai.iced] = [0, 40, 40, 1];
-}
-
 function shout(sim: Sim): void {
   const w = words(sim);
   const p = sim.p;
@@ -696,7 +680,7 @@ function takeCover(sim: Sim): void {
 
 /** What is carried and could be let fall: the heavy things, and not what is worn, held, or kept for a reason. */
 const dead = (sim: Sim): string[] => Object.keys(sim.p.inv).filter((id) => sim.p.inv[id] > 0 && sim.weight(id) > 0 && !sim.content.items[id].keep && sim.p.inv[id] > (sim.onPerson(id) ? 1 : 0));
-function dropPack(sim: Sim): void {
+export function dropPack(sim: Sim): void {
   const list = dead(sim);
   if (!list.length) return sim.note(words(sim).packNone);
   for (const id of list) {
@@ -707,45 +691,6 @@ function dropPack(sim: Sim): void {
   sim.sound('fall', { vol: 0.6 });
   sim.note(words(sim).pack);
   sim.state.flags['pack.at'] = sim.state.room;
-}
-
-const MY_PACK = '(?:my|your) (?:own )?(?:pack|bag|load|things|stuff|gear|goods|belongings)';
-const THE_LOT = '(?:it )?all(?: of (?:it|them|this|that))?|everything|(?:all )?(?:the|this|that) (?:lot|stuff)|them all';
-const UP_AGAIN = '(?: (?:back|up|again|here|now|from (?:the|off the) ground|off the ground))*';
-const TAKE_UP = new RegExp(`^(?:take|get|grab|collect|gather|pick|fetch|shoulder|lift|carry|put)(?: up| back| on)* (?:(?:all )?(?:of )?(${MY_PACK})|(the (?:pack|bag))|${THE_LOT})(?: (?:back )?on)?${UP_AGAIN}$`);
-
-/** The pack put down before there is any fight for it, or taken up again with all that was in it. */
-export function packLine(sim: Sim, line: string, afoot: boolean): boolean {
-  const l = line.trim().toLowerCase().replace(/[?.!]+$/, '').replace(/\s+/g, ' ');
-  if (!sim.content.fight) return false;
-  if (/^(?:drop|throw down|throw off|put down|set down|take off|leave) (?:my|your) (?:pack|bag|load)$/.test(l)) return dropPack(sim), true;
-  const up = TAKE_UP.exec(l);
-  if (!up) return false;
-  const lies = [...(sim.rs.ground ?? [])].filter((g) => g.n > 0);
-  const at = sim.state.flags['pack.at'];
-  // ("The pack" may be somebody else's, where one is to be seen.)
-  if (up[2] && (at !== sim.state.room || sim.things().some((t) => t.nouns.includes('pack')))) return false;
-  if (!lies.length) {
-    if (!up[1]) return false;
-    const there = typeof at === 'string' && at !== sim.state.room ? roomOf(sim.content, at)?.name ?? '' : '';
-    return sim.say(there ? words(sim).packThere.replace('%s', there) : words(sim).packOn), true;
-  }
-  const far = (g: { x: number; y: number }): number => Math.hypot(g.x - sim.p.x, (g.y - sim.p.y) * 2);
-  const near = lies.reduce((a, b) => (far(b) < far(a) ? b : a));
-  if (!sim.within(near.x, near.y, 30)) {
-    if (afoot) sim.approach({ x: near.x, y: near.y, d: 24 }, line);
-    else sim.say(sim.text('notClose'));
-    return true;
-  }
-  // The light things first, so that as much as can be comes along.
-  let got = 0;
-  for (const g of lies.sort((a, b) => sim.weight(a.item) - sim.weight(b.item))) got += sim.pickUp(g.item, g.n);
-  const left = (sim.rs.ground ?? []).filter((g) => g.n > 0);
-  if (!left.length && at === sim.state.room) delete sim.state.flags['pack.at'];
-  if (got) sim.sound('take');
-  const rest = left.map((g) => sim.named(g.item, g.n)).join(', ');
-  sim.say(words(sim)[!got ? 'packFull' : left.length ? 'packPart' : 'packUp'].replace('%s', rest));
-  return true;
 }
 
 /** A light, at night, in eyes that were used to the dark. */
@@ -828,7 +773,6 @@ const SAID: [RegExp, (sim: Sim) => void, 'fight' | 'knees'][] = [
   [/^(?:stand|stay|hold|keep)(?: (?:your|my|the) ground| still| firm| fast| put)?$|^(?:wait|don't move|do nothing|breathe|catch (?:my|your) breath|get (?:my|your) breath(?: back)?)$/, (sim) => ((sim.p.cd.stood = 44), sim.note(words(sim).stands)), 'fight'],
   [new RegExp(`^(?:back|walk|step|move|edge|go) (?:away|off|back|backwards?)(?: slowly)?${WHO}$|^(?:retreat|withdraw)$`), backAway, 'fight'],
   [/^(?:get|go|step|move|run|duck|dive|stand|slip)(?: right| in| close)* (?:under|beneath|below|up to) (?:its|the|his|her|it|them)(?: \w+)?$|^(?:close in|get in close|get close|step in|move in)$/, closeIn, 'fight'],
-  [/^(?:throw|toss|hurl|fling|chuck|lob) (?:the |my |a |some )?(?:blade of |lump of |piece of )?(?:rime[- ]?ice|ice|icicle)(?: .*)?$/, throwIce, 'fight'],
   [new RegExp(`^(?:shout|yell|scream|roar|bellow|growl|howl)${WHO}$|^(?:make (?:a )?(?:lot of )?noise|scare (?:it|them|him|her)(?: off| away)?|look big|wave (?:my |your )?arms)$`), shout, 'fight'],
   [/^(?:wave|swing|thrust|brandish|use|hold up|light|show|shake)(?: (?:the|a|my))? (?:burning |lit )?torch(?: .*)?$/, torch, 'fight'],
   [/^(?:throw|toss|give|feed|chuck|leave|drop|offer) (?:(?:it|them|him|the wol(?:f|ves)|the bear|wol(?:f|ves)) )?(?:the |some |a |my )?(?:strip of |haunch of )?(?:smoked )?(?:meat|venison|haunch|hare|fish|char|ptarmigan|bird|food)(?: .*)?$/, throwMeat, 'fight'],
