@@ -772,3 +772,18 @@ NOTE: reward for getting to the volcano: a bath and a very good look. I'm half a
 - Second go I dropped the four wolf pelts and the iron first. Step aside went from 10 breath to 6. THAT is good, I can see what the pack costs me. Won it with frost, frost, frost, and one draught left. "The clinker throws a fist at you, still red." "It breaks a piece off itself on the floor." The writing in the fights is great.
 - What's bad about that fight: all three stand in ONE pile behind a slag heap. Three health bars, two red marks and "Staggered!" stacked on top of each other (shots e4-two-marks-stacked, e4-staggered-under-mark). I couldn't see whose blow was coming or which one to hit. Hit twice on "Staggered!" and couldn't tell if I'd hit anything.
 - One clinker's dying gift was a lump of iron straight into my pack, in the middle of the fight, and there's "heavy pack" again. Don't do that.
+
+### 1h08 to 1h19: THE WALKING FORGE
+
+- Last room. "A hearth stands at the far side, with bars across, and a chimney; and it has been put in crooked, as if whoever built it had not known that a hearth has no need of feet." FEET. I read that twice and then I shut the box and THERE IT WAS. A stove as tall as a house with legs, yellow eyes, a chimney on its back, a grate with fire behind it, and an anvil for a fist. (Shot e4-the-walking-forge.) WOW. Out loud, second time tonight. I would tell somebody at work about this.
+- (The room text then says it over again: "At the far side stands a hearth as tall as a house..." Say it once. The first one's far better.)
+- LOOK AT BARS, LOOK AT CHIMNEY: both read me the room again. DOESN'T FIT for the best monster in the game.
+- CAST FROST ON THE HEARTH: "It could not be any colder." IT IS ON FIRE. DOESN'T FIT, and it's the worst place in the game for one. (Shot e4-could-not-be-colder.) By name (THE WALKING FORGE) it worked.
+- It stood still and let me throw five snowballs at it before it came. Five of them took about a twentieth off it. Fine, but daft.
+- "The Walking Forge lifts the anvil over its chimney." "The anvil. The whole of the anvil." HA. "Swings the anvil across, low": I put my shield up and PARRIED AN ANVIL. (Shot e4-parried-an-anvil.)
+- It is so tall that its own name bar covers the mark over its head, and "Staggered!" too. So for the biggest fight in the game I can't see the signs that every other fight taught me to read. DOESN'T FIT. (Shots e4-anvil-over-chimney, e4-parried-an-anvil.)
+- Stepped aside from the anvil three times, hit all three. (Once I walked back under it myself.) I don't know when I'm meant to go.
+- Drank my last draught. ALL THE NUMBERS MOVED DOWN ONE. 6 was Strike, now 6 is Guard; 8 was Step aside, now it's Stand. In the middle of the boss. Same thing that got me last night at the pass. DOESN'T FIT, and it's dangerous. (Shot e4-keys-moved-in-boss.)
+- Then the grate OPENED, a great yellow mouth, "breathes in, and the fire in its chest roars". (Shot e4-belly-open.) I had FROST. I've just frozen a lava river with it. CAST FROST INTO ITS CHEST: "Frost feathers over the chest, and creaks, and is only frost." (Shot e4-only-frost.) WHAT. That's the one move the whole dungeon had been teaching me. Promise not kept, and the costliest thing tonight.
+- At half health one of the slag heaps GOT UP. (Shot e4-heap-got-up.) The room before said "it is not easy to be sure which are only heaps". They'd TOLD me. Clever. "Opens the draught. The bars go yellow."
+- Between the two of them, belly open on one side, red mark on the other (shot e4-between-the-two). Fantastic picture. No draughts, a third of my health. So I ran. GO OUT, and it let me. Going to sleep next door and come back.
