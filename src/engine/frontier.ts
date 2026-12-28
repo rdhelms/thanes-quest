@@ -77,12 +77,10 @@ function namesFor(c: Content, X: number, Y: number, whose = false): string[] {
   const far = land && f.farNames;
   // (Nobody who had a pass was ever content to have it called after somebody else.)
   const firsts = hold ? hold.first : [...(own?.first ?? text.first), ...((whose && far?.whose) || [])];
-  const out: string[] = [];
-  for (const first of firsts)
-    for (const second of [...(own?.second ?? text.second), ...(far?.second[biome] ?? [])]) {
-      if (first.toLowerCase().includes(second.toLowerCase()) || out.includes(`${first} ${second}`)) continue;
-      out.push(`${first} ${second}`);
-    }
+  const all = new Set<string>();
+  const seconds = [...(own?.second ?? text.second), ...(far?.second[biome] ?? [])];
+  for (const first of firsts) for (const second of seconds) if (!first.toLowerCase().includes(second.toLowerCase())) all.add(`${first} ${second}`);
+  const out = [...all];
   (nameLists.get(c) ?? nameLists.set(c, new Map()).get(c)!).set(key, out);
   return out;
 }
