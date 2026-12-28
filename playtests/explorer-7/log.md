@@ -277,3 +277,16 @@ It killed me once. I got its claw on a stick. I spent five minutes picking my ow
 - **Best thing:** the Millclaw, a boss you beat by reading what it's about to do, that leaves you a weapon that fights the way it did.
 - **Worst thing:** the same tower and the same cellar two nights running, with getting stuck on the ice a close second.
 - **Would this person play the next evening?** Yes, but on notice. One more identical cellar and I'm gone.
+
+---
+
+# Evening 3
+
+06:55, game clock starts at 2 h 18 min. Level 12, 454 silver, 5 draughts, back to the sword (no maul, as told). Fresh server and browser, save loaded first try.
+
+- The Broken Crags. Wants: a look over the place first, as ever. Good heath colours, brown and white, different from last night's. LOOK AROUND gives a longish bearing again, "a crown of crags next; further on, seven ridges off, there is bare white fell", "an arch of rock, with the sky in it" just south. Arch it is.
+- "The far tops have gone soft and grey, as if somebody were rubbing them out." Weather coming, said nicely.
+- CLIMB THE CRAG: "You find one hold, and then a second with ice in it, and then the ground." Ha. Best refusal yet.
+- DOESN'T FIT: LOOK AT THE RED THING (a red smear on the heath): "A waymark: flat stones piled chest-high, with an arrow scratched on the top one". There are no piled stones there, it's a red patch of leaves. It guessed.
+- **The Bent Back.** Best-looking screen in three evenings: a big weathered arch, icicles under it, hares sitting, a fox stalking them. e3-bent-back. WATCH THE FOX: "It hunts by ear: head cocked, quite still, and then a high leap and both forefeet down into the snow." And while I was reading it the fox did it: "The fox comes down on the hare before it can get going, and that is that." It really happened, on its own, with me doing nothing. That's what I play open worlds for.
+- CLIMB THE ARCH: "There is a good deal of air on both sides." and three things to go to: a black hill with smoke coming out of it (west), a broken tower (south), a row of white posts all bent one way (south-west). TOLD: three places. Ribs, I bet, the posts. The smoke first.
