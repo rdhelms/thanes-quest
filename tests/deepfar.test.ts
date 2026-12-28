@@ -268,6 +268,17 @@ describe('under the towers of the far countries', () => {
     expect(say(sim, 'blow the horn')).toContain('once already');
   });
 
+  it('lets a torch be lit in the dark with somebody coming, whether or not the first hearth has been', () => {
+    const sim = game(roomWith('rootway', 'runs'), 92, 134);
+    sim.give('torch');
+    sim.state.flags['hearth.lit'] = false;
+    for (let n = 0; n < 60 && !offered(sim).includes('guard'); n++) sim.step([]);
+    expect(offered(sim)).toContain('guard');
+    expect(sim.isDark()).toBe(true);
+    expect(say(sim, 'light torch')).toContain('the torch flares');
+    expect(sim.isDark()).toBe(false);
+  });
+
   it('can be walked straight across once the ice will bear it', () => {
     for (const [x, line] of [[60, 'go deeper'], [160, 'go deeper'], [280, 'leave']] as const) {
       const sim = within('drowned', 'thin', x, 134);

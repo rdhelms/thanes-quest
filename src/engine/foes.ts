@@ -560,7 +560,7 @@ function shout(sim: Sim): void {
 
 /** Is there a torch alight in the hand, or one that could be? */
 const burning = (sim: Sim): boolean => until(sim, 'torch');
-const canTorch = (sim: Sim): boolean => burning(sim) || ((sim.p.inv.torch ?? 0) > 0 && !!sim.state.flags['hearth.lit']);
+const canTorch = (sim: Sim): boolean => burning(sim) || !!(sim.p.inv.torch && (sim.afield() || sim.state.flags['hearth.lit']));
 
 function torch(sim: Sim): void {
   const w = words(sim);
@@ -568,7 +568,7 @@ function torch(sim: Sim): void {
   if (!canTorch(sim)) return sim.note(w.torchNone);
   if (!burning(sim)) f.torch = f.light = sim.state.tick + 2400;
   f.torch = Number(f.torch) - SWUNG;
-  f.light = Math.min(Number(f.light ?? 0), Number(f.torch));
+  f.light = Math.min(Number(f.light ?? 0), f.torch);
   sim.p.sp = Math.max(0, sim.p.sp - TORCH);
   sim.sound('cast.flame', { vol: 0.6 });
   const foes = fightOn(sim);
@@ -775,7 +775,7 @@ const SAID: [RegExp, (sim: Sim) => void, 'fight' | 'knees'][] = [
   [new RegExp(`^(?:back|walk|step|move|edge|go) (?:away|off|back|backwards?)(?: slowly)?${WHO}$|^(?:retreat|withdraw)$`), backAway, 'fight'],
   [/^(?:get|go|step|move|run|duck|dive|stand|slip)(?: right| in| close)* (?:under|beneath|below|up to) (?:its|the|his|her|it|them)(?: \w+)?$|^(?:close in|get in close|get close|step in|move in)$/, closeIn, 'fight'],
   [new RegExp(`^(?:shout|yell|scream|roar|bellow|growl|howl)${WHO}$|^(?:make (?:a )?(?:lot of )?noise|scare (?:it|them|him|her)(?: off| away)?|look big|wave (?:my |your )?arms)$`), shout, 'fight'],
-  [/^(?:wave|swing|thrust|brandish|use|hold up|light|show|shake)(?: (?:the|a|my))? (?:burning |lit )?torch(?: .*)?$/, torch, 'fight'],
+  [/^(?:wave|swing|thrust|brandish|use|hold up|show|shake)(?: (?:the|a|my))? (?:burning |lit )?torch(?: .*)?$/, torch, 'fight'],
   [/^(?:throw|toss|give|feed|chuck|leave|drop|offer) (?:(?:it|them|him|the wol(?:f|ves)|the bear|wol(?:f|ves)) )?(?:the |some |a |my )?(?:strip of |haunch of )?(?:smoked )?(?:meat|venison|haunch|hare|fish|char|ptarmigan|bird|food)(?: .*)?$/, throwMeat, 'fight'],
   [/^(?:yield|surrender|give (?:up|in)|submit|give (?:them|him|her) (?:the |my |some |half my |\d+ |all my )?(?:silver|money|purse|gold)|pay (?:them|him|her|the .*)|(?:throw|put) down (?:the |my |some )?(?:silver|money|purse))$/, giveIn, 'fight'],
   [/^(?:(?:get|put|stand with) )?(?:my |your )?back (?:to|against) (?:the |a |that |something)?.*$|^(?:take cover|hide)(?: behind .*)?$|^get behind .*$/, takeCover, 'fight'],
