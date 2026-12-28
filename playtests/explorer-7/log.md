@@ -605,3 +605,17 @@ Written before rereading anything above. (My own notes on evenings 1 to 3 had be
 What I can't remember: the name of anyone I spoke to, except Ulf, and Gorm, who I never met. What renown is for. What I'm supposed to be doing up there. What a borer's horn does.
 
 The country I'd know again: the pass with the arch, the melted stripe, the wall. The rest of it is white with trees.
+
+And what I still wonder: who the dead men were, and what's on the other side of that wall. Whose hall that was under the lake. Who built a forge that size and put the hammer down in the middle of a job. Who Odd is.
+
+## A last retelling
+
+"There's this game that looks like King's Quest, only it's got a country in it. I've had four nights up there. It starts you in the snow with a sword and a map that's blank, and you go and look at things.
+
+The first night I nearly gave up. It was huts. Every hut had the same three robbers outside it. Then I went down a hole under a broken tower, and the trees had grown down into the cellar, and there was a beetle the size of a hay-cart asleep at the bottom with a wood growing on it. It about killed me. And when I opened the door to go home there were four dead men standing outside in the snow. They weren't after me. They were going north.
+
+That's the thing with it. Every night you see these dead men, and they're always going north. Second night I found a ship frozen in a lake up a mountain, and under the lake there's a drowned hall, and there's a crayfish living in it as big as a house. Third night I followed some prints and found a lion asleep, and it ran, and I followed the blood, and it got dark and the snow came down, and I walked into a camp I'd no business in and got killed. And when I went back I shouted this word you've got, SOL, it's the sun, and it was midnight in a blizzard and it went to *noon*. Everybody just stood there in it.
+
+Then last night I killed a dragon, and I found out where the dead men go. There's a wall. It's just a wall of rock, right across everything, and they get to it and they can't get past, and they walk up and down it.
+
+I don't know what's behind it. I asked. Nobody'll say, there's nobody to ask. They sell you a fruit stall."
