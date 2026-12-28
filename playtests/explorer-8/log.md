@@ -339,3 +339,12 @@ SAW: two crayfish as tall as me, "opening mussels, one after another, with great
 GUESS: something much bigger, further down, that eats a lot more mussels.
 FIGHT: walked up and hit them. Took some damage, was never worried. DOESN'T FIT: they stood exactly one inside the other so I couldn't tell which one the mark was for. I guarded a white mark and was told "A guard is no use against that. Step out of its way." Next white mark I stepped, and was told "Too quick to step round... That is one for a guard." I know the words underneath are the real clue (claw over its head = step, reaching = guard) but they come and go in half a second.
 "It had taken some silver for a mussel." Twice in a row, because there were two of them.
+
+### 0h19 to 0h24 tonight: the Millclaw
+
+SAW: the end of the hall. "The roof is all ice, and green, with the day a long way up in it." And a crayfish the size of a cottage, claws folded, on its shells. (shot e2-big-crayfish) I said I'd guessed it and I had, and I still grinned. It fills half the screen. Three rooms of build-up: little heap, two heaps, a floor of it, this.
+SAW: "Two eyes come out of the heap by the far wall, on stalks, and look at you separately." Ha.
+TRIED: "pine trunks cut through as clean as cheese" plus "shuts them like a pair of doors" made me sure there was a trick: jam its claw with a pole. TAKE POLE: "fixed too well to come away in the hand." So, no trick. Pity. That was RIGHT THERE.
+FIGHT: read it perfectly. White "puts out a claw, open": guard. Claw lifted to the roof: step aside. Gold "snips": guard. Staggered it every time, and it was dead in about a minute, and I wasn't touched once. "It clacks its claws together, twice. Somebody comes up out of the drain to see" was a great moment, only the somebody hadn't crossed the room by the time the big one folded up.
+FEELING: satisfied for thirty seconds and then a bit cheated. A thing that size should have frightened me. The three blokes with axes last night were much harder than this.
+DOESN'T FIT: "You are now level 13. All of this has hardened you" came up in the last room, ten minutes after the 13 appeared at the top. The yellow lines queue up and arrive in the wrong room.
