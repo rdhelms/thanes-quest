@@ -122,3 +122,12 @@ pack, Cast Ward, hidden under More) did nothing at all when I clicked; typing/nu
 said about the bear. Stock line, spotted in five minutes.
 DOUSE TORCH: "You try it. Nothing comes of it." Shrug.
 
+DOESN'T FIT: PICK UP PACK, right after dropping my own pack: "You pull at the pack. Stiff as a board,
+and frozen fast to whatever is underneath. You let go before anything tears." For a second I thought
+I'd lost everything I own. TAKE ALL worked. Same sort of "you can't have this" line as the robber's key.
+
+**19:20** (0h31) OK. OK! "At the far end is a hill of dead leaves with a wood of small lights growing
+on it. It is breathing." And there it is, the size of a house, with a boss bar: The Old Borer.
+`e1-old-borer.png`. THIS is the wow of the evening. I went in a hole after a bear and found this.
+Elden Ring does this to me; I didn't expect this from a typing game. Save first, then pack off, ward up.
+
