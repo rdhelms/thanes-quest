@@ -99,3 +99,41 @@ Third room, pitch dark, torch went out without a word. Lit the other. "At the fa
 - Then it worked. Down to a fifth of my health, three draughts one after another, and it "backs up, and every light on it brightens", a RED "!" this time, I stepped, and: "The Old Borer goes by like a cart with nobody on it. The Old Borer hits the wall so hard that the roof thinks about it." Staggered. Three strikes took half its bar. Dead. "Goes over on its back like a boat, and the lights on it go out, the little ones first. It had been lying on something."
 - That was a boss. Learnt its three moves, nearly died, won on a read. Two small ones came in at the end ("The chewing stops. Lights turn round in the dark"). DOESN'T FIT, small: it hit "the wall" standing in the middle of the room with a root through its back.
 - Shot e1-borer-staggered.
+
+### 06:32 (about 1 h 15 min on the game's clock): the prize, and out
+- Prize: "a borer's-horn blade, and 53 silver". A sword made of the boss's horn is the right prize. It went straight into my hand, which I did not ask for, but fine.
+- DOESN'T FIT: "as black as a boot". The horns on screen are bright orange-red, and were lying right under the box as I read it. Shot e1-black-horns.
+- The bag says of it "Weighs 4" and that it is light to swing. It does not say whether it bites harder than the sword I had. Every game of this kind tells me that. I had to guess which one to put down.
+- When the big one died, the two small ones ran for the walls. "The borer is getting away from you as fast as it can." Good touch.
+- The hole in the wall behind it is drawn man-high and black. GO IN THE HOLE: "You try. Nothing comes of it but cold hands." SEARCH THE HOLLOW gave me back the sentence I had just read. After a boss I want one more corner to poke in.
+- Full pack: "Room for the lump of iron-stone?" with a list of what to put down, or "Carry it all the same: slowly". That is a well made menu.
+- Way out: GO OUT four times, a second each, and I was at the door. No forced walk. Thank you.
+- And then I opened the door onto the night and there were FOUR of the dead standing in the snow with their backs to me. Shot e1-dead-at-door. No box, no speech. That one made me sit up. They were walking north past the tower.
+- TALK TO THE DEAD: "It does not answer. It has turned off its way to come at you." I closed the box, ready for it, and they were gone: "The sky is paling in the east. Day is coming." I like that the day saves you. But I had been told one was coming at me and it never came.
+- DOESN'T FIT: I threw SOL anyway into an empty clearing: "The dead flinch from it as from a blow, and turn their faces away." There were no dead there. Cost: small, but it is the best spell in the game talking to nobody.
+- SOL also tore the storm open, and there was a dawn behind it with a moon and a far tower over the pines (shot e1-dawn). Lovely picture to stop on. What IS the pointed thing over the trees? That is where I would go tomorrow.
+- One more LOOK AT THE TOWER on the way: "Whoever it guarded against has long since stopped coming, or arrived." Two words at the end do all the work. Passes the hard editor.
+
+## Stopped (evening 1)
+
+About 1 h 15 min on the clock, standing in the doorway of the broken tower at dawn, dungeon done, new sword in hand. I stopped because the thing was finished and it was late, not because I was bored. Would I open it again tomorrow? Yes, for the pointed thing over the pines and for the sledge I left at the big tree. If I had stopped at forty minutes, after the third hut and the third amber chest, I would have said "maybe".
+
+## Retelling (evening 1)
+
+So you are a man in red in a snowy forest, and it looks like one of those old Sierra games, and you can type at it. I spent the first half hour walking from hut to hut. I paid some robbers off for a hut, mended its roof with a spell and called it Mouse Hall. Another hut wanted a sledge of iron dragged to a village up north and I said yes, and then I left the sledge under a tree. The tree is the best bit of that half: there is one pine far bigger than the rest, you see it from everywhere, and you can climb it, and when you do the whole forest gets drawn on your map in one go.
+
+I shot a bandit seven times while his friends stood there. Then I found a camp and took it. Then it got good. There is a tower by a cliff with the top off, and dead men walk past it at night and don't look at you. Under it there are tombs, and under those the roots of the trees have come through the walls, and something has been eating the roots, and at the bottom it is asleep. It is a beetle the size of a hay-cart with mushrooms growing on it that glow. It nearly had me. It backs up, all its lights come on, and it comes at you like a train, and if you step aside it knocks itself silly. I made a sword of its horn. When I came back out it was still night and there were four of the dead standing outside the door.
+
+What was it about? I could not tell you. Somebody's forest, and what got in under it.
+
+### Against the bar (evening 1)
+- **Nearest to "wow":** the last beetle charge, and then opening the tower door on the dead with their backs to me. The door more than the beetle, because nothing told me to be impressed.
+- **Furthest from it:** the Lee Hold, where I put seven arrows into a man and neither he nor the two beside him took any notice. For about a minute it was a shooting gallery made of cardboard.
+- **What would stay with me:** the lights on the hill of leaves moving. The dead in the snow. Not one person I met.
+
+- **Best thing:** the way down under the tower, every room worse than the last, and a boss at the end that had to be learned.
+- **Worst thing:** things that are the same thing again (huts, amber chests), and enemies who do not notice being shot.
+- **Would I play the next evening:** yes.
+
+### Would I pay $20 now? (after the first evening)
+Not quite, not at the hour. At forty minutes I would have said it was a pretty ten-dollar game with a lot of identical huts. After the tower I would say twelve to fifteen and "keep going", and I would not ask for the money back. What holds me off twenty is that I have met nobody I care about and I am not sure there is a second tower like that one. If tomorrow has one, yes.
