@@ -448,3 +448,14 @@ Walked back over the lakes in fog. A shadow twice my length slid under me. "The 
 Two of them. PIKE. As long as a rowing boat, red fins, teeth, coming up through the ice. "Your boots go from under you on the ice, with all that on your back." My load made me slip. Everything I'd done on this trip came home to roost. "The ice goes dark beside you, and begins to crack." Killed the first. Second one: "The pike has you by the leg, and the water is very cold." Ran for the shore instead of fighting and didn't make it.
 DIED. First time out here. "The pike takes you down through the hole with it. It is dark there, and there is a good deal of room." WOW. The best death message since Sierra stopped making them.
 And then, same box: "That far out is country for level 13, and you are level 9. Come back stronger." No, no, no. DOESN'T FIT, same as at the Notch. You had me at "a good deal of room". Kept shot: pike-death.
+
+
+### 6:36 Howling Pass
+"The country past this wall is for somebody nearer level 17. You are level 9." Third time. By now I read it as an invitation.
+Wolves in this gap instead of men. Good, a different door. The dead wood next to it: "A wood that died standing. The snow lies on the branches in thin lines, like chalk on a slate." Lovely.
+And the fight was... wolves standing in a row waiting their turn. I put an arrow into one from the edge of the screen and only that one came. "It stops in the rock, short of them" when I hadn't a line: nice. Then with a wolf nose to boot with me, the other three looked at the scenery. Five wolves is a pack. A pack is the whole point of wolves. Took maybe 40% damage in all for a level 17 door at level 9/10.
+DOESN'T FIT: one wolf stands in the edge of the rock, at my feet. ATTACK WOLF does nothing, STRIKE does nothing, it does nothing. Still there after the pass "opened". Kept shot: wolf-in-the-rock.
+DOESN'T FIT: buttons offer "Sit and rest an hour" next to it. The reply's good though: "Not with that about."
+SHOW BEAR'S HEAD TO WOLVES: "That does nothing here that you can see." I'm carrying the head of the biggest bear in the world into a wolf pack. Come ON.
+SHOUT in fog, wolves in front of me: "Your voice rolls off toward the mountains. Something up there may have heard it."
+"A hare sits tight in its form, white on white. Only the black tips of its ears give it away." First time, charming. That's the fifth. The dead walkers get this too.
