@@ -440,3 +440,18 @@ Would this person play the next evening: yes, gladly. First unqualified yes.
 - "The Match Wood." "What is left of a forest, which is the uprights." Best name so far, and the line's good.
 - The trail: "They are fresh. It is not far ahead." I've gone quiet. Saving.
 - My plan, for the record, before I see it: it's hot, so frost. I've the Frost spell and a blade of rime-ice in the bag. If the game's any good it'll have thought of that.
+
+### 07:33, clock 3 h 40 to 3 h 47, The Scorched Field
+
+- LISTEN in the Match Wood: "To the south, a big voice, telling somebody else what to do." Ha. Noted for later.
+- And then a **dragon** (e4-dragon-asleep). Black, as long as the screen is wide nearly, asleep, wings half folded, with the fire showing between its belly plates. I actually sat back. "There is a fire in it: you can see it, between the scales, and all the way up its throat." THE wow of the four evenings, and I walked to it on my own feet, on three screens of warm prints.
+- DOESN'T FIT: "It is asleep. One ear is not." That was the snow lion's line last night. It was the best line in the game. Now I know it's a stamp. And I can't see an ear on that thing anywhere. Cost: it took a bit off the dragon and, going back, a lot off the lion.
+- DOESN'T FIT: the button read "Frost: rime the watchsword", I typed CAST FROST to get a cold sword before I started, and it threw it at the sleeping dragon instead. "It breaks on the scales, and runs off them. It would take stronger magic than yours." So the obvious answer, ice against fire, does nothing at all, and it woke it up. Cost: the whole advantage of finding it asleep.
+- Woken (e4-dragon-up) it fills half the screen. "The black dragon breathes in, and goes on breathing in."
+- DOESN'T FIT: STEP ASIDE: "There is no room to step aside here." It's an empty field, and "Step aside (6 breath)" is one of the five buttons on offer. I'd walked in from the west and was standing on the edge of the picture. So the first breath is a hit you can't avoid if you stand where the game puts you. Cost: near half my health.
+- "The fire goes over you. You had hair there, a moment ago. When it breathes in, get out of the way, or get in under its chin." Wonderful, all of it: funny, and it teaches you.
+- DOESN'T FIT: GET UNDER ITS CHIN: `The game does not know the word "chin".` It had just said it! Cost: a beat, and a laugh at the wrong moment. The arrow keys do it.
+- "The snow where you stood is gone, and so is some of the ground." "The black dragon opens its mouth, and there is a light on in there." "The dragon closes its mouth on you, and it is hot in there." "The black dragon looks along itself, and the far end lifts." Every one of those is a warning you can read and picture. Best fight writing I've seen in anything this size. (e4-under-the-chin)
+- DOESN'T FIT: THROW THE RIME-ICE AT THE DRAGON: "You put down the blade of rime-ice." (e4-put-down-the-ice). I set it down neatly, in front of a dragon. I'd carried it for exactly this. Cost: a beat, and my last clever idea.
+- Died on the second bite. Mostly fair. What I'd not understood in three evenings: yellow "!" means there's another beat to come, red means NOW, and stepping aside only works on red. Nobody has ever said so. A line would do.
+- It had lost about 7% for three clean hits. That's forty-odd hits. Hm.
