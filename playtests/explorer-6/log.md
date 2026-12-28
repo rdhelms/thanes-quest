@@ -319,3 +319,19 @@ Nearest to "wow": still SOL on the troll. The drift getting up is second.
 Furthest from it: "somebody nearer level 13". And clicking a button that doesn't work with a man swinging a sword at me.
 What would stay with me: the king, the troll, the stone head at noon.
 Changes of view: I'd expected the second wall to be the first wall again. The wall was. What's behind it isn't. The country changing completely is what makes me want the third.
+
+
+### 5:00 Bent Bay
+Walked past a "Thief's Camp" without meaning to (I pressed on too fast) and into a big frozen bay under the wall. The map now says THE THOUSAND MERES in red capitals across blue country. Kept shot: map-thousand-meres. That map is a reward by itself. Tall Woods, stone head, my hut with a flag on it, meres.
+"Three eiders are sitting about on the ice, saying 'oo' to each other, like people being told something." That's the kind of line I'd read out to somebody. Written by a person who's listened to eiders, or it reads that way.
+Another bundle on a cord up a pine; shot it down again (36 silver). The first time I felt clever. The second time I'm collecting.
+There's "a hole in the snow here, the shape of something asleep, with room in it for a cart. The prints are a bear's, and you could sit down in one. They go south." YES. Going south. I have no food to throw and four draughts.
+DOESN'T FIT: "Bent Bay. This is the place marked on your map." I never knew of a mark. Nobody gave me one. LOOK AT MARK, DIG: nothing. What was marked, and by whom? (There's a red ring round it on the map.) If it's something I read hours ago, tell me what it was.
+TOLD (unchecked): ravens "up and down over a gap" in the wall NW of Bent Bay, "the way they do over a den."
+
+
+### 5:05 The white bear
+Withy Loop (my word, these names), a sledge under the ice: "Something about it is square. Something else about it is a runner, curled up at the front the way a sledge's is." Two plus two. The prints were gone under new snow so I searched: "There is a claw-mark on the rock, and another. It went south." And then Bittern Ford, and the thing is THERE, asleep, the size of a cottage. "It is asleep. One ear is not." LOOK AT BEAR: "White, all but the nose, and so big that you had taken the back half of it for a hill."
+WOW number two. And I followed three screens of tracks to it by my own choice. Nobody said "slay the bear". Kept shot: great-bear-asleep.
+DOESN'T FIT, small: "This is the place marked on your map" again, both screens, with a red ring. I now think it's the tracks putting a ring on my map. But tracks don't write on maps. And the map button for a hunt says "marked" when what I did was follow. It also explains nothing at Bent Bay, where I arrived before I'd seen any tracks.
+Saved. I don't want to kill it. I want to see what the game lets me do. Trying to touch it.
