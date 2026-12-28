@@ -82,3 +82,14 @@ Clock 1:27. Lit the torch with nobody about: worked at once, so the button only 
 Back down for the guardroom, once.
 
 DOESN'T FIT (clock 1:29): guardroom again. Wanted the sentry to come to me behind the pillar, so I shouted: "Your voice goes down the stair, and turns a corner, and comes back up it later by itself." Good line, but two guards ten paces off don't so much as turn round. It cost me my plan.
+
+Clock 1:33. Beat the pair: kept the pillar between me and the bowman (a "Get behind the pillar" button even turned up), then rushed him. Level 4 and healed by it, mid-fight. That was a proper fist-in-the-air fight.
+
+Clock 1:36. Called it: the next floor down is flooded with the water I let out of the cistern. Water circling over one spot. Typed CLEAR DRAIN with no button hinting at it: "The whole hall turns once round, slowly, and goes down, with a noise like a giant finishing his soup." WOW. This is the best dungeon puzzle in years for me: two rooms, cause and effect, solved by thinking. Pure Sierra but fair.
+(Before it, "whirlpool" wasn't a word the game knows.)
+
+Clock 1:40. Bottom of the crypt: a dead watch-captain at his table, strokes on the wall for weeks then months, a roll of names and then "over and over: NOT YET." TALK: "He looks past you, up the stair, to see how many of you there are." So he's been waiting for his relief for centuries. I got a chill, I did that sum myself. So I try to relieve him:
+ - RELIEVE CAPTAIN: "He looks past you, up the stair, to see if there is anybody else."
+ - SAY YOU ARE RELIEVED: 'The game does not know the word "relieved".'  (it knows "relieve"!)
+ - SALUTE and STAND DOWN: "Nobody here is waiting for you to say they may go."
+DOESN'T FIT: that last one is flatly false. He is exactly somebody waiting for that. Cost: about two minutes, and a dent in the best idea in the place. Three sensible tries, one of them half answered; I'd have loved it to work, or him to want something specific I could find. So I'll have to fight a man I'm sorry for.
