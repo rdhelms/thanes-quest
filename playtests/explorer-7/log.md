@@ -519,7 +519,7 @@ Would this person play the next evening: yes, gladly. First unqualified yes.
 - DOESN'T FIT: PUT THE IRON-STONE IN THE HEARTH and PUT THE DRAGON'S HEAD IN THE FIRE: both "You hold your hands out to the hearth, and turn them, and the feeling comes back into them." I'm in a forge with twelve weight of iron and a dragon's head, and it warms my hands for me. Cost: small, but it's the wrong joke in the best room.
 - Panel: "Frost: holds what is loose or melting." Told *after* I'd worked it out. That's the right way round.
 
-### 08:06, clock 4 h 16 to 4 h 21, the slag room
+### 07:42, clock 4 h 16 to 4 h 21, the slag room
 
 - LOOK AT MY SWORD: "...The grip is worn to the shape of one hand. Odd would want to hold it, and then he would want to go and sit by himself for a while." I don't know who Odd is. I like Odd. DOESN'T FIT: I've just re-forged this thing on a giant's anvil and there's not a word about it, and no number either. I can't tell what I won.
 - "This is where it was all tipped. Heaps of slag stand about the floor, taller than you... It is not easy to be sure which are only heaps." "Three clinkers, heaps of slag in the shape of men, are standing at the hot end of the room, warming their backs." (e4-clinkers). New thing, drawn like nothing else in the game, and it belongs in this room and nowhere else. LOOK: "What is raked out of a forge and thrown away, if it had got up and come back in. It has a light on inside, and it is not in a good temper."
