@@ -672,3 +672,80 @@ Most costly first. Kinds: **pictures** = words against pictures; **happens** = s
 - **Held:** the mast with rags (the ship). The tracks to the lion; the tracks to the dragon. "To the south, something very big, breathing, and turning over stones": bears. "Somebody has a fire going": the reavers. "The great wall of rock". "You can get round by the south."
 - **False, or as good as:** "the place marked on your map". "Get one of the great roots between you." "Step aside when it winds up." "Nothing in the world likes being hit with it": it bit about as hard as my sword.
 - **Never checked:** Red Pole Shelter and its 75 silver (I dropped the sledge and lost interest). Telling Halla that Ulf is sorry about the bench. The great stone with something like a face. The smoking hill, the bent white posts and the broken tower, all from the arch. The heartwood bow. Glass arrows. The carriers who come to a stall. "Get round by the east" of the wall. Whatever stopped to listen.
+
+## Puzzles
+
+In the order I met them. "Fair" means I could have known.
+
+1. **The toll at Robbers' Gap.** Learned of it by walking into it. Got past by picking up the name of a village and asking about it; Ulf let me off for an apology. Fair, and the best one with people in it. Should have been taken: SIT DOWN AND HAVE A CUP.
+2. **The fog on the Grandfather, and on the Raven Shelf.** LOOK says there's nothing to see till it clears. Waited once, used SOL once. Both worked. Fair, lovely.
+3. **The dark under the tower.** SOL or a torch. Fair.
+4. **The roots across the way.** Cut them. Fair, no thought needed.
+5. **The Old Borer.** Told by LOOK that it can't get through roots. The root didn't stop it. Got past by learning the count to its charge. Half fair.
+6. **Thin black ice in the Drowned Hall.** Told by LOOK. Froze it; could have crawled. Completely fair, two answers. Then he wouldn't walk over it, which isn't a puzzle.
+7. **The mill.** An iron bar beside a turning wheel. Fair, easy, didn't need to be harder.
+8. **The Millclaw.** "Shuts its claws like doors": wait, and an eye comes out. The fairest and best thing in any fight. Its lifted claw killed me because I didn't know orders could be lost.
+9. **The cat's tracks that stop on rock.** Cast about further on. A real puzzle, spoiled only by "Not with that about."
+10. **The ice men in the way.** Not meant as an obstacle, I think. Fought one. Not fair.
+11. **The snow lion.** Only the finding was hard.
+12. **Four reavers in a blizzard.** Killed once. Won by backing off until the chief came on alone. Fair, and I found it myself.
+13. **The dragon.** Killed once. Won by riming the sword and starting from behind its shoulder. Fair the second time. The first time it had told me nothing about red and yellow and had thrown away two ice ideas. Should have been taken: throwing the rime-ice; getting under its chin in those words.
+14. **The lava.** A leaning column in plain sight, or freeze it. Froze it. Best answer in the game.
+15. **Three clinkers.** Heap as a gate. Fair, a scrum.
+16. **The Walking Forge.** First try. Read the caption: across means guard, over the chimney means step. Fair, if you know to read the words and not the picture. Should have been taken: frost in through the open door.
+17. **The wall.** Haven't got past it. Nobody's meant to yet. I like that one best of all of them.
+
+I never opened the hint book. Where I'd have wanted it: "what do I do with the '!'" and "how do I pick up my pack". Neither is a puzzle.
+
+## Against the bar
+
+**Reached it.**
+- SOL at midnight in a blizzard. I'd put that beside coming out of the first cave in Skyrim.
+- The dragon in the melted field, found by nothing but the ground I was walking on.
+- The dead going north, for four nights, and the wall. No one tells you. That's the deep part of "deep and vast", and it's done with four little sprites.
+- The forge: a stove, a monster, a stove.
+- FREEZE THE LAVA. CAST MEND on a roof. ASK ABOUT HOLLOWMERE. When typing works it's better than any menu I've used.
+- Vast: yes. An arch I'd climbed stayed on the skyline behind me for four screens, getting smaller.
+
+**Fell short.**
+- Vast, until you go inside. Outdoors, evening 3 and evening 4 look like nowhere else. Indoors, the first room is always the same room.
+- "Stories that stay with you": the ones I made for myself did. Nobody I met did, except Ulf, for four lines. Reavers are the only people up there, and they all have the same very good joke writer. The ones at the hut, the toll, the camp and the fire could swap lines and I'd not know. The writing for monsters is better than the writing for men, because monsters each get their own way of moving and reavers each get a quip.
+- Nothing I did counted with anybody. Lion, dragon, two camps, a hall, a forge. No one said a word.
+- The hard editor: the game's one trick is the sentence that turns round at the end ("You hang on. It bears." "Some of it stays gathered." "...or arrived."). It's a good trick. After five hours I could hear it coming, and a second showing of the same line kills the first. The lines I'd keep are the plain ones: "One ear is not." "It is going out, from the tail end." "And is a forge."
+
+**The one change that would do most:** never show me the same room, or the same good line, twice. Build a different door and first room over each of the deep places. The deep places are already there and they're all different; the way into them is what tells you not to bother.
+
+## Against the alternatives
+
+1. **Elden Ring.** Still the best at "what's that over there", and every hole goes somewhere new. This has the same instinct and once, with the dragon's shoulder, the same feeling.
+2. **This, on evenings 3 and 4.** I'd pick those two nights over another night of a Skyrim I know by heart.
+3. **Skyrim.** More country, more people with houses and jobs, and the same barrow a hundred times. It'd be second if you asked me after evening 1.
+4. **An old Sierra game.** I love them, and I'd not go back for four evenings. This does what they pretended to do: it understands more, it kills you for reasons, and it lets you try again. They had better people in them.
+5. **This, on evening 1's first forty minutes.** Below the news.
+
+So: third overall if I average it, behind Elden Ring and level with Skyrim, for four hours out of a hundred. It hasn't had to last a hundred.
+
+## A public review
+
+**Recommended.** 4.6 hours.
+
+"Looks like King's Quest, plays like someone let you out of the back of it. You're in the snow, you've a sword and a word that makes the sun come up, and you can type whatever you like. Follow tracks and there is something at the end of them. I found a dragon that way and nobody had told me there was one. I froze a river of lava because I thought of it. There's a boss that's a stove.
+
+Give it more than an hour, because the first bit is the same hut three times. All the towers have the same cellar; go through it, what's underneath is worth it. Watch for the red exclamation mark, not the yellow one, nobody tells you. And whatever you do, don't put your bag down.
+
+Go and see where the dead men are walking."
+
+## Paying
+
+Twenty dollars, after four evenings: **yes, just.** After one I said twelve to fifteen. What moved it was evening 3 and the first half of evening 4. I'd be annoyed if I bought it and stopped at the second tower. I wouldn't ask for the money back.
+
+Would I tell a friend? Yes. One friend, the one who had the Quest for Glory boxes. I'd say: "It went to noon. In a blizzard. At midnight. Because I shouted. You've got to see it. Skip the huts."
+
+## Anything else
+
+- **Four evenings, four places?** Outdoors: woods, frozen lakes, high moor, burnt ground. 3 and 4 are places. 1 and 2 share a lot of white with trees. Indoors they were four different deep places with one shared front hall.
+- **The fights.** Ordinary ones too easy (bandits, wolves, the lion). Bosses about right: 1 near-death, 2 deaths-then-wins, 1 clean. The words tell you what's coming better than any game I know. The picture often doesn't.
+- **What I'd use again:** the maul and the borer's blade were real prizes. The hammer felt like the sword. The lion's head and the dragon's head were luggage. The re-forged edge I felt in the numbers over their heads, about a fifth, and nowhere else.
+- **The things that worked every time:** LISTEN, LOOK AT THE TRACKS, SOL, SAVE, and being put straight back in the room when I died.
+- **What I couldn't judge.** No sound, so I don't know if there's any wind or music. I took turns more slowly than a person does, so the timing of "!" is a guess at how it feels to a hand; the lost orders may be worse or better for real. I read every caption and a person would skim. The clock times at the head of some stretches on evening 4 (07:44 to 08:00) were guessed and ran ahead of the real clock; the game's own clock next to them is right.
+- **Things I saw without asking.** Notes about how this project's sessions are run, thread titles, and the names of some files were put in front of me several times, the last time during the forge fight. One title said the country had been given "landmarks and distinct far rings" and one that earlier findings had been fixed. I opened nothing and used nothing, but I knew someone thought the far places were meant to look different before I got to the burnt country.
