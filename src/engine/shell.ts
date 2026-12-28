@@ -428,11 +428,13 @@ export class Shell {
     this.noteUntil = this.uiTick + 60;
     // A game taken up again, perhaps a day later: one line of where the story had got to.
     const story = saved && Object.values(this.content.quests).find((q) => q.main && Number(sim.state.flags[questKey(q.id)] ?? 0) > 0 && Number(sim.state.flags[questKey(q.id)]) < q.done);
-    if (story) {
+    // (Not in the middle of something: whoever is about has the first claim on them.)
+    if (story && !this.fell && !sim.rs.actors.some((a) => hostile(sim, a))) {
       const all = sim.fill(story.stages[Number(sim.state.flags[questKey(story.id)])]);
       // (Where there is a board of quests to hand, with the rest of it, the first sentence is enough.)
       this.showNote(`${sim.placeName()}. ${story.name}: ${this.boards ? all.replace(/([.!?])\s.*$/s, '$1') : all}`, 440);
     }
+    this.fell = false;
     if (!saved) this.message(this.content.intro);
     this.absorb();
     return sim;
@@ -749,6 +751,9 @@ export class Shell {
   /** And so with their level; and until when (uiTick) it is lit, having just gone up. */
   levelShown = 1;
   levelLit = 0;
+
+  /** The player has just died, and is about to try that again. */
+  private fell = false;
 
   /** Is this a stretch of country with no name of its own, that nobody was sent to, with nobody in it? */
   private get openRoad(): boolean {
@@ -1553,6 +1558,7 @@ export class Shell {
         }
       }
       else if (e.t === 'died') {
+        this.fell = true;
         this.beats.push({ e: 'died', d: this.sim.state.room });
         // "Continue" on the title page must not bring back the fight that was just lost: from now
         // on it takes up the game where "Try again" would, at the last safe place.

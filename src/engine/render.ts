@@ -464,6 +464,28 @@ export class Renderer {
     }
   }
 
+  /**
+   * The hero, once what stands nearer has been drawn: where something as big as a house covers most of
+   * them, their shape is let show through it. `at` is what each point of them was when they were drawn.
+   */
+  private shape: { sp: Sprite; x: number; y: number; flip: boolean; at: Uint8Array } | null = null;
+  private stood(sp: Sprite, ax: number, ay: number, flip: boolean): void {
+    const s = (this.shape = { sp, x: Math.round(ax) - (flip ? sp.w - 1 - sp.ox : sp.ox), y: Math.round(ay) - sp.oy + PIC_Y, flip, at: new Uint8Array(sp.w * sp.h) });
+    this.eachOf(s, (i, k) => void (s.at[k] = this.fb[i]));
+  }
+  private eachOf({ sp, x, y, flip }: { sp: Sprite; x: number; y: number; flip: boolean }, f: (i: number, k: number, edge: boolean) => void): void {
+    const has = (i: number, j: number): boolean => i >= 0 && i < sp.w && j >= 0 && j < sp.h && !!sp.cells[j * sp.w + (flip ? sp.w - 1 - i : i)];
+    for (let j = Math.max(0, PIC_Y - y); j < sp.h && y + j < PIC_Y + PH + this.low; j++)
+      for (let i = Math.max(0, -x); i < sp.w && x + i < SW; i++)
+        if (has(i, j)) f((y + j) * SW + x + i, j * sp.w + i, !has(i - 1, j) || !has(i + 1, j) || !has(i, j - 1) || !has(i, j + 1));
+  }
+  private shownThrough(): void {
+    const s = this.shape!;
+    let [n, over] = [0, 0];
+    this.eachOf(s, (i, k) => (n++, this.fb[i] !== s.at[k] && over++));
+    if (over > n * 0.25) this.eachOf(s, (i, k, edge) => void (this.fb[i] = edge ? UI.white : s.at[k]));
+  }
+
   private groundShadow(sc: Scene, ax: number, ay: number, rx: number): void {
     const fx = Math.round(ax);
     const fy = Math.round(ay);
@@ -1239,6 +1261,12 @@ export class Renderer {
       const st8 = coldStage(sim);
       const shake = st8 >= 3 ? ((shell.uiTick >> 1) & 1 ? 1 : -1) : st8 >= 2 && shell.uiTick % 14 < 4 ? (shell.uiTick & 1 ? 1 : -1) : 0;
       person(...this.heroLook(sim), shake && p.act !== 'walk' ? { ...p, x: p.x + shake } : p, p.hurtT > 0 && !!(shell.uiTick & 2));
+      // Behind something as big as a house, too, they are a shape seen through it.
+      const foes = sim.rs.actors.filter((a) => a.kind === 'enemy' && a.y > p.y && (sim.content.enemies[a.ref]?.spec.size ?? 1) > 1.4 && Math.abs(a.x - p.x) < 90);
+      if (foes.length) {
+        const sp = this.sprite(...this.heroLook(sim), p.dir, p.act, p.act === 'idle' ? (shell.uiTick >> 3) & 3 : p.frame);
+        items.push({ y: p.y + 0.55, draw: () => this.stood(sp, p.x, p.y, p.dir === 'left') }, { y: 995, draw: () => this.shownThrough() });
+      }
       if (outdoors && thawAt(sim) < 3) items.push({ y: p.y + 0.6, draw: () => this.breath(p, shell.uiTick) });
       // Whatever follows the hero rather than being carried keeps at his heel, a few steps behind.
       const heel = Object.keys(p.inv).map((id) => (p.inv[id] > 0 ? sim.content.items[id]?.follows : undefined)).find(Boolean);

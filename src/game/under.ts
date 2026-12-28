@@ -31,7 +31,7 @@ import { farEnemies, farFeats, farTempers } from './data/deepfoes';
 import { depthEnemies, depths, depthTempers, uneasy } from './data/depths';
 import { farther } from './data/farther';
 import { house } from './data/house';
-import { headPrices, jobEnemies, jobFeats, jobFixtures, jobs, jobTempers } from './data/jobs';
+import { headPrices, jobEnemies, jobFeats, jobFixtures, jobs, jobTempers, jobTidings } from './data/jobs';
 import { mouths, mouthWords } from './data/mouths';
 import { nativeEnemies, nativeFeats, nativePrices, natives, nativeTempers } from './data/natives';
 import { outpostFeats, outpostOffers, outposts } from './data/outposts';
@@ -45,6 +45,7 @@ export function dig(content: Content): void {
   content.offers!.push(...outpostOffers);
   content.feats!.push(...outpostFeats, ...jobFeats, ...nativeFeats, ...farFeats);
   content.frontier!.jobs = jobs;
+  content.tidings!.facts.push(...jobTidings);
   content.frontier!.natives = natives;
   content.frontier!.farther = farther;
   content.frontier!.mouths = { of: mouths, words: mouthWords };

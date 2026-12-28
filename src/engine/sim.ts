@@ -1319,7 +1319,7 @@ export class Sim {
         const sc = this.scene();
         const [nx, ny] = [p.x + dx, p.y + dy];
         if (back) this.tryStep(dx, dy);
-        else if (nx > EDGE + 1 && nx < PW - 2 - EDGE && ny > sc.walkTop + 1 && ny < footOf() - 3 && !this.footBlocked(sc, nx, ny)) [p.x, p.y] = [nx, ny];
+        else if ((!dx || (nx > EDGE + 1 && nx < PW - 2 - EDGE)) && ny > sc.walkTop + 1 && ny < footOf() - 3 && !this.footBlocked(sc, nx, ny)) [p.x, p.y] = [nx, ny];
       }
       p.act = 'walk';
       p.t++;

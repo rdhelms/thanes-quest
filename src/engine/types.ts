@@ -794,6 +794,8 @@ export interface EnemyDef {
   glances?: [arrow: string, bolt: string];
   /** A beast that is no more afraid of fire than of anything else. */
   fearless?: boolean;
+  /** It has a fire in it, that ice does not agree with. */
+  hot?: true;
   /** One of the walking dead: there is a word that such things cannot abide. */
   undead?: boolean;
   /** What it hurls at anyone who keeps their distance, if anything. */
@@ -894,6 +896,8 @@ export interface MoveDef {
   turns?: string;
   /** Cold it puts into whoever it takes hold of. */
   chill?: number;
+  /** Whoever it lands on is thrown some way off by it. */
+  toss?: true;
   /** It goes on for this many ticks once it has come, all the way out to `to`, and has whoever is in front of it for any of them (a dragon's fire, say). */
   hold?: number;
   /** Gathering itself, it gives ground, so as to have whoever it is for out in front of it; and whoever is nearer than `gap` by the time it comes is in under it, and is missed. */
@@ -931,12 +935,12 @@ export interface TemperDef {
 export interface FightDef {
   tempers: Record<string, TemperDef>;
   words: {
-    waits: string; yours: string; quiet: string; noRoom: string; turned: string; short: string; slips: string; stands: string; backs: string; letGo: string;
+    waits: string; yours: string; quiet: string; noRoom: string; turned: string; roused: Record<string, string>; short: string; slips: string; stands: string; backs: string; letGo: string;
     crash: string; crashUnder: string; slid: string; slidMan: string; open: string; again: string; between: string; bolts: { beast: string; man: string };
     yields: string; yieldsBow: string; given: string[]; gone: string; never: string; cowed: string; demand: string[]; demandKnown: string; demandSpared: string; demandNamed: string;
     gives: { all: string; none: string }; shout: string; shoutTwice: string; shoutMan: string; shoutDead: string;
     torch: string; torchDead: string; torchNone: string; torchOut: string;
-    meat: { one: string; done: string; none: string; man: string }; cover: string; stopped: { yours: string; theirs: string }; coverNone: string; dazzle: string; slick: string;
+    meat: { one: string; done: string; none: string; man: string }; cover: string; stopped: { yours: string; theirs: string }; coverNone: string; dazzle: string; slick: string; ice: { none: string; hot: string; cold: string };
     pack: string; packNone: string; packUp: string; packPart: string; packFull: string; packOn: string; packThere: string; spared: string[]; purse: string; purseNone: string; struck: string; handsUp: string;
     look: { yields: string; bolts: string; cowed: string }; aside: string; passDriven: { wolf: string; man: string };
   };
@@ -1497,8 +1501,10 @@ export interface NativesDef {
 
 export interface JobsDef {
   /** The great beasts, by their kind: which country's each is, and what it leaves. (`side`: only the ones out that way from the valley. `post`: how near it lets anybody come, if it is one of the biggest.) */
-  beasts: Record<string, { land: string; side?: 'n' | 'e' | 's' | 'w'; post?: number; name: string; prints: string; head: string; sign: string }>;
+  beasts: Record<string, { land: string; side?: 'n' | 'e' | 's' | 'w'; post?: number; name: string; prints: string; head: string; sign: string; says?: Record<string, string> }>;
   hunt: Record<string, string>;
+  /** What comes of carrying one of their heads about: among people, and in a camp. */
+  heads: Record<string, string[]>;
   goods: Record<string, { name: string; cloth: RampName; pay: number; catch: string; gives: Record<string, number>; opened: string; robbers: number; wolves?: true; heavy?: true; spoils?: number }>;
   haul: { base: number; each: number; band: number; back: number; sulk: number; names: string[] } & Record<Exclude<string, 'base'>, string | number | string[]>;
   fell: { every: number; near: number; toll: number; holds: number; chest: number } & Record<string, string | number>;

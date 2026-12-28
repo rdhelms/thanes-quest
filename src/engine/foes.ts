@@ -38,7 +38,7 @@ const the = (def: EnemyDef): string => The(def).replace(/^The /, 'the ');
 const fill = (text: string, def: EnemyDef): string => text.replace('%a', The(def)).replace('%n', the(def));
 const pick = (sim: Sim, list: string[]): string => list[Math.floor(sim.rand() * list.length)];
 const isBeast = (def: EnemyDef): boolean => !!def.spec.body && def.spec.body !== 'human';
-const isMan = (def: EnemyDef): boolean => !isBeast(def) && !def.undead && def.ai !== 'boss';
+export const isMan = (def: EnemyDef): boolean => !isBeast(def) && !def.undead && def.ai !== 'boss';
 const off = (sim: Sim, a: ActorState): number => Math.hypot(sim.p.x - a.x, (sim.p.y - a.y) * 2);
 const until = (sim: Sim, flag: string): boolean => Number(sim.state.flags[flag] ?? 0) > sim.state.tick;
 /** Said once in a game: what is learned the hard way. */
@@ -519,6 +519,28 @@ export function letsGo(sim: Sim, a: ActorState, def: EnemyDef, dist: number): bo
   return true;
 }
 
+/** In close, under whatever is meant to reach over them. */
+function closeIn(sim: Sim): void {
+  const foe = fightOn(sim).sort((a, b) => off(sim, a) - off(sim, b))[0];
+  sim.walk(foe.x + (sim.p.x >= foe.x ? 1 : -1) * (12 + (defOf(sim, foe).girth ?? 0) / 2), foe.y);
+}
+
+/** Ice, thrown at something with a fire in it. */
+function throwIce(sim: Sim): void {
+  const w = words(sim).ice;
+  if (!((sim.p.inv.rimeice ?? 0) > 0)) return sim.note(w.none);
+  const foe = fightOn(sim).sort((a, b) => off(sim, a) - off(sim, b))[0];
+  const def = defOf(sim, foe);
+  sim.lose('rimeice');
+  sim.sound('break.ice');
+  const hot = !!def.hot;
+  sim.note(fill(hot ? w.hot : w.cold, def));
+  // (It is a shock to it the first time.)
+  const first = hot && !(foe.ai.iced > 0);
+  hitEnemy(sim, foe, first ? 22 : hot ? 12 : 7, 'archery');
+  if (first && hostile(sim, foe)) [foe.ai.atk, foe.ai.open, foe.ai.stun, foe.ai.iced] = [0, 40, 40, 1];
+}
+
 function shout(sim: Sim): void {
   const w = words(sim);
   const p = sim.p;
@@ -803,8 +825,10 @@ export const handsUp = (sim: Sim, a: ActorState): void => sim.note(fill(words(si
 const WHO = "(?: (?:at|to|from|for))?(?: (?:the |this |that |these |those )?(?:it|him|her|them|wol(?:f|ves)|bears?|beasts?|dogs?|bandits?|reavers?|robbers?|archers?|m[ae]n|wom[ae]n|chief|dead|walkers?))?(?: all)?(?: go)?";
 const SAID: [RegExp, (sim: Sim) => void, 'fight' | 'knees'][] = [
   [new RegExp(`^(?:step|move|jump|leap|dive|get|go) (?:aside|to the side|out of (?:the|its|his|her) way|clear|sideways)$|^(?:dodge|sidestep|side-step|evade|duck|roll)${WHO}$`), (sim) => void stepAside(sim), 'fight'],
-  [/^(?:stand|stay|hold|keep)(?: (?:your|my|the) ground| still| firm| fast| put)?$|^(?:wait|don't move|do nothing|breathe|catch (?:my|your) breath|get (?:my|your) breath(?: back)?)$/, (sim) => sim.note(words(sim).stands), 'fight'],
+  [/^(?:stand|stay|hold|keep)(?: (?:your|my|the) ground| still| firm| fast| put)?$|^(?:wait|don't move|do nothing|breathe|catch (?:my|your) breath|get (?:my|your) breath(?: back)?)$/, (sim) => ((sim.p.cd.stood = 44), sim.note(words(sim).stands)), 'fight'],
   [new RegExp(`^(?:back|walk|step|move|edge|go) (?:away|off|back|backwards?)(?: slowly)?${WHO}$|^(?:retreat|withdraw)$`), backAway, 'fight'],
+  [/^(?:get|go|step|move|run|duck|dive|stand|slip)(?: right| in| close)* (?:under|beneath|below|up to) (?:its|the|his|her|it|them)(?: \w+)?$|^(?:close in|get in close|get close|step in|move in)$/, closeIn, 'fight'],
+  [/^(?:throw|toss|hurl|fling|chuck|lob) (?:the |my |a |some )?(?:blade of |lump of |piece of )?(?:rime[- ]?ice|ice|icicle)(?: .*)?$/, throwIce, 'fight'],
   [new RegExp(`^(?:shout|yell|scream|roar|bellow|growl|howl)${WHO}$|^(?:make (?:a )?(?:lot of )?noise|scare (?:it|them|him|her)(?: off| away)?|look big|wave (?:my |your )?arms)$`), shout, 'fight'],
   [/^(?:wave|swing|thrust|brandish|use|hold up|light|show|shake)(?: (?:the|a|my))? (?:burning |lit )?torch(?: .*)?$/, torch, 'fight'],
   [/^(?:throw|toss|give|feed|chuck|leave|drop|offer) (?:(?:it|them|him|the wol(?:f|ves)|the bear|wol(?:f|ves)) )?(?:the |some |a |my )?(?:strip of |haunch of )?(?:smoked )?(?:meat|venison|haunch|hare|fish|char|ptarmigan|bird|food)(?: .*)?$/, throwMeat, 'fight'],

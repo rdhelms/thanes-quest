@@ -6,7 +6,7 @@ import { thawAt } from './thaw';
 import { greatHands } from './greats';
 import { gainSkill, hasPerk, perkTells } from './growth';
 import { coldBlow, coldBreath, warm } from './cold';
-import { placed } from './heard';
+import { placed, underground } from './heard';
 import { auroraUp } from './rare';
 import { keepStill, letGo } from './magic';
 import { bandOf, holdAt, parseWild } from './frontier';
@@ -17,7 +17,7 @@ import { routeTo } from './walk';
 import type { Sim } from './sim';
 import { countryOf } from './works';
 import { beastAI } from './wildlife';
-import { AGAIN, ROOM, answers, beaten, beatenAI, begins, chases, bereft, between, cleared, comesAgain, dashes, demands, flank, handsUp, hemmed, keptOff, leftAlone, letsGo, moveOf, read, scent, shake, shown, solid, stopped, standsOff, taught, temperOf, wasted, wounded, opened, shows, windOf } from './foes';
+import { AGAIN, ROOM, answers, isMan, beaten, beatenAI, begins, chases, bereft, between, cleared, comesAgain, dashes, demands, flank, handsUp, hemmed, keptOff, leftAlone, letsGo, moveOf, read, scent, shake, shown, solid, stopped, standsOff, taught, temperOf, wasted, wounded, opened, shows, windOf } from './foes';
 import type { ActorState, Dir, EnemyDef, Mod, MoveDef, Shot } from './types';
 
 /** Beasts with something to eat again look up from less far off: the thaw has given them back their deer. */
@@ -152,6 +152,20 @@ function rouses(sim: Sim, a: ActorState): void {
   for (const b of sim.rs.actors) if (b.id.includes(':hold') && b.ai.post > 0 && hostile(sim, b)) [b.ai.post, b.ai.seen] = [0, 1];
 }
 
+/** How far off one of a company sees what is done to another. */
+const SIGHT = 130;
+/**
+ * The same of any others who keep a place together, out in the wild or under it, of whatever sort they
+ * are: nobody stands and watches while the one beside them is struck down.
+ */
+function noticed(sim: Sim, a: ActorState): void {
+  if (sim.state.flags.gentle || a.id.includes(':hold') || sim.content.enemies[a.ref].ai === 'prey' || !(parseWild(sim.state.room) || underground(sim.state.room))) return;
+  const sort = (b: ActorState): string => { const d = sim.content.enemies[b.ref]; return d.undead ? 'dead' : isMan(d) ? 'man' : 'beast'; };
+  const mates = sim.rs.actors.filter((b) => b.ai.post > 0 && hostile(sim, b) && !atPeace(sim, b) && (b === a || (sort(b) === sort(a) && Math.hypot(b.x - a.x, (b.y - a.y) * 2) < SIGHT)));
+  for (const b of mates) [b.ai.post, b.ai.seen, b.ai.spoke, b.ai.pose] = [0, 1, 1, 0];
+  if (mates.some((b) => b !== a)) sim.note(sim.content.fight!.words.roused[sort(a)]);
+}
+
 export function hitEnemy(sim: Sim, a: ActorState, dmg: number, skill: string, kx = 0, ky = 0): void {
   const def = sim.content.enemies[a.ref];
   if (!def || !alive(a)) return;
@@ -184,6 +198,7 @@ export function hitEnemy(sim: Sim, a: ActorState, dmg: number, skill: string, kx
   // stands, keeps his.
   if (def.ai !== 'archer') a.ai.post = 0;
   rouses(sim, a);
+  noticed(sim, a);
   // The living stagger and lose their swing, but not twice running: having just recovered, a foe
   // keeps its feet for a moment. The dead barely notice blows, and a great foe not at all.
   if (def.ai === 'wight') {
@@ -970,6 +985,7 @@ function enemyAI(sim: Sim, a: ActorState, def: EnemyDef): void {
     }
     const strike = (): void => {
       hurtPlayer(sim, def.dmg * might(a) * (move?.dmg ?? 1) * (0.85 + sim.rand() * 0.3), a.x, a.y, def.kills, a, undefined, move);
+      if (move?.toss && !p.dead) p.slip = { dx: dx >= 0 ? 4 : -4, dy: 0, n: 7 };
       if (move?.chill && !p.dead) warm(sim, -move.chill), (p.sp = Math.max(0, p.sp - 6));
     };
     if (move?.bluff) return shown(sim, a, def, move);
@@ -1157,7 +1173,8 @@ export function updateCombat(sim: Sim): void {
   const fighting = rs.actors.some((a) => hostile(sim, a));
   // A deep wind (a `wind` drunk) brings breath back twice as fast.
   const wind = Number(sim.state.flags.wind ?? 0) > sim.state.tick ? 2 : 1;
-  if (p.act !== 'swing' && !p.blocking) p.sp = Math.min(p.maxSp, p.sp + 0.3 * (1 + worn(sim, 'stamina') / 100) * coldBreath(sim) * wind);
+  // (Standing still to get it back, it comes back faster.)
+  if (p.act !== 'swing' && !p.blocking) p.sp = Math.min(p.maxSp, p.sp + (p.cd.stood > 0 && !p.mdx && !p.mdy && !p.slip ? 0.75 : 0.3) * (1 + worn(sim, 'stamina') / 100) * coldBreath(sim) * wind);
   mend(sim, 1, fighting);
 
   for (const a of rs.actors) {

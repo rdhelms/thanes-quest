@@ -132,6 +132,8 @@ export function leavingTick(sim: Sim): void {
     // Straight on, or else aside of it, whichever way is open; and through it sooner than stand there.
     const open = (x: number, y: number): boolean => x < 4 || x > PW - 5 || y <= sc.walkTop || y >= footOf() - 3 || !sc.blocked(x, y);
     const step = [[dx, dy], [dx * 0.5, dy + pace * 0.6], [dx * 0.5, dy - pace * 0.6], [dx + pace * 0.8, dy * 0.3], [dx - pace * 0.8, dy * 0.3]].find(([u, v]) => open(a.x + u * 2, a.y + v * 2)) ?? [dx, dy];
+    // (What has wings goes by the air.)
+    if (/^(?:pale)?wyrm$/.test(def?.spec.body ?? '')) a.ai.alt = (a.ai.alt ?? 0) + 1.1;
     a.x += step[0];
     a.y += step[1];
     a.dir = Math.abs(to.x - a.x) > Math.abs(to.y - a.y) || beast ? (dx < 0 ? 'left' : 'right') : dy < 0 ? 'up' : 'down';

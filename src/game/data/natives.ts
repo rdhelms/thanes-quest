@@ -80,7 +80,7 @@ export const nativeEnemies: Record<string, EnemyDef> = {
     death: got('eagle', 'pinion', 'You take the two longest feathers. Each of them is as long as your arm.', 2),
   },
   cinderback: {
-    id: 'cinderback', name: 'cinderback', nouns: ['cinderback'], ai: 'melee', temper: 'cinderback', reach: 50, girth: 30, fearless: true, firm: true, alone: true, hp: 52, dmg: 11, speed: 0.95, run: 1.7,
+    id: 'cinderback', name: 'cinderback', nouns: ['cinderback'], hot: true, ai: 'melee', temper: 'cinderback', reach: 50, girth: 30, fearless: true, firm: true, alone: true, hp: 52, dmg: 11, speed: 0.95, run: 1.7,
     spec: { body: 'cinderback', size: 2.4, skin: 'stone', ...hide },
     look: 'A beast the size of a cart, with black slag for a hide and a fire burning under it. While it burns, a blade skids off. When it has spat its fire out, the crust goes dark, and cracks.',
     notice: 'A heap of cinders gets up and shakes itself. It is lit from inside.',
