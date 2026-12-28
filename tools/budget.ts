@@ -11,8 +11,8 @@ export const FIRST = 'the first load';
 export const WEIGHT: Record<string, number> = {
   engine: 230,
   index: 45,
-  whole: 392,
-  under: 152,
+  whole: 396,
+  under: 168,
   after: 66,
   spring: 18,
   faces: 14,

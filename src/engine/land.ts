@@ -285,6 +285,12 @@ export function landPass(c: Content, X: number, Y: number, def: RoomDef): RoomDe
   const when = [...(def.scene.when ?? [])];
   const w = c.land.words;
   if (river) things.push({ id: 'stream', nouns: ['river'], x: 160, y: 138, reach: 400, look: w.say.river, try: ['follow the river'] });
+  // What the ground does in a country with a fire under it: it is in every picture there.
+  const says = (id: string, noun: string, look: string): void => {
+    if (!things.some((t) => t.nouns.includes(noun))) things.push({ id, nouns: [noun], x: 160, y: def.scene.walkTop + 6, reach: 400, look });
+  };
+  if (look === 'black') says('fumes', 'smoke', w.say.fumes);
+  if (look === 'black' && ground === 'cinders') says('cracks', 'chink', w.say.cracks);
   const rules = [...(def.rules ?? [])];
   // Water enough to fish, where it is on its way through: a hole can be cut in the ice of a river as in a mere's.
   if (part === 'through' && c.wildlife && !things.some((t) => t.id === 'hole')) {

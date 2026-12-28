@@ -339,8 +339,8 @@ function clinker(frame: number, act: Act, spec: CharSpec): Sprite {
   const hide = heat < 0.2 ? DULL : CRUST;
   const glow = (s: number): [Ladder, number] => (heat < 0.05 ? [DULL, 0.03] : [FIRE, Math.max(0.02, heat * (0.5 + s * 0.6))]);
   const down = dead ? 23 : out ? 14 : still ? 21 : 0;
-  const [slam, blast] = [move === 0, move === 1];
-  const lean = slam ? (at ? 10 : -7) : blast ? (at ? 2 : -5) : out ? 8 : dead ? 4 : 0;
+  const [slam, blast, low] = [move === 0, move === 1, move === 2];
+  const lean = low ? (at ? 9 : -5) : slam ? (at ? 10 : -7) : blast ? (at ? 2 : -5) : out ? 8 : dead ? 4 : 0;
   const bob = act === 'walk' ? (f & 1 ? -1.6 : 0.8) : act === 'idle' ? [0, 0.7, 1.1, 0.6][f] : 0;
   const y = down + bob;
   const slag = (ox: number, dim = 0): Hide => (px, py, s, up) => {
@@ -359,7 +359,7 @@ function clinker(frame: number, act: Act, spec: CharSpec): Sprite {
   leg(96 + lean * 0.2, 2, 0.14);
   // The far arm: a hand of three stones.
   const sh: XY = [100 + lean, 52 + y];
-  const far: [XY, XY] = slam ? (at ? [[122, 66 + y], [130, 84 + y]] : [[114, 34 + y], [120, 18 + y]]) : blast ? [[118, 62 + y], [124, 46 + y]] : dead || still ? [[114, 74 + y * 0.8], [120, g - 10]] : [[114 + lean, 70 + y], [118 + lean + step(0)[0], 90 + y]];
+  const far: [XY, XY] = low ? (at ? [[116, 70 + y], [112, 88 + y]] : [[122, 68 + y], [132, 82 + y]]) : slam ? (at ? [[122, 66 + y], [130, 84 + y]] : [[114, 34 + y], [120, 18 + y]]) : blast ? [[118, 62 + y], [124, 46 + y]] : dead || still ? [[114, 74 + y * 0.8], [120, g - 10]] : [[114 + lean, 70 + y], [118 + lean + step(0)[0], 90 + y]];
   T([[...sh, 10], [...far[0], 8.4], [...far[1], 9]], 0.14);
   // A chimney, for the one that has one.
   if (forge) {
@@ -395,7 +395,8 @@ function clinker(frame: number, act: Act, spec: CharSpec): Sprite {
   leg(70 + lean * 0.2, 0, -0.02);
   // The near arm, and at the end of it the anvil.
   const s0: Pt = [68 + lean, 56 + y, 13];
-  const [el, fist]: [XY, XY] = slam ? (at ? [[96, 72 + y], [128, 100 + y]] : [[52, 30 + y], [66, 8 + y]]) : blast ? [[52, 76 + y], [62, 96 + y]] : dead || still ? [[60, 88 + y * 0.6], [80, g - 11]] : out ? [[84, 88 + y], [108, g - 12]] : [[60 + lean, 80 + y], [72 + lean + step(2)[0], 102 + y]];
+  // (Lifted for a heavy blow; drawn back, low, for one that comes across.)
+  const [el, fist]: [XY, XY] = low ? (at ? [[98, 84 + y], [132, 92 + y]] : [[42, 74 + y], [28, 96 + y]]) : slam ? (at ? [[96, 72 + y], [128, 100 + y]] : [[52, 30 + y], [66, 8 + y]]) : blast ? [[52, 76 + y], [62, 96 + y]] : dead || still ? [[60, 88 + y * 0.6], [80, g - 11]] : out ? [[84, 88 + y], [108, g - 12]] : [[60 + lean, 80 + y], [72 + lean + step(2)[0], 102 + y]];
   T([s0, [...el, 10], [...fist, 9]], -0.04);
   if (forge) {
     const [ax, ay] = fist;

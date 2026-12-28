@@ -488,6 +488,45 @@ function place(g: Ctx, s: Spot, a: Atlas, put: (y: number, draw: () => void) => 
         boulder(g, cx - 17, cy + 14, 2.8, own);
       });
       return open(6, 38);
+    // The ways down out past the first wall (engine/mouths.ts): a tree blown over, a roof in a lake, a split rock, and a chimney.
+    case 'mouth.tree':
+      here(12, () => {
+        shape(g, [[cx - 6, cy - 5], [cx + 40, cy - 3], [cx + 40, cy + 2], [cx - 6, cy + 7]], '#a58a66', 1.1);
+        for (const k of [16, 24, 32]) line(g, [[cx + k, cy - 3], [cx + k + 6, cy - 15]], 0.9), line(g, [[cx + k + 3, cy - 9], [cx + k + 10, cy - 11]], 0.7);
+        shape(g, Array.from({ length: 14 }, (_, k): Pt => { const a = (k / 14) * Math.PI * 2; const r2 = 15 + own() * 5; return [cx - 13 + Math.cos(a) * r2 * 0.8, cy + Math.sin(a) * r2]; }), '#8f7656', 1.2);
+        for (let k = 0; k < 9; k++) { const a = (k / 9) * Math.PI * 2 + 0.2; line(g, [[cx - 13, cy], [cx - 13 + Math.cos(a) * 18, cy + Math.sin(a) * 23]], 0.8); }
+        shape(g, [[cx - 20, cy + 19], [cx - 17, cy + 9], [cx - 9, cy + 9], [cx - 6, cy + 19]], INK);
+      });
+      return about(6, 38, (x, y, r2) => pine(g, x, y, 14 + r2() * 5, T, r2));
+    case 'mouth.roof':
+      here(-20, () => mere(g, cx, cy + 6, 40, 20, T, seed, own));
+      here(12, () => {
+        shape(g, [[cx + 2, cy - 22], [cx + 22, cy - 18], [cx + 36, cy + 10], [cx + 19, cy + 13]], '#d9d2bf', 1);
+        shape(g, [[cx - 18, cy + 13], [cx + 2, cy - 22], [cx + 19, cy + 13]], '#a58a66', 1.2);
+        for (const k of [-1, 1]) line(g, [[cx + 2 - k * 3, cy - 17], [cx + 2 + k * 7, cy - 30]], 1.2);
+        for (const k of [-9, -3, 9]) line(g, [[cx + 1 + k, cy + 12], [cx + 1 + k * 0.7, cy - 2]], 0.5);
+        shape(g, [[cx - 2, cy + 13], [cx - 2, cy + 3], [cx + 5, cy + 3], [cx + 5, cy + 13]], INK);
+      });
+      return open(5, 42);
+    case 'mouth.cleft':
+      here(12, () => {
+        shape(g, [[cx - 32, cy + 17], [cx - 20, cy - 8], [cx - 9, cy - 24], [cx - 1, cy - 28], [cx - 3, cy - 10], [cx + 2, cy + 3], [cx - 3, cy + 17]], '#c4bfb0', 1.2);
+        shape(g, [[cx + 6, cy + 17], [cx + 9, cy + 2], [cx + 4, cy - 10], [cx + 6, cy - 24], [cx + 15, cy - 16], [cx + 24, cy], [cx + 32, cy + 17]], '#aaa598', 1.2);
+        shape(g, [[cx - 3, cy + 17], [cx + 2, cy + 3], [cx - 3, cy - 10], [cx - 1, cy - 28], [cx + 6, cy - 24], [cx + 4, cy - 10], [cx + 9, cy + 2], [cx + 6, cy + 17]], INK);
+        for (const [a, b] of [[-22, 2], [-14, -9], [17, -4], [22, 7]]) line(g, [[cx + a, cy + b], [cx + a + 3, cy + b + 9]], 0.7);
+      });
+      return open(6, 40);
+    case 'mouth.stack':
+      here(12, () => {
+        shape(g, [[cx - 11, cy + 15], [cx - 6, cy - 22], [cx + 6, cy - 22], [cx + 11, cy + 15]], '#8d887c', 1.2);
+        shape(g, [[cx - 8, cy - 22], [cx - 8, cy - 27], [cx + 8, cy - 27], [cx + 8, cy - 22]], '#8d887c', 1.1);
+        for (let k = 0; k < 6; k++) line(g, [[cx - 9.5 + k * 0.7, cy + 9 - k * 6], [cx + 9.5 - k * 0.7, cy + 9 - k * 6]], 0.5);
+        shape(g, [[cx - 5, cy + 15], [cx - 5, cy + 6], [cx, cy + 2], [cx + 5, cy + 6], [cx + 5, cy + 15]], INK);
+        smoke(g, cx, cy - 28, 24, own);
+        boulder(g, cx + 22, cy + 14, 3.2, own);
+        boulder(g, cx - 21, cy + 15, 2.6, own);
+      });
+      return open(6, 38);
     // What the player has had built (engine/raise.ts).
     case 'built.bridge':
       here(-30, () => river(g, cx, cy + 4, 108, T));

@@ -134,7 +134,7 @@ export const planOf = (c: Content, X: number, Y: number): VaultPlan | null => la
 export const towerPlan = (c: Content, X: number, Y: number): VaultPlan | null => laidOut(c, X, Y, 'tower');
 
 /** Whatever run of rooms there is under a cell. */
-export const planUnder = (c: Content, X: number, Y: number): VaultPlan | null => planOf(c, X, Y) ?? (roomOf(c, cryptId(X, Y)) ? towerPlan(c, X, Y) : null);
+export const planUnder = (c: Content, X: number, Y: number): VaultPlan | null => planOf(c, X, Y) ?? (roomOf(c, wildId(X, Y))?.doors?.some((d) => d.to === cryptId(X, Y)) ? towerPlan(c, X, Y) : null);
 
 /** What the towers of a country stand on: past the first wall, each of the far countries has its own. */
 function underTowers(c: Content, X: number, Y: number): VaultDef | undefined {

@@ -72,7 +72,7 @@ export const farEnemies: Record<string, EnemyDef> = {
     death: [{ say: 'The Hush folds down on to the floor like washing, and every sound in the place comes back at once: the wind, and the snow ticking on the rock, and you, breathing.\n\nThere is something on the ledge it kept.' }, { run: 'keepings', arg: 'hush' }],
   },
   clinker: {
-    id: 'clinker', name: 'clinker', nouns: ['clinker'], ai: 'melee', temper: 'clinker', fearless: true, hp: 33, dmg: 7.5, speed: 0.8, run: 1.2, reach: 28,
+    id: 'clinker', name: 'clinker', nouns: ['clinker'], ai: 'melee', hot: true, temper: 'clinker', fearless: true, hp: 33, dmg: 7.5, speed: 0.8, run: 1.2, reach: 28,
     spec: { body: 'clinker', size: 1, skin: 'rock', ...hide },
     look: 'What is raked out of a forge and thrown away, if it had got up and come back in. It has a light on inside, and it is not in a good temper.',
     under: ['A heap of slag in the shape of a man is standing at the hot end of the room, warming its back.', '%s, heaps of slag in the shape of men, are standing at the hot end of the room, warming their backs.'],
@@ -83,7 +83,7 @@ export const farEnemies: Record<string, EnemyDef> = {
     death: [{ chance: 0.35, do: [{ give: 'ore', took: 'There is good iron in among the slag of it. You take a lump.' }] }],
   },
   greatclinker: {
-    id: 'greatclinker', firm: true, fearless: true, name: 'the Walking Forge', nouns: ['greatclinker', 'clinker'], ai: 'melee', temper: 'greatclinker', alone: true, reach: 48, girth: 16, hp: 104, dmg: 9, speed: 0.65, run: 1,
+    id: 'greatclinker', firm: true, fearless: true, name: 'the Walking Forge', nouns: ['greatclinker', 'clinker'], ai: 'melee', hot: true, temper: 'greatclinker', alone: true, reach: 48, girth: 16, hp: 104, dmg: 9, speed: 0.65, run: 1,
     spec: { body: 'clinker', size: 2.7, skin: 'rock', ...hide },
     look: 'It was a forge. It has a grate in its chest with the fire still in, and a chimney over one shoulder, and it has kept the anvil, on the end of its arm. Somebody left it lit, and it got tired of waiting.',
     notice: 'The hearth at the end of the room pulls its feet up out of the floor.',
@@ -106,7 +106,7 @@ export const farTempers: Record<string, TemperDef> = {
     breaks: 'never', again: 0.25,
     moves: [
       { id: 'greatnip', sign: ['%a swings its horns round at you.', '%a opens its horns as wide as a gate.'], answer: 'guard', wind: 13, dmg: 1, open: 14, odds: 3, miss: 'The gate shuts, and you are not in it.' },
-      { id: 'greattoss', sign: ['%a gets its horns down under you.'], answer: 'aside', wind: 17, dmg: 1.3, breaks: true, through: true, open: 32, odds: 2, miss: 'The horns come up with a good deal of floor on them.', taught: TOLD },
+      { id: 'greattoss', toss: true, sign: ['%a gets its horns down under you.'], answer: 'aside', wind: 17, dmg: 1.3, breaks: true, through: true, open: 32, odds: 2, miss: 'The horns come up with a good deal of floor on them.', taught: TOLD },
       { id: 'greatrush', sign: ['%a drums on the ground, and lowers its head.', '%a backs up, and every light on it brightens.'], answer: 'aside', wind: 18, dmg: 1.6, breaks: true, through: true, open: 44, odds: 3, dash: 150, from: 56, to: 130, miss: '%a goes by like a cart with nobody on it.', taught: 'Get one of the great roots between you. It has never got through those.' },
     ],
   },
@@ -144,14 +144,14 @@ export const farTempers: Record<string, TemperDef> = {
   clinker: {
     breaks: 'never', again: 0.25,
     moves: [
-      { id: 'clinkhit', sign: ['%a swings an arm, and bits come off it.', '%a throws a fist at you, still red.'], answer: 'guard', wind: 13, dmg: 1, open: 13, odds: 3, pose: 0, miss: 'The arm goes by. You feel it on your face.' },
+      { id: 'clinkhit', sign: ['%a swings an arm, and bits come off it.', '%a throws a fist at you, still red.'], answer: 'guard', wind: 13, dmg: 1, open: 13, odds: 3, pose: 2, miss: 'The arm goes by. You feel it on your face.' },
       { id: 'clinkheave', sign: ['%a lifts both arms, and the light in it grows.'], answer: 'aside', wind: 18, dmg: 1.5, breaks: true, through: true, open: 36, odds: 2, pose: 0, miss: 'It breaks a piece off itself on the floor.', taught: TOLD },
     ],
   },
   greatclinker: {
     breaks: 'never', again: 0.25,
     moves: [
-      { id: 'forgehit', sign: ['%a swings the anvil across, low.', '%a pushes at you with the flat of the anvil.'], answer: 'guard', wind: 15, dmg: 1, open: 15, odds: 3, pose: 0, miss: 'The anvil goes by, and the air after it.' },
+      { id: 'forgehit', sign: ['%a swings the anvil across, low.', '%a pushes at you with the flat of the anvil.'], answer: 'guard', wind: 15, dmg: 1, open: 15, odds: 3, pose: 2, miss: 'The anvil goes by, and the air after it.' },
       { id: 'forgeslam', sign: ['%a lifts the anvil over its chimney.'], answer: 'aside', wind: 20, dmg: 1.6, breaks: true, through: true, open: 44, odds: 3, pose: 0, sound: 'fall', miss: 'The anvil hits the floor, and the floor rings.', taught: TOLD },
       { id: 'forgeblast', sign: ['%a breathes in, and the fire in its chest roars.', '%a opens the draught. The bars go yellow.'], answer: 'aside', wind: 20, dmg: 1.4, breaks: true, through: true, open: 42, odds: 3, hold: 9, from: 1, to: 96, pose: 1, sound: 'cast.flame', hits: 'The furnace door opens on you.', miss: 'The fire goes out along the floor, and you were not on that part of it.', taught: 'When it breathes in, get to one side of it. The fire only goes straight.' },
     ],

@@ -17,6 +17,7 @@ import './outposts';
 import { hostile, threat } from './combat';
 import { bandOf, cellOf, countryAt, crossingAt, depthOf, edgeOf, homes, isPass, keeperAt, kindAt, onDeadRoad, onlyCountry, parseWild, roomOf, toward, TOUGHEST, wildId } from './frontier';
 import { greatAt, greatHands } from './greats';
+import { isMan, shake } from './foes';
 import { gainSkill } from './growth';
 import { depart } from './leave';
 import { BEYOND, zoneAt } from './marches';
@@ -33,6 +34,8 @@ const BACK: Record<Side, Side> = { n: 's', s: 'n', e: 'w', w: 'e' };
 type Cell = [number, number];
 
 const defOf = (c: Content): JobsDef => c.frontier!.jobs!;
+/** What is said of hunting one of them: each has some words of its own. */
+const huntWords = (c: Content, kind: string): Record<string, string> => ({ ...defOf(c).hunt, ...defOf(c).beasts[kind]?.says });
 const fill = (text: string, by: Record<string, string | number>): string => text.replace(/%([a-z])/g, (m, k: string) => (k in by ? String(by[k]) : m));
 /** "just to the west", "a long way to the south". */
 const wayTo = (from: Cell, to: Cell): string => toward(to[0] - from[0], to[1] - from[1]).replace(/(?=\b(?:north|south|east|west))/, 'to the ');
@@ -166,8 +169,8 @@ const clear = (def: RoomDef, x0: number, x1: number, y0: number, y1: number): Pr
 const FOLLOW = ['follow tracks', 'follow', 'follow boar', 'follow bear', 'follow icebear', 'follow lion', 'follow wyrm', 'follow redwyrm', 'follow palewyrm'];
 
 function huntRoom(c: Content, X: number, Y: number, def: RoomDef, { hunt, k }: { hunt: Hunt; k: number }): RoomDef {
-  const w = defOf(c).hunt;
   const it = defOf(c).beasts[hunt.kind];
+  const w = huntWords(c, hunt.kind);
   const key = `hunt.${hunt.id}`;
   const done: Cond = { flag: key, is: 3 };
   const hurt: Cond = { flag: key, is: 2 };
@@ -324,12 +327,15 @@ function onTrail(sim: Sim): void {
   else if (f.tracking === hunt.id) sim.note(rock ? w.lost : fill(w.prints, words) + (k === hunt.den - 1 ? ` ${w.near}` : ''));
 }
 
+/** Is there anything here that would not stand by? (The dead on their road, who have not turned, are no matter.) */
+const minds = (sim: Sim): boolean => sim.rs.actors.some((a) => threat(sim, a) && (!sim.content.enemies[a.ref]?.drift || a.ai.seen > 0));
+
 /** Going round the edge of the rock, for where it came down off it. Somebody who knows how to look sees it at once. */
 function castAbout(sim: Sim): void {
   const at = huntHere(sim);
   if (!at) return;
   const w = defOf(sim.content).hunt;
-  if (sim.rs.actors.some((a) => threat(sim, a))) return sim.say(w.busy);
+  if (minds(sim)) return sim.say(w.busy);
   const knows = (sim.p.skills.tracking?.lv ?? 0) >= 3;
   if (!knows) sim.passTime(300);
   sim.state.flags[`hunt.${at.hunt.id}.cast`] = true;
@@ -352,7 +358,20 @@ function runs(sim: Sim): void {
   f[`goal.${key}`] = wildId(...at.hunt.cells[at.k + 1]);
   f.tracking = at.hunt.id;
   sim.sound('growl');
-  sim.note(fill(defOf(sim.content).hunt.runs, { w: WAY[side] }));
+  sim.note(fill(huntWords(sim.content, at.hunt.kind).runs, { w: WAY[side] }));
+}
+
+/** Hurt, and with nowhere further to go: and let alone, all the same. It is left to get over it, and to go home. */
+function letBe(sim: Sim): boolean {
+  const at = huntHere(sim);
+  const a = at && beastIn(sim, at.hunt);
+  if (!at || !a || stageOf(sim, at.hunt) !== 2 || at.k <= at.hunt.den) return false;
+  const f = sim.state.flags;
+  Object.assign(a.ai, { post: 30, px: a.x, py: a.y, seen: 0, atk: 0, averted: 900, warned: 1 });
+  if (f.tracking === at.hunt.id) f.tracking = false;
+  sim.award(`spared.${at.hunt.id}`, 5);
+  sim.say(defOf(sim.content).hunt.spared);
+  return true;
 }
 
 /** It is dead: whoever did it has its head. */
@@ -367,7 +386,7 @@ function felled(sim: Sim): void {
   gainSkill(sim, 'tracking', 24);
   sim.give(defOf(sim.content).beasts[kind].head);
   sim.sound('quest');
-  sim.note(defOf(sim.content).hunt.felled);
+  sim.note(huntWords(sim.content, kind).felled);
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -547,9 +566,49 @@ function empty(sim: Sim): void {
 // ---------------------------------------------------------------------------------------------
 // What the rest of the game asks
 
+/** The head of a great beast that is being carried, the greatest of them. */
+function headOn(sim: Sim): { item: string; dragon: boolean } | null {
+  const mine = Object.values(defOf(sim.content).beasts).filter((b) => (sim.p.inv[b.head] ?? 0) > 0);
+  const best = mine.find((b) => b.post) ?? mine[0];
+  return best ? { item: best.head, dragon: !!best.post } : null;
+}
+const oneOf = (sim: Sim, list: string[]): string => list[Math.floor(sim.rand() * list.length)];
+/** Those with eyes for such a thing: whoever keeps a camp, or lives here and is up. */
+const keepers = (sim: Sim): ActorState[] => sim.rs.actors.filter((a) => a.kind === 'enemy' && a.ai.post > 0 && !a.id.includes(':hold') && hostile(sim, a) && isMan(sim.content.enemies[a.ref]));
+/** Such a head does not go by unseen; and nobody in a camp is in a hurry to quarrel with whoever took it off a dragon. */
+function headSeen(sim: Sim): void {
+  const head = headOn(sim);
+  if (!head) return;
+  const w = defOf(sim.content).heads;
+  const f = sim.state.flags;
+  const told = `head.${head.item}.${sim.state.room}`;
+  const camp = keepers(sim);
+  if (head.dragon) for (const a of camp) a.ai.post = Math.min(a.ai.post, 26);
+  if (f[told] || !(camp.length || sim.rs.actors.some((a) => a.kind === 'npc' && a.act !== 'dead'))) return;
+  f[told] = true;
+  sim.note(oneOf(sim, w[`${camp.length ? 'camp' : 'folk'}${head.dragon ? 'Dragon' : ''}`]));
+}
+/** Held up for somebody to look at. */
+function showHead(sim: Sim): boolean {
+  const head = headOn(sim);
+  const camp = keepers(sim);
+  const by = sim.rs.actors.filter((a) => a.kind === 'npc').sort((a, b) => Math.hypot(a.x - sim.p.x, a.y - sim.p.y) - Math.hypot(b.x - sim.p.x, b.y - sim.p.y))[0];
+  if (!head || !(camp.length || by)) return false;
+  const w = defOf(sim.content).heads;
+  if (!camp.length) return sim.say(oneOf(sim, w.shown).replace('%n', sim.content.chars[by.ref].name)), true;
+  // Once is enough: some of them have somewhere else to be.
+  const [f, done] = [sim.state.flags, `head.shown.${sim.state.room}`];
+  if (f[done] || !head.dragon) return sim.say(oneOf(sim, w.shownCamp)), true;
+  f[done] = true;
+  sim.say(oneOf(sim, w.shownDragon));
+  for (const a of camp) shake(sim, a, 3);
+  return true;
+}
+
 const enterWas = greatHands.enter;
 greatHands.enter = (sim) => {
   enterWas?.(sim);
+  if (sim.content.frontier?.jobs) headSeen(sim);
   const at = here(sim);
   if (!at || !sim.content.frontier?.jobs) return;
   onTrail(sim);
@@ -595,10 +654,12 @@ greatHands.line = (sim, line, on) => jobLine(sim, line, on) || !!lineWas?.(sim, 
 
 /** A line said about one of them. True if it was answered. */
 function jobLine(sim: Sim, typed: string, on: boolean): boolean {
+  if (/^(?:show|hold up|lift(?: up)?|brandish|display|wave|raise)\b.*\b(?:head|trophy)\b/i.test(typed.trim()) && sim.content.frontier?.jobs && showHead(sim)) return true;
   const c = sim.content;
   const at = here(sim);
   if (!at || !c.frontier?.jobs) return false;
   const l = typed.toLowerCase().replace(/[.!?]+\s*$/, '').replace(/\s+/g, ' ').trim();
+  if (/^(?:let|leave) (?:it|him|her|the [a-z ]+?) (?:go|be|alone|live|lie|in peace)$|^spare (?:it|him|her|the [a-z ]+)$/.test(l) && letBe(sim)) return true;
   const f = sim.state.flags;
   const w = defOf(c).haul;
   const done = (_: void): true => true;
@@ -619,7 +680,7 @@ function jobLine(sim: Sim, typed: string, on: boolean): boolean {
   if (canFall(c, ...at) && f[`fell.${sim.state.room}`] === 2 && /^(?:empty|open|search|check|take|look in|get) .*\b(?:box|toll|chest|silver|money)\b/.test(l)) return done(empty(sim));
   const s = shelterAt(c, ...at);
   if (!s) return false;
-  const [x, busy] = [sideOf(s.at), sim.rs.actors.some((a) => threat(sim, a))];
+  const [x, busy] = [sideOf(s.at), minds(sim)];
   const act = (fn: () => void): true => {
     if (busy) return done(sim.say(defOf(c).hunt.busy));
     if (sim.within(x, 126, 62)) return done(fn());

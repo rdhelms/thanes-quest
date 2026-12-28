@@ -10,7 +10,7 @@ import { huntAt, shelterAt } from './jobs';
 import { passesMoved } from './marches';
 import { siteAt } from './outposts';
 import type { Sim } from './sim';
-import { planUnder } from './vaults';
+import { planUnder, towerPlan } from './vaults';
 
 type Cell = [number, number];
 /** The nearest cell to one that will do, in the country it is in if there is one there. */
@@ -61,9 +61,34 @@ function dugAnew(sim: Sim): void {
   for (const id of Object.keys(rooms)) if (id !== sim.state.room && anew(id)) delete rooms[id];
 }
 
+/**
+ * And over those there stood a tower, with a vault of coffins under it (until later that day), where there
+ * is now a way down of the country's own: what is in the first room of it is still to be found. What the
+ * player put down there is there. (flags: `mouth`, once it has been seen to.)
+ */
+function mouthed(sim: Sim): void {
+  const { flags: f, rooms, room } = sim.state;
+  if (f.mouth) return;
+  f.mouth = 1;
+  const anew = (id: string): boolean => {
+    const at = /\bcrypt_(-?\d+)_(-?\d+)(?=[.]|$)/.exec(id);
+    return !!at && !!towerPlan(sim.content, Number(at[1]), Number(at[2]))?.def.land;
+  };
+  for (const k of Object.keys(f)) if (anew(k)) delete f[k];
+  for (const id of Object.keys(rooms)) {
+    if (!anew(id)) continue;
+    const { ground } = rooms[id];
+    delete rooms[id];
+    if (ground?.length) sim.roomState(id).ground = ground;
+  }
+  // Somebody who was standing in one of them has just come in.
+  if (anew(room)) sim.enterRoom(room, 160, 146);
+}
+
 greatHands.moved = (sim) => {
   const { flags: f, rooms } = sim.state;
   dugAnew(sim);
+  mouthed(sim);
   if (f.lie) return;
   f.lie = 1;
   const c = sim.content;

@@ -124,13 +124,16 @@ export function leavingTick(sim: Sim): void {
     const { a, to } = l;
     const def = a.kind === 'npc' ? sim.content.chars[a.ref] : sim.content.enemies[a.ref];
     const beast = ['wolf', 'bear', 'deer', 'sheep'].includes(def?.spec.body ?? '');
-    const pace = beast ? 1.5 : 1.2;
+    // (The dead, going on, are in no more haste than they were.)
+    const pace = beast ? 1.5 : a.kind === 'enemy' && sim.content.enemies[a.ref]?.drift ? 0.6 : 1.2;
     const far = Math.hypot(to.x - a.x, to.y - a.y);
     if (far < pace + 1 || l.n++ > 400) return false;
     const [dx, dy] = [((to.x - a.x) / far) * pace, ((to.y - a.y) / far) * pace];
     // Straight on, or else aside of it, whichever way is open; and through it sooner than stand there.
     const open = (x: number, y: number): boolean => x < 4 || x > PW - 5 || y <= sc.walkTop || y >= footOf() - 3 || !sc.blocked(x, y);
     const step = [[dx, dy], [dx * 0.5, dy + pace * 0.6], [dx * 0.5, dy - pace * 0.6], [dx + pace * 0.8, dy * 0.3], [dx - pace * 0.8, dy * 0.3]].find(([u, v]) => open(a.x + u * 2, a.y + v * 2)) ?? [dx, dy];
+    // (What has wings goes by the air.)
+    if (/^(?:pale)?wyrm$/.test(def?.spec.body ?? '')) a.ai.alt = (a.ai.alt ?? 0) + 1.1;
     a.x += step[0];
     a.y += step[1];
     a.dir = Math.abs(to.x - a.x) > Math.abs(to.y - a.y) || beast ? (dx < 0 ? 'left' : 'right') : dy < 0 ? 'up' : 'down';

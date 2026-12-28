@@ -11,7 +11,7 @@ import { bayer4, clamp, hash2, mix, vnoise } from './noise';
 import { PALE, EMBER_OF, MOON_OF, R, UI, blendThreshold, sceneColour, spriteColour } from './palette';
 import { hostile, keeping, postOf, threat } from './combat';
 import { scents } from './brew';
-import { known, moveOf } from './foes';
+import { met, moveOf } from './foes';
 import { ravensNear } from './wildlife';
 import { GAP, HERD, auroraNight, herdPassing } from './rare';
 import { thawAt, yearNow } from './thaw';
@@ -91,6 +91,9 @@ function losePoints(fb: Uint8Array, top: number, i: number, x: number, to: numbe
     if (across[x] + along[foot & 1023] > far * Math.abs(far)) fb[i + top] = pale[i];
   }
 }
+
+/** The points of a sprite that are drawn, each twice its place, and one more at the edge. */
+const pointsOf = new WeakMap<Sprite, number[]>();
 
 export class Renderer {
   readonly fb = new Uint8Array(SW * (PIC_Y + PH + ROOM));
@@ -462,6 +465,39 @@ export class Renderer {
         this.fb[(y + PIC_Y) * SW + x] = solid >= 0 ? solid : spriteColour(night > moon ? R.moon : ramp, tone < 0 ? 0 : tone);
       }
     }
+  }
+
+  /**
+   * The hero, once what stands nearer has been drawn: where something as big as a house covers most of
+   * them, their shape is let show through it. `at` is what each point of them was when they were drawn.
+   */
+  private shape: { sp: Sprite; x: number; y: number; flip: boolean; at: Uint8Array } | null = null;
+  private stood(sp: Sprite, ax: number, ay: number, flip: boolean): void {
+    const s = (this.shape = { sp, x: Math.round(ax) - (flip ? sp.w - 1 - sp.ox : sp.ox), y: Math.round(ay) - sp.oy + PIC_Y, flip, at: new Uint8Array(sp.w * sp.h) });
+    this.eachOf(s, (i, k) => void (s.at[k] = this.fb[i]));
+  }
+  private eachOf({ sp, x, y, flip }: { sp: Sprite; x: number; y: number; flip: boolean }, f: (i: number, k: number, edge: boolean) => void): void {
+    const { w, h, cells } = sp;
+    const foot = PIC_Y + PH + this.low;
+    // (Which points there are, and which of them are at the edge, is worked out once for a sprite.)
+    let points = pointsOf.get(sp);
+    if (!points) {
+      points = [];
+      for (let k = 0; k < w * h; k++) if (cells[k]) points.push(k * 2 + (k % w && (k + 1) % w && cells[k - 1] && cells[k + 1] && cells[k - w] && cells[k + w] ? 0 : 1));
+      pointsOf.set(sp, points);
+    }
+    for (const v of points) {
+      const k = v >> 1;
+      const j = (k / w) | 0;
+      const sx = x + (flip ? w - 1 - (k - j * w) : k - j * w);
+      if (sx >= 0 && sx < SW && y + j >= PIC_Y && y + j < foot) f((y + j) * SW + sx, k, (v & 1) > 0);
+    }
+  }
+  private shownThrough(): void {
+    const s = this.shape!;
+    let [n, over] = [0, 0];
+    this.eachOf(s, (i, k) => (n++, this.fb[i] !== s.at[k] && over++));
+    if (over > n * 0.25) this.eachOf(s, (i, k, edge) => void (this.fb[i] = edge ? UI.white : s.at[k]));
   }
 
   private groundShadow(sc: Scene, ax: number, ay: number, rx: number): void {
@@ -1152,7 +1188,7 @@ export class Renderer {
       if (cue) {
         const def = sim.content.enemies[a.ref];
         const m = a.kind === 'enemy' ? moveOf(sim, a, def) : undefined;
-        const ink = cue === '!' ? (m && m.answer !== 'guard' && known(sim, def, m) ? UI.health : UI.gold) : UI.white;
+        const ink = cue === '!' ? (!m ? UI.gold : !met(sim, def, m) ? UI.white : m.answer === 'aside' ? UI.health : m.answer === 'guard' ? UI.gold : UI.grey) : UI.white;
         const big = cue === '!' ? 2 : 1;
         const tall = big === 1 ? 10 : 16;
         const w = cue.length * 8 * big - (big === 2 ? 5 : 0);
@@ -1239,6 +1275,12 @@ export class Renderer {
       const st8 = coldStage(sim);
       const shake = st8 >= 3 ? ((shell.uiTick >> 1) & 1 ? 1 : -1) : st8 >= 2 && shell.uiTick % 14 < 4 ? (shell.uiTick & 1 ? 1 : -1) : 0;
       person(...this.heroLook(sim), shake && p.act !== 'walk' ? { ...p, x: p.x + shake } : p, p.hurtT > 0 && !!(shell.uiTick & 2));
+      // Behind something as big as a house, too, they are a shape seen through it.
+      const foes = sim.rs.actors.filter((a) => a.kind === 'enemy' && a.y > p.y && (sim.content.enemies[a.ref]?.spec.size ?? 1) > 1.4 && Math.abs(a.x - p.x) < 12 + 22 * (sim.content.enemies[a.ref].spec.size ?? 1));
+      if (foes.length) {
+        const sp = this.sprite(...this.heroLook(sim), p.dir, p.act, p.act === 'idle' ? (shell.uiTick >> 3) & 3 : p.frame);
+        items.push({ y: p.y + 0.55, draw: () => this.stood(sp, p.x, p.y, p.dir === 'left') }, { y: 995, draw: () => this.shownThrough() });
+      }
       if (outdoors && thawAt(sim) < 3) items.push({ y: p.y + 0.6, draw: () => this.breath(p, shell.uiTick) });
       // Whatever follows the hero rather than being carried keeps at his heel, a few steps behind.
       const heel = Object.keys(p.inv).map((id) => (p.inv[id] > 0 ? sim.content.items[id]?.follows : undefined)).find(Boolean);

@@ -3,7 +3,7 @@
 // one of the carriers' shelters to another, a pass that has been taken back. Nobody gives them: they
 // are come upon. A line is as much as any of them says.
 
-import type { Cond, Content, EnemyDef, HomeFixture, JobsDef, TemperDef } from '../../engine/types';
+import type { Cond, Content, EnemyDef, HomeFixture, JobsDef, TemperDef, Tiding } from '../../engine/types';
 
 const DAY = 9600;
 /** The dragons: to the south, the east and the west. */
@@ -12,12 +12,12 @@ const felled = (kind: string): Cond => ({ flag: `felled.${kind}` });
 
 export const jobs: JobsDef = {
   beasts: {
-    boar: { land: 'tall', name: 'The great boar', prints: 'cloven, and as long as your forearm', head: 'boarhead', sign: 'Something with tusks has been at the trees here, higher up than you can reach.' },
-    icebear: { land: 'broken', name: 'The white bear', prints: 'a bear\'s, and you could sit down in one', head: 'icebearhead', sign: 'There is a hole in the snow here, the shape of something asleep, with room in it for a cart.' },
+    boar: { land: 'tall', name: 'The great boar', prints: 'cloven, and as long as your forearm', head: 'boarhead', sign: 'Something with tusks has been at the trees here, higher up than you can reach.', says: { stirs: 'It is asleep. Its feet are running.', turns: 'It has stopped, and turned round. It will not be doing either of those again.', runs: 'It goes through the middle of everything there is, %w, bleeding.', felled: 'You take its head. The tusks catch on things.' } },
+    icebear: { land: 'broken', name: 'The white bear', prints: 'a bear\'s, and you could sit down in one', head: 'icebearhead', sign: 'There is a hole in the snow here, the shape of something asleep, with room in it for a cart.', says: { stirs: 'It is asleep, with one paw over its nose. You could sit in the paw.', turns: 'It has sat down. It gets up again when it sees who it is.', runs: 'It gets up off the snow all at once, and goes %w, and the snow is red where it was.', felled: 'You take its head. You had not thought a head could weigh that.' } },
     lion: { land: 'bare', name: 'The snow lion', prints: 'a cat\'s, and as wide as a shield', head: 'lionhead', sign: 'Something has sharpened its claws on the rock here, and the rock has had the worst of it.' },
-    redwyrm: { land: 'black', side: 'e', post: 74, name: 'The red dragon', prints: 'clawed, with the snow melted out of every one', head: 'redwyrmhead', sign: 'Something long has been by here, and has set light to a tree with one end of itself.' },
-    palewyrm: { land: 'black', side: 'w', post: 74, name: 'The white dragon', prints: 'clawed, with clear ice in the bottom of every one', head: 'palewyrmhead', sign: 'Everything on one side of here has ice on it a hand thick, and it was not the wind.' },
-    wyrm: { land: 'black', post: 74, name: 'The black dragon', prints: 'clawed, with the snow melted out of every one', head: 'wyrmhead', sign: 'There is a black stripe across the snow here, a cart wide, and it is still warm.' },
+    redwyrm: { land: 'black', side: 'e', post: 74, name: 'The red dragon', prints: 'clawed, with the snow melted out of every one', head: 'redwyrmhead', sign: 'Something long has been by here, and has set light to a tree with one end of itself.', says: { asleep: '%s is asleep here, in a ring, with its chin on its own tail.', stirs: 'Smoke goes up, and stops, and goes up. That is it breathing.', turns: 'It has gone round a rock three times, and put its head on top. It is looking at you.', stands: '%s is here, wound round a rock, looking at you.', runs: 'It goes %w like a river in a hurry, and some of the fire goes out of it on the way.', felled: 'You take its head. You have to stop twice to get your arms round it.' } },
+    palewyrm: { land: 'black', side: 'w', post: 74, name: 'The white dragon', prints: 'clawed, with clear ice in the bottom of every one', head: 'palewyrmhead', sign: 'Everything on one side of here has ice on it a hand thick, and it was not the wind.', says: { asleep: '%s is asleep here. You took it for a drift.', stirs: 'The drift breathes out, and everything near it goes white.', turns: 'It came down where it could, and it is not going up again. It can still turn its head.', stands: '%s is down here, with one wing under it, watching the way you came.', runs: 'It opens its wings, and one of them is torn. It goes up all the same, and away %w, low, and not very straight.', felled: 'You take its head. You have to stop twice to get your arms round it.' } },
+    wyrm: { land: 'black', post: 74, name: 'The black dragon', prints: 'clawed, with the snow melted out of every one', head: 'wyrmhead', sign: 'There is a black stripe across the snow here, a cart wide, and it is still warm.', says: { asleep: '%s is asleep here, and the snow has melted in a ring round it.', stirs: 'Smoke goes up, and stops, and goes up. That is it breathing.', turns: 'It came down where it could, and it is not going up again. It can still turn its head.', stands: '%s is down here, with one wing under it, watching the way you came.', runs: 'It opens its wings, and one of them is torn. It goes up all the same, and away %w, low, and not very straight.', felled: 'You take its head. You have to stop twice to get your arms round it.' } },
   },
   hunt: {
     kill: 'An elk, or a good half of one. Whatever ate the rest left prints: %p. They go %w.',
@@ -46,6 +46,16 @@ export const jobs: JobsDef = {
     stands: '%s is here, with its back to something, waiting for you.',
     turns: 'It has gone as far as it is going.',
     felled: 'You take its head. It fills your arms.',
+    spared: 'You lower your hands, and go back a step, and then another. It puts its head down on the snow, and goes on looking at you.',
+  },
+  heads: {
+    folk: ['They make room for the head first, and then for you.', 'Somebody whistles, two notes, going down.', 'Everybody has a look at what you are carrying, and then at how many of you there are.'],
+    folkDragon: ['Whoever was talking is not talking now.', 'Somebody starts counting the teeth, out loud, and stops.', 'Everybody looks at the head, and then at you, and then at the sky.'],
+    camp: ['They have seen what you are carrying. One of them moves his stool back.', 'The talk round the fire stops, and starts again lower.'],
+    campDragon: ['They have seen what you are carrying. Nobody gets up.', 'A spoon goes into the fire, and nobody goes in after it.'],
+    shown: ['%n walks all the way round it, and does not touch it.', '%n puts a hand up beside one of the teeth, for the size, and takes it away again.', '%n looks at it for some time. "And the rest of it?"'],
+    shownCamp: ['You hold it up. They look at it, and at you, and stay where they are.'],
+    shownDragon: ['You hold it up. It is quiet enough to hear the fire. "I was going anyway," says somebody.'],
   },
   goods: {
     glass: { name: 'window glass', cloth: 'blue', pay: 1.3, catch: 'If you are hit, some of it breaks.', gives: { gold: 14 }, opened: 'You sell the glass to nobody, there being nobody here. There is silver packed in with it.', robbers: 0.3 },
@@ -125,7 +135,7 @@ export const jobEnemies: Record<string, EnemyDef> = {
     kills: 'The white bear puts you under the ice, for later.',
   },
   lion: {
-    ...beast, death: [...beast.death], id: 'lion', name: 'snow lion', nouns: ['lion'], ai: 'wolf', temper: 'lion', reach: 28, hp: 54, dmg: 10, speed: 1.8, run: 2.9,
+    ...beast, death: [...beast.death], id: 'lion', name: 'snow lion', nouns: ['lion'], ai: 'wolf', temper: 'lion', reach: 28, hp: 64, dmg: 11, speed: 1.8, run: 2.9,
     spec: { body: 'lion', size: 1.75, skin: 'fur', hair: 'fur', tunic: 'fur', ...hide },
     look: 'Grey, spotted, and as long as a boat, with a tail as long again. It has not decided about you.',
     notice: 'What you took for a ledge stretches, a leg at a time, and drops to the ground without a sound.',
@@ -133,7 +143,7 @@ export const jobEnemies: Record<string, EnemyDef> = {
     kills: 'The lion carries you up to a ledge, where nobody will disturb either of you.',
   },
   wyrm: {
-    ...beast, death: [...beast.death], id: 'wyrm', name: 'black dragon', nouns: ['wyrm'], ai: 'melee', temper: 'wyrm', reach: 74, girth: 40, scales: 0.6, fearless: true, glances: ['The arrow skids off its scales. It would take a better archer to drive one in.', 'It breaks on the scales, and runs off them. It would take stronger magic than yours.'], hp: 130, dmg: 10, speed: 1, run: 2.8,
+    ...beast, death: [...beast.death], id: 'wyrm', name: 'black dragon', nouns: ['wyrm'], hot: true, ai: 'melee', temper: 'wyrm', reach: 74, girth: 40, scales: 0.6, fearless: true, glances: ['The arrow skids off its scales. It would take a better archer to drive one in.', 'It breaks on the scales, and runs off them. It would take stronger magic than yours.'], hp: 130, dmg: 10, speed: 1, run: 2.8,
     spec: { body: 'wyrm', size: 4.4, skin: 'stone', hair: 'stone', tunic: 'stone', ...hide },
     look: 'Black, winged, and as long as a barn. There is a fire in it: you can see it, between the scales, and all the way up its throat.',
     notice: 'What you took for a ridge of black rock breathes in.',
@@ -150,7 +160,7 @@ jobEnemies.redwyrm = {
   dead: 'The red dragon, dead. Its mane has gone out.',
 };
 jobEnemies.palewyrm = {
-  ...jobEnemies.wyrm, id: 'palewyrm', name: 'white dragon', nouns: ['palewyrm', 'wyrm'], temper: 'palewyrm',
+  ...jobEnemies.wyrm, hot: undefined, id: 'palewyrm', name: 'white dragon', nouns: ['palewyrm', 'wyrm'], temper: 'palewyrm',
   spec: { ...jobEnemies.wyrm.spec, body: 'palewyrm' },
   look: 'White, on two legs and the knuckles of its wings. There is a light in it too, but it is blue, and you are colder for looking at it.',
   notice: 'What you took for a snowdrift unfolds a wing, and leans on it.',
@@ -185,7 +195,7 @@ export const jobTempers: Record<string, TemperDef> = {
     breaks: 'never', again: 0.2,
     moves: [
       { id: 'wyrmbite', sign: ['%a draws back its neck.', '%a opens its mouth, and there is a light on in there.'], answer: 'guard', wind: 14, dmg: 1, open: 14, odds: 3, hold: 3, miss: 'Its teeth meet where you were. Sparks come out.' },
-      { id: 'wyrmtail', sign: ['%a looks along itself, and the far end lifts.'], answer: 'aside', wind: 17, dmg: 1.3, breaks: true, through: true, open: 32, odds: 2, hold: 5, pose: 2, sound: 'swing', hits: 'The far end of the dragon arrives, and you go some way with it.', miss: 'The tail goes by, and takes a tree with it.', taught: TOLD },
+      { id: 'wyrmtail', toss: true, sign: ['%a looks along itself, and the far end lifts.'], answer: 'aside', wind: 17, dmg: 1.3, breaks: true, through: true, open: 32, odds: 2, hold: 5, pose: 2, sound: 'swing', hits: 'The far end of the dragon arrives, and you go some way with it.', miss: 'The tail goes by, and takes the top off a drift.', taught: TOLD },
       { id: 'wyrmbreath', sign: ['%a breathes in, and goes on breathing in.'], answer: 'aside', wind: 21, dmg: 1.6, breaks: true, through: true, open: 40, odds: 4, hold: 12, back: true, gap: 80, pose: 1, sound: 'cast.flame', hits: 'The fire goes over you. You had hair there, a moment ago.', from: 60, to: 134, miss: 'The snow where you stood is gone, and so is some of the ground.', taught: 'When it breathes in, get out of the way, or get in under its chin.' },
     ],
   },
@@ -213,4 +223,10 @@ export const jobFeats: NonNullable<Content['feats']> = [
   { id: 'hauled', name: 'Beast of Burden', points: 10, if: [{ flag: 'hauled' }], did: 'You hauled a sledge from one of the carriers\' shelters to another.', shout: 'You pulled a sledge? By yourself? Can I get on it next time?' },
   { id: 'hauledten', name: 'The Long Rope', points: 25, if: [], count: { flag: 'hauled', n: 10 }, did: 'You have brought in ten loads for the carriers.', shout: 'That\'s ten sledges! I counted! I had to use the other hand!' },
   { id: 'tookback', name: 'Once More, Then', points: 15, if: [{ flag: 'tookback' }], did: 'You took back a pass that had been taken back from you.', shout: 'They took it, and you took it back! Will they take it back again?' },
+];
+
+/** News that goes with the hero from now on. */
+export const jobTidings: Tiding[] = [
+  { id: 'dragon', row: 'You killed a dragon', words: 'dragon wyrm dead killed head teeth fire', if: [{ any: WYRMS.map(felled) }], is: 'there is a dragon dead, out in the burnt country, and it was you', bent: 'there is one dragon fewer, and nobody can say who did it', feel: 'wonder', cares: '#village #steads #farm #folk #wall #reavers' },
+  { id: 'greatbeast', row: 'You brought down a great beast', words: 'boar bear lion beast great head dead killed tusks', if: [{ any: ['boar', 'icebear', 'lion'].map(felled) }], is: 'you tracked a beast as big as a barn, and brought it down', feel: 'wonder', cares: '#village #steads #farm #folk #reavers' },
 ];

@@ -6,17 +6,18 @@ import { thawAt } from './thaw';
 import { greatHands } from './greats';
 import { gainSkill, hasPerk, perkTells } from './growth';
 import { coldBlow, coldBreath, warm } from './cold';
-import { placed } from './heard';
+import { placed, underground } from './heard';
 import { auroraUp } from './rare';
 import { keepStill, letGo } from './magic';
 import { bandOf, holdAt, parseWild } from './frontier';
 import { all, run } from './rules';
+import { depart } from './leave';
 import { PW, footOf } from './scene';
 import { routeTo } from './walk';
 import type { Sim } from './sim';
 import { countryOf } from './works';
 import { beastAI } from './wildlife';
-import { AGAIN, ROOM, answers, beaten, beatenAI, begins, chases, bereft, between, cleared, comesAgain, dashes, demands, flank, handsUp, hemmed, keptOff, leftAlone, letsGo, moveOf, read, scent, shake, shown, solid, stopped, standsOff, taught, temperOf, wasted, wounded, opened, shows, windOf } from './foes';
+import { AGAIN, ROOM, answers, isMan, beaten, beatenAI, begins, chases, bereft, between, cleared, comesAgain, dashes, demands, flank, handsUp, hemmed, keptOff, leftAlone, letsGo, moveOf, read, scent, shake, shown, solid, stopped, standsOff, taught, temperOf, wasted, wounded, opened, shows, windOf } from './foes';
 import type { ActorState, Dir, EnemyDef, Mod, MoveDef, Shot } from './types';
 
 /** Beasts with something to eat again look up from less far off: the thaw has given them back their deer. */
@@ -134,6 +135,13 @@ function knock(sim: Sim, a: ActorState, dx: number, dy: number): void {
 /** How long something struck out of the freezing word's hold takes to come to itself. */
 const LOOSED = 10;
 
+/** One of the dead, off out of the picture: north if there is a way there, or else by the side nearer to it that has one. */
+function onAlong(sim: Sim, a: ActorState): void {
+  const { n, e, w } = sim.room.exits ?? {};
+  const east = !w || (!!e && a.x > PW / 2);
+  depart(sim, [a], () => (n ? { x: a.x, y: sim.scene().walkTop - 8 } : { x: east ? PW + 30 : -30, y: a.y }));
+}
+
 /**
  * Those who hold a pass between them, once one of them is struck: it is a matter for the whole band,
  * at once. (Not where the pass was made by hand, nor in fights set to gentle: there, one at a time.)
@@ -142,6 +150,20 @@ function rouses(sim: Sim, a: ActorState): void {
   const at = a.id.includes(':hold') && !sim.state.flags.gentle ? parseWild(sim.state.room) : null;
   if (!at || holdAt(sim.content, ...at)?.cross) return;
   for (const b of sim.rs.actors) if (b.id.includes(':hold') && b.ai.post > 0 && hostile(sim, b)) [b.ai.post, b.ai.seen] = [0, 1];
+}
+
+/** How far off one of a company sees what is done to another. */
+const SIGHT = 130;
+/**
+ * The same of any others who keep a place together, out in the wild or under it, of whatever sort they
+ * are: nobody stands and watches while the one beside them is struck down.
+ */
+function noticed(sim: Sim, a: ActorState): void {
+  if (sim.state.flags.gentle || a.id.includes(':hold') || sim.content.enemies[a.ref].ai === 'prey' || !(parseWild(sim.state.room) || underground(sim.state.room))) return;
+  const sort = (b: ActorState): string => { const d = sim.content.enemies[b.ref]; return d.undead ? 'dead' : isMan(d) ? 'man' : 'beast'; };
+  const mates = sim.rs.actors.filter((b) => b.ai.post > 0 && hostile(sim, b) && !atPeace(sim, b) && (b === a || (sort(b) === sort(a) && Math.hypot(b.x - a.x, (b.y - a.y) * 2) < SIGHT)));
+  for (const b of mates) [b.ai.post, b.ai.seen, b.ai.spoke, b.ai.pose] = [0, 1, 1, 0];
+  if (mates.some((b) => b !== a)) sim.note(sim.content.fight!.words.roused[sort(a)]);
 }
 
 export function hitEnemy(sim: Sim, a: ActorState, dmg: number, skill: string, kx = 0, ky = 0): void {
@@ -176,6 +198,7 @@ export function hitEnemy(sim: Sim, a: ActorState, dmg: number, skill: string, kx
   // stands, keeps his.
   if (def.ai !== 'archer') a.ai.post = 0;
   rouses(sim, a);
+  noticed(sim, a);
   // The living stagger and lose their swing, but not twice running: having just recovered, a foe
   // keeps its feet for a moment. The dead barely notice blows, and a great foe not at all.
   if (def.ai === 'wight') {
@@ -370,10 +393,12 @@ export function swingHit(sim: Sim): void {
 /** The attack key: a swing, or a loosed arrow if a bow is in hand. */
 export function playerAttack(sim: Sim, at?: string): void {
   const p = sim.p;
-  if (p.act === 'swing' || p.dead) return;
+  if (p.dead) return;
+  if (p.act === 'swing') return void (p.next = { at });
+  delete p.next;
   const w = p.weapon ? sim.content.items[p.weapon] : null;
   if (w?.kind === 'bow') {
-    if ((p.cd.bow ?? 0) > 0) return;
+    if ((p.cd.bow ?? 0) > 0) return void (p.next = { at });
     letGo(sim);
     p.cd.bow = hasPerk(sim, 'quickdraw') ? 8 : 14;
     p.sp = Math.max(0, p.sp - 3);
@@ -778,6 +803,8 @@ function enemyAI(sim: Sim, a: ActorState, def: EnemyDef): void {
       // Somebody standing in the way ahead is gone round, not through.
       const aside = Math.abs(p.x - a.x) < 44 && p.y < a.y + 14 && a.y - p.y < 60 ? (a.x >= p.x ? 40 : -40) : (own - 2) * 14;
       const pace = Math.min(0.35, speed * 0.45) * (0.6 + own * 0.1);
+      // (Caught where there is no way round at all, it goes on regardless: they never stop.)
+      if ((ai.late = (ai.late ?? 0) + 1) > 1800 && parseWild(sim.state.room) && !sim.sentTo()) return onAlong(sim, a);
       // Caught on something (a tent, a trunk), it finds its way round, and then on north.
       if (a.y < (ai.by ?? Infinity) - 0.01) [ai.by, ai.stall] = [a.y, 0];
       else ai.stall = (ai.stall ?? 0) + 1;
@@ -800,6 +827,8 @@ function enemyAI(sim: Sim, a: ActorState, def: EnemyDef): void {
       } else if (a.y > top + 1) moveToward(sim, a, a.x + aside, top, pace, beast);
       // Somebody sent to deal with them finds them still there, however long they stand and watch first.
       else if (parseWild(sim.state.room) && sim.room.exits?.n && !sim.sentTo()) ai.gone = 1;
+      // With a wall across the north of it they turn along the foot of that, and go on.
+      else if (parseWild(sim.state.room) && !sim.sentTo()) onAlong(sim, a);
       else {
         a.act = 'idle';
         a.dir = 'up';
@@ -956,6 +985,7 @@ function enemyAI(sim: Sim, a: ActorState, def: EnemyDef): void {
     }
     const strike = (): void => {
       hurtPlayer(sim, def.dmg * might(a) * (move?.dmg ?? 1) * (0.85 + sim.rand() * 0.3), a.x, a.y, def.kills, a, undefined, move);
+      if (move?.toss && !p.dead) p.slip = { dx: dx >= 0 ? 4 : -4, dy: 0, n: 7 };
       if (move?.chill && !p.dead) warm(sim, -move.chill), (p.sp = Math.max(0, p.sp - 6));
     };
     if (move?.bluff) return shown(sim, a, def, move);
@@ -982,7 +1012,9 @@ function enemyAI(sim: Sim, a: ActorState, def: EnemyDef): void {
     if (ai.atk === windup) {
       // A quick blow turns with whoever it is meant for; a heavy one comes down where they were.
       const quick = move && move.answer === 'guard';
-      if (dist <= reach + (quick ? 14 : 6) && Math.abs(dy) <= (quick ? 13 : 9)) strike();
+      // (And one of something very big only in front of it: whoever is round behind is well out of that.)
+      const before = quick || !def.girth || Math.abs(dx) < def.girth / 2 || dx >= 0 === (a.dir === 'right');
+      if (before && dist <= reach + (quick ? 14 : 6) && Math.abs(dy) <= (quick ? 13 : 9)) strike();
       else if (move) return wasted(sim, a, def, move);
     }
     if (ai.atk >= windup + 5) {
@@ -1141,7 +1173,8 @@ export function updateCombat(sim: Sim): void {
   const fighting = rs.actors.some((a) => hostile(sim, a));
   // A deep wind (a `wind` drunk) brings breath back twice as fast.
   const wind = Number(sim.state.flags.wind ?? 0) > sim.state.tick ? 2 : 1;
-  if (p.act !== 'swing' && !p.blocking) p.sp = Math.min(p.maxSp, p.sp + 0.3 * (1 + worn(sim, 'stamina') / 100) * coldBreath(sim) * wind);
+  // (Standing still to get it back, it comes back faster.)
+  if (p.act !== 'swing' && !p.blocking) p.sp = Math.min(p.maxSp, p.sp + (p.cd.stood > 0 && !p.mdx && !p.mdy && !p.slip ? 0.75 : 0.3) * (1 + worn(sim, 'stamina') / 100) * coldBreath(sim) * wind);
   mend(sim, 1, fighting);
 
   for (const a of rs.actors) {

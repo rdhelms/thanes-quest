@@ -2243,7 +2243,7 @@ function carryOut(sim: Sim, line: string, afoot = false): void {
   // "Pay them to leave", "throw the wolf some meat".
   if (leaveLine(sim, line)) return;
   // "Step aside", "shout at it", "let him go": a fight, by other ways than blows.
-  if (fightLine(sim, line)) return;
+  if (fightLine(sim, line) || greatHands.pack?.(sim, line, afoot)) return;
   // "Tell Asgerd about the register", "say Ragna is buried", "give Dagny's regards to Hild".
   const told = tellLine(sim, line, afoot);
   if (told === null) return;
