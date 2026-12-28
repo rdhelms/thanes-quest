@@ -224,3 +224,29 @@ FEELING: tense, first time tonight. Then annoyed: I dropped my pack to dodge che
 FEELING: out of breath, the game lit up "Raise your guard" with a blue edge while the mark was RED. I took it as advice. The guard didn't hold and I died. If the blue edge isn't advice, don't make it look like advice.
 DIED: "The chief cuts one more notch in the haft of the axe, and has to turn it round to find room." Laughed. Proper Sierra death line. (shot e1-first-death)
 The fight is one man too many on purpose, and I went in at nearly full health with 9 draughts and lost. My fault about two thirds, I'd say.
+
+### 0h55 to 0h58: I pay them off
+
+TRIED: "Try again from Deaf Olaf's Dell" put me back in the camp mouth with full health and the sledge still on its rope. Painless. One wart: the line "You are now level 10. You are longer in the wind than you were" came up again, twenty minutes after I got level 10.
+TRIED: "Think it over" said "Within reach, you could: PAY THE REAVERS". Then a button, "Tell them the news", with "Gorm has taken the robbers in" on the list. Told a robber camp about it. No idea who Gorm is (it's from before my save).
+SAW: "Go? What, from here?" Nobody gets up. "Fifteen silver, and it's yours. We don't get attached."
+FEELING: laughed out loud. The same three men who had just killed me and wanted 334 silver to stop, will leave for 15 if you ask nicely first. Best joke of the night, and a real solution, and it makes the first death worth something.
+DOESN'T FIT: 15 before the fight, 334 in it. Funny once. But now I know every camp costs 15 silver and I have 652, so I'll never fight one again unless I'm bored.
+
+### 0h58 to 1h05: a troll with firs growing on it
+
+FEELING: "Your name has gone ahead of you: you are sung of now." For paying three robbers fifteen silver. Fine, I'll take it.
+SAW: Osk's Rows, big trunks each side, hares, a frozen river winding off. Lovely picture. (shot e1-osks-rows) DOESN'T FIT: "One of the big trees has come down. It lies across half the wood." There's no fallen tree in the picture.
+TRIED: PUT HEARTWOOD ON SLEDGE. "You turn it over twice and learn nothing." I'm dragging a sledge as big as a cow and the game says my pack's too full for a log. That's the obvious thing to try.
+SAW: Grandmother's Ledges. The text says "a mossy rock here, sitting with its arms round its knees" and the PICTURE is a troll the size of a house, asleep as stone, with two little firs growing out of its back. (shot e1-mossy-rock) Nearest thing to "wow" tonight, with the fir-top map. It's just sitting there on the way to somewhere else.
+TRIED: went through its heap of stuff. "There are 51 silver in the kettle. The rock does not say anything." LOOK AT MOSSY ROCK: "It has a very large nose." Perfect. TALK TO ROCK got the stock line, "Things rarely do", and that one deserved better.
+WON: a chest with "a knuckle as big as a loaf, wrapped in a great many cloths". Left the watch-captain's sword behind for it. Don't know what it's for. 721 silver.
+WANT TO: come back after dark and see if it gets up. I won't tonight because of the fish.
+DOESN'T FIT: every ten steps now the bag is full and I get a list of what to drop. In Skyrim I'd have a horse; here I've got a sledge that won't take anything.
+
+### 1h05 to 1h10: wolves I didn't meet, and a second troll
+
+SAW: Thordis's Council, two stones with faces, a cairn "and somebody still comes: there is a sprig of pine laid on top, fresh". Knelt, same words and same blessing as the last ring. That's the second of these, and I skipped the text.
+TOLD: "New perk, Light Foot", "New perk, Fair Dealing". Nobody asked me which perk I wanted. In Skyrim that choice is half the fun. If I get to choose somewhere, the game hasn't told me where.
+SAW: Moon Glass: a fishing hole and a snow hare on the ice, and three wolves on the right. (shot e1-wolves) This is what the sledge note promised, and I need two pelts for the house at Last Fire. Got the bow ready, typed SHOOT WOLF, and I was already on the next screen. N had just kept walking. So the wolves let a sledge of smoked fish go by without lifting their heads, and I missed the fight I wanted.
+DOESN'T FIT: Odd's Rookery, three screens on from the first troll: the same rock, the same two firs, the same heap, "It has a very large nose", "The rock does not say anything". Word for word. (shot e1-second-rock) An hour ago that was the best thing in the game. Now it's a thing the game has a stack of. 49 silver this time instead of 51.
