@@ -243,3 +243,15 @@ The map: when a giant stone face came into view it was drawn on the map at once,
 "The gate in the north is marked on your map." So the story's end is north. I came south. Fine, no hurry.
 DOESN'T FIT: LOOK UNDER THE CAPSTONE gives its weight and never mentions the scratching that's under it. I'd have missed it if I hadn't guessed READ RUNE. (THINK suggests it, after dark.)
 DOESN'T FIT: "Wait out the storm" button on a clear night with moon and stars.
+
+
+### 3:58 The troll
+Kept shots: troll.png, troll-turned-to-stone.png. THE MOMENT.
+I walked one screen south of the table, at night, in heavy snow, a sacred magic word meaning sun fresh in my head and still recharging from when I'd tried it, and there was a troll the height of the screen with trees growing on its back. "A troll. It turns its nose toward you, and the rest of it follows." "It is taller than a house, and there are two small fir trees growing on it. It has pulled up a bigger one to hit you with. The nose comes some way in front of the rest."
+And I knew. Nobody told me. Trolls and daylight, everybody knows that from bedtime. I backed off, let the word come back, 5, 4, 3, and typed SOL. The night went to broad noon for a second, and when it went dark again the troll was a statue with its arm flung up over its eyes. It's still standing there. "For a moment the cloud tears open over you, and it is broad day on the snow, at this hour. Then there are stars in the gap."
+That is a wow, no asterisk. It was set up and paid off inside ten minutes, by me, off the main story, seven screens from home.
+And with my own eyes on it: its hoard is on the ground, "a kettle, a cartwheel, one good boot, a sword. The rock beside it has a nose."
+DOESN'T FIT: the hoard is the most colourful thing in the picture and LOOK never mentions it. I had to click on it with the mouse to learn the word "heap". LOOK AT PILE = "A dead limb hangs by its bark, ready to come down".
+DOESN'T FIT: LOOK, one minute after I turned it to stone, doesn't mention a stone troll the height of the wood.
+DOESN'T FIT: the big gold title "The Giant's Table" came up again on this screen, which isn't the Giant's Table.
+Heartwood here too, which the making list has been asking me for since I got the bow.
