@@ -13,5 +13,12 @@
   // smaller), for /e and for addresses that are not there.
   "assets": { "directory": "./dist", "binding": "ASSETS", "run_worker_first": ["/assets/*"] },
   // Play events, read with Analytics Engine's SQL API: SELECT ... FROM thanes_quest_play
-  "analytics_engine_datasets": [{ "binding": "PLAY", "dataset": "thanes_quest_play" }]
+  "analytics_engine_datasets": [{ "binding": "PLAY", "dataset": "thanes_quest_play" }],
+  // Play events one visit, and one address, may send in a minute. The game sends four, and one more
+  // each time the page is put away; an address may be a whole school or a phone company, so it has
+  // room for a hundred and more playing at once. What is refused is only not counted.
+  "ratelimits": [
+    { "name": "VISIT", "namespace_id": "4101", "simple": { "limit": 60, "period": 60 } },
+    { "name": "ADDRESS", "namespace_id": "4102", "simple": { "limit": 600, "period": 60 } }
+  ]
 }

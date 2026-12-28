@@ -666,6 +666,11 @@ crash reports or Sentry sessions).
   them with the [SQL API](https://developers.cloudflare.com/analytics/analytics-engine/sql-api/),
   for example `SELECT blob2, count(DISTINCT index1) FROM thanes_quest_play WHERE blob1 = 'score'
   GROUP BY blob2`. (Rows are sampled when there are many; weight counts by `_sample_interval`.)
+  The Worker drops anything the game would not have sent (`played` in `worker/play.ts`) and limits
+  how much one visit and one address may send in a minute (`wrangler.jsonc`; the address is only
+  counted against, never kept); what is refused is not counted, and the game does not notice. On
+  2026-12-28, before it did, a probe wrote thousands of false rows. Leave them out with `WHERE
+  length(index1) = 16 AND index1 != 'aabbccdd11223344' AND double1 < 100000`.
 - **Crash reports** go to the Sentry project `thanes-quest`, tagged with the room and the controls,
   without IP addresses or other personal data. A game that could not be saved or loaded is reported
   too, tagged `trouble`. An error whose words begin "Test error" is put in the environment `test`, to
