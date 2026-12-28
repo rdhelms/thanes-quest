@@ -787,3 +787,44 @@ NOTE: reward for getting to the volcano: a bath and a very good look. I'm half a
 - Then the grate OPENED, a great yellow mouth, "breathes in, and the fire in its chest roars". (Shot e4-belly-open.) I had FROST. I've just frozen a lava river with it. CAST FROST INTO ITS CHEST: "Frost feathers over the chest, and creaks, and is only frost." (Shot e4-only-frost.) WHAT. That's the one move the whole dungeon had been teaching me. Promise not kept, and the costliest thing tonight.
 - At half health one of the slag heaps GOT UP. (Shot e4-heap-got-up.) The room before said "it is not easy to be sure which are only heaps". They'd TOLD me. Clever. "Opens the draught. The bars go yellow."
 - Between the two of them, belly open on one side, red mark on the other (shot e4-between-the-two). Fantastic picture. No draughts, a third of my health. So I ran. GO OUT, and it let me. Going to sleep next door and come back.
+
+### 1h20 to 1h28: the Walking Forge again
+
+- Slept, walked back in. He was mended too. Fair.
+- "The Walking Forge opens the draught. The bars go yellow." That sounded like a hint. CAST FROST ON THE BARS: "Frost feathers over the bars, and creaks, and is only frost." So no. The game shouts "the fire! the bars!" and takes nothing for an answer but sword. DOESN'T FIT.
+- (Putting the first entry right: out of the three overhead blows in the first go, one I walked back under, one hit me as I stepped, one I ran from and it still got me. In the second go I found it takes TWO steps, right as he lifts. Then: "The anvil hits the floor, and the floor rings.") One step from a thing that size isn't enough and the only help I got was "Step out of its way", which I had.
+- Then I had the dance: low swing, shield; push, shield; overhead, two steps; belly open, side. And after each one he's wide open. THAT is a fight. I learned it. It's the first fight in four nights I learned rather than survived.
+- The Strike button swings at whatever's nearest and I turned round and hit the lad instead. STRIKE THE WALKING FORGE, typed, hits the one I want. That's typing being better than buttons. Good, though nobody says so.
+- No breath left, a sliver on him, anvil going up over his chimney. I swung anyway. Both landed at once: "The anvil. The whole of the anvil." and "The fire in its chest goes from white to yellow, and from yellow to red, and it sits down against the wall it came out of, and is a forge." I STOOD UP. Third wow of the night, and the biggest of the four nights.
+- He's drawn grey and cold with his chimney out. (Shot e4-is-a-forge.) My extra swing: "It is past minding." (Shot e4-past-minding.) And the lad RAN AWAY. "The clinker is getting away from you as fast as it can."
+- Reward: AN ANVIL HAMMER. "The horn of the anvil, broken off short, with the arm still on it for a handle... there is nothing in the world that likes being hit with it." That's how you do loot. The thing that hit me all night is mine. First thing I've won in this game that I'd boast about.
+- LOOK AT FORGE: "A forge sits against the far wall with its knees up, going cold." KNEES UP. But he'd vanished! The words say he's there and the picture's an empty floor, about a minute after he fell. (Shot e4-forge-gone.) DOESN'T FIT, and what a thing to tidy away. Leave him there for ever.
+- "There is work lying finished in the bottom of the hearth." Was the hammer the work? I think so. Not sure.
+
+## Stopped
+
+At 5h19 on the clock, 1h28 tonight. Level 18, 1314 silver, a quarter of my health, no draughts, standing in the last room of the Old Forge with an anvil on a stick. I stopped because I'd WON something and it was late, which is the best reason I've had in four nights. I never got to the broken castle. It's six screens away and it's what I'd do first tomorrow.
+
+Would I open it tomorrow without being reminded? Yes. No thinking about it. I've a hammer and I haven't hit anything with it.
+
+## Retelling
+
+So you go over the pass and it's a burnt country, everything black with snow on it, and there's a volcano called Grumbler you can have a bath at the foot of. I fought some wolves made of ash and a thing that breathed fire, and I put its fire out with a frost spell, and it went cold in front of me. And past the volcano there's a chimney, just a chimney, standing on its own in the snow with a fire in it. And it has a door in the bottom with rungs going down.
+
+And down there it's a FORGE. An enormous one, nobody in it, the fire still going. There's a bellows the size of a boat pumping away on its own with something rattling in the end, so I hung off the rope, and it coughed out a bag of silver, and then two men made of hot coals came up the stairs to see who was working. Then there's a river of lava across the floor, and I thought, well, I've got ice. And I froze it. And I walked across it. Nobody told me to. I used the anvil on my sword. I fought three of the coal men and they killed me and buried me in ash "so that you will keep in". And then in the last room there's this stove against the wall. Bit crooked. With feet.
+
+And it got up. It hits you with an anvil. "The anvil. The whole of the anvil." It opens its belly and breathes fire at you. Halfway through, one of the slag heaps gets up to help. I ran, had a sleep, came back, learned how it fights, and I got it on my last breath with the anvil coming down on my head. And it sat down with its knees up and it was just a stove. And I've got its anvil. On a stick.
+
+### Against the bar
+
+Nearest to wow: the Walking Forge, start to finish. Close second, walking over the lava I'd frozen. Those two I would bring up at work.
+
+Furthest from it: standing in front of the Walking Forge with its belly wide open, casting frost into it, and being told it "is only frost". Before that, "It could not be any colder", about a fire. And the white hart bowing word for word the same as last night, before I ever got near the chimney.
+
+What stays with me: "it sits down against the wall it came out of, and is a forge."
+
+### Three lines
+
+- Best: the Walking Forge. A place that taught me something in every room and then gave me a monster made of the place.
+- Worst: frost into the open furnace is "only frost". The one clever thing the whole dungeon points at, and it doesn't count.
+- Would I want the next evening? Yes, and it's the strongest yes of the four.
