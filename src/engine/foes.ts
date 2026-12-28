@@ -541,7 +541,7 @@ function shout(sim: Sim): void {
 
 /** Is there a torch alight in the hand, or one that could be? */
 const burning = (sim: Sim): boolean => until(sim, 'torch');
-const canTorch = (sim: Sim): boolean => burning(sim) || ((sim.p.inv.torch ?? 0) > 0 && !!sim.state.flags['hearth.lit']);
+const canTorch = (sim: Sim): boolean => burning(sim) || ((sim.p.inv.torch ?? 0) > 0 && (sim.afield() || !!sim.state.flags['hearth.lit']));
 
 function torch(sim: Sim): void {
   const w = words(sim);
@@ -754,7 +754,7 @@ const SAID: [RegExp, (sim: Sim) => void, 'fight' | 'knees'][] = [
   [/^(?:stand|stay|hold|keep)(?: (?:your|my|the) ground| still| firm| fast| put)?$|^(?:wait|don't move|do nothing|breathe|catch (?:my|your) breath|get (?:my|your) breath(?: back)?)$/, (sim) => sim.note(words(sim).stands), 'fight'],
   [new RegExp(`^(?:back|walk|step|move|edge|go) (?:away|off|back|backwards?)(?: slowly)?${WHO}$|^(?:retreat|withdraw)$`), backAway, 'fight'],
   [new RegExp(`^(?:shout|yell|scream|roar|bellow|growl|howl)${WHO}$|^(?:make (?:a )?(?:lot of )?noise|scare (?:it|them|him|her)(?: off| away)?|look big|wave (?:my |your )?arms)$`), shout, 'fight'],
-  [/^(?:wave|swing|thrust|brandish|use|hold up|light|show|shake)(?: (?:the|a|my))? (?:burning |lit )?torch(?: .*)?$/, torch, 'fight'],
+  [/^(?:wave|swing|thrust|brandish|use|hold up|show|shake)(?: (?:the|a|my))? (?:burning |lit )?torch(?: .*)?$/, torch, 'fight'],
   [/^(?:throw|toss|give|feed|chuck|leave|drop|offer) (?:(?:it|them|him|the wol(?:f|ves)|the bear|wol(?:f|ves)) )?(?:the |some |a |my )?(?:strip of |haunch of )?(?:smoked )?(?:meat|venison|haunch|hare|fish|char|ptarmigan|bird|food)(?: .*)?$/, throwMeat, 'fight'],
   [/^(?:yield|surrender|give (?:up|in)|submit|give (?:them|him|her) (?:the |my |some |half my |\d+ |all my )?(?:silver|money|purse|gold)|pay (?:them|him|her|the .*)|(?:throw|put) down (?:the |my |some )?(?:silver|money|purse))$/, giveIn, 'fight'],
   [/^(?:(?:get|put|stand with) )?(?:my |your )?back (?:to|against) (?:the |a |that |something)?.*$|^(?:take cover|hide)(?: behind .*)?$|^get behind .*$/, takeCover, 'fight'],
