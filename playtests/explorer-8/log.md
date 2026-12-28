@@ -533,3 +533,36 @@ TRIED: CLIMB THE TOWER: "You find one hold, and then a second with ice in it, an
 DOESN'T FIT: the steel longsword: "Odd is quietly proud of it." Who's Odd? If Odd's a smith somewhere, Odd didn't make this for three bandits up a mountain. Sounds like a shop label that's fallen off.
 GOT: is it better than my watch-captain's sword? No idea. Nothing tells me. In Skyrim there's a number.
 DOING: claimed it. "The walls are up already. That is the good thing about a fort." New words for a fort, good.
+
+### 0h28 to 0h30 tonight: morning at Windward (shot e3-ribs-map)
+
+DOESN'T FIT: in my own fort with a fire burning in the yard, SLEEP: "Lie down out here without a fire and you would not get up. For a bed, the inn has one." There's the fire! And what inn? I had to walk over and stand next to it. Then "Something comes to the edge of the light once, and looks, and goes away again." Better.
+SAW: the map calls it a palisade with a green flag. It's a stone tower with a red one. DOESN'T FIT, only a little.
+SAW: last night LOOK said "a row of white posts, bent over all one way" to the south-west. On the map somebody's drawn a whacking great skeleton there. So I know it's ribs before I've walked a step. The words were being clever and the map gave it away. I wish it had drawn posts. I'm still going, of course I'm going. It says 2 south, 3 west.
+
+### 0h30 to 0h31 tonight: Blind Bath (shot e3-bear)
+
+SAW: a white bear on the ice, with amber lying behind it, and a box frozen into a hump: "It must be visible for miles, to anybody with a reason to be here."
+TRIED: THROW MEAT TO THE BEAR, off my own bat because it worked on the sleeping one two nights ago: "The bear looks at it, and at you, and goes after it in its own time, and lies down over it a good way off. It will be back, but not before tomorrow." Then SOL on the ice and the box is mine. Beautiful little screen, that: three things to do and none of them's a fight unless you want one. This is what I play these for.
+DOESN'T FIT: "lies down over it a good way off". It's stood up, right next to me.
+DOESN'T FIT: there's a button here saying "Build up the outpost". The outpost's next door.
+
+### 0h32 to 0h34 tonight: the Forgotten Folly (shot e3-folly-dead)
+
+SAW: the dead again, four of them, walking north with snow on their shoulders. Same sentence as last night, "and have not looked round at you". It still works, because it's not a place, it's something going on. They walked right round me. Where are they GOING? That's twice. I'd follow them one night.
+SAW: my tower's on the skyline from here, a proper black tooth in the right place. Very good, that.
+DOESN'T FIT: LOOK: "Just to the north-east is Crow Hold". North-east is my fort. The map says WINDWARD in capitals. Nobody's told the words it changed hands.
+
+### 0h34 to 0h41 tonight: Hogni's Brake, the barrow (shot e3-barrow-door)
+
+SAW: "A dead walker is close by, going north, and has not seen you. You stand still and let it go by." It made me stand still. I liked being told I'd done the sensible thing.
+SAW: Hogni's Brake. WATCH THE HARE is a button, and it's a proper little bit of nature: "it goes the same ways every night. A snare set on its run would take it."
+DOESN'T FIT: big one. LOOK: "Pines, close together, and dark between the trunks." There isn't one tree on the screen. Not one! It's a bare white slope. Then SOL: "it is noon under the pines, and the snow on every bough goes soft and slides... the wood stops dripping on you." HIT PINE gives me snow down my neck. The words are stood in a forest and I'm stood in a field.
+SAW: "A long low mound lies across the snow, too straight along the top for anything the wind made." Good. That's how you hide something. (It's drawn as a round hump, mind, but I got it.)
+TRIED: DIG IN THE MOUND. "The best part of an hour, and nothing but snow and frozen turf, until at the high end your fingers find stone cut square: a lintel." YES. I found that. Nobody sent me. The picture changes and there's a door in the hill.
+TRIED: PUSH SLAB: "It does not move for pushing. A lever would shift it, in time: a stout pole, and something to cut one with. Or a word that pushes." Clear enough. 
+TRIED: CUT A POLE FROM A PINE, hit the tree. CHOP DOWN A TREE, hit the tree. CUT WOOD, snapped a stick. So a longsword won't cut a pole.
+DOESN'T FIT: PRY SLAB WITH SWORD: "The game does not know the word 'pry'." LEVER SLAB WITH SWORD: "The game does not know the word 'lever'." It told me two minutes ago that a LEVER would shift it!
+TRIED: CAST FROST ON SLAB: "It has been colder." Read the blue tome (it's the frost one). SOL. Nothing.
+So I want an axe, and there isn't one on me, and I don't know where one is. No shops up here. It costs me the best-looking door of the night. It's fair, and it's a pain. Would I look it up? I looked at the thing for a minute and decided no: it's TOLD me the answer. I just haven't got one. What I'd want online is "where's the nearest axe", and that's not a clue, that's a shopping list.
+TOLD: an axe and a pole, or "a word that pushes", opens the barrow at Hogni's Brake.
