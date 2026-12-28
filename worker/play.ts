@@ -41,12 +41,29 @@ export interface Point {
 export const MAX_BEATS = 60;
 export const MAX_BYTES = 16384;
 
+/** More renown than there is in the game many times over: a beat that claims it was not played. */
+const MOST_RENOWN = 1e5;
+/** The only moments that say what they were about. (A game begun again says so, as `start`.) */
+const ABOUT: readonly string[] = ['start', 'room', 'score', 'died'];
+
+/**
+ * Is this a moment as the game itself sends one (`beat` in src/stats.ts)? Every one says where the
+ * player stood and carries every count, and has done in every build there has been.
+ */
+const played = (x: Beat): boolean =>
+  (EVENTS as readonly string[]).includes(x?.e) &&
+  !!word(x.room) &&
+  [x.score, x.min, x.typed, x.unparsed, x.offered, x.pointed].every((n) => typeof n === 'number' && n >= 0) &&
+  x.score! < MOST_RENOWN &&
+  (x.d === undefined || ABOUT.includes(x.e));
+
 const word = (s: unknown): string => (typeof s === 'string' && /^[a-z0-9._:-]{1,48}$/i.test(s) ? s : '');
 const num = (n: unknown, max = 1e6): number => (typeof n === 'number' && Number.isFinite(n) ? Math.max(0, Math.min(max, n)) : 0);
 
 /**
- * The rows a batch becomes, or none if it is not one. Anything not on the list is dropped, and
- * every string must be a short identifier: there is no room in a row for anything a player typed.
+ * The rows a batch becomes, or none if it is not one. Anything the game would not have sent is
+ * dropped, and every string must be a short identifier: there is no room in a row for anything a
+ * player typed.
  *
  * Blobs: event, detail, room, controls, country. Doubles: score, minutes, typed, unparsed,
  * offered, pointed. Index: the visit.
@@ -59,12 +76,12 @@ export function points(body: string, country = ''): Point[] {
   } catch {
     return [];
   }
-  const visit = word(b?.v);
-  if (!visit || !Array.isArray(b.beats)) return [];
+  const visit = b?.v;
+  if (typeof visit !== 'string' || !/^[0-9a-f]{16}$/.test(visit) || !Array.isArray(b.beats)) return [];
   const controls = b.touch ? 'touch' : 'keys';
   const where = /^[A-Z]{2}$/.test(country) ? country : '';
   return b.beats.slice(0, MAX_BEATS).flatMap((x): Point[] => {
-    if (!x || !(EVENTS as readonly string[]).includes(x.e)) return [];
+    if (!played(x)) return [];
     return [{
       indexes: [visit],
       blobs: [x.e, word(x.d), word(x.room), controls, where],

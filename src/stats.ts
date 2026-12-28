@@ -99,13 +99,18 @@ export const report = (what: string, error: unknown): void => (crash ? crash.cau
 /** Send a player's words (see crash.ts): true once they are taken, false if they could not be sent. */
 export const sendFeedback = async (shell: Shell, touch: boolean, message: string, email: string): Promise<boolean> => (await fetched())?.sendFeedback(shell, touch, message, email) ?? false;
 
+const minutesOf = (shell: Shell): number => Math.round((shell.played * TICK_MS) / 6000) / 10;
+
+/** A moment as it is sent. The server drops one that lacks any of this (`played` in worker/play.ts). */
+export const beatOf = (shell: Shell, { e, d }: Pick<Beat, 'e' | 'd'>): Beat => ({ e, d, room: shell.sim.state.room, score: shell.renown, min: minutesOf(shell), ...shell.tally });
+
 /** The anonymous play statistics (see the README): a beat for each moment worth counting. */
 export function startStats(shell: Shell, touch: boolean): void {
   const allowed = (): boolean => !declined(shell);
 
   const visit = Array.from(crypto.getRandomValues(new Uint8Array(8)), (b) => b.toString(16).padStart(2, '0')).join('');
-  const minutes = (): number => Math.round((shell.played * TICK_MS) / 6000) / 10;
-  const beat = (e: Beat['e'], d?: string): Beat => ({ e, d, room: shell.sim.state.room, score: shell.renown, min: minutes(), ...shell.tally });
+  const minutes = (): number => minutesOf(shell);
+  const beat = (e: Beat['e'], d?: string): Beat => beatOf(shell, { e, d });
   let queue: Beat[] = [beat('open')];
   // Each room and each score once a visit: how far people get, not how often they pace about.
   const once = new Set<string>();
