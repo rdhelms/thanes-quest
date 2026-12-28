@@ -626,7 +626,7 @@ Costliest first. (K) = kind: words vs picture, said vs done, repeat, rule, contr
 2. **The same vault.** Fallen Ward, 5:32 to 5:35, against the first crypt, 1:07 to 1:36. (repeat) Same cistern, chain and paragraph ("the roar goes on down, floor after floor..."), then the same guardroom. Cost: I walked out at full health, and at 8:19 and 8:22 walked past two more trapdoors ("the snow lies flatter and squarer in one place than anywhere else", twice, word for word). Shot: second-cistern.
 3. **Loot stops at the first wall.** Everywhere south. (rule) Past the fourth wall, under ice I'd fought two of the dead for: "Two twists of dried crowberries, and two reed roots tied together with a thread." The longship: nails, cloth, 42 silver. An eagle's chest: smoked meat, 26 silver. Same sword from 1:53 to the end, same bow from 0:26. The exceptions are the best things out there: SOL, Ward, Frost, star-iron. Shots: wave-horse, cinder-tower-walkers.
 4. **The same bandits in the same hut.** 6:50, 7:09, 8:10, 8:15. (repeat) "This roof's ours... and we're not sharing it", word for word twice; same price, same box on the lawn holding more than they'd just taken to leave (75 silver, then 32). Cost: it spoiled Eight Silver after the fact. Shots: bandit-hut, second-bandit-hut.
-5. **Level numbers.** Notch "nearer level 13. You are level 7", Howling Pass "17... 9", Thieves' Gate "21... 11", and the death message at 6:13. (rule, tone) Wrong three times out of three as a warning at the wall itself, and it breaks the spell each time. It was right about the ground past the fourth wall. Shot: level-13-warning.
+5. **Level numbers.** Notch "nearer level 13. You are level 7", Howling Pass "17... 9", Thieves' Gate "21... 11", and the death message at 6:13. (rule, tone) I fought through the first two gaps well under the number and paid my way through the third, so at the wall itself it told me nothing true, and it breaks the spell each time. It was right about the ground past the fourth wall. Shot: level-13-warning.
 6. **Drop your pack, then pick up seventeen things.** Howe-king, 3:12. (rule) About 8 minutes. TAKE PACK, TAKE ALL, PICK UP EVERYTHING all refused.
 7. **Enemies queue.** Toll-House boss sat on his chain while two men died (shot: reaver-still-sitting); the Notch chief died while his archer watched; five wolves in Howling Pass came one at a time. (said vs done) Cost: no pass ever felt like a pass.
 8. **A wolf stuck in the rock.** Howling Pass, 6:31 to 6:40. (said vs done) It couldn't be hit from beside it, didn't attack, and the gap stayed shut: "They will not let you by... something with teeth is there first", with nothing in the gap. Killed at last by arrow from one spot. About 9 minutes. Shots: wolf-in-the-rock, pass-will-not-open.
@@ -657,3 +657,33 @@ Costliest first. (K) = kind: words vs picture, said vs done, repeat, rule, contr
 ### TOLD that was false or never checked
 False or wrong: "somebody nearer level 13 / 17 / 21", as above. "What saw you back there has come on after you, following your track" (6:00): nothing came.
 Never checked: the black hill with smoke (two or three screens off when it stopped); the crypt alcove that "wants a spring"; the stone by the old watchtower; the stone on the bare ridge; the Ferry man who buys skins; the kettle-or-helmet cairns; the Gate in the north; ravens over a gap by Bent Bay; the painted pole with a bell; the sledge under the ice; the stone circle north of the Notch; the broken tower north-west of the Ribs; whether the bottle mends the girl.
+
+
+## Puzzles
+In order. "Fair" means I could have known.
+1. **Toke's wolves / Ash.** Heard from Halla and Toke. CALL ASH. Fair, and the best kind.
+2. **Gorm's grain.** OFFER THEM WORK, carried words back and forth. Fair. Knocked: it answered as if I'd offered silver I didn't have.
+3. **Box in the ice** (first of several). Lit a fire against it. Fair. By the third I was going through the motions, until SOL did it.
+4. **The cistern.** Pulled the chain, crossed, understood too late what I'd done below. Fair and excellent.
+5. **The drowned hall.** CLEAR DRAIN. Fair. The game should know "whirlpool".
+6. **The guardroom.** Pillar between me and the bowman. Fair, hard at level 1 to 3. It should have taken SHOUT to draw them, and SNEAK.
+7. **The dead captain.** Wanted to relieve him. Not possible that I found: RELIEVE, SAY YOU ARE RELIEVED, SALUTE, STAND DOWN. Fought. The fight was fair, the refusal wasn't.
+8. **The mound.** Two people and a cairn pointed there; dug, needed a lever, fetched the hatchet. Fair. It should have taken CUT A POLE.
+9. **The unworn flagstone.** Went round it. Fair, and lovely.
+10. **The howe-king.** Knelt, then had to fight. The kneeling should have counted for something. It should have taken PUT STONE ON THE KING.
+11. **The last keeper's name.** Finished it. Not really a puzzle, best room in the game.
+12. **The Toll-House.** Fought three. Fair, too easy. (I could have paid, and there was another notch.)
+13. **The Giant's Table.** "IT SHOWS ITSELF WHEN THE SUN IS GONE." Waited for dark. Fair if you think to READ RUNE; looking under the stone didn't mention it.
+14. **The troll.** SOL at night. Fair, no hint, everyone knows trolls. Best puzzle out here.
+15. **Thieves' Notch.** Fought the chief. Fair, close.
+16. **The snow bear.** Threw it my dinner. Fair, there was a button.
+17. **The white bear.** Tracks, then blood. Fair. Tried TOUCH, SNEAK, TALK, MEND first; TOUCH and MEND got real answers.
+18. **The pikes.** Killed one, died to the other. Fair: the ice darkens, the pack makes you slip, and I'd been warned by the shape under the ice.
+19. **Howling Pass.** Bow, one wolf at a time. Not fair to the wolves, and the last one was a bug.
+20. **The arch in the storm.** Sat it out. Fair, and it cost me.
+21. **Bandits in huts.** Paid. Fair, funny once.
+22. **The eagles.** Bow, and stepping aside when "the shadow stops". Fair, told in one LOOK. Too easy if you just keep shooting.
+23. **The heaped stones / behind the waterfall.** MOVE THE STONES, LOOK BEHIND ICE. Fair to anyone who types, and invisible to anyone who doesn't.
+24. **Thieves' Gate.** Paid all of it, got half back for my name. Fair; haggling should work.
+25. **The frozen dead by the tower.** SOL, step back, shoot. Fair, and properly dangerous. Too long.
+Never needed the hint book.
