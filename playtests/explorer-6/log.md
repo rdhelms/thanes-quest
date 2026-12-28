@@ -163,3 +163,13 @@ Also a blessing: "something comes into your arms and shoulders that was not ther
 DOESN'T FIT: I got the blessing by typing READ STONES (they have letters on them in the picture). It made me kneel and pray. LOOK AT RUNES describes the cairn and never mentions letters you can plainly see on four tall stones.
 DOESN'T FIT: the only buttons here were Look around, Map, bow, Make a fire. A button player would walk past the wishes AND the blessing.
 Also made snowshoes: "You go faster over open country, and no storm costs you a step." An hour's work and an armful of wood. That's a going-further tool, exactly what I want.
+
+
+### 2:45 The mound on the Wide Shoulder
+Two people and a cairn pointed here. It's a long low bump in fog and the game told me the high end faces south "as if it were meant to face the sun", and that it "wants digging for". DIG MOUND: "at the high end your fingers find stone cut square: a lintel. Under it, a door, with a slab in it." Then the picture redrew with a proper stone tomb door in the snow. That's how you do a dungeon entrance: I found it, I dug it out, I opened it. Needs a lever, "a stout pole, and something to cut one with". My hatchet was in the chest at home, because the game let me decide to leave it. Fair. Walked back for it (patched my roof while there: "It is not handsome. The sky stops coming in.").
+DOESN'T FIT: having been told I need "a stout pole", CUT A POLE = "The game does not know the word pole." LEVER THE SLAB gave me the room description. USE FIREWOOD AS LEVER: doesn't know "as". OPEN DOOR with a hatchet in the bag does the whole thing by itself. So the thinking bit was mine and the game wouldn't take it from me.
+DOESN'T FIT: CUT A POLE WITH SWORD = "You hit the sword. It rings, a long clear note, and something a good way off stops to listen."
+DOESN'T FIT: GO TO THE WIDE SHOULDER, an hour after I'd stood there and dug it out: "The Wide Shoulder lies two ridges west." and I don't move. GO TO MY HUT walks me there. No idea what the rule is.
+DOESN'T FIT: a second cairn stands at the mound itself and points north-east with the same "little helmet. Or a kettle". So was the first cairn pointing here at all? Unclear.
+Live world bit: a fox stalked and took a hare while I was reading the cairn. "The fox comes down on the hare before it can get going, and that is that."
+Now Chilled from an hour of levering. Good, there's a cost.
