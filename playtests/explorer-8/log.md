@@ -675,3 +675,18 @@ And there's one gap in the cliff and it's full of thieves who want every coin I'
 Best: I bowed to a white stag and it bowed back. (The burnt country through the pass is right behind it.)
 Worst: the second cellar being the first cellar. Then not being able to pick up my own pack with my life in it.
 Next evening: yes. I've a lump of star to get made into something.
+
+---
+
+# Evening 4 (level 15, clock starts 3h51)
+
+Server and browser started again, evening-4 save loaded. "Continue: The Silent Quorum, 493 renown", level 15. Right one.
+
+### 0h00 to 0h05: the Silent Quorum (shots e4-start, e4-map-start, e4-cinder-country)
+
+SAW: black burnt ground, bare trees, a ring of stones, three smokes on the skyline. Different colour from the last three nights straight away. Good.
+SAW: "The wind drops as you come near, the way talk stops in a room." Lovely.
+DOESN'T FIT: the map's got a fallen star on it, two screens off. Last night's star was the best thing in the best hour I've had here. There's more than one? How many stars fell? If there's a star in every burnt bit it's not a star, it's a rock with a light on.
+TRIED: same trick as last night. SOL in the ring: word for word "throw their shadows inward, every one of them, to the cairn in the middle." OPEN CAIRN: "There is nothing about the cairn to open or shut." That's the same ring with another name, and it's the same nothing in it. Three more rings on this map.
+SAW: the bag's nearly empty tonight and I can carry 57. 5 draughts, NO FOOD, one log. The quest is still the girl and the bottle, a long way north-west. She's been waiting four nights. Nobody's in a hurry, so I'm not.
+SAW: climbed up. "Some way south-east, a black hill with smoke coming out of it." And the map draws itself in: THE CINDER COUNTRY, with a volcano. That's my evening planned in one line. This is what this game does best.
