@@ -94,3 +94,23 @@ describe('a game saved when the walls ran straight', () => {
     }
   });
 });
+
+describe('a game saved when there was an undercroft under every tower', () => {
+  it('is taken up above ground, and finds what is under the far ones untouched', () => {
+    const far = 'vault_-12_4';
+    const was = game();
+    delete was.state.flags.under;
+    Object.assign(was.state.flags, { [`${far}.slain`]: true, [`${far}.goods`]: true, [`${far}_2.box`]: true, 'vault_1_1.slain': true });
+    // The seventh floor of it, that is not there now, with a thing put down on it.
+    was.state.room = `${far}_7`;
+    was.state.rooms[was.state.room] = { actors: [], gone: [], shown: [], dead: [], shots: [], ground: [{ item: 'potion', n: 1, x: 100, y: 130 }] } as never;
+    const sim = new Sim(content, { behaviours, saved: structuredClone(was.state) });
+    expect(sim.state.room).toBe('wild_-12_4');
+    expect(sim.rs.ground?.map((g) => g.item)).toEqual(['potion']);
+    expect(Object.keys(sim.state.flags).filter((k) => k.startsWith(far))).toEqual([]);
+    // Only once, and only there.
+    expect(sim.state.flags['vault_1_1.slain']).toBe(true);
+    sim.state.flags[`${far}.slain`] = true;
+    expect(new Sim(content, { behaviours, saved: structuredClone(sim.state) }).state.flags[`${far}.slain`]).toBe(true);
+  });
+});

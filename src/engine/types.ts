@@ -1217,6 +1217,8 @@ export interface FartherDef {
   greats: Record<string, [string, number][][]>;
   /** What was left behind in an empty house: for LOOK, how it is drawn, and as a thing to look at and to take. */
   huts: Record<FarLook, { look: string; props: PropDef[]; nouns: string[]; x: number; y: number; thing: string; give: [string, number][]; took: string }[]>;
+  /** How the inside of a house is finished there, till it is done up some other way: which of its `floor` and `walls` it is. */
+  dress: Record<FarLook, { of: 'floor' | 'walls'; layer: string; ramp?: RampName; look: string }>;
   /** What is called out by whoever keeps a house, a ruin or a camp. */
   keep: { roof: string[]; ruin: string[]; camp: string[] };
 }

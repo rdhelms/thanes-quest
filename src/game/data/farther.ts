@@ -104,6 +104,12 @@ export const farther: FartherDef = {
       [['ironarrows', 12], ['smokedmeat', 3]],
     ],
   },
+  dress: {
+    tall: { of: 'floor', layer: 'planks', look: 'The floor is laid with split pine from end to end. There was no shortage of it.' },
+    broken: { of: 'floor', layer: 'twigs', look: 'Reeds are strewn on the floor, a hand deep, as they are in every house by the meres.' },
+    bare: { of: 'walls', layer: 'hangings', ramp: 'grey', look: 'Grey felt, with horses worked into it, hangs right round the walls to keep the wind out, and now and then it breathes.' },
+    black: { of: 'walls', layer: 'boards', look: 'The walls are boarded, and every nail-head in them has been covered with clay, so as not to be touched when they are hot.' },
+  },
   huts: {
     tall: [
       {
@@ -155,7 +161,7 @@ export const farther: FartherDef = {
         nouns: ['pellet'], x: 214, y: 138, thing: 'Grey pellets, each as big as a loaf, under the place where the nest comes over the edge of the bed; and feathers, some of them as long as your arm.', give: [['pinion', 1], ['feather', 3]], took: 'You leave the pellets, and go through the nest. One great pinion, and three good bunches of feathers.',
       },
       {
-        look: 'A shield hangs over the hearth with a dent in the middle of it as big as a fist.', props: [{ t: 'shield', x: 170, y: 42, r: 9 }],
+        look: 'A shield hangs over the hearth with a dent in the middle of it as big as a fist.', props: [{ t: 'shield', x: 170, y: 42, r: 9, z: 97 }],
         nouns: ['shield'], x: 170, y: 116, thing: 'A round shield. The dent has a little iron left in the bottom of it, black, and pitted like an orange.', give: [['shield', 1], ['stariron', 1]], took: 'You lift the shield down, and what made the dent drops out of the back of it, on your foot. It is star-iron. It has come a long way to do that.',
       },
       {
@@ -185,8 +191,8 @@ export const farther: FartherDef = {
         nouns: ['pot'], x: 240, y: 128, thing: 'Clay pots, by the kegs, and a stone on every lid. One of the stones is warm.', give: [['cinderheart', 1], ['firearrows', 6]], took: 'Ash; ash; six fire arrows, points down; ash; and in the last one a cinder-heart, still going. You put its lid back on before you pick it up.',
       },
       {
-        look: 'A black rock as big as a sheep stands in the middle of the floor, and the floor is burnt all round it. It did not come in by the door.', props: [{ t: 'boulder', x: 208, y: 136, r: 11, seed: 4, ramp: 'ink' }],
-        nouns: ['boulder'], x: 208, y: 138, thing: 'It is glass right through. It has cracked in the cold, and there are pieces standing out from it that would come away in the hand.', give: [['blackglass', 4]], took: 'Four pieces come away. The rest of it says, in a small clear voice, that it would sooner stay as it is.',
+        look: 'A black rock as big as a sheep stands in the middle of the floor, and the floor is burnt all round it. It did not come in by the door.', props: [{ t: 'boulder', x: 206, y: 144, r: 19, seed: 4, ramp: 'metal' }],
+        nouns: ['boulder'], x: 206, y: 146, thing: 'It is glass right through. It has cracked in the cold, and there are pieces standing out from it that would come away in the hand.', give: [['blackglass', 4]], took: 'Four pieces come away. The rest of it says, in a small clear voice, that it would sooner stay as it is.',
       },
       {
         look: 'Meat hangs in the rafters, black, and as neat as washing.', props: [{ t: 'hang', x: 130, y: 22, h: 4, v: 'meat' }, { t: 'hang', x: 146, y: 22, h: 6, v: 'meat' }],

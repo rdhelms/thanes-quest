@@ -100,11 +100,14 @@ function hearthRoom(c: Content, X: number, Y: number, out: [number, number]): Ro
   // In the far countries whoever it was left something behind that is found in that country only, until it is taken, or the house is somebody's again.
   const huts = built ? undefined : c.frontier!.farther?.huts[countryAt(c, X, Y)?.look ?? 'tall'];
   const behind = huts && countryAt(c, X, Y)?.look ? huts[mix(X, Y, c.frontier!.seed, 1217) % huts.length] : undefined;
+  const finish = behind && c.frontier!.farther!.dress[countryAt(c, X, Y)!.look!];
+  const bare: Cond[] = finish ? [not(THEIRS), not(H(finish.of))] : [];
   const there: Cond[] = [...NOBODYS, not({ flag: `left.${id}` })];
 
   const bed = (ramp: string): PropDef => at({ t: 'boxbed', x: 221, y: FL, w: 48, h: 66, ramp } as PropDef);
   const when: NonNullable<RoomDef['scene']['when']> = [
     // The walls and the floor.
+    ...(finish ? [{ if: bare, layers: [{ t: finish.layer, floor: FL, from: 24, ...(finish.ramp ? { ramp: finish.ramp } : {}) } as LayerDef], ...(finish.of === 'walls' ? { props: cover('', finish.ramp) } : {}) }] : []),
     { if: [H('floor', { is: 'boards' })], layers: [{ t: 'planks', floor: FL }] },
     { if: [H('floor', { is: 'twigs' })], layers: [{ t: 'twigs', floor: FL }] },
     { if: [H('walls', { is: 'boards' })], layers: [{ t: 'boards', from: 24, floor: FL }], props: cover('') },
@@ -225,6 +228,7 @@ function hearthRoom(c: Content, X: number, Y: number, out: [number, number]): Ro
     itemActs: bag(c, h, true),
     lookParts: [
       { if: NOBODYS, look: built ? t.lookEmpty : left },
+      ...(finish ? [{ if: bare, look: finish.look }] : []),
       ...(behind ? [{ if: there, look: behind.look }] : []),
       ...(theirs ? [{ if: [THEIRS], look: t.livesHere.replace('%s', c.chars[theirs.site.who].name) }] : []),
       { if: [MINE], look: t.lookChest },

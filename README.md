@@ -335,7 +335,8 @@ the game:
 - **Vaults.** Ruined towers have dark vaults under them: take a light. Some hold trinkets, which
   are worn one at a time. The stair goes on down: six to eight levels more, where what is done on one
   tells on the others (water let out at the top fills the bottom), a wind that takes a torch, and
-  silver by weight. The thaw makes another place of it.
+  silver by weight. The thaw makes another place of it. Under the towers of the four far countries it is another place altogether, one to
+  each country: the Rootway, the Drowned Hall, the Wind Stair and the Old Forge (`src/game/data/deepfar.ts`).
 - **Under the ground.** Now and then in the wild there is a way down to be found and opened: a
   barrow, an old mine, a cellar under a fallen house. Below are five to eight dark rooms, most with
   something in the way that the place explains and more than one way past it, and something at the
@@ -343,7 +344,9 @@ the game:
 - **What lives down there.** Every way down, the towers' included, has a room of foes and then a great
   one, with moves of its own and a turn halfway: the howe-king, the White Dam, the Cellarer, the
   watch-captain. Each kind keeps three things that are not sold or made anywhere, and gives up one
-  each time one of them is beaten. The foes are in `src/game/data/depths.ts`, the things in `spoils.ts`.
+  each time one of them is beaten. The foes are in `src/game/data/depths.ts`, the things in `spoils.ts`. Under
+  the far towers they are creatures met nowhere else: the Old Borer, the Millclaw, the Hush and the Walking
+  Forge (`deepfoes.ts`).
 - **Houses to live in.** Every empty steading in the wild can be gone into, and one that nothing
   keeps can be claimed (Claim this house, or `claim the hut`), and more than one: so can a hut
   you built or a roof you put on. Each goes on the map, `call it <name>` names it, and `go home` finds
@@ -397,6 +400,8 @@ the game:
   dead: a troll that is a rock until dark, a pike under the ice, an eagle, and a cinderback with a fire in it. Each is
   fought in its own way, or let be, and leaves something worth making into arms. They are in
   `src/game/data/natives.ts` and `src/engine/natives.ts`.
+- **What is kept there.** Each of the four has its own things put by in chests and boxes, its own way of finishing
+  a house and things left behind in one, and its robbers have their own things to say. All of it is in `src/game/data/farther.ts`.
 - **Outposts.** A reaver camp out past the first ring, once it is cleared, can be claimed (`claim the camp`), and so
   can a held fort. It gets a flag, a name (`call it Farhold`) and a place on the map. Build there, a piece at a
   time and from what that country gives: a house to sleep in, a wall that keeps hunters out, a lookout that marks

@@ -291,7 +291,7 @@ export function vaultRoom(c: Content, X: number, Y: number, k: number): RoomDef 
   things.unshift(...lieUnder(c, def.id, X, Y, k, spot));
   return {
     id,
-    name: def.way ? plan.name : above.name,
+    name: def.way || def.land ? plan.name : above.name,
     music: def.music ?? f.under,
     dark: true,
     ...(piece.bright ? { bright: fill(piece.bright) } : {}),

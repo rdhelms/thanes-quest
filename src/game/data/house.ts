@@ -21,7 +21,7 @@ export const house: HouseDef = {
     lookChest: 'There is a chest at the foot of the bed.',
     lookEmpty: 'Nobody lives here.',
     lookLit: 'The fire is in, and the room is warm to the corners.',
-    lookCold: 'The hearth is cold, and so is everything else: frost has crept along the logs.',
+    lookCold: 'The hearth is cold, and so is everything else: frost has crept along the walls.',
     hearthCold: 'A hearth of fieldstones, cold, with old ash in it. It would draw well, if anybody lit it.',
     hearthLit: 'Your fire, burning steadily in its hearth of fieldstones. It wants wood now and then, and nothing else.',
     bed: 'A box bed, built into the corner against the draughts, with a curtain that pulls across. The straw in it is dry.',
