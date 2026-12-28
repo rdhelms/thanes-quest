@@ -566,3 +566,35 @@ DOESN'T FIT: PRY SLAB WITH SWORD: "The game does not know the word 'pry'." LEVER
 TRIED: CAST FROST ON SLAB: "It has been colder." Read the blue tome (it's the frost one). SOL. Nothing.
 So I want an axe, and there isn't one on me, and I don't know where one is. No shops up here. It costs me the best-looking door of the night. It's fair, and it's a pain. Would I look it up? I looked at the thing for a minute and decided no: it's TOLD me the answer. I just haven't got one. What I'd want online is "where's the nearest axe", and that's not a clue, that's a shopping list.
 TOLD: an axe and a pole, or "a word that pushes", opens the barrow at Hogni's Brake.
+
+### 0h41 to 0h49 tonight: the Quiet Moot (shots e3-quiet-moot, e3-moot-night-numb)
+
+SAW: a ring of stones with a cairn in the middle, on a rise. Cloud torn open, sun on brown moor. Pretty screen. "Small things have been left on it over the years."
+SAW: the ptarmigan digging themselves into the snow for the night "until only their backs show, and then not those." Best sentence tonight. Nobody asked me to look and there it was.
+TRIED: READ STONES (they've got marks cut in them, you can see them). It made me kneel and pray. "You feel watched over, the way a child does in a house with the lamps lit." Lovely, and not what I typed. What do the marks SAY?
+DOESN'T FIT: small. LOOK AT MARKS talks about footprints. The marks on the stones are the only marks in the picture.
+TRIED: LEAVE AMBER ON THE CAIRN. "You lay the piece of amber down there, and stand a moment, and leave it." It took it. Nothing happened, and that's okay, that's how leaving something works. I'd be sour if it never pays, though.
+SAW: the climb view lists what's round about and puts it on the map: white posts just west, "some way south, a glow on the ground, like a fire with no smoke to speak of". That's the best thing in the whole country, every time. It always leaves me with two places I'd rather be.
+TRIED: WAIT FOR NIGHT, because stones. Cold came in as frost round the edge of the screen. Very good, I understood it before I read NUMB.
+TRIED: SOL by night in the ring. "The stones of the ring throw their shadows inward, every one of them, to the cairn in the middle." Oh! Now we're Sierra. Hair up on my arms.
+So: MOVE THE CAIRN STONES. "A stone near the top grates. You take your hand away and leave the cairn standing." DIG AT THE CAIRN: "The ground under the snow is like iron." LIFT THE TOP STONE: "There is nothing about the stone to open or shut." TAKE THE OFFERINGS: "Some debts are not worth taking on." (great line)
+DOESN'T FIT: this is the one that got me tonight. Shadows that ALL point at one thing is the oldest treasure sign there is, and I followed it, five ways, freezing, and there's nothing. If there IS something, none of the five answers told me I was warm. If there isn't, it's a cheat. (Took about 5 minutes.) Kind: a promise not kept.
+TOLD (unchecked): there may be something under the cairn at the Quiet Moot.
+
+### 0h49 to 0h58 tonight: the Worm's Bed and Trapper's Rest (shots e3-worms-bed, e3-worm-sol, e3-map-worm, e3-white-figure, e3-trappers-rest-inside)
+
+SAW: "The Worm's Bed". The row of white posts. It's a DRAGON. A skeleton half the screen high, ribs like roof beams, moon over it, frost round my eyes. I've been walking at that line on the map for half an hour ("a row of white posts, bent over all one way") and I guessed ribs and I still said something out loud. Never seen this screen before in three nights. That's what I want all of it to be.
+SAW: "Something lay down here and died, and it was longer than a hall." Perfect, short. "You walk the length of it, from the tail to the teeth... you are glad to be going that way and not the other." Ha!
+TRIED: PULL A TOOTH (button). "It comes out all at once, and you sit down in the snow." Got a dragon's tooth. Two, says the bag. No idea what for. I'm keeping them anyway.
+TRIED: DIG IN THE RIBS: same "scrape about... ground is like iron" as at the stones five minutes ago. CLIMB THE RIBS: "There is no climbing the ribs." Boo. SOL: a fine line but it doesn't know there's a dragon there. TAKE ANTLER: "You leave the bones where they are."
+DOESN'T FIT: that antler answer, said about the wrong bones. "A shed antler lies on the moor", so I should be able to pick it up. Small.
+NOTE: dragon, five minutes, one trinket, done. It's the best LOOKING thing up here and there's less to do than in an empty hut.
+SAW: map again. The dragon's drawn on it as a little rib cage. The map's gorgeous. I'd frame it.
+
+SAW: Trapper's Rest at night, and a tall white hooded thing standing at the door. I stopped. LOOK: "Ice, grown thick as a hand over somebody who froze to death out here. They are walking inside it. You have never seen one like it, and you would as soon not have." THAT is how you do a monster.
+TRIED: it's ice, so: Ward, wait for SOL to come back (20 seconds, that countdown did good work), SOL. Gone. One word, no fight.
+FELT: clever for one second and then a bit robbed. New monster, best entrance in the game, and it never raised a hand. It walked straight past me both times. It did no harm. I'd have liked it to take the word AND a sword.
+DOESN'T FIT: my look was cut off by the cloud message, so I never saw it die. The log line under the picture was the storm clearing. "SOL! (more)" and then it wasn't there.
+SAW: inside: "Somebody has scratched the days on the wall by the bed, in sevens, and stopped in the middle of one." And who was that stood outside the door? Nobody says it. I got there on my own and it's the best bit of story tonight. (Whether they MEANT it I don't know. The chest's empty, the bed's empty, no name, so maybe it's just luck.)
+DOESN'T FIT: small. "Look up the chimney" gives me the roof. SEARCH THE ROOM gives nothing at all, not even a no.
+SAW: the room itself: box bed, red curtain, hole in the roof with a snowdrift under it, frozen window. Lovely, but it's the same room as my hut from last night with the same hole in the same place. "Claim this house", "Sweep the snow out", "Fix the stool". Same chores. I own two. I don't need a third.
