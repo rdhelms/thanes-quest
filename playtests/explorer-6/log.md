@@ -147,3 +147,19 @@ Level 5 for finishing an errand. Bought: a healing spell (11), two recipes (5), 
 DOESN'T FIT: BUY FENN'S BOOK (what the shop calls it) = "Old Fenn is not here." BUY BOOK OF MEND works.
 DOESN'T FIT: the shop line is "Buying and selling...", the parser doesn't know "buying". Again. Every topic above it can be typed as it's written, and this can't.
 DOESN'T FIT: asked about "the south" and "shelter", same line both times: "If it doesn't grow, I've no opinion about it." The south is where I'm going and she lives there.
+
+
+### 2:31 Ash Dell
+West then north of Runa, at dusk. Passed standing stones cut with letters, three the same and one not, with a gap in the row. Want to come back to those in daylight. North of them a camp with one man in it: "Everything you're carrying," he says, "and then we'll see." Tried telling him my news (Gorm took the robbers in): "The bandit looks at you differently." Didn't stop him wanting my things though. THINK told me I could PAY THE REAVERS. I'd rather not. Two arrows from range, two cuts of the captain's sword, done. That sword is a big jump: the first sword needed five or six hits on a man like this.
+DOESN'T FIT: THREATEN is not a word. In a game about talking to robbers.
+DOESN'T FIT: first arrow visibly missed / landed by the fire and he stood there and did nothing. He only noticed the second.
+DOESN'T FIT: I killed a lone man at his fire and nothing in the game thought anything of it, after making me care about three others. He also "looks at you differently" and then nothing changes.
+Slept at his fire: "Something comes to the edge of the light once, and looks, and goes away again." Woke to freezing fog, half the tents gone to dots. That picture is lovely. Brewed the warmth draught on his fire.
+
+
+### 2:35 The Wishing Stones
+Best small thing so far. A ring of stones round a cairn, with a bead, a bent coin, a twist of wool on it. I typed MAKE A WISH and the game had an answer: "You find a flat stone, scratch LESS SNOW on it with the point of your knife, and set it on the top with the others. It is what everybody else asked for. It seems only right to add your voice." Then READ WISHES: "LESS SNOW. LESS SNOW. A DOG. LESS SNOW. SPRING. ANY SPRING. I AM NOT FUSSY." I laughed. Nobody pointed me here and there was no button for any of it.
+Also a blessing: "something comes into your arms and shoulders that was not there before", and it says "Might" at the bottom.
+DOESN'T FIT: I got the blessing by typing READ STONES (they have letters on them in the picture). It made me kneel and pray. LOOK AT RUNES describes the cairn and never mentions letters you can plainly see on four tall stones.
+DOESN'T FIT: the only buttons here were Look around, Map, bow, Make a fire. A button player would walk past the wishes AND the blessing.
+Also made snowshoes: "You go faster over open country, and no storm costs you a step." An hour's work and an armful of wood. That's a going-further tool, exactly what I want.
