@@ -273,3 +273,12 @@ DOESN'T FIT, and it hurts: that's a spreadsheet talking. After "Whoever goes sou
 Fair point the other way: it's a warning, not a lock. It's honest and it isn't stopping me. I did want to know.
 DOESN'T FIT: the place is called "Thieves' Notch". TALK TO THIEVES = "The thieves are only part of the scenery. Leave it be."
 And it's the Toll-House again: cliff, gap, three armed men, "Pay the toll". The first one had the board and the chalk. Watching whether this one has anything of its own.
+
+
+### 4:37 The chief at the Notch
+He wanted "All of it. Every coin you have. Then you walk through, and we never saw you." Same demand as the first pass, so no difference between the two gangs except a red hood. 291 silver? No.
+Fought him with the watch-captain's sword. Best fight in the game so far. The first draught I drank went nowhere (see below), he broke my guard three times because I kept guarding with no breath left, and I levelled mid-fight (8) which filled me up and saved me. Three red draughts gone. Won with a quarter of my health left. "The reaver chief goes down. He carried silver, and a red draught."
+So level 13 country is reachable at level 7 if you bring draughts. That's how it should be. The warning box was wrong to worry me, and that makes the box worse, not better.
+DOESN'T FIT: his two mates stood a sword's length away, facing the wrong way, for the whole fight, and then let me stand and breathe, drink two draughts and pick my time. An ARCHER. At the Toll-House the boss sat while his men died; here the men stood while their boss died. It turns "three against one" into a queue.
+DOESN'T FIT, serious: at "Your move" the mouse buttons did nothing. I clicked "Drink a draught (5)" five times, "Strike" once, "Stand, and get your breath" three times. The button lights up with a blue edge and nothing happens. The number key for the same button works at once (7 took my breath from 9 to 41), and so does typing. I nearly died believing I'd drunk. A mouse-only player would have been dead or furious. (I can't tell if it's my browser. Will retest in the next fight.)
+Smaller: the reavers' campfire was burning before the fight and is dead ash the moment they fall.
