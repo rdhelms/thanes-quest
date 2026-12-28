@@ -11,11 +11,33 @@ interface Fetcher {
 interface Dataset {
   writeDataPoint(p: { indexes?: string[]; blobs?: string[]; doubles?: number[] }): void;
 }
+interface Limit {
+  limit(of: { key: string }): Promise<{ success: boolean }>;
+}
 interface Env {
   ASSETS: Fetcher;
   /** Absent where the dataset is not bound (a local run without it): events are then dropped. */
   PLAY?: Dataset;
+  /** How much one visit, and one address, may send in a minute (wrangler.jsonc). Absent: no limit. */
+  VISIT?: Limit;
+  ADDRESS?: Limit;
 }
+
+/** Sent from a page somewhere else? One that does not say where it is from is let by: some browsers will not say. */
+function elsewhere(request: Request, url: URL): boolean {
+  const from = request.headers.get('origin');
+  return !!from && from !== 'null' && URL.parse(from)?.host !== url.host;
+}
+
+/** Within the limit, or the limit cannot be asked: a player's moment is not lost to a fault of ours. */
+const within = async (limit: Limit | undefined, key: string | null): Promise<boolean> => {
+  if (!limit || !key) return true;
+  try {
+    return (await limit.limit({ key })).success;
+  } catch {
+    return true;
+  }
+};
 
 /**
  * What the build names after its contents never changes: a browser need not ask for it again. But a
@@ -56,7 +78,14 @@ export default {
     const size = Number(request.headers.get('content-length') ?? 0);
     if (size > MAX_BYTES) return new Response(null, { status: 413 });
     const country = (request as Request & { cf?: { country?: string } }).cf?.country ?? '';
-    for (const p of points(await request.text(), country)) env.PLAY?.writeDataPoint(p);
+    if (elsewhere(request, url)) return new Response(null, { status: 403 });
+    const rows = points(await request.text(), country);
+    // Only what looks like play is counted against a limit, so that nonsense sent from an address
+    // does not use up what is left for the people playing there.
+    if (rows.length) {
+      if (!(await within(env.VISIT, rows[0].indexes[0])) || !(await within(env.ADDRESS, request.headers.get('cf-connecting-ip')))) return new Response(null, { status: 429 });
+      for (const p of rows) env.PLAY?.writeDataPoint(p);
+    }
     return new Response(null, { status: 204 });
   },
 };
