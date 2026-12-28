@@ -415,9 +415,11 @@ function goWay(sim: Sim, dir: string): boolean {
   const doors = (sim.room.doors ?? []).filter((d) => !(p.x >= d.x0 && p.x <= d.x1 && p.y >= d.y0 && p.y <= d.y1));
   const seen = reachable(sc, p.x, p.y, (x, y) => doors.some((d) => x >= d.x0 - 2 && x <= d.x1 + 2 && y >= d.y0 - 2 && y <= d.y1 + 2));
   let best = null as [number, number] | null;
+  // Not in the very corner, if there is anywhere else: a long step there goes off the wrong side.
+  const far = (x: number, y: number): number => Math.hypot(x - p.x, (y - p.y) * 2) + ((side === 'n' || side === 's') && (x < 14 || x > PW - 15) ? 60 : 0);
   const consider = (x: number, y: number): void => {
     if (!seen[y * PW + x]) return;
-    if (!best || Math.hypot(x - p.x, (y - p.y) * 2) < Math.hypot(best[0] - p.x, (best[1] - p.y) * 2)) best = [x, y];
+    if (!best || far(x, y) < far(...best)) best = [x, y];
   };
   if (side === 'n' || side === 's') for (let x = 7; x < PW - 7; x++) consider(x, side === 'n' ? sc.walkTop + 1 : footOf() - 3);
   else for (let y = sc.walkTop + 1; y < footOf() - 2; y++) consider(side === 'w' ? 7 : PW - 8, y);

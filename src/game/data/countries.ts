@@ -235,7 +235,7 @@ export const greats: Record<string, GreatDef> = {
     more: [{ on: '^(?:take|get|pull|tear|burn)\\b.*\\b(?:flag|banner)\\b', say: 'It is a red blanket on a stick, and it has fleas.' }],
   },
   kettle: {
-    names: ['The Kettle', 'Old Smoky', 'The Black Cook', 'Hob\'s Chimney', 'The Pot', 'Grumbler'],
+    names: ['The Kettle', 'Old Smoky', 'The Black Cook', 'Hob\'s Chimney', 'The Pot', 'Grumbler', 'The Cauldron'],
     afar: ['The Copper', 'Uncle Soot', 'The Slow Boil', 'The Lid', 'Hot Head', 'Mother Clinker', 'The Porridge Pot', 'Bad Temper', 'The Smoking Hat', 'Simmer'], kind: 'open', nouns: ['firehill', 'mountain', 'barrow', 'tarn'],
     opens: 'The hill here is on fire inside. It smokes at the top, and there is a hot pool at the foot of it.',
     look: 'Black rock, too warm for snow. Now and then it clears its throat.',

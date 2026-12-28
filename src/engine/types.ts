@@ -1478,7 +1478,7 @@ export interface JobsDef {
   hunt: Record<string, string>;
   goods: Record<string, { name: string; cloth: RampName; pay: number; catch: string; gives: Record<string, number>; opened: string; robbers: number; wolves?: true; heavy?: true; spoils?: number }>;
   haul: { base: number; each: number; band: number; back: number; sulk: number; names: string[] } & Record<Exclude<string, 'base'>, string | number | string[]>;
-  fell: { ring: number; every: number; near: number; toll: number; holds: number; chest: number } & Record<string, string | number>;
+  fell: { every: number; near: number; toll: number; holds: number; chest: number } & Record<string, string | number>;
 }
 
 /** Outposts (outposts.ts): what they are called, what they are made of, and what is said about them. */

@@ -16,6 +16,7 @@ import '../engine/jobart';
 import '../engine/jobs';
 import '../engine/nativeart';
 import '../engine/natives';
+import '../engine/moved';
 import { forget } from '../engine/frontier';
 import type { Content } from '../engine/types';
 import { below } from './data/below';

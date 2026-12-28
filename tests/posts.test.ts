@@ -5,7 +5,7 @@ import './whole';
 import { hostile } from '../src/engine/combat';
 import { command } from '../src/engine/commands';
 import { cleared } from '../src/engine/foes';
-import { chart, parseWild, roomOf, wildId } from '../src/engine/frontier';
+import { bandOf, chart, parseWild, roomOf, wildId } from '../src/engine/frontier';
 import { greatAt } from '../src/engine/greats';
 import { homeId } from '../src/engine/home';
 import { journey, journeyBar, journeyTime } from '../src/engine/journey';
@@ -183,7 +183,8 @@ describe('outposts', () => {
         return sim.state.room === camps[0] ? `raid ${foes}` : 'slept';
       });
     };
-    expect(nights()).toEqual(['slept', 'raid 3', 'slept', 'slept']);
+    const come = D.raid[bandOf(content, ...parseWild(camps[0])!) - 1].length;
+    expect(nights()).toEqual(['slept', `raid ${come}`, 'slept', 'slept']);
     expect(nights((s) => (s.state.flags.gentle = true))).toEqual(['slept', 'slept', 'slept', 'slept']);
     expect(nights((s) => (s.state.flags[`post.${camps[0]}.wall`] = 2))).toEqual(['slept', 'slept', 'slept', 'slept']);
   });
@@ -279,15 +280,19 @@ describe('outposts', () => {
   });
 
   it('make a journey half as long, behind a reindeer', () => {
+    // From a good way off, so that the two are not told in the same words.
+    const [hx, hy] = parseWild(camps[0])!;
+    const away = (id: string): number => { const [x, y] = parseWild(id)!; return Math.hypot(x - hx, y - hy); };
+    const far = camps.filter((id) => bandOf(content, ...parseWild(id)!) === bandOf(content, hx, hy)).sort((a, b) => away(b) - away(a))[0];
     const sim = held(camps[0], []);
     const from = sim.state.tick;
-    sim.enterRoom(camps[1], 160, 150);
+    sim.enterRoom(far, 160, 150);
     sim.rs.actors = [];
     expect(journeyBar(sim, camps[0])).toBeNull();
     const walk = journeyTime(sim, camps[0]);
     journey(sim, camps[0]);
     const slow = sim.state.tick - from;
-    sim.enterRoom(camps[1], 160, 150);
+    sim.enterRoom(far, 160, 150);
     sim.rs.actors = [];
     sim.state.flags['reins.until'] = sim.state.tick + 9600;
     expect(journeyTime(sim, camps[0])).not.toBe(walk);

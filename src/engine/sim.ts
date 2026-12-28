@@ -191,6 +191,7 @@ export class Sim {
       if (rs) rs.dead = rs.dead.filter((id) => id !== back[1]);
     }
     this.state.flags['dawned'] = true;
+    greatHands.moved?.(this);
     this.settle(this.scene());
     adoptGrowth(this);
     adoptGoals(this);
@@ -990,7 +991,7 @@ export class Sim {
   // -------------------------------------------------------------------------------------------
   // Rooms
 
-  private roomState(id: string): RoomState {
+  roomState(id: string): RoomState {
     return (this.state.rooms[id] ??= { actors: [], gone: [], shown: [], dead: [], shots: [] });
   }
 
@@ -1122,6 +1123,7 @@ export class Sim {
     }
     // A snare set here shows what is in it.
     wildEnter(this);
+    greatHands.moved?.(this);
     greatHands.enter?.(this);
 
     p.x = Math.max(EDGE + 1, Math.min(PW - EDGE - 2, x));

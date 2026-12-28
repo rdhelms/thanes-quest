@@ -1010,7 +1010,7 @@ if (mode === 'knows') {
 
 import { Shell } from '../src/engine/shell';
 import { DAY_LENGTH } from '../src/engine/sim';
-import { cellOf, edgeOf, isPass, placeAt } from '../src/engine/frontier';
+import { bandOf, cellOf, edgeOf, isPass, placeAt } from '../src/engine/frontier';
 import { hostile as isHostile } from '../src/engine/combat';
 import { stage as coldStage, warmth } from '../src/engine/cold';
 
@@ -1020,7 +1020,7 @@ function way(): void {
   const to = content.frontier!.grid.dolmen;
   const ring = content.frontier!.marches!.rings[0];
   const passes: [number, number][] = [];
-  for (let x = -ring; x <= ring; x++) for (const y of [ring]) if (isPass(content, x, y)) passes.push([x, y]);
+  for (let x = -ring; x <= ring; x++) for (let y = ring - 2; y <= ring + 2; y++) if (isPass(content, x, y) && bandOf(content, x, y) === 0 && edgeOf(content, x, y, 's') === 'pass') passes.push([x, y]);
   const STEP: Record<string, [number, number]> = { n: [0, -1], s: [0, 1], e: [1, 0], w: [-1, 0] };
   // The shortest walk between two screens that goes through the wall only by the given pass.
   const path = (a: [number, number], b: [number, number], pass: [number, number]): [number, number][] => {

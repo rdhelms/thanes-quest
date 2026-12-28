@@ -302,7 +302,7 @@ describe('what is earned waits its turn', () => {
       const shell = at('village', 160, 150, {});
       shell.sim.setQuest('stores', 1);
       run(shell, 5);
-      shell.sim.enterRoom(wildId(-7, 9), 160, 150, 'up');
+      shell.sim.enterRoom(wildId(-6, 8), 160, 150, 'up');
       for (let i = 0; i < 500 && !shell.noteText.startsWith('New quest'); i++) {
         shell.sim.rs.actors = [];
         shell.keyUp(i % 16 < 8 ? 'ArrowLeft' : 'ArrowRight'), shell.keyDown(i % 16 < 8 ? 'ArrowRight' : 'ArrowLeft');
@@ -312,7 +312,7 @@ describe('what is earned waits its turn', () => {
       return shell;
     };
     const on = begun();
-    on.sim.enterRoom(wildId(-8, 9), 160, 150, 'up');
+    on.sim.enterRoom(wildId(-5, 8), 160, 150, 'up');
     on.sim.rs.actors = [];
     run(on, 1);
     expect(on.noteText).toBe('New quest: A Stolen Spring.');

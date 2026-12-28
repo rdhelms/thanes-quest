@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { hitEnemy } from '../src/engine/combat';
-import { crossingAt, edgeOf, findNear, homes, isPass, kindAt, nameAt, parseWild, passBetween, roomOf, wildId } from '../src/engine/frontier';
+import { crossingAt, edgeOf, findNear, homes, isPass, kindAt, nameAt, parseWild, passBetween, placeAt, roomOf, wildId } from '../src/engine/frontier';
+import { BEYOND, zoneAt } from '../src/engine/marches';
 import { tellings } from '../src/engine/glimpse';
 import { planUnder } from '../src/engine/vaults';
 import { behaviours, setJob, wantsDoing } from '../src/game/behaviours';
@@ -152,19 +153,23 @@ describe('names', () => {
 describe('the marches', () => {
   const rings = f.marches!.rings;
 
+  const STEP = { n: [0, -1], s: [0, 1], e: [1, 0], w: [-1, 0] } as const;
+  const SIDES = ['n', 's', 'e', 'w'] as const;
+  /** Every cell of the country a wall goes round, by which country it is. */
+  const lands = new Map<number, [number, number][]>();
+  for (let y = -16; y <= 40; y++) for (let x = -40; x <= 40; x++) (lands.get(zoneAt(content, x, y)) ?? lands.set(zoneAt(content, x, y), []).get(zoneAt(content, x, y))!).push([x, y]);
+
   it('closes each march with a wall that has no way through but its passes', () => {
-    const STEP = { n: [0, -1], s: [0, 1], e: [1, 0], w: [-1, 0] } as const;
-    for (const r of rings.slice(0, 2))
-      for (const [x, y] of cells(r))
-        for (const side of ['n', 's', 'e', 'w'] as const) {
+    for (const k of [0, 1])
+      for (const [x, y] of lands.get(k)!)
+        for (const side of SIDES) {
           const e = edgeOf(content, x, y, side);
-          // Every way out of the ring is walled or a pass; every way round it is open.
-          if (ring(x + STEP[side][0], y + STEP[side][1]) > r) expect(e).not.toBe('open');
-          else expect(e).toBe('open');
+          // Every way into another country is walled or a pass; every way about this one is open.
+          expect(e === 'open', `${x},${y} ${side}`).toBe(zoneAt(content, x + STEP[side][0], y + STEP[side][1]) === k);
           // The gate in the north wall is made by hand, and is its own way through.
           const here = roomOf(content, wildId(x, y));
           if (!here) {
-            expect(Object.entries(f.grid).find(([, at]) => at[0] === x && at[1] === y)?.[0]).toBe('northgate');
+            expect(Object.entries(f.grid).some(([, at]) => at[0] === x && at[1] === y)).toBe(true);
             continue;
           }
           // A wall has no exit through it; a pass has one.
@@ -173,13 +178,34 @@ describe('the marches', () => {
         }
   }, 120_000);
 
+  it('runs its walls as country runs, and not along a ruler: round the corners, and with nothing shut in by them', () => {
+    // No wall but the first, which has the gaps of home in it, goes further than this without a turn.
+    for (const k of [1, 2, 3]) {
+      const down = lands.get(k)!.filter(([x, y]) => x > 0 && edgeOf(content, x, y, 'e') !== 'open').sort((p, q) => p[1] - q[1]);
+      const cols = new Set(down.map(([x]) => x));
+      expect(cols.size, `wall ${k}`).toBeGreaterThan(3);
+    }
+    // Every place out to the fifth wall can be walked to from the village, by the passes.
+    const key = (x: number, y: number): string => `${x},${y}`;
+    const seen = new Set([key(0, 0)]);
+    const queue: [number, number][] = [[0, 0]];
+    for (const [x, y] of queue)
+      for (const side of SIDES) {
+        const [u, v] = [x + STEP[side][0], y + STEP[side][1]];
+        if (seen.has(key(u, v)) || ring(u, v) > 58 || edgeOf(content, x, y, side) === 'wall') continue;
+        seen.add(key(u, v));
+        queue.push([u, v]);
+      }
+    for (const [k, all] of lands) if (k !== BEYOND) for (const [x, y] of all) expect(seen.has(key(x, y)), `${x},${y}`).toBe(true);
+  });
+
   it('has passes on every side of every march, each held by something that does not come back', () => {
-    for (const r of rings.slice(0, 3)) {
-      const passes = cells(r).filter(([x, y]) => isPass(content, x, y));
-      // The north wall has no passes at all: only its gate.
-      expect(passes.length).toBe((r === f.northWall ? 3 : 4) * f.marches!.passes);
-      if (r === f.northWall) expect(passes.filter(([, y]) => y === -r)).toEqual([]);
+    for (const k of [0, 1, 2]) {
+      const passes = lands.get(k)!.filter(([x, y]) => isPass(content, x, y));
+      // The north wall has no passes at all: only its gate. And the walls past it run up to it.
+      expect(passes.length).toBe((k ? 3 : 4) * f.marches!.passes);
       for (const [x, y] of passes) {
+        expect(SIDES.filter((s) => edgeOf(content, x, y, s) === 'pass').length, `${x},${y}`).toBe(1);
         expect(kindAt(content, x, y)).toBe('pass');
         const def = roomOf(content, wildId(x, y))!;
         // Where whoever is there only keeps its own ground beside the way, the way is open round them, and they come back.
@@ -192,6 +218,8 @@ describe('the marches', () => {
         for (const s of def.spawns!) expect(s.respawn).toBeUndefined();
       }
     }
+    // The first wall's are where they were made by hand to be.
+    for (const at of Object.keys(f.marches!.crossings!)) expect(isPass(content, ...(at.split(',').map(Number) as [number, number])), at).toBe(true);
   });
 
   it('has those who hold a gap to the south keep to it, until they are come at or struck', () => {
@@ -236,24 +264,43 @@ describe('the marches', () => {
   });
 
   it('says, all along a wall, which way the nearest way through it lies', () => {
-    for (const r of rings.slice(0, 2))
-      for (const [x, y] of cells(r)) {
-        const here = roomOf(content, wildId(x, y));
-        if (!here || isPass(content, x, y)) continue;
-        // Every place under the wall points along it, toward a pass or the gate, unless the way through is right here.
-        const said = here.look.match(/(?:, )((?:close by |a long way )?to the (north|south|east|west))/);
-        const gap = (['n', 's', 'e', 'w'] as const).some((w) => edgeOf(content, x, y, w) === 'pass');
-        if (gap) continue;
-        expect(said, `${x},${y}: ${here.look}`).not.toBeNull();
-        // Following it along the wall comes to the way through, never further from it.
-        const STEP = { north: [0, -1], south: [0, 1], east: [1, 0], west: [-1, 0] } as const;
-        let [cx, cy] = [x, y];
-        for (let k = 0; k < 2 * r && roomOf(content, wildId(cx, cy)) && !isPass(content, cx, cy); k++) {
-          const d = STEP[said![2] as keyof typeof STEP];
-          [cx, cy] = [cx + d[0], cy + d[1]];
+    /** How far it is to walk from a place to every other in its country. */
+    const walked = (x: number, y: number): Map<string, number> => {
+      const far = new Map([[`${x},${y}`, 0]]);
+      const queue: [number, number][] = [[x, y]];
+      for (const [u, v] of queue)
+        for (const s of SIDES) {
+          const to: [number, number] = [u + STEP[s][0], v + STEP[s][1]];
+          if (edgeOf(content, u, v, s) !== 'open' || far.has(String(to)) || ring(...to) > 24 || (placeAt(content, u, v) !== wildId(u, v))) continue;
+          far.set(String(to), far.get(`${u},${v}`)! + 1);
+          queue.push(to);
         }
-        const end = roomOf(content, wildId(cx, cy));
-        expect(!end || isPass(content, cx, cy), `${x},${y} leads to ${cx},${cy}`).toBe(true);
+      return far;
+    };
+    const lies = (dx: number, dy: number): string => [Math.abs(dy) * 2 >= Math.abs(dx) ? (dy < 0 ? 'north' : 'south') : '', Math.abs(dx) * 2 >= Math.abs(dy) ? (dx < 0 ? 'west' : 'east') : ''].filter(Boolean).join('-');
+    for (const k of [0, 1])
+      for (const [x, y] of lands.get(k)!) {
+        const here = roomOf(content, wildId(x, y));
+        const walls = SIDES.filter((s) => edgeOf(content, x, y, s) !== 'open');
+        if (!here || !walls.length || isPass(content, x, y) || walls.some((w) => edgeOf(content, x, y, w) === 'pass')) continue;
+        // Every place under the wall says which way a way through it lies, unless that is right here.
+        const said = here.look.match(/(?:, )(?:close by |a long way )?to the ((?:north|south)(?:-(?:east|west))?|east|west)/)?.[1];
+        expect(said, `${x},${y}: ${here.look}`).toBeDefined();
+        // And it is the nearest there is through one of the walls by it, by how far it is to walk.
+        const far = walked(x, y);
+        const over = walls.map((w) => zoneAt(content, x + STEP[w][0], y + STEP[w][1]));
+        const ways = [...far].flatMap(([at, n]): { n: number; way: string }[] => {
+          const [u, v] = at.split(',').map(Number);
+          return SIDES.flatMap((s) => {
+            const [p, q] = [u + STEP[s][0], v + STEP[s][1]];
+            const gate = s === 'n' && over.includes(BEYOND) && placeAt(content, u, v) === 'northgate';
+            if (!gate && (edgeOf(content, u, v, s) !== 'pass' || !over.includes(zoneAt(content, p, q)))) return [];
+            const [gx, gy] = isPass(content, u, v) || gate ? [u, v] : [p, q];
+            return [{ n, way: lies(gx - x, gy - y) }];
+          });
+        });
+        const least = Math.min(...ways.map((w) => w.n));
+        expect(ways.filter((w) => w.n === least).map((w) => w.way), `${x},${y}: ${here.look}`).toContain(said);
       }
     // Once the pass is beaten, the place says so plainly.
     const fell = roomOf(content, wildId(0, rings[0]))!;
@@ -290,9 +337,13 @@ describe('the marches', () => {
     north.forEach((id, i) => expect(f.grid[id], id).toEqual([0, -f.northWall! - i]));
     north.slice(0, -1).forEach((id, i) => expect(roomOf(content, id)!.exits?.n, id).toBe(north[i + 1]));
     // Nothing else lies north of that wall, and nothing but the gate leads through it.
-    for (let x = -14; x <= 14; x++) {
-      if (x) expect(edgeOf(content, x, -f.northWall!, 'n'), `${x}`).toBe('wall');
-      expect(roomOf(content, wildId(x, -f.northWall!))?.exits?.n, `${x}`).toBeUndefined();
+    for (let x = -30; x <= 30; x++) {
+      let y = -f.northWall!;
+      while (zoneAt(content, x, y - 1) !== BEYOND) y--;
+      // It wanders, but only outward.
+      expect(y, `${x}`).toBeGreaterThanOrEqual(-f.northWall! - 4);
+      if (x) expect(edgeOf(content, x, y, 'n'), `${x}`).toBe('wall');
+      expect(roomOf(content, wildId(x, y))?.exits?.n, `${x}`).toBeUndefined();
     }
     for (const id of north.slice(1)) expect(Object.values(roomOf(content, id)!.exits ?? {}).every((to) => north.includes(to)), id).toBe(true);
   });
@@ -319,9 +370,9 @@ describe('quiet country', () => {
     // The walking frost is the toughest thing in the country's toughest places.
     expect(Object.values(f.life).some((tiers) => tiers.length > 1 && tiers[tiers.length - 1].includes('rimewalker') && !tiers.slice(0, -1).flat().includes('rimewalker'))).toBe(true);
     let seen = 0;
-    for (let r = first + 1; r <= second; r++)
+    for (let r = first; r <= second + 3; r++)
       for (const [x, y] of cells(r)) {
-        if (kindAt(content, x, y) === 'pass') continue;
+        if (zoneAt(content, x, y) !== 1 || kindAt(content, x, y) === 'pass') continue;
         const def = roomOf(content, wildId(x, y));
         if (!def || !parseWild(def.id)) continue;
         const by = (when: 'day' | 'night') => (def.spawns ?? []).filter((s) => (when === 'night') === (s.when === 'night') && content.enemies[s.kind]?.ai !== 'prey' && s.kind !== 'greyback');
@@ -426,12 +477,12 @@ describe("the Elder's work after the thaw", () => {
 });
 
 describe('the country further out', () => {
-  /** The places of these rings: what opens and fills their descriptions, and what lives in them by day and night. */
+  /** The places of these rings with no wall by them (which is told of all along it): what opens and fills their descriptions, and what lives in them by day and night. */
   const country = (from: number, to: number) => {
     const at = new Map<string, { said: Set<string>; lives: string }>();
     for (let y = -to; y <= to; y++)
       for (let x = -to; x <= to; x++) {
-        const room = Math.max(Math.abs(x), Math.abs(y)) < from ? undefined : roomOf(content, wildId(x, y));
+        const room = Math.max(Math.abs(x), Math.abs(y)) < from || (['n', 's', 'e', 'w'] as const).some((s) => edgeOf(content, x, y, s) !== 'open') ? undefined : roomOf(content, wildId(x, y));
         if (room) at.set(`${x},${y}`, { said: new Set(tellings(room.look).pop()!.split(/(?<=[.!?]"?)\s+/)), lives: (room.spawns ?? []).map((s) => s.kind).sort().join() });
       }
     let read = 0, again = 0, met = 0, same = 0;

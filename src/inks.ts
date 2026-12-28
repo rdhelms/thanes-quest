@@ -721,18 +721,32 @@ function place(g: Ctx, s: Spot, a: Atlas, put: (y: number, draw: () => void) => 
   }
 }
 
-/** The walls of the marches: a range of mountains along every side of a place that is walled. */
-function range(g: Ctx, a: Atlas, put: (y: number, draw: () => void) => void): void {
+/** The walls of the marches: a range of mountains along every side of a place that is walled, and round the corners of it in a curve. */
+function range(g: Ctx, a: Atlas, put: (y: number, draw: () => void) => void, all: Atlas['walls']): void {
+  const at = new Map(all.map((w) => [`${w.x},${w.y},${w.way}`, w]));
+  const mid = (w: { x: number; y: number; way: string }): Pt => (w.way === 'across' ? [(w.x + 0.5) * CELL.w, w.y * CELL.h] : [w.x * CELL.w, (w.y + 0.5) * CELL.h]);
+  /** The wall that goes on from a corner, where one and only one does, and it turns there. */
+  const turns = (w: { x: number; y: number; way: string }, cx: number, cy: number): Pt | null => {
+    const on = [[cx, cy, 'across'], [cx - 1, cy, 'across'], [cx, cy, 'down'], [cx, cy - 1, 'down']].filter(([x, y, way]) => at.has(`${x},${y},${way}`) && !(x === w.x && y === w.y && way === w.way));
+    return on.length === 1 && on[0][2] !== w.way ? mid({ x: on[0][0] as number, y: on[0][1] as number, way: on[0][2] as string }) : null;
+  };
   for (const w of a.walls) {
-    const [x0, y0] = [w.x * CELL.w, w.y * CELL.h];
     const seed = mix(w.x, w.y, w.way === 'across' ? 5 : 6);
     const thaw = (a.at.get(`${w.x},${w.y}`) ?? a.at.get(w.way === 'across' ? `${w.x},${w.y - 1}` : `${w.x - 1},${w.y}`))?.thaw ?? 0;
+    const across = w.way === 'across';
+    const m = mid(w);
+    const ends: { c: Pt; to: Pt | null }[] = [[w.x, w.y], across ? [w.x + 1, w.y] : [w.x, w.y + 1]].map(([x, y]) => ({ c: [x * CELL.w, y * CELL.h] as Pt, to: turns(w, x, y) }));
     const n = 5;
     for (let k = 0; k < n; k++) {
       const r = stream(mix(seed, k));
       const t = (k + 0.5) / n;
-      if (w.gap && Math.abs(t - 0.5) < (w.way === 'across' ? 0.13 : 0.2)) continue;
-      const [x, y] = w.way === 'across' ? [x0 + t * CELL.w + (r() - 0.5) * 8, y0 + 7 + (r() - 0.5) * 9] : [x0 + (k % 2 ? 13 : -11) + (r() - 0.5) * 12, y0 + t * CELL.h + 9 + (r() - 0.5) * 6];
+      if (w.gap && Math.abs(t - 0.5) < (across ? 0.13 : 0.2)) continue;
+      const e = ends[t < 0.5 ? 0 : 1];
+      // From the middle of this side to its corner; or, where the wall turns, to half way round the turn.
+      const u = Math.abs(t - 0.5);
+      const on = (q: 0 | 1): number => (e.to ? (1 - u) ** 2 * m[q] + 2 * u * (1 - u) * e.c[q] + u * u * e.to[q] : lerp(m[q], e.c[q], u * 2));
+      const jig = across ? [(r() - 0.5) * 8, 7 + (r() - 0.5) * 9] : [(k % 2 ? 13 : -11) + (r() - 0.5) * 12, 9 + (r() - 0.5) * 6];
+      const [x, y] = [on(0) + jig[0], on(1) + jig[1]];
       const big = r();
       const [mw, mh] = [36 + big * 22, 28 + big * 22];
       put(y, () => mountain(g, x, y, mw, mh, thaw, r));
@@ -949,7 +963,7 @@ export function drawSheet(canvas: HTMLCanvasElement, a: Atlas, part: { x: number
   const put = (y: number, draw: () => void): void => void items.push({ y, draw });
   const near = (x: number, y: number): boolean => (x + 1.5) * CELL.w > part.x && (x - 0.5) * CELL.w < part.x + part.w && (y + 1.8) * CELL.h > part.y && (y - 0.5) * CELL.h < part.y + part.h;
   for (const c of a.spots) if (c.mark && near(c.x, c.y)) place(g, c, a, put);
-  range(g, { ...a, walls: a.walls.filter((w) => near(w.x, w.y)) }, put);
+  range(g, { ...a, walls: a.walls.filter((w) => near(w.x, w.y)) }, put, a.walls);
   items.sort((p, q) => p.y - q.y).forEach((i) => i.draw());
   names(g, a, z, part);
 }

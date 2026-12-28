@@ -9,7 +9,7 @@ import { PROPS } from './props';
 import { PH, PW } from './scene';
 import { canReach, reachable } from './walk';
 import { frontierProblems, roomOf } from './frontier';
-import { greatHears } from './greats';
+import { greatHears, postHears } from './greats';
 import { landHears } from './outlook';
 import { validateTune } from './tune';
 import type { Cond, Content, DoorDef, Effect, RoomDef, Rule, Topic } from './types';
@@ -150,7 +150,7 @@ export function validate(c: Content, only?: RoomDef): string[] {
       ids.add(t.id);
       t.nouns.forEach((n) => noun(`${w} thing ${t.id}`, n));
       if (t.take) item(`${w} thing ${t.id}`, t.take);
-      for (const line of [...(t.try ?? []), ...(t.tryWhen ?? []).flatMap((v) => v.try)]) if (!parser.parse(line).ok && !landHears(line) && !greatHears(c, line)) errs.push(`${w} thing ${t.id}: "${line}" is not a command the parser understands`);
+      for (const line of [...(t.try ?? []), ...(t.tryWhen ?? []).flatMap((v) => v.try)]) if (!parser.parse(line).ok && !landHears(line) && !greatHears(c, line) && !postHears(c, line)) errs.push(`${w} thing ${t.id}: "${line}" is not a command the parser understands`);
     }
     for (const n of r.npcs ?? []) {
       c.chars[n.char] || errs.push(`${w}: unknown character "${n.char}"`);

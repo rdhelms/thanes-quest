@@ -4,6 +4,7 @@
 // (greatart.ts draws them.)
 
 import { bandOf, countryAt, edgeOf, onDeadRoad, onlyCountry, homes } from './frontier';
+import { BEYOND, zoneAt } from './marches';
 import { mix } from './noise';
 import type { Behaviour, Sim } from './sim';
 import type { ActorState, Chore, Content, EnemyDef, GreatDef, RoomDef } from './types';
@@ -16,9 +17,8 @@ const cache = new WeakMap<Content, Map<string, Great | null>>();
 
 /** May one stand here: open country with no wall by it, nobody living beside it, and nothing written there already? */
 function free(c: Content, X: number, Y: number): boolean {
-  const north = c.frontier!.northWall;
   // (North of the last wall there is one road, and nothing to either side of it.)
-  if (bandOf(c, X, Y) < 1 || (north !== undefined && Y < -north) || onDeadRoad(c, X, Y) || !onlyCountry(c, X, Y)) return false;
+  if (bandOf(c, X, Y) < 1 || zoneAt(c, X, Y) === BEYOND || onDeadRoad(c, X, Y) || !onlyCountry(c, X, Y)) return false;
   if ((['n', 's', 'e', 'w'] as const).some((w) => edgeOf(c, X, Y, w) !== 'open')) return false;
   const hand = Object.values(c.frontier!.grid).concat(Object.values(homes(c)));
   return !hand.some(([x, y]) => Math.max(Math.abs(x - X), Math.abs(y - Y)) <= 1);
@@ -119,6 +119,8 @@ export const greatHands: {
   own?: (sim: Sim, a: ActorState, def: EnemyDef, go: () => void) => void;
   /** Whether whatever kept a place keeps it no longer, one of those having it instead. */
   ousted?: (c: Content, X: number, Y: number) => boolean;
+  /** A game saved when the far country lay another way: what was the player's there comes with it (moved.ts). */
+  moved?: (sim: Sim) => void;
   gets?: (sim: Sim, a: ActorState, def: EnemyDef, dmg: number, skill: string) => number;
   /** What those jobs have data call by name: a game already going has its behaviours before they come. */
   runs?: Record<string, Behaviour>;
@@ -126,6 +128,8 @@ export const greatHands: {
 
 /** Is this something that can be said to one of them? */
 export const greatHears = (c: Content, line: string): boolean => Object.values(c.frontier?.greats ?? {}).some((g) => new RegExp(g.use.on).test(line));
+/** ...or of a line about an outpost (outposts.ts, `outpostSaid`). */
+export const postHears = (c: Content, line: string): boolean => line === 'build up the outpost' || Object.values(c.frontier?.posts?.works ?? {}).some((p) => !!p.use && new RegExp(p.use.on).test(line));
 
 /** Where in its place it stands: well over to one side, with open ground before it. */
 export const greatSpot = (g: Great): [number, number] => [(g.X + g.Y) % 2 ? 236 : 84, 121];

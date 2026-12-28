@@ -7,6 +7,7 @@ import { buildGround } from './build';
 import { mix, stream } from './noise';
 import { dealt } from './glimpse';
 import { GREAT, greatAt, greatHands, greatSpot, greatsNear, type Great } from './greats';
+import { BEYOND, passAt, passList, SIDES, weighed, zoneAt } from './marches';
 import type { Cond, Content, CrossingDef, DoorDef, Effect, FindDef, LayerDef, LookWhen, NpcDef, PropDef, RegionDef, RoomDef, Rule, SightDef, SpawnDef, StoodDown, ThingDef, Told, TollDef, TrailWords } from './types';
 import { landPass } from './land';
 import { spied } from './outlook';
@@ -92,9 +93,9 @@ const spread = (X: number, Y: number, n: number): number => (((X + (n < 30 ? 2 :
 export const saidAt = (v: Told, X: number, Y: number): string => (Array.isArray(v) ? v[spread(X, Y, v.length)] : v);
 /** Which march a cell is in, counting from 0 inside the first wall to as many as there are walls, past the last of them. */
 export const bandOf = (c: Content, X: number, Y: number): number => {
-  const rings = c.frontier?.marches?.rings ?? [];
-  const at = rings.findIndex((r) => ringOf(X, Y) <= r);
-  return at < 0 ? rings.length : at;
+  const at = zoneAt(c, X, Y);
+  // (The road beyond the gate goes with the country it is come to from.)
+  return at === BEYOND ? 1 : at;
 };
 /** The hero's level that a cell's country is fit for; or, at a pass, the country it leads out to (`past`). Nothing, inside the first wall. */
 export function fitFor(c: Content, X: number, Y: number, past = 0): number {
@@ -102,8 +103,8 @@ export function fitFor(c: Content, X: number, Y: number, past = 0): number {
   return fit[Math.min(fit.length - 1, bandOf(c, X, Y) + past)] ?? 0;
 }
 /** Out past the first march, and past the last of those that keep what is inside them tame. */
-const pastFirst = (c: Content, X: number, Y: number): boolean => ringOf(X, Y) > (c.frontier!.marches?.rings[0] ?? Infinity);
-const untamed = (c: Content, X: number, Y: number): boolean => ringOf(X, Y) > (c.frontier!.marches?.rings[(c.frontier!.marches.within?.length ?? 0) - 1] ?? Infinity);
+const pastFirst = (c: Content, X: number, Y: number): boolean => bandOf(c, X, Y) > 0;
+const untamed = (c: Content, X: number, Y: number): boolean => bandOf(c, X, Y) >= (c.frontier!.marches?.within?.length || Infinity);
 /** What lives in a kind of country at its worst, out where that is all there is: one of several companies, by the cell. */
 function company(c: Content, biome: string, X: number, Y: number, kinds: string[], top: boolean): { kinds: string[]; most: number } {
   const others = top && untamed(c, X, Y) ? c.frontier!.lifeToo?.[biome] : undefined;
@@ -429,54 +430,21 @@ export function depthOf(c: Content, x: number, y: number): number {
 
 const ringOf = (x: number, y: number): number => Math.max(Math.abs(x), Math.abs(y));
 
-/** Which march (counting from 0, nearest home first) runs along the outer edge of a ring, if any. */
-function marchOf(c: Content, ring: number): number {
-  return c.frontier?.marches?.rings.indexOf(ring) ?? -1;
-}
-
-/** The side of its ring a cell faces outward on, if it is on a side and not a corner. */
-function outward(x: number, y: number): Side | null {
-  const r = ringOf(x, y);
-  if (Math.abs(x) === r && Math.abs(y) < r) return x > 0 ? 'e' : 'w';
-  if (Math.abs(y) === r && Math.abs(x) < r) return y > 0 ? 's' : 'n';
-  return null;
-}
-
 /**
  * Is this cell one of the passes through a march? Each side of the ring is cut into as many
  * stretches as it has passes, and each stretch has one, somewhere along it.
  */
-export function isPass(c: Content, X: number, Y: number): boolean {
-  const f = c.frontier;
-  const r = ringOf(X, Y);
-  const side = outward(X, Y);
-  if (!f?.marches || !side || marchOf(c, r) < 0 || handAt(c, X, Y)) return false;
-  // The north wall has no passes: the only way through it is a place made by hand.
-  if (side === 'n' && f.northWall === r) return false;
-  const along = side === 'e' || side === 'w' ? Y : X;
-  const span = 2 * r - 1;
-  const n = Math.max(1, f.marches.passes);
-  for (let k = 0; k < n; k++) {
-    const lo = -(r - 1) + Math.floor((span * k) / n);
-    const hi = -(r - 1) + Math.floor((span * (k + 1)) / n) - 1;
-    if (along >= lo && along <= hi && along === lo + (mix(r, 'nsew'.indexOf(side), k, f.seed + 17) % (hi - lo + 1))) return true;
-  }
-  return false;
-}
+export const isPass = (c: Content, X: number, Y: number): boolean => passAt(c, X, Y) !== undefined;
 
 /**
  * What lies between a cell and its neighbour on one side: open country, the wall of a march, or
  * a pass through one.
  */
 export function edgeOf(c: Content, X: number, Y: number, side: Side): 'open' | 'wall' | 'pass' {
+  if (!c.frontier?.marches) return 'open';
   const [nx, ny] = [X + STEP[side][0], Y + STEP[side][1]];
-  // The north wall runs on past the corners of its ring, east and west, without end.
-  const wall = c.frontier?.northWall;
-  if (wall !== undefined && (side === 'n' || side === 's') && Math.min(Y, ny) === -wall - 1) return 'wall';
-  const [r1, r2] = [ringOf(X, Y), ringOf(nx, ny)];
-  if (Math.abs(r1 - r2) !== 1 || marchOf(c, Math.min(r1, r2)) < 0) return 'open';
-  const [ix, iy, out] = r1 < r2 ? [X, Y, side] : [nx, ny, BACK[side]];
-  return isPass(c, ix, iy) && outward(ix, iy) === out ? 'pass' : 'wall';
+  if (zoneAt(c, X, Y) === zoneAt(c, nx, ny)) return 'open';
+  return passAt(c, X, Y) === side || passAt(c, nx, ny) === BACK[side] ? 'pass' : 'wall';
 }
 
 type Hold = NonNullable<NonNullable<Content['frontier']>['marches']>['holds'][number];
@@ -513,7 +481,7 @@ export function holdAt(c: Content, X: number, Y: number): PassHold | null {
   if (!isPass(c, X, Y) || !holds.length) return null;
   const cross = crossingAt(c, X, Y);
   const base = holds.find((h) => h.id === cross?.hold) ?? holds[mix(X, Y, f!.seed, 23) % holds.length];
-  const m = marchOf(c, ringOf(X, Y));
+  const m = bandOf(c, X, Y);
   const k = mix(X, Y, f!.seed, 29);
   const thaw = cross?.thaw === false ? undefined : cross?.thaw ?? base.thaw;
   const toll: TollDef | undefined = cross?.toll === false || !base.toll ? undefined : { ...base.toll, ...(cross?.toll ?? {}) };
@@ -541,30 +509,46 @@ export function waysRound(c: Content, room: string, side: Side): Side[] {
   return (side === 'n' || side === 's' ? (['w', 'e'] as const) : (['n', 's'] as const)).filter((s) => exits[s] && roomOf(c, exits[s]!)?.exits?.[side]);
 }
 
+/** How many screens off a way through a wall is still told of. */
+const TOLD = 90;
 /**
- * From a place under the wall of a march, the nearest way through that same stretch of wall:
- * a pass, or a gate made by hand. Which way along the wall it lies, how far, and where.
+ * From a place under the wall of a march, the nearest ways through that same wall, by how far it
+ * is to walk to them: passes, or a gate made by hand. How far, where, and whether it is the gate.
  */
-function wayThrough(c: Content, X: number, Y: number, wall: Side, only?: Side): { way: Side; far: number; at: [number, number]; gate: boolean } | null {
-  const r = ringOf(X, Y);
-  // From outside a wall, looking back toward home, the passes are the cells on the far side of it.
-  const outside = ringOf(X + STEP[wall][0], Y + STEP[wall][1]) < r;
-  const along: Side[] = only ? [only] : wall === 'n' || wall === 's' ? ['w', 'e'] : ['n', 's'];
-  for (let k = 1; k <= 2 * r; k++)
-    for (const way of along) {
-      const [x, y] = [X + STEP[way][0] * k, Y + STEP[way][1] * k];
-      if (ringOf(x, y) !== r) continue;
-      if (outside) {
-        const [px, py] = [x + STEP[wall][0], y + STEP[wall][1]];
-        if (isPass(c, px, py) && outward(px, py) === BACK[wall]) return { way, far: k, at: [px, py], gate: false };
-        continue;
+function waysThrough(c: Content, X: number, Y: number, wall: Side): { far: number; at: [number, number]; gate: boolean }[] {
+  const mine = zoneAt(c, X, Y);
+  const over = zoneAt(c, X + STEP[wall][0], Y + STEP[wall][1]);
+  const north = over === BEYOND;
+  // (Only the country behind the gate has a way through the north wall.)
+  if (mine === BEYOND || (north && mine !== 1)) return [];
+  const out: ReturnType<typeof waysThrough> = [];
+  const seen = new Set([cellKey(X, Y)]);
+  let edge: [number, number][] = [[X, Y]];
+  // Walked out from here a screen at a time, never over a wall, until there are two to choose between.
+  for (let far = 1; edge.length && far <= TOLD && out.length < 2; far++) {
+    const next: [number, number][] = [];
+    for (const [x, y] of edge)
+      for (const s of SIDES) {
+        const to: [number, number] = [x + STEP[s][0], y + STEP[s][1]];
+        if (zoneAt(c, ...to) !== mine || seen.has(cellKey(...to))) continue;
+        seen.add(cellKey(...to));
+        const hand = handAt(c, ...to);
+        const pass = passAt(c, ...to);
+        // From outside a wall, looking back toward home, the passes are the cells on the far side of it.
+        const back = over < mine ? SIDES.find((q) => passAt(c, to[0] + STEP[q][0], to[1] + STEP[q][1]) === BACK[q]) : undefined;
+        if (north && hand && -to[1] === c.frontier!.northWall) out.push({ far, at: to, gate: true });
+        else if (!north && pass && zoneAt(c, to[0] + STEP[pass][0], to[1] + STEP[pass][1]) === over) out.push({ far, at: to, gate: false });
+        else if (!north && back) out.push({ far, at: [to[0] + STEP[back][0], to[1] + STEP[back][1]], gate: false });
+        if (!hand) next.push(to);
       }
-      const hand = handAt(c, x, y);
-      // A wall with no passes is crossed only at a place made by hand: its gate.
-      if (hand && wall === 'n' && c.frontier?.northWall === r) return { way, far: k, at: [x, y], gate: true };
-      if (isPass(c, x, y) && outward(x, y) === wall) return { way, far: k, at: [x, y], gate: false };
-    }
-  return null;
+    edge = next;
+  }
+  return out;
+}
+/** Which way something lies, as somebody would say who could see the smoke of it: "north", or "south-west". */
+function bearing(dx: number, dy: number): string {
+  const [ns, ew] = [dy < 0 ? 'north' : 'south', dx < 0 ? 'west' : 'east'];
+  return Math.abs(dx) > 2 * Math.abs(dy) ? ew : Math.abs(dy) > 2 * Math.abs(dx) ? ns : `${ns}-${ew}`;
 }
 
 /**
@@ -575,8 +559,7 @@ function wayThrough(c: Content, X: number, Y: number, wall: Side, only?: Side): 
 export function onDeadRoad(c: Content, X: number, Y: number): boolean {
   const d = c.frontier?.deadRoad;
   if (!d || handAt(c, X, Y)) return false;
-  const r = ringOf(X, Y);
-  if (r <= d.from || r > d.to) return false;
+  if (zoneAt(c, X, Y) !== 1) return false;
   const lies = d.side === 'n' ? Y < 0 && -Y >= Math.abs(X) : d.side === 's' ? Y > 0 && Y >= Math.abs(X) : d.side === 'e' ? X > 0 && X >= Math.abs(Y) : X < 0 && -X >= Math.abs(Y);
   return lies && !['camp', 'steading', 'shrine', 'pass'].includes(rolledKind(c, X, Y) ?? '');
 }
@@ -586,17 +569,15 @@ export function onDeadRoad(c: Content, X: number, Y: number): boolean {
  * wall between them, the one that makes the shortest way of it. Null if no wall is in the way.
  */
 export function passBetween(c: Content, from: [number, number], to: [number, number]): [number, number] | null {
-  const [a, b] = [ringOf(from[0], from[1]), ringOf(to[0], to[1])];
-  const r = c.frontier?.marches?.rings.find((m) => a <= m && m < b);
-  if (r === undefined) return null;
+  const a = bandOf(c, from[0], from[1]);
+  if (a >= bandOf(c, to[0], to[1])) return null;
   let best: [number, number] | null = null;
   let cost = Infinity;
-  for (let y = -r; y <= r; y++)
-    for (let x = -r; x <= r; x++) {
-      if (!isPass(c, x, y)) continue;
-      const d = Math.hypot(x - from[0], y - from[1]) + Math.hypot(to[0] - x, to[1] - y);
-      if (d < cost) [best, cost] = [[x, y], d];
-    }
+  for (const [x, y] of passList(c)) {
+    if (zoneAt(c, x, y) !== a) continue;
+    const d = Math.hypot(x - from[0], y - from[1]) + Math.hypot(to[0] - x, to[1] - y);
+    if (d < cost) [best, cost] = [[x, y], d];
+  }
   return best;
 }
 
@@ -688,13 +669,6 @@ function settledKind(c: Content, X: number, Y: number): string | null {
   return odds ? weighed(odds, mix(X, Y, c.frontier!.seed, 6211)) : kind;
 }
 
-/** One of several, by weights and a throw of the dice. */
-function weighed(odds: Record<string, number>, dice: number): string {
-  let roll = (dice / 4294967296) * Object.values(odds).reduce((n, v) => n + v, 0);
-  for (const [kind, weight] of Object.entries(odds)) if ((roll -= weight) < 0) return kind;
-  return Object.keys(odds)[0];
-}
-
 function rollKind(c: Content, X: number, Y: number): string | null {
   const f = c.frontier;
   if (!f || handAt(c, X, Y)) return null;
@@ -728,7 +702,7 @@ export function keeperAt(c: Content, X: number, Y: number, kind = kindAt): strin
   if ((['n', 's', 'e', 'w'] as Side[]).some((w) => edgeOf(c, X, Y, w) !== 'open')) return null;
   const depth = depthOf(c, X, Y);
   const level = Math.max(0, Math.min(TOUGHEST, depth - 1));
-  const march = f.marches?.rings.findIndex((r) => ringOf(X, Y) <= r) ?? -1;
+  const march = f.marches && bandOf(c, X, Y) < f.marches.rings.length ? bandOf(c, X, Y) : -1;
   const cap = march >= 0 ? (f.marches?.within?.[march] ?? Infinity) : Infinity;
   const crowd = march >= 0 ? (f.marches?.crowd?.[march] ?? Infinity) : Infinity;
   const tiers = f.life[biome] ?? [[]];
@@ -1030,7 +1004,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
   // Whoever holds this pass, if it is one, and which way it leads out; and where the walls of a
   // march close the country off. These come from the cell's position alone, never from a retry.
   const hold = biome === 'pass' ? holdAt(c, X, Y) : null;
-  const out = hold ? outward(X, Y) : null;
+  const out = hold ? passAt(c, X, Y)! : null;
   const walls = (['n', 's', 'e', 'w'] as Side[]).filter((w) => edgeOf(c, X, Y, w) !== 'open');
 
   // Something written by hand, if this is where one of them stands.
@@ -1356,13 +1330,13 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
 
   // What lives here. Further out, more of it, and tougher.
   // Inside each wall, and along its foot, nothing is tougher than that march allows.
-  const march = f.marches?.rings.findIndex((r) => ringOf(X, Y) <= r) ?? -1;
+  const march = f.marches && bandOf(c, X, Y) < f.marches.rings.length ? bandOf(c, X, Y) : -1;
   const inside = march === 0;
   const cap = march >= 0 ? (f.marches?.within?.[march] ?? Infinity) : Infinity;
   const tier = (n: number): number => Math.min(n - 1, Math.ceil(level / 2), cap);
   const deadRoad = !bare && onDeadRoad(c, X, Y) ? f.deadRoad! : null;
   // Under the last wall the dead stand at the foot of it, as far as they can go, and nothing else is there.
-  const atWall = !!deadRoad && f.northWall !== undefined && deadRoad.side === 'n' && Y === -f.northWall && walls.includes('n');
+  const atWall = !!deadRoad && f.northWall !== undefined && deadRoad.side === 'n' && zoneAt(c, X, Y - 1) === BEYOND;
   const tiers = deadRoad ? deadRoad.life : f.life[biome] ?? [[]];
   const { kinds, most } = held ? { kinds: heldBy(c, great!), most: Infinity } : deadRoad ? { kinds: tiers[tier(tiers.length)], most: Infinity } : company(c, biome, X, Y, tiers[tier(tiers.length)], tier(tiers.length) === tiers.length - 1);
   // On a valley road, by day, there is one at most, and as often nothing; by night, nothing at all.
@@ -1806,9 +1780,9 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
   // In a pass, whoever holds it is description enough.
   const told = hold ? [] : walls;
   const gaps = told.filter((w) => edgeOf(c, X, Y, w) === 'pass');
-  // Neighbours along a wall say it in different words: the cells along it differ by one in X or Y.
+  // Neighbours along a wall say it in different words, whether it runs straight between them or turns.
   const scarps = typeof f.text.scarp === 'string' ? [f.text.scarp] : f.text.scarp ?? [];
-  const scarpSays = scarps.length ? scarps[(((X + Y) % scarps.length) + scarps.length) % scarps.length] : '';
+  const scarpSays = scarps.length ? scarps[(((X + 2 * Y) % scarps.length) + scarps.length) % scarps.length] : '';
   const scarp =
     (told.length && scarpSays ? ' ' + scarpSays.replace('%s', listed(told.map((w) => WAY[w]))) : '') +
     (gaps.length && f.text.scarpGap ? ' ' + f.text.scarpGap.replace('%s', listed(gaps.map((w) => WAY[w]))) : '');
@@ -1818,15 +1792,12 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
   // them knows what each way has in it.
   const throughs = (() => {
     if (gaps.length) return [];
-    const found = told
-      .flatMap((w) => (w === 'n' || w === 's' ? (['w', 'e'] as Side[]) : (['n', 's'] as Side[])).map((d) => wayThrough(c, X, Y, w, d)))
-      .filter((t): t is NonNullable<ReturnType<typeof wayThrough>> => !!t)
-      .sort((a, b) => a.far - b.far);
-    const other = found.find((t) => found[0] && t.way !== found[0].way && t.far <= found[0].far + 3 && !t.gate && !found[0].gate);
+    const found = told.flatMap((w) => waysThrough(c, X, Y, w)).map((t) => ({ ...t, way: bearing(t.at[0] - X, t.at[1] - Y) })).sort((a, b) => a.far - b.far);
+    const other = found.find((t) => t.way !== found[0].way && t.far <= found[0].far + 3 && !t.gate && !found[0].gate);
     return found.length ? (other ? [found[0], other] : [found[0]]) : [];
   })();
-  const tells = [...throughs, ...(hold ? [] : gaps.map((w) => ({ way: w, far: 0, at: [X + STEP[w][0], Y + STEP[w][1]] as [number, number], gate: false })))].map((t) => {
-    const along = `${t.far === 1 ? 'close by ' : t.far >= 4 ? 'a long way ' : ''}to the ${WAY[t.way]}`;
+  const tells = [...throughs, ...(hold ? [] : gaps.map((w) => ({ way: WAY[w], far: 0, at: [X + STEP[w][0], Y + STEP[w][1]] as [number, number], gate: false })))].map((t) => {
+    const along = `${t.far === 1 ? 'close by ' : t.far >= 4 ? 'a long way ' : ''}to the ${t.way}`;
     const keeper = t.gate ? null : holdAt(c, t.at[0], t.at[1]);
     const toward = t.gate ? f.text.scarpGate ?? '' : keeper?.far ?? '';
     return {
@@ -2194,8 +2165,8 @@ export function frontierProblems(c: Content): string[] {
     for (const h of f.marches.holds) for (const kind of h.life.flat()) c.enemies[kind] || errs.push(`frontier: unknown enemy "${kind}" holding a pass`);
     for (const [id, at] of Object.entries(f.grid)) {
       // A place made by hand may stand in the wall of a march only as the way through it: with a road of its own out on that side.
-      const out = outward(at[0], at[1]);
-      if (rings.includes(Math.max(Math.abs(at[0]), Math.abs(at[1]))) && !(out && c.rooms[id]?.exits?.[out])) errs.push(`frontier: "${id}" stands on a march, where its wall would run through it`);
+      const out = SIDES.filter((side) => edgeOf(c, at[0], at[1], side) !== 'open');
+      if (out.length && zoneAt(c, at[0], at[1]) !== BEYOND && !out.some((side) => c.rooms[id]?.exits?.[side])) errs.push(`frontier: "${id}" stands on a march, where its wall would run through it`);
       for (const side of (f.gates[id] ?? '') as Iterable<Side>) if (STEP[side] && edgeOf(c, at[0], at[1], side) === 'wall') errs.push(`frontier: the ${side} gate of "${id}" opens onto the wall of a march`);
     }
   }

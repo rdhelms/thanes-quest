@@ -16,8 +16,14 @@ import { game, offered, says, type } from './helpers';
 const RING = 9;
 const cells: [number, number][] = [];
 for (let y = -RING; y <= RING; y++) for (let x = -RING; x <= RING; x++) if (kindAt(content, x, y) && roomOf(content, wildId(x, y)) && wildId(x, y) === roomOf(content, wildId(x, y))!.id) cells.push([x, y]);
+/** What there is only a little of near home is looked for a few screens further out. */
+const further = (): [number, number][] => {
+  const out: [number, number][] = [];
+  for (let y = -14; y <= 14; y++) for (let x = -14; x <= 14; x++) if (Math.max(Math.abs(x), Math.abs(y)) > RING && kindAt(content, x, y) && roomOf(content, wildId(x, y))?.id === wildId(x, y)) out.push([x, y]);
+  return out;
+};
 const where = (ok: (x: number, y: number) => boolean): [number, number] => {
-  const at = cells.find(([x, y]) => ok(x, y));
+  const at = cells.find(([x, y]) => ok(x, y)) ?? further().find(([x, y]) => ok(x, y));
   if (!at) throw new Error('nowhere like that');
   return at;
 };

@@ -19,6 +19,7 @@ import { bandOf, cellOf, countryAt, crossingAt, depthOf, edgeOf, homes, isPass, 
 import { greatAt, greatHands } from './greats';
 import { gainSkill } from './growth';
 import { depart } from './leave';
+import { BEYOND, zoneAt } from './marches';
 import { mix } from './noise';
 import { lookAt, siteAt } from './outposts';
 import { footOf, PW } from './scene';
@@ -35,7 +36,6 @@ const defOf = (c: Content): JobsDef => c.frontier!.jobs!;
 const fill = (text: string, by: Record<string, string | number>): string => text.replace(/%([a-z])/g, (m, k: string) => (k in by ? String(by[k]) : m));
 /** "just to the west", "a long way to the south". */
 const wayTo = (from: Cell, to: Cell): string => toward(to[0] - from[0], to[1] - from[1]).replace(/(?=\b(?:north|south|east|west))/, 'to the ');
-const ringOf = ([x, y]: Cell): number => Math.max(Math.abs(x), Math.abs(y));
 const levelAt = (c: Content, [X, Y]: Cell): number => Math.max(0, Math.min(TOUGHEST, depthOf(c, X, Y) - 1));
 
 // ---------------------------------------------------------------------------------------------
@@ -43,8 +43,7 @@ const levelAt = (c: Content, [X, Y]: Cell): number => Math.max(0, Math.min(TOUGH
 
 /** Is this open country of the far countries with nothing in it that anything else has a use for? (`across`: something smaller's trail may go by.) */
 function free(c: Content, [X, Y]: Cell, across = false): boolean {
-  const north = c.frontier!.northWall;
-  if (bandOf(c, X, Y) < 1 || (north !== undefined && Y < -north) || !onlyCountry(c, X, Y) || onDeadRoad(c, X, Y)) return false;
+  if (bandOf(c, X, Y) < 1 || zoneAt(c, X, Y) === BEYOND || !onlyCountry(c, X, Y) || onDeadRoad(c, X, Y)) return false;
   return !greatAt(c, X, Y) && !siteAt(c, X, Y) && !keeperAt(c, X, Y) && !(across ? legAt(c, X, Y)?.to === null : legAt(c, X, Y)) && !Object.values(homes(c)).some(([x, y]) => x === X && y === Y);
 }
 
@@ -157,7 +156,7 @@ function paidFor(c: Content, from: Shelter, to: Shelter): number {
 }
 
 /** Could this pass be taken back, once it has been opened: one that nobody wrote? */
-const canFall = (c: Content, X: number, Y: number): boolean => isPass(c, X, Y) && ringOf([X, Y]) >= defOf(c).fell.ring && !crossingAt(c, X, Y);
+const canFall = (c: Content, X: number, Y: number): boolean => isPass(c, X, Y) && bandOf(c, X, Y) >= 1 && !crossingAt(c, X, Y);
 
 // ---------------------------------------------------------------------------------------------
 // What there is to see of them

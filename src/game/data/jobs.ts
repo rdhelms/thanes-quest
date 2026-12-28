@@ -90,7 +90,7 @@ export const jobs: JobsDef = {
     shelter: '%s Shelter',
   },
   fell: {
-    ring: 10, every: 3 * DAY, near: 9, toll: 12, holds: 48, chest: 24,
+    every: 3 * DAY, near: 9, toll: 12, holds: 48, chest: 24,
     smoke: 'There is smoke over the pass %w, black and in no hurry. Somebody has taken it back.',
     name: 'A pass retaken',
     task: 'Reavers have the pass you opened. They will have been taking a toll at it, and somebody could take that.',
