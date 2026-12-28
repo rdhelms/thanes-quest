@@ -131,3 +131,42 @@ on it. It is breathing." And there it is, the size of a house, with a boss bar: 
 `e1-old-borer.png`. THIS is the wow of the evening. I went in a hole after a bear and found this.
 Elden Ring does this to me; I didn't expect this from a typing game. Save first, then pack off, ward up.
 
+**19:52** (0h35) Beat it. "The Old Borer goes over on its back like a boat, and the lights on it go
+out, the little ones first. It had been lying on something." That's the best line I've read in a game
+this year, and I'd let a hard editor at it: nothing to cut. Half way, "The chewing stops. Lights turn
+round in the dark." and a small one came out of the tunnel to help. Superb. `e1-lights-turn-round.png`
+The fight: arrows while it lumbered over, then guard/dodge/hit. Fair: red ! means step aside, white !
+means guard, every time (one exception below). TOO EASY though. I levelled mid-fight and never went
+under nine-tenths health. For the best boss of the evening it should have frightened me more.
+DOESN'T FIT: "The Old Borer gets its horns down under you" was a white ! the first time and red the
+next two. I stepped aside each time. (Only noticed.)
+DOESN'T FIT: "The horns pick you up, and put you down somewhere else." I hadn't moved.
+DOESN'T FIT: DROP PACK before the fight: "You are not carrying that", with the pack on my back. A
+few seconds into the fight the same words worked.
+The boss's name plate sits on top of "Your move", so you only see the tips of the letters.
+
+**20:00** (0h40) Prize: a borer's-horn blade, "as long as your arm and as black as a boot, with an edge
+that has been through whole trees. It is hollow, and weighs nothing much, and you hardly breathe harder
+for swinging it." I want it before I know what it does. Which is the catch: nothing in the bag tells me
+whether it hits harder than the watch-captain's sword. The words say it's cheaper to swing; does it
+hurt less? No idea, no way to compare. Any RPG player wants that. Using it because I earned it.
+The way out: up to the bear, new blade in hand. I want that pack.
+
+**20:12** (0h42) Got the pack from under the bear. "You ease it out from under, an inch at a time...
+74 silver, and a very old cheese." "The paw closes on nothing, and the bear wakes up." HA. Then threw
+it a strip of smoked meat I'd bought at my own stall and it took it and walked off up the steps. Nobody
+hurt. That is a proper adventure-game ending to a proper RPG room. Loved it.
+Three things rubbed: (1) DOESN'T FIT: THROW CHEESE TO THE BEAR, the obvious joke: "You are not
+carrying that." I'd just been told I found it. (2) DOESN'T FIT: WAIT took me from the middle of the
+night to broad daylight in one go, next to a bear, "Time passes. It is still cold." and burned my
+torch. (3) SLIDE THE PACK OUT GENTLY: "There is nothing here smooth enough to slide on." It read
+SLIDE and not what I meant. (4) coming back in, the bear was drawn standing for a moment, then lying.
+"The nearest goes for it": there was only one bear.
+
+**20:25** (0h44) East: the robbers were exactly where the boot prints said ("over the next rise,
+east"). TOLD kept, good. And the storm has covered the prints. But it's the first camp again: two
+tents, heap of twigs, chest, fire, same axeman, same archer, same "asking for a fight. Say it again".
+Bigger by one big man. Twenty minutes apart, two ridges apart. First copy of the evening.
+"A long line of deer, nose to tail... You stop to count them, and give it up." Lovely, though I'm
+standing in front of a drawn bow at the time.
+
