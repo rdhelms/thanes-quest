@@ -4,7 +4,6 @@
 //
 // The rings (`marches.rings`) are how far out each wall runs, more or less. The first is drawn by
 // hand (HOME), since so much stands along it; the rest have their corners taken off and wander.
-// tools/zones.ts prints the shape of it all.
 
 import { mix, vnoise } from './noise';
 import type { Content } from './types';

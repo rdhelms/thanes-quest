@@ -291,8 +291,10 @@ valley's roads have something of their own (stones, fences, a fold). Walking int
 name of its own for the first time, or one you were sent to, writes its name across the picture and
 stops you, so a held thumb does not carry you through it.
 
-Six screens out from the middle, past every place with a name, the land rises in a wall of rock
-that rings the whole country: a march. It is crossed only at two passes on each side, each held by
+About six screens out from the middle, past every place with a name, the land rises in a wall of rock
+that goes round the whole country: a march. No two stretches of it run alike: it wanders in and out as
+mountains do (`src/engine/marches.ts` says which country any screen is in, and a wall stands wherever
+that changes). It is crossed only at about two passes on each side, each held by
 reavers or a wolf pack, and nobody goes through while one of them stands. Reavers will let you by
 for every coin you carry (`pay the toll`, or the button); they answer other things put to them, and
 whoever carried one of their own home is let through for nothing. Anywhere under the wall,
@@ -301,7 +303,7 @@ pass stays open. Said at a pass, ISKA stills whoever holds it, and while it last
 through; they go on holding it. The first march's eight passes are each a place of their own
 (`marches.crossings` in `src/game/data/crossings.ts`), each with a way past for somebody who will
 neither fight nor pay: lighting the drovers' fires, breaking the ice off a stag, sitting up with a
-fire, working a ferry passage, carrying an apology back to Halla. There are more marches further out (rings 10, 15, 21, 28, 36 and 45), each
+fire, working a ferry passage, carrying an apology back to Halla. There are more marches further out (about 10, 15, 21, 28, 36 and 45 screens), each
 tougher. Each stretch of country between walls is fit for a hero of about some level (`marches.fit`: 7 past the first
 wall, 13 past the second, up to 38 past the last), and somebody not up to it is told so at the pass, and again if they fall out there.
 There is no edge to the east, west or south. On its north side the second is the last: it runs on east and west without end, and has
@@ -578,6 +580,7 @@ src/engine/          the engine; nothing in here knows about this particular gam
   land.ts vista.ts   the lie of the land: heights, rivers, what grows; and the painting of it
   outlook.ts rare.ts the same in words, and what is typed about it; green light, herds, clearings
   frontier.ts walk.ts generates country beyond the hand-made map, on demand; what can be walked
+  marches.ts moved.ts where the walls of the far country run and their passes; bringing a save from when they ran straight across
   greats.ts greatuse.ts greatart.ts   the great landmarks: where they stand, what they give, how they are drawn
   farland.ts         how the countries past the first wall are painted
   outposts.ts postart.ts   camps claimed and built up: what can be done there, and how the pieces are drawn
