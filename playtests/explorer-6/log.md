@@ -223,3 +223,23 @@ Fought them. Three at once at level 6, lost 9% health. Easier than I wanted for 
 DOESN'T FIT (big one): the two on their feet fought me and I killed them. The boss of the three stayed SITTING ON THE CHAIN, on the ground at my feet, the whole time, and when they were both dead the button said "Pay 209 silver and 5 red draughts", and he jerked his thumb at the board and gave me the same speech. Bodies already gone. Kept shot: reaver-still-sitting.png. This was my favourite place outside the barrow and it went from drama to comedy.
 DOESN'T FIT: shot three arrows at them first. "It stops in the rock, short of them." None of the three so much as turned round, and the buttons still offered "Sleep by the fire" (their fire).
 DOESN'T FIT: READY SWORD picked the captain's sword though the last one I'd held was the king's.
+
+
+### 3:45 Past the wall
+Kept shot: elder-trunks.png. Came out the other side of the gap into a different country: trunks as wide as a cart, bark and moss, a dark roof of needles, and the wall of rock behind me now. This is the first screen that isn't "white slope with firs". It looks like somewhere else. That's the reward for beating the toll-house and it's the right one: the picture itself. Close to a wow.
+Rumours by eye: LOOK said "To the south you can see a great round stone with something like a face" and ravens over something dead further on. I like being told what's on the horizon.
+Tracks: old boot prints, "The stride has got short, and slow. They are not going much further." Two screens later at a ruin "come in from the east to the foot of the drift, and go off again, lighter." Lighter. Because he left his box. Thawed it with a fire: 36 silver in a wool shirt "with somebody's mother's stitching on it", RAFN on the lid. "It means nothing to you, and you are sorry about that." Good.
+DOESN'T FIT: that's the same box-in-the-ice as the Bare Lea on my first day out. I knew exactly what to do and it took one command. The words are new, the puzzle isn't.
+DOESN'T FIT: DIG DRIFT, where the prints end: "There is nothing there." Bit flat, after two screens of tracking, though the box was a few steps off.
+DOESN'T FIT: LOOK at the Elder Trunks says "One of the big trees has come down. It lies across half the wood." No fallen tree in the picture, just a twig.
+
+
+### 3:49 The Giant's Table
+Kept shots: giants-table.png, map-tall-woods.png, rune-at-night.png.
+Huge standing stones, no snow under the capstone. I typed READ RUNE and got "Bare rock... The scratching underneath says: IT SHOWS ITSELF WHEN THE SUN IS GONE." While I was still poking about the sun went down, the line at the bottom said "something has begun to glow", and there it was, an orange rune burning on the underside of the stone. READ RUNE: "You lie on your back on the frozen ground and put your palm flat against it, and it is warm. It is the first warm stone you have touched since you came north. The word is SOL, and it tastes like summer, which you do not remember ever having had."
+OK. Wow. I actually said it. I got lucky with the timing, but the game had put me at the right stone at sunset and let me watch it happen. A magic word is a proper reward for walking this far. Compare the box in the ice.
+And red moss grows here, which is half of the "long road" recipe I bought off Runa, and I got the other half (reed root) off a robber. Things found in different places meet up.
+The map: when a giant stone face came into view it was drawn on the map at once, as a head. And THE TALL WOODS is written across the land in big letters. That map makes me want to fill it.
+"The gate in the north is marked on your map." So the story's end is north. I came south. Fine, no hurry.
+DOESN'T FIT: LOOK UNDER THE CAPSTONE gives its weight and never mentions the scratching that's under it. I'd have missed it if I hadn't guessed READ RUNE. (THINK suggests it, after dark.)
+DOESN'T FIT: "Wait out the storm" button on a clear night with moon and stars.
