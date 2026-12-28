@@ -214,3 +214,13 @@ could draw from memory. That's three in half an hour's walking. Not fighting the
 my distance". Have seen this before is the first thing that has made the country feel small tonight.
 "Tip: CAST WARD to use it": I've cast it twice.
 
+
+### 0h53 to 0h55: the third camp kills me
+
+DOING: typed N to carry on hauling north. The words had said "Keep your distance, and they will keep theirs", and N walked me right past the axe chief, who took it badly. I didn't choose this fight. Doesn't fit: if the game tells me to keep my distance, "north" should go round.
+TOLD (by losing): there is a THIRD colour of `!`, gold, and it means the haft, which you meet with a guard. I had guessed it was some worse thing and stepped aside from it, and got hit. The line afterwards told me exactly what to do ("The other end of an axe is as quick as a knife. Meet it with a guard"). Good teaching, a hit too late.
+SAW: at one point a white, a red and a gold `!` all at once, one on each man. (shot e1-three-marks) That's a real fight, and I couldn't have read all three in the time.
+FEELING: tense, first time tonight. Then annoyed: I dropped my pack to dodge cheaper, and my nine red draughts were in it. "You would have to pick it up first." Fair, in a rulesy way, and nobody had said so on the button. It should say "Drop your pack (draughts and all)".
+FEELING: out of breath, the game lit up "Raise your guard" with a blue edge while the mark was RED. I took it as advice. The guard didn't hold and I died. If the blue edge isn't advice, don't make it look like advice.
+DIED: "The chief cuts one more notch in the haft of the axe, and has to turn it round to find room." Laughed. Proper Sierra death line. (shot e1-first-death)
+The fight is one man too many on purpose, and I went in at nearly full health with 9 draughts and lost. My fault about two thirds, I'd say.
