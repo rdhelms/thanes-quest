@@ -690,3 +690,19 @@ DOESN'T FIT: the map's got a fallen star on it, two screens off. Last night's st
 TRIED: same trick as last night. SOL in the ring: word for word "throw their shadows inward, every one of them, to the cairn in the middle." OPEN CAIRN: "There is nothing about the cairn to open or shut." That's the same ring with another name, and it's the same nothing in it. Three more rings on this map.
 SAW: the bag's nearly empty tonight and I can carry 57. 5 draughts, NO FOOD, one log. The quest is still the girl and the bottle, a long way north-west. She's been waiting four nights. Nobody's in a hurry, so I'm not.
 SAW: climbed up. "Some way south-east, a black hill with smoke coming out of it." And the map draws itself in: THE CINDER COUNTRY, with a volcano. That's my evening planned in one line. This is what this game does best.
+
+### 0h05 to 0h16: Sturla's Hut (shots e4-sturlas-hut, e4-among-the-wolves, e4-ash-wolves-doorway, e4-same-room)
+
+SAW: a brick house shaped like a kiln, smoke, black trees, three wolves stood over a carcass with cinders in their coats. "It sleeps in the warm ash, and there are cinders in its coat that have not gone out." Now THIS is a new country. New house, new beast.
+DOESN'T FIT: and then the same rubber stamp: "You have never seen one like it, and you would as soon not have." Fourth monster it's said that of.
+TRIED: walked into the middle of them. They let me. Opened a chest between their feet. "Ten fire arrows. The box is singed on the inside, and 39 silver." Funny as anything, and they never blinked.
+DOESN'T FIT: they "watch you across it" and I'm treading on their tails. A wolf on a kill would have my arm. Also that sentence about the box doesn't parse.
+TRIED: GO INSIDE. "Not while something else thinks it is theirs." Good. That's a reason to fight that isn't somebody asking me to.
+SAW: button: "Frost: rime the watchsword". Cold blade for hot wolves. Nobody explained it, I got it, and it ate them: a quarter of a wolf a swing against a tenth of a chief last night.
+SAW: fight with my back in the doorway and ice in front. "Back to the barrel" is a button! "The ash wolf plants its feet and begins to shake, and glows", and it sprays you with cinders. Three wolves, two and a half minutes, ended on a quarter health, no draughts drunk. That's the best LENGTH of any fight so far. More like that.
+NOTE: three wolves cover each other and me, though. For half of it I couldn't see my own feet, or whose bar was whose.
+SAW: "Five strips. They taste of thunder." Whoever writes the food should write everything.
+DOESN'T FIT: the big one so far. Outside: a round brick kiln. Inside: my hut. Same box bed, same chimney, same two old cloaks, same hole in the roof in the same place with the same snowdrift, same broken stool. The curtain's blue. That's the third night running I've walked into this room. "Claim this house. Sweep the snow out. Fix the stool." I know now that every house is this house and that takes the shine off every house on the map. (shot e4-same-room)
+NOTE: buttons say "Take smokedmeat", and last night "Take the rimeice". One word each. Looks unfinished.
+SAW: "There is a paler patch on the wall where something used to hang." Nice. "They took what they could carry" is last night's line again.
+TRIED: LIGHT THE FIRE. No wood. There's a stack of it outside the door as big as me. Fair enough, it's my own two legs.
