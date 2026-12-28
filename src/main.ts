@@ -11,6 +11,7 @@ import { everyFrame, soon, startFrames } from './frames';
 import type { Music } from './music';
 import { bring } from './parts';
 import { setupPhone, type Phone } from './phone';
+import type { Store } from './sync';
 import { PH, footOf, setDeep } from './engine/scene';
 import { listenOn, outbox, report, sendFeedback, startStats, watchCrashes } from './stats';
 import { isTouchDevice, setupBar, setupPointer } from './touch';
@@ -40,8 +41,8 @@ const nightPal = Array.from({ length: NIGHTS + 1 }, (_, k) => {
 const PIC_TOP = 8;
 const PIC_BOTTOM = 176;
 
-const store = {
-  get: (k: string): string | null => {
+const store: Store = {
+  get: (k) => {
     try {
       return localStorage.getItem(k);
     } catch {
@@ -49,7 +50,10 @@ const store = {
     }
   },
   // Storage may be full or disabled, and this then throws: the shell tells the player.
-  set: (k: string, v: string): void => localStorage.setItem(k, v),
+  set: (k, v) => {
+    localStorage.setItem(k, v);
+    store.told?.(k);
+  },
 };
 
 // Crash reports, feedback and anonymous play statistics: only from the hosted game. A copy run
@@ -72,6 +76,8 @@ bring(() => import('./whole'), (w) => {
   bring(() => import('./game/after'), (a) => arrived(() => a.turn(w.content)), missed);
   bring(() => import('./game/spring'), (t) => arrived(() => t.melt(w.content)), missed);
   bring(() => import('./game/faces'), (f) => arrived(() => f.show()), missed);
+  // (Nobody is kept waiting for this, nor told if it does not come: it is wanted only by whoever has an account, or would like one.)
+  bring(() => import('./account'), (a) => a.setupAccount(shell, store), () => {});
   if (import.meta.env.DEV) Object.assign(window, { game: { shell, renderer, content: w.content, music, outbox } });
 }, missed);
 /** A part has come, and is put where it goes. */
@@ -89,6 +95,7 @@ function missed(why: unknown): void {
 const shell = (up = new Shell(front, store, import.meta.env.DEV));
 shell.trouble = report;
 shell.reload = () => location.reload();
+shell.visit = (path) => void window.open(path, '_blank', 'noopener');
 shell.clock = () => Date.now();
 shell.showTitle();
 const renderer = new Renderer();

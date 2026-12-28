@@ -2242,6 +2242,8 @@ export interface Content {
   cues: { title: string; battle: string; fallback: string; night?: string; boss?: string };
   /** When these hold the air is still: snow no longer drives sideways out in the wild, and little falls in the hand-made rooms. */
   calm?: Cond[];
+  /** When somebody is far enough in to have a game worth keeping, and may be offered an account (Shell.offerAccount). */
+  worth?: Cond[];
   /** What the end of the winter does to the country, a stage at a time (see thaw.ts). None if absent. */
   thaw?: ThawDef;
   /** The year after that, and what comes of it (see after.ts): a part of the game fetched by itself. */

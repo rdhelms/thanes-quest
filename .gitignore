@@ -5,3 +5,4 @@ dist
 
 # Working copies made for helpers during a session; never part of the game.
 .claude/worktrees/
+.dev.vars

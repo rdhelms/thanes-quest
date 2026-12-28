@@ -19,6 +19,7 @@ import { crossingFoes, crossingFolk } from './data/crossings';
 import { boyWaits, dawn, since } from './data/days';
 import { RAGNA_HOME, ragnaFolk } from './data/ragna';
 import { music } from './data/music';
+import { accountText } from './data/account';
 import { opening } from './front';
 import { fallbacks } from './data/text';
 import { greatNouns } from './data/countries';
@@ -1039,6 +1040,8 @@ const waitOffers = ([['night', 'Wait for night', 'wait until night'], ['day', 'W
 
 export const content: Content = {
   ...opening,
+  // (Added to the same words, not to a copy of them: the page puts its own in place of some.)
+  text: Object.assign(opening.text, accountText),
   // What a telling has somebody do, the picture has them do.
   poses: {
     you: /(?:^|[.!?] |, and )You (kneel|sit)\b(?! up)/i,
@@ -1128,6 +1131,8 @@ export const content: Content = {
   cues: { title: 'valley', battle: 'battle', fallback: 'wild', night: 'night', boss: 'doom' },
   // Where the wind stops, the snow does not fall at all; and once the winter has broken it is only weather.
   calm: [{ flag: 'winter.broken' }],
+  // Sent out to Runa, or with the Cold Hearth over; not while a girl is waiting on them.
+  worth: [{ any: [{ quest: 'hearth', is: 2 }, { quest: 'hearth', min: 5 }] }, { not: { at: ['hall'] } }, { quiet: true }],
   rest: [{ flag: 'winter.broken' }],
   cold,
   weather,

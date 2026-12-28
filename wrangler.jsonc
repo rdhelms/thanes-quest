@@ -1,5 +1,6 @@
 {
-  // The built game, with a small Worker in front that takes in anonymous play events (worker/).
+  // The built game, with a small Worker in front that takes in anonymous play events and keeps the
+  // accounts of players who want one (worker/).
   // Deploy with: npm run deploy
   "$schema": "node_modules/wrangler/config-schema.json",
   "name": "thanes-quest",
@@ -14,6 +15,12 @@
   "assets": { "directory": "./dist", "binding": "ASSETS", "run_worker_first": ["/assets/*"] },
   // Play events, read with Analytics Engine's SQL API: SELECT ... FROM thanes_quest_play
   "analytics_engine_datasets": [{ "binding": "PLAY", "dataset": "thanes_quest_play" }],
+  // Accounts (worker/account.ts). Its tables are in worker/migrations, and are put on by hand, before the
+  // build that wants them: npx wrangler d1 migrations apply thanes-quest-accounts --remote
+  // It wants two secrets as well (npx wrangler secret put ...): CODE_KEY, any long random string, and
+  // OWNER_EMAIL, who is told of each new account. Without CODE_KEY there are no accounts.
+  "d1_databases": [{ "binding": "ACCOUNTS", "database_name": "thanes-quest-accounts", "database_id": "966d7b7a-41d6-4f0e-a6b4-44459d8b1f38", "migrations_dir": "worker/migrations" }],
+  "send_email": [{ "name": "EMAIL", "allowed_sender_addresses": ["thanes-quest@daventry.io"] }],
   // Play events one visit, and one address, may send in a minute. The game sends four, and one more
   // each time the page is put away; an address may be a whole school or a phone company, so it has
   // room for a hundred and more playing at once. What is refused is only not counted.

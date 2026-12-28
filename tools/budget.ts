@@ -17,6 +17,7 @@ export const WEIGHT: Record<string, number> = {
   spring: 18,
   faces: 14,
   chart: 30,
+  account: 8,
   crash: 35,
   'voices.worker': 12,
   [FIRST]: 260,

@@ -909,8 +909,8 @@ export class Renderer {
     const m = shell.modal;
     this.listRows = null;
     this.overlay = null;
-    // The feedback box and the map are the page's own, over the picture.
-    if (!m || m.k === 'feedback' || m.k === 'map' || shell.late) return;
+    // The feedback box, the account's and the map are the page's own, over the picture.
+    if (!m || m.k === 'feedback' || m.k === 'account' || m.k === 'map' || shell.late) return;
     const { fb } = this;
     if (m.k === 'msg') {
       // Speech carries the speaker's name above it.

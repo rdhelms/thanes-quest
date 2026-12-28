@@ -546,7 +546,7 @@ export function setupPhone(shell: Shell, renderer: Renderer, refit: () => void):
     const was = kind;
     kind = '';
     // (The feedback box and the map are laid over all of this: src/feedback.ts, src/chart.ts.)
-    if (!m || m.k === 'feedback' || m.k === 'map') return void box.replaceChildren();
+    if (!m || m.k === 'feedback' || m.k === 'account' || m.k === 'map') return void box.replaceChildren();
     if (m.k === 'msg') {
       kind = 'talk';
       const name = m.who ? [el('h2', '', m.who)] : [];
