@@ -600,3 +600,14 @@ The bar is "wow", and a game I'd be proud to have made.
 **The one change that would do most:** make the words know where they are. When I'm down a hole, or on fire, or in front of the thing the place is about, the ordinary verbs (sneak, sit, warm, touch, throw, SOL, and use *this* on *that*) should answer as that place. You've already built places worth a wow. This is what keeps switching it off.
 
 If I'm allowed a second: one fort, made as well as the mine, instead of the same one three times.
+
+## Against the alternatives
+
+What would I play tonight, if I'd an evening free?
+
+1. **Elden Ring.** Still. Its country is all like the last hour of evening 4, all the time, and a hundred hours of it. Its fights are better, though the Walking Forge would hold its head up there.
+2. **This.** Above Skyrim, and I'm surprised to write that. I've done Skyrim. Its caves have draugr in them and a chest at the end; this one's have a reason. Skyrim wins on people, towns, things to buy, and being somebody.
+3. **Skyrim.**
+4. **An old Sierra game.** I love them and I'd play this before I'd replay one. It's funnier than I expected, the death lines are as good, and it doesn't leave me stuck for a week. King's Quest still answers more of what I type in the room I'm in.
+
+With one warning. That's the order after evening 4. After the first twenty minutes of any evening, before I'd found the hole, it would've been last.
