@@ -468,7 +468,7 @@ What happened there? The sun went. A family of miners, or a few families, went i
 
 ## Retelling, evening 4
 
-I'd been seeing a glow on the horizon for two nights, "like a fire with no smoke to speak of". Tonight I walked to it. Three bears' worth of trouble, some wolves, and then the trees went black. Then the ground had fire in the cracks. And then there it was, a fallen star, a lump of iron as big as a house, still hot, with hares sitting round it. I knocked a piece off.
+I'd been seeing a glow on the horizon for two nights, "like a fire with no smoke to speak of". Tonight I walked to it. Two bears' worth of trouble, some wolves, and then the trees went black. Then the ground had fire in the cracks. And then there it was, a fallen star, a lump of iron as big as a house, still hot, with hares sitting round it. I knocked a piece off.
 
 Uphill from it there's a chimney, standing on its own at the bottom of the big wall. It's hot. There's a door in it and a ladder going down. At the bottom there's a bellows the size of a boat working by itself, and when I hung on the rope to see what was stuck in it, somebody came up to see who was working. They were made out of slag. They're the workmen. There's a forge down there and nobody's told it to stop. I sharpened my sword on the anvil and split a hair with it. In the last room there was a hearth against the wall with feet. It got up. It had an anvil for a hand. You beat it by waiting for it to open its door to breathe fire at you and chucking frost down its throat, and it cracks like a hot pot in cold water. And when it was dead it just sat down and was a forge.
 
@@ -480,3 +480,34 @@ What happened there? A star came down and burnt the forest in one go. Somebody (
 - **Worst thing:** a lump of star-iron in my bag, on the biggest anvil in the world: "stiff with rust and ice, and will not do what it was made for."
 - **Would I play tomorrow?** Yes. Tonight, if you'd let me.
 - Clock: 1 h 14 min (3 h 28 to 4 h 42).
+
+# WHEN I FINISHED
+
+## From memory
+
+Written before looking back at any of the log.
+
+What I still see when I shut my eyes:
+
+- The star, with hares round it. The ground on fire in the cracks and a frozen river going through the middle.
+- The Walking Forge getting up, and it sitting down again and being a forge.
+- "Somebody comes up to see who is working."
+- "You try the edge on a hair, and there are two hairs."
+- "They bank you up with ash, so that you will keep in."
+- The children's drawings of the sun by somebody who'd never seen one. "They had only been told." And the dead with their faces against the end of the tunnel, one of them no taller than my belt.
+- The line of the dead walking north and the road of them stopping at a cliff, on the first night, and the sky opening when I said SOL.
+- The roof of a hall under the ice, and going down to it. A big crab thing whose claw came off and I hit things with it.
+- The ruin where SOL gave me the shadows of walls that weren't there any more.
+
+What I remember as annoying:
+
+- The same robbers' fort three nights running. I walked round the third, and wouldn't go near the tower on the fourth.
+- Five wolves in a gap in front of a volcano I never got to.
+- A box, with eiderdown and about sixty silver in it. Many of these boxes.
+- Being told everything stays cold while standing on fire.
+- The star iron and the anvil.
+- Two thousand silver by the end and not one shop, or one person who wasn't trying to kill me, in nearly five hours. I think I met robbers, and that's all the people there were.
+
+What I can't remember: the names of most places, except Steinvor's Kindling, the Thump, and Ingolf, who gets about. What was in most of the boxes. What levelling up ever gave me.
+
+What I think the whole thing's about: the sun went, everybody died or went in under the ground, and the dead all want to go north and there's a wall. I'd like to know what's north.
