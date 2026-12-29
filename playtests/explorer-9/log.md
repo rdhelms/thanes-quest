@@ -339,3 +339,9 @@ What happened there? The sun went. A family of miners, or a few families, went i
 - **Worst thing:** Fang Gap. Not dying, but being at the gap and not being let through it.
 - **Would I play tomorrow?** Yes. I want that volcano. I also want to tell somebody in the game about the mine.
 - Clock: 1 h 03 min (2 h 25 to 3 h 28).
+
+# EVENING 4
+
+### 02:13 — Marsh Tarn, level 32 (clock 3 h 28)
+
+- Level 32, 1240 silver, and a "borer's-horn blade". Birches, a frozen tarn with reeds, an ice-topped hill. Blue again, like evening 2, though birches are new. First impression: pretty, seen it.
