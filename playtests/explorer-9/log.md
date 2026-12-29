@@ -511,3 +511,11 @@ What I remember as annoying:
 What I can't remember: the names of most places, except Steinvor's Kindling, the Thump, and Ingolf, who gets about. What was in most of the boxes. What levelling up ever gave me.
 
 What I think the whole thing's about: the sun went, everybody died or went in under the ground, and the dead all want to go north and there's a wall. I'd like to know what's north.
+
+## The last retelling
+
+If somebody at work asked me on Monday what I'd been playing:
+
+"It's one of those old Sierra things, pixel pictures and you type at it, except it's an open world and you can fight. It's Norse, the sun's gone. You just walk, and every screen's a painting, and you climb hills and it tells you what you can see from up there, and you go and see. A lot of it's snow and wolves. But then you go down a hole. I found a mine where families had shut themselves in when the sun went, and the kids had drawn suns on the wall and got them wrong, because they'd never seen one. I found a hall at the bottom of a lake. And last night I followed a glow for ages and it was a star that had come down and burnt a wood, and next to it there was a chimney sticking out of the ground, and down it there was a forge still working on its own, with men made out of slag, and the furnace at the end got up and came for me. You kill it by throwing frost down its throat when it opens the door to breathe on you. Nobody told me that. I worked it out.
+
+"It's hard, mind. And there's nobody to talk to out there, and you'll see the same fort a few times. But the holes in the ground are fantastic. Always go down the hole."
