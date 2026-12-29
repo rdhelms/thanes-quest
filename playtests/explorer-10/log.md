@@ -331,7 +331,7 @@ Started 14:30 real time. Server and browser restarted as planned.
 **14:30** Level 15, same kit plus a "dry log" and cloth. Brown fell again: looks like last night's country, which I already know. An arch on the map right beside me, so I get my arch after all. The Needle: "The rock goes up here, and over, and comes down again on the
 other side, with nothing under it but wind." Beautiful, big, and there's a "Climb the arch" button. Of course I'm climbing it.
 **14:30** Top of the arch: "You go up the near leg on hands and knees, and the last of it on your stomach. There is a good deal of air on both sides." (Best climb text yet, but the picture never puts me up there. I wanted to stand on top of that arch.) "two towers side by
-side; a black hill with smoke coming out of it, some way east; a glow on the ground, like a fire with no smoke to speak of, north-east". A VOLCANO. Right. The country is called The Bare Fells, walled in like a corridor. (e3-map)
+side; a black hill with smoke coming out of it, some way east; a glow on the ground, like a fire with no smoke to speak of, north-east". A VOLCANO. Right. The country is called The Bare Fells, walled in like a corridor. ((picture not kept))
 East: Ulfar's Jaw: an eagle TALLER THAN MY HERO tearing at a kill. (e3-eagle). OK, WOW. LOOK calls it only "A great eagle".
 **14:31** Fought the eagle because how could you not. Three arrows, it unfolds to a third of the sky, "It has both feet in your shoulders." Rolled, struck, dead in under a minute. "You take the two longest feathers. Each of them is as long as your arm." New kind of fight, looks incredible, over a bit soon. (My first two arrows
 disappeared without a mark. "A blade is no use until it does", so the look told me how: fair.) First time an open country fight didn't feel like the last one.
@@ -352,7 +352,7 @@ look at it. That's a novel in a line. (I didn't even skim.) TAKE THE LONGSWORD: 
 Glass-headed arrows from the chest: "eight arrows headed with black glass, point down in a pot of ash". Belongs here. 
 DOESN'T FIT: brick bottle kiln, and "the thatch has fallen in". Third house in three nights: same hole, same drift, same three-legged stool, same empty chest, same earth floor. The walls and the owner are new and good; the chores are a photocopy. Did them for the bed only.
 Readied the steel longsword. Volcano next.
-**14:36** South, The Iron Columns, thick fog, half the picture gone white. Eerie and good (e3-fog). Walked EAST and came out at my own front door, which is NORTH of there. No message at all. I suppose that's getting lost in fog, but the game just showed me the house as if I'd meant it. DOESN'T FIT until I guessed; a
+**14:36** South, The Iron Columns, thick fog, half the picture gone white. Eerie and good ((picture not kept)). Walked EAST and came out at my own front door, which is NORTH of there. No message at all. I suppose that's getting lost in fog, but the game just showed me the house as if I'd meant it. DOESN'T FIT until I guessed; a
 line like "you come out where you started" would make it frightening instead of a bug. Cost: 1 min and "is it broken?". (SOL lifted the fog, nice.) Also my new roof patch is straw on a brick dome. Looks like a hat.
 Correction: it's NOT the fog. Fog's gone, blue sky, EXITS says "East: The Charcoal Coat-Pegs", I type GO EAST and three times running I'm put out of the NORTH side at my own hut. DOESN'T FIT: real bug, no message. (e3-go-east-goes-north) There are two musk oxen standing where the path is, maybe he walks round them and falls off the top.
 
@@ -444,3 +444,29 @@ DOESN'T FIT, and it's the worst moment of the evening. A man, dying on his feet,
 DOESN'T FIT: "They are not going much further" and then they go off again lighter. So which? And the tracks button gives out there, so I'll never know where he went.
 DOESN'T FIT: LOOK AT THE DRIFT -> "Cinders, sharp enough to take the soles off a pair of boots". DIG IN THE DRIFT -> "nothing there" with the box in it. PUT THE LIVE COAL ON THE ICE -> "You try your weight on the ice". That coal again! I'm carrying fire and nothing knows it.
 "New perk, Reads Beasts" turned up. A bit late, two cinderbacks later.
+
+14:46 (4:11) Kept going east: The Warm Level ("A flat of black grit, with a crack across it that breathes"), musk oxen "standing on the warm ground with their heads together, steaming". Then a ring of rune stones. e3-stones. READ THE STONES: "a list of names, and none of them can be made out. On the back of it, where the wind has not got at it, somebody has cut something black and sharp, all points, and which way to walk: south." The runestone tells me what I could already see on the skyline. But I like that somebody bothered.
+Left the amber on the cairn. "You lay the piece of amber down there, and stand a moment, and leave it." Felt right after that business in the snow. Nothing happened, and that felt right too.
+DOESN'T FIT: button "Search bones" was on screen at The Warm Level and gone when I pressed it, bones still there. 
+South: two bears, standing, not coming. Going round.
+
+14:46 (4:15) THE BLACK GLASS. e3-black-glass, e3-black-glass-night. Sun going down behind it. "Blades of black glass stand up out of the ground here, higher than a house, and they hum."
+Climbed it. A row of white posts all bent one way, a cliff with a white stripe, old squared stones, "smooth unbroken snow showing seven ridges off", and past that ANOTHER great wall of rock. So this ring has a ring outside it. How big is this thing?
+LISTEN TO THE GLASS -> "You hum the note back at them. They all stop. After a moment one of them starts again, a little flat."
+I laughed and then I got goosebumps, in that order. (I only said LISTEN. The hero humming was their idea. A better one than mine.)
+DOESN'T FIT: STRIKE THE GLASS WITH MY SWORD -> "You pick up the longest of them, and only cut yourself twice." Then "No room in your pack: 3 splinters of black glass stay where they lie. 3 splinters of black glass." Twice over in one line. A thing that hums ought to ring when you hit it.
+DOESN'T FIT: LOOK AT MY REFLECTION IN THE GLASS -> the general "Blades of black glass" line, when LOOK AT THE GLASS has just said "You can see yourself in the flat of them, small and a long way in."
+Stopping here, 1 h 25 on the clock. There's a log hut one valley east and I'm leaving it for tomorrow on purpose, which is a compliment.
+
+## Retelling (evening 3, to my friend)
+"So I got over the wall. There's this whole country behind it where the ground's on fire. Cracks in it that breathe. First thing in there tries to eat me, it's a dinosaur made of slag with a furnace in its belly, and the trick is you wait for it to spit its fire out and go cold and THEN you hit it, and there's one coal left in it that never goes out and I've still got it in my bag.
+Some robbers were digging a hole. They wouldn't let me look in the hole. They killed me twice about the hole. I paid them to go away and there was a lump of amber in it, which, fine.
+Then the volcano. You try and climb it and your boots catch fire, and I thought, hang on, I know a frost spell, and I froze my own boots and ran up it. It worked. It let me do that.
+And there's dead people walking about in coats of ice, all going north, and they don't look at you. I followed some footprints that got slower and slower.
+And there's a place made of black glass that hums, and I hummed at it, and it stopped. And then one of them started again, flat."
+What stays: the boots; the one starting again flat; "lighter".
+Against the bar: nearest to "wow" was the frost on the boots and the climb, then the black glass. Furthest from it was three identical robber camps in a row, and the walking-dying man's box holding the same iron-stone, black glass and wet hide as the robbers' box.
+How it compares with the other evenings: this did NOT feel like evening 1 or 2 again. Different ground, different beast, different trouble. The camps, the boxes and the rune ring did.
+- **Best thing:** I froze my own boots to climb a volcano, and nobody had told me to.
+- **Worst thing:** three copies of the same robbers in a row, and the stock box at the end of the best trail in the game.
+- **Next evening?** Yes. This is the first evening I stopped because I had to and not because I'd had enough. I want the hut, the posts, and to know what's north.
