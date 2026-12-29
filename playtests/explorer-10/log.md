@@ -10,3 +10,4 @@ that outposts, landmarks and jobs are meant to exist. I also saw CLAUDE.md (the 
 
 # Evening 1
 
+Tool note: one run (Continue) went out without TESTER set and made a stray playtests/tester folder; I removed it.
