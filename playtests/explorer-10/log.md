@@ -410,3 +410,37 @@ Told them the news (a button!). "You brought down a great beast? Who told you th
 DOESN'T FIT: back at the empty camp "they have left the pot": TAKE THE POT -> "You see nothing like that here". LOOK IN THE TENT -> "You have been as far down as there is" (it thought I meant the pit).
 The iced box: iron-stone, black glass, 56 silver. So I am 18 silver up on the deal.
 Going round, quietly. With the arrow keys, since GO SOUTH got me killed.
+
+14:43 (3:52) THIRD camp in a row. Same tent, same three. e3-third-camp. "A rough camp. Its owners heard you coming a long way off. Two knife chieves..." chieves. Three gangs round one volcano, like a festival. DOESN'T FIT, and it hurts, because the first one had a reason to be there.
+Late "You are now level 16. All of this has hardened you" a good while after the corner said Level 16.
+And I had walked right across the volcano's own valley, Hob's Chimney, without the screen making me stop, holding the arrow keys in fog. Going back up.
+
+14:43 (3:56) HOB'S CHIMNEY. This is the evening. Lava in the cracks of the ground, a cone smoking, a blue-green pool steaming at the foot. e3-hobs-chimney, e3-chimney-pool.
+LOOK AT THE VOLCANO: "Black rock, too warm for snow. Now and then it clears its throat." Ha.
+CLIMB THE VOLCANO: "Your boots start to smoke before you are halfway up. If they were a good deal colder, you might get there."
+I sat up. I've got a frost spell. CAST FROST ON MY BOOTS -> "Your boots go white, and squeak when you bend them. They will keep cold for a little while."
+Up: "You go up it at a trot, in a cloud of your own steam. There is a rim, and past the rim a hole, and a long way down the hole a red light that swells, and sinks, and swells."
+THAT is what I bought this for. Nobody gave me a button. I thought of it, I typed it, it worked, and it wrote me something for it. No other game on my shelf does that. Nearest to "wow" of the evening, maybe of the three evenings.
+Small gripe: I'd have liked to SEE the rim. One picture looking down the hole. I got a paragraph and I was back at the bottom.
+BATHE IN THE POOL: "You get in by inches, saying things as you go. After a while you stop saying them." Warm for two days. COOK THE MEAT IN THE POOL: "It would do an egg very well, if anybody out here kept hens." Two in a row. Whoever wrote this valley was having a good day.
+DOESN'T FIT: LOOK AT THE POOL gives me the volcano's line again ("Black rock, too warm for snow").
+Pack full AGAIN, choosing what to put down to carry a splinter of glass.
+"There is red at the bottom of them, a good way down, and it brightens and dulls, as if something there were asleep." TOLD (sort of): something asleep under the Chimney. Theory: the whole Cinder Country is one animal, breathing.
+PUT THE LIVE COAL IN THE VOLCANO -> "You take your bearings from the volcano. That is most of what it is good for from here." DOESN'T FIT, standing at its foot having just climbed it.
+14:43 (3:58) Over an hour. I ought to stop here on a high. But those black spikes to the east are on my mind. One more valley. (Yes, I know.)
+
+14:44 (4:01) Slipped round a second cinderback (LOOK AT it: "A beast the size of a cart, with black slag for a hide and a fire burning under it. While it burns, a blade skids off." If I'd looked first last time I'd have known. Looking pays. Good.)
+Next valley. A figure in blue ice, walking. e3-ice-man. "Ice, grown thick as a hand over somebody who froze to death out here. They are walking inside it. You have never seen one like it, and you would as soon not have."
+"Something in a coat of ice is walking north, and has not turned for you."
+I didn't draw my sword. I just watched. That is the scariest thing in the game and it did nothing at all. Same as the dead by the tree in evening 1: they are GOING somewhere. North. All of them north? What's north?
+And one pair of boots going east, a week old, "This is as far back as they go." Alive ones, I hope. East is where the spikes are. So I'm going.
+
+14:45 (4:07) Followed the boots north, not east. "The stride has got short, and slow. They are not going much further: north, over the next rise." I had my stomach ready for a body.
+Over the rise: FOUR of them in the burnt wood, two in ice. e3-four-in-ice. "Two rime-walkers are walking north, and have not turned for you." I stood still and let them go through. They went up into the rock and were gone.
+SOL while one was near: "The dead flinch from it as from a blow, and turn their faces away." Good.
+Then: "The old prints come in from the south to the foot of the drift, and go off again, lighter." LIGHTER. So he left something. That's a lovely clue, one word doing it.
+And it's the box in ice, and in the box: "three lumps of iron-stone and two pieces of black glass, rolled in a wet hide that is now a dry one. Below that is 64 silver." WORD FOR WORD the robbers' box from twenty minutes ago. 
+DOESN'T FIT, and it's the worst moment of the evening. A man, dying on his feet, walking slower and slower, puts down the one thing he's carrying. And it's the standard box. It wanted to be a letter, a boot, anything of his. The game built the best trail in three evenings and hung a stock item on the end.
+DOESN'T FIT: "They are not going much further" and then they go off again lighter. So which? And the tracks button gives out there, so I'll never know where he went.
+DOESN'T FIT: LOOK AT THE DRIFT -> "Cinders, sharp enough to take the soles off a pair of boots". DIG IN THE DRIFT -> "nothing there" with the box in it. PUT THE LIVE COAL ON THE ICE -> "You try your weight on the ice". That coal again! I'm carrying fire and nothing knows it.
+"New perk, Reads Beasts" turned up. A bit late, two cinderbacks later.
