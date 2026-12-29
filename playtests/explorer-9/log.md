@@ -402,3 +402,15 @@ What happened there? The sun went. A family of miners, or a few families, went i
 - MAKE A WISH: "You wish, briefly and hard. **Nothing changes, which is the usual arrangement.**" Ha! It could have done better *next to a fallen star* though. That's the one place in the world everybody will type that.
 - SLEEP BY THE STAR: "Lie down out here without a fire and you would not get up." Next to a house of hot iron. Fourth time tonight the game doesn't know the star is hot. **DOESN'T FIT.**
 - "To the north, to a ruin". Another ruin, uphill of a star. Obviously.
+
+### 02:19 — The Grey Larder (clock 4 h 03)
+
+- And again! A brick stack at the foot of the wall with a *red-hot doorway*, seams burning in the ground, and four of the dead in black shuffling past it. (shot: e4-the-grey-larder) I've walked three screens and every one of them has been a painting. I said out loud, "what is THAT". This is what I wanted evening 3's volcano to be.
+- "Somebody built a chimney here, out in the ash, **from the top down**." What?! And the star's field is called **the Thump**. I laughed. LOOK AT THE DOOR: "Black stone, and hot to the hand. There is an iron stoke door in the foot of it, ajar, and **rungs going down on the inside**." So it's the top of something. The chimney of a house under the ground. Going down, no question.
+
+### 02:20 — The Bellows Room (clock 4 h 09)
+
+- Down the rungs. A bellows as long as a boat, breathing by itself, between walls with fire running down the cracks. (shot: e4-bellows-room) Unbelievable room. "There is something in the snout of it: it rattles each time it breathes out." LOOK IN THE SNOUT: "Oxhide, and a good many oxen. **If somebody were to hang on that rope**, it would breathe out a good deal harder than it does." So I typed HANG ON THE ROPE, and: "**Nothing happens, though you were quite sure about it.**" WHAT. It told me those exact words. PULL THE ROPE: "**You hang on the rope** with your feet off the floor." **DOESN'T FIT** (parser; cost: it nearly made me give up on the right answer. Worst kind of refusal, a false no).
+- But then: "The bellows clear their throat, and a leather bag goes across the room and hits the wall. Then, from the stair, **somebody comes up to see who is working.**" Hair on my arms. Best line of the night.
+- The somebody is two men made of slag with fire in the joints. (shot: e4-clinkers) FROST on them: "Rime runs over the clinker, and it slows." "The clinker swings an arm, **and bits come off it**. (Guard.)" "The clinker lifts both arms, and the light in it grows. (Step aside.)" You can *see* it brighten, that's great animation. Killed one, had the other at a sliver, got greedy, hit it instead of stepping, dead.
+- "**They bank you up with ash, so that you will keep in.**" Best death line I've ever read in a game, King's Quest included. (shot: e4-dead-by-clinker) My own fault, and fair: every blow was announced.
