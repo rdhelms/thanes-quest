@@ -355,3 +355,29 @@ Readied the steel longsword. Volcano next.
 **14:36** South, The Iron Columns, thick fog, half the picture gone white. Eerie and good (e3-fog). Walked EAST and came out at my own front door, which is NORTH of there. No message at all. I suppose that's getting lost in fog, but the game just showed me the house as if I'd meant it. DOESN'T FIT until I guessed; a
 line like "you come out where you started" would make it frightening instead of a bug. Cost: 1 min and "is it broken?". (SOL lifted the fog, nice.) Also my new roof patch is straw on a brick dome. Looks like a hat.
 Correction: it's NOT the fog. Fog's gone, blue sky, EXITS says "East: The Charcoal Coat-Pegs", I type GO EAST and three times running I'm put out of the NORTH side at my own hut. DOESN'T FIT: real bug, no message. (e3-go-east-goes-north) There are two musk oxen standing where the path is, maybe he walks round them and falls off the top.
+
+14:39 (play clock 3:31) The Charcoal Coat-Pegs. Walking with the arrow keys got me east past the Iron Columns when GO EAST wouldn't.
+Musk oxen there: "a haystack with a face". Good line, best animal joke so far.
+Then something the size of a barn. A **cinderback**. Black plates, spikes, belly full of fire. e3-cinderback. I said "oh, come on" out loud, in a good way.
+"You are full of cinders. When it lights up, get out from in front of it. It has nothing left afterwards." So the fight told me its whole rule in three sentences and then I had to do it. That is how it should be done.
+- it lights up yellow at every crack (red mark, step aside), and hitting it while lit gives "Your blade skids off the crust, and comes away smoking".
+- it lets it all out, "goes dark. Its crust begins to crack", Staggered, turns grey. THEN you hit it.
+- I wasted my first stagger by stepping aside out of nerves. Went to a quarter health. Shield, draught, last blow.
+- About 3 minutes. Best ordinary fight in the game so far, better than the bears. A fight with a rule beats a fight with a timer.
+"There is one coal in it still alight. You roll it out in the snow, and it stays alight." Live coal. I WANT to know what that's for. Best thing I've been handed in three evenings.
+DOESN'T FIT: in the middle of the wind-up for the blast, the message line was taken over by "The cloud breaks up and blows away. The sky is clear." The weather talked over the monster. Cost: I lost the warning about which attack was coming. Same complaint as the miss/hit messages in evening 1.
+DOESN'T FIT: the killing blow reads "Your blade skids off the crust, and comes away smoking. There is one coal in it still alight." So my last stroke bounced off, and it died. No word that it died.
+"A cinderback, gone out. You could take it for a heap of slag, if you did not look at the end with the horns." Lovely.
+The coal: "It is out of a cinderback, and it has not gone out. You carry it in the snow you found it in, which keeps melting. It could go into a coal in a cage." So it is a thing to MAKE. Good. TOLD: live coal can go into "a coal in a cage".
+DOESN'T FIT: WARM MY HANDS ON THE COAL -> "You hold your hands out to the coal. It is as cold as they are." One line after telling me it melts the snow it is carried in. Flat wrong, and it's about the best object in the game.
+DOESN'T FIT: TAKE A PLATE OF THE CRUST -> the game does not know the word "crust". It said "crust" to me four times in the fight.
+HOW DO I MAKE A COAL IN A CAGE -> "You strike a spark at the coal in a cage." DOESN'T FIT, silly. But MAKE A COAL IN A CAGE -> "It takes a live coal and 2 bags of nails. You still want 2 bags of nails. Odd makes nails, at the forge in Hollowmere." Clear, but Hollowmere is over a mountain wall from here. Would like nails.
+Map: volcano is one valley south of me. Crater up north. And way out east by itself, a clump of black spikes like a crown. What is THAT. (e3-cinder-map-2)
+
+14:39 (3:36) South: a camp of three in red round a hide tent, a "knife chief" and reavers. e3-reaver-camp.
+"I'd get up," says a reaver by the tents, "but I've only just got warm. Don't make me." Laughed. That line is worth the whole camp.
+"I can hear you from here. Here is where I'm staying." Also good. And "Make it thirty-eight silver, and you can have it. We don't get attached."
+But: same camp, same tent, same price talk as Wolf's-Head Cut last night. I paid last night. I know what the box is. Not doing it again.
+DOESN'T FIT: the same man, sitting still and civil, on TALK TO THE KNIFE CHIEF: "Put it all down and walk on," says the robber, and nocks another arrow to help you decide." He was in the middle of being too warm to get up. A robbing line in a truce.
+DOESN'T FIT: WHAT NEWS -> "there is nobody here to ask", with three men sitting there. ASK ABOUT THE VOLCANO -> silence, no reply at all; ASK THE REAVERS ABOUT THE VOLCANO works.
+DOESN'T FIT: GO TO THE VOLCANO -> "You see nothing like that here", with it on the map and its smoke in the sky. Third evening of that. It could at least say "south".
