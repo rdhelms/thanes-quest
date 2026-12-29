@@ -586,3 +586,17 @@ Every obstacle that stopped me, in order.
 FROST opened four of these. It never felt lazy, because each time I had to see that it would do, but another one and it will.
 
 **Hint book:** opened once, evening 3, for the wolves. It had nothing on them or the gap. I took one clue (`dying`, 1 of 3), which told me about the gold mark, which I'd just worked out. I'd also have looked up how to reach the ship (evening 1) and what to do with star-iron (evening 4), and I didn't, because the list had no such headings.
+
+## Against the bar
+
+The bar is "wow", and a game I'd be proud to have made.
+
+**Where it reached it.** The dead standing at the wall (evening 1). The roof of the drowned hall, and the Millclaw's room (2). The children's suns, and the family at the seam (3). The star, the bellows and the Walking Forge (4). Every evening had at least one, each of them was a different thing, and none of them was explained to me. All but the star are at the end of a road or down a hole.
+
+**Where it fell short.** Between the holes. The first quarter hour of any evening could be any other evening: a tarn, a bear, wolves, a box with eiderdown and sixty silver in it. The fort three times. Nobody living to talk to except robbers. And the answers to typing: superb when somebody thought of it, and when nobody did, a stock line from the wrong place that costs more than a plain "no" would.
+
+**Did they feel like four places?** Three and a half. Evening 1's pine woods, evening 3's brown heather and black rock and evening 4's burnt country I'd tell apart from one picture. Evening 2's blue lakes and the start of evening 4 I might not. The weather, the wolves, the boxes and the fort were the same everywhere.
+
+**The one change that would do most:** make the words know where they are. When I'm down a hole, or on fire, or in front of the thing the place is about, the ordinary verbs (sneak, sit, warm, touch, throw, SOL, and use *this* on *that*) should answer as that place. You've already built places worth a wow. This is what keeps switching it off.
+
+If I'm allowed a second: one fort, made as well as the mine, instead of the same one three times.
