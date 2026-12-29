@@ -95,3 +95,13 @@ OK so you're this little blond guy in an old Sierra-looking game, miles from any
 - **Best:** following the road of the dead to its end.
 - **Worst:** being sent in a circle round the cliff to the ship, and never finding out how you do get there.
 - **Next evening?** Yes, tonight if it weren't late.
+
+# Evening 2 (level 12)
+01:38, game clock 1 h 05 at the start. Restarted the server and browser as planned, loaded evening-2, Level 12, 454 silver. "Two-Coat Toki's Basin". Big sheet of blue ice under hills, a broken tower on the skyline, three deer standing on top of my hero (literally, I can see his head). Looks properly different from the pine woods. The pond's got "something dark under the ice" AGAIN, first screen. I know what that is now.
+01:38 Broke the ice again. Word for word the same as last night, "not thinking of anything" and all. Last night it was the best typed moment; tonight I clicked through it. The box had "the jaw of a black pike, and the hook it was caught on, bent straight". Now THAT is a find: what was that fish? 44 silver.
+"A blade of rime-ice... It could go into a rime edge." Whatever that is. Don't know where I'd do it.
+01:39 Lake country. "Six eiders are sitting about on the ice, saying 'oo' to each other, like people being told something." Lovely, and they're all there in the picture, plus ptarmigan and hares, and the tower on its hill getting bigger. A chest with "eiderdown, a great deal more of it than seemed possible, and it goes on coming out". I laughed. LOOK never mentioned the chest, my eye found it. That's fine, that's how it should be.
+01:39 The tower. It's... the same fort. Same tower with the same bite out of it, same gate, same red flag, same sentence: "'This is ours,' somebody calls from the wall. 'Walk round it.'" New men in blue, a pike and a bow. My heart sank a little. Last night this was a place; tonight it's a type of place.
+DOESN'T FIT: TALK TO THE PIKEMAN: "'Put it all down and walk on,' says the robber, and nocks another arrow to help you decide." He's holding a pike.
+Archer: "I can hear you from here. Here is where I'm staying." Good line.
+If it's the same fort then the strongroom has a hole in the wall round the back. I'm going to try that.
