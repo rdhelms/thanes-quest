@@ -203,9 +203,6 @@ The first hour: would I pay $20 now? Yes. The hour had a house, a boss and a sto
 
 # Evening 2
 
-Started 
-# Evening 2
-
 Started 14:12 real time. Server and browser restarted as planned. The play clock starts at 1:20.
 
 **14:13** Level 12, mail shirt, a blue book and some eagle feathers. Middle of nowhere: Grettir's Aunt's Looking-Glass (ha). Different country: bare
@@ -331,7 +328,7 @@ Started 14:30 real time. Server and browser restarted as planned.
 **14:30** Level 15, same kit plus a "dry log" and cloth. Brown fell again: looks like last night's country, which I already know. An arch on the map right beside me, so I get my arch after all. The Needle: "The rock goes up here, and over, and comes down again on the
 other side, with nothing under it but wind." Beautiful, big, and there's a "Climb the arch" button. Of course I'm climbing it.
 **14:30** Top of the arch: "You go up the near leg on hands and knees, and the last of it on your stomach. There is a good deal of air on both sides." (Best climb text yet, but the picture never puts me up there. I wanted to stand on top of that arch.) "two towers side by
-side; a black hill with smoke coming out of it, some way east; a glow on the ground, like a fire with no smoke to speak of, north-east". A VOLCANO. Right. The country is called The Bare Fells, walled in like a corridor. ((picture not kept))
+side; a black hill with smoke coming out of it, some way east; a glow on the ground, like a fire with no smoke to speak of, north-east". A VOLCANO. Right. The country is called The Bare Fells, walled in like a corridor. (picture not kept)
 East: Ulfar's Jaw: an eagle TALLER THAN MY HERO tearing at a kill. (e3-eagle). OK, WOW. LOOK calls it only "A great eagle".
 **14:31** Fought the eagle because how could you not. Three arrows, it unfolds to a third of the sky, "It has both feet in your shoulders." Rolled, struck, dead in under a minute. "You take the two longest feathers. Each of them is as long as your arm." New kind of fight, looks incredible, over a bit soon. (My first two arrows
 disappeared without a mark. "A blade is no use until it does", so the look told me how: fair.) First time an open country fight didn't feel like the last one.
@@ -352,7 +349,7 @@ look at it. That's a novel in a line. (I didn't even skim.) TAKE THE LONGSWORD: 
 Glass-headed arrows from the chest: "eight arrows headed with black glass, point down in a pot of ash". Belongs here. 
 DOESN'T FIT: brick bottle kiln, and "the thatch has fallen in". Third house in three nights: same hole, same drift, same three-legged stool, same empty chest, same earth floor. The walls and the owner are new and good; the chores are a photocopy. Did them for the bed only.
 Readied the steel longsword. Volcano next.
-**14:36** South, The Iron Columns, thick fog, half the picture gone white. Eerie and good ((picture not kept)). Walked EAST and came out at my own front door, which is NORTH of there. No message at all. I suppose that's getting lost in fog, but the game just showed me the house as if I'd meant it. DOESN'T FIT until I guessed; a
+**14:36** South, The Iron Columns, thick fog, half the picture gone white. Eerie and good (picture not kept). Walked EAST and came out at my own front door, which is NORTH of there. No message at all. I suppose that's getting lost in fog, but the game just showed me the house as if I'd meant it. DOESN'T FIT until I guessed; a
 line like "you come out where you started" would make it frightening instead of a bug. Cost: 1 min and "is it broken?". (SOL lifted the fog, nice.) Also my new roof patch is straw on a brick dome. Looks like a hat.
 Correction: it's NOT the fog. Fog's gone, blue sky, EXITS says "East: The Charcoal Coat-Pegs", I type GO EAST and three times running I'm put out of the NORTH side at my own hut. DOESN'T FIT: real bug, no message. (e3-go-east-goes-north) There are two musk oxen standing where the path is, maybe he walks round them and falls off the top.
 
@@ -622,3 +619,12 @@ What I remember being annoyed by:
 What I cannot remember at all, and had to be reminded I'd been: most of the names of the places I crossed. What renown is for. What any perk did.
 
 People: I don't remember anybody's name but Einar's and the dead family in chalk, and none of the living. I had no proper conversation in five and a half hours. There's a girl in a hall who needs a black bottle and I was carrying it the whole time and nobody brought it up again after the first line of each evening. I walked away from a sick child four evenings running and the game didn't mind. I did, slightly.
+
+## Last retelling
+
+"It's one bloke walking about in the snow, and it doesn't tell you to do anything. You see something on the skyline and you go. That's it, that's the game.
+First evening I had a hut and a beetle. Second evening I found a cellar under the snow where a family had meant to come back, and one of them did, and he hadn't lit the fire. I lit it. Third evening I got over the mountains and everything's on fire, and I ran up a volcano with frost on my boots, because I thought of it. Fourth evening I robbed a man in his sleep, and he beat me flat when he woke up, and I bought his fort off him with his own silver and now it's on the map with a name I gave it.
+There's a lot of it that's the same. You'll see the same robbers, and the same box in the ice. You'll laugh at the box. But about every twenty minutes there's something that somebody MEANT, and you can tell straight away which is which.
+Nobody in it talks to you, really. The best people in it are dead, or asleep."
+
+What changed from the first retelling: evening 1 was a string of sights. By evening 4 it was a thing I did. The fort is the only place of the four evenings that let me fail, change my plan twice and still win something.
