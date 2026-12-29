@@ -34,6 +34,7 @@ const JUDGED: [RegExp, string][] = [
   [/^(?:see to the sledge|empty the toll box)$/, 'the sledge stands there roped, and the box is the player\'s own'],
   [/^(?:lay a hand on the brow|go in at the gate|go in behind the ice)$/, 'the look of the landmark says it: the brow worn by hands, the gate, the gap in the ice'],
   [/^(?:dig in the hole|go through the heap)$/, 'the hole is there with a bucket over it, and the heap by the fire'],
+  [/^(?:buy the spoon|pull the axe|lie down in it|dig(?: under the sign)?|pull out the (?:spoon|arrows)|cut some cheese|lift the flat tent|pull up the bucket)$/, 'an oddity by the way: it looks like what is to be done with it, and what comes of it is not said'],
   [/^call Ash$/, 'only once she is named, and has been called to'],
   [/^put the bottle on the table$/, 'Marta says where to put it'],
   [/^(?:keep watch|dig the snow)$/, 'only once it has been asked for'],

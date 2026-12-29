@@ -71,9 +71,10 @@ describe('what each far country has of its own', () => {
       const box = room.things!.find((t) => ['icebox', 'store', 'bundle', 'sunk'].includes(t.id));
       if (!box || met.has(box.id)) continue;
       met.add(box.id);
-      expect(farther.boxes[box.id][look]).toContain(box.look);
+      // (Told in a different way each time one is met with, for as long as there are ways left: engine/glimpse.ts, `once`.)
+      expect(farther.boxes[box.id][look].some((l) => box.look.includes(l)) || !!farther.boxes[box.id].fled?.some((l) => box.look.includes(l)), `${room.id} ${box.look.slice(0, 80)}`).toBe(true);
       const told = JSON.stringify(room.rules);
-      const goods = farther.goods[look].find((g) => told.includes(JSON.stringify(g.say).slice(1, -1)))!;
+      const goods = [...farther.goods[look], ...(farther.goods.fled ?? [])].find((g) => told.includes(JSON.stringify(g.say).slice(1, -1)))!;
       expect(goods, room.id).toBeTruthy();
       expect(told).toContain(goods.give.map(([item, n]) => `${item}*${n}`).join(' '));
       expect(told).not.toMatch(/\{(?:take|inside|holds|rest_|half_|half|purse)\}/);

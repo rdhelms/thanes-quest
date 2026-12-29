@@ -1069,7 +1069,8 @@ describe('answering a blow', () => {
 
 describe('the map', () => {
   it('charts where the player has been and where that leads', async () => {
-    const { chart, cellOf } = await import('../src/engine/frontier');
+    const { chart } = await import('../src/engine/atlas');
+    const { cellOf } = await import('../src/engine/frontier');
     const sim = game();
     let cells = chart(content, sim.state.flags, sim.state.room);
     expect(cells.filter((c) => c.mark).map((c) => c.name)).toEqual(['The River Ford']);
@@ -1337,7 +1338,7 @@ describe('once the hearth is lit', () => {
   });
 
   it('shows where the Thane has been sent on the map', async () => {
-    const { chart } = await import('../src/engine/frontier');
+    const { chart } = await import('../src/engine/atlas');
     const sim = game();
     sim.state.flags.goal = 'wild_4_-2';
     const cell = chart(content, sim.state.flags, sim.state.room).find((c) => c.goal);
@@ -2533,7 +2534,7 @@ describe('thinking it over', () => {
 
 describe('marks on the map', () => {
   it('drops the mark from a place that was only pointed out, once it has been found', async () => {
-    const { chart } = await import('../src/engine/frontier');
+    const { chart } = await import('../src/engine/atlas');
     const sim = game();
     sim.state.flags['goal.bellmere'] = 'bellmere';
     expect(chart(content, sim.state.flags, sim.state.room).some((c) => c.goal)).toBe(true);

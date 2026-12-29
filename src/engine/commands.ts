@@ -8,7 +8,7 @@ import { brewAbout, brewable, plantMissing, brewCommand, brewJournal, brewLine, 
 import { isStuff, makeAbout, makeJournal, makeLine, orderLine, makeMissing } from './make';
 import { doing, doingWords, wildAbout, wildCommand, wildJournal, wildLine } from './wildlife';
 import { levelNeed, practiseOnce } from './growth';
-import { atPeace, coming, hostile, keeping, playerAttack, plural as foes } from './combat';
+import { atPeace, coming, grounds, hostile, keeping, playerAttack, plural as foes } from './combat';
 import { beyond, cellOf, firstStep, nameAt, parseWild, passBetween, roomOf, wayTo, wildId } from './frontier';
 import { holds, houseFlag, houseIn, houseName, houses, indoorsOf } from './home';
 import { journey, journeyBar } from './journey';
@@ -21,7 +21,7 @@ import { leaveLine } from './leave';
 import { plainly } from './plainly';
 import { fitted } from './fitting';
 import { thawed } from './thaw';
-import { fightLine, givenUp } from './foes';
+import { calledBy, fightLine, givenUp, isMan } from './foes';
 import { tradeLine } from './price';
 import { PW, footOf } from './scene';
 import { DAY_LENGTH, type Sim, type Spot } from './sim';
@@ -75,7 +75,9 @@ function find(sim: Sim, noun: string, mine = false): Target | null {
   // Of several people a word fits ("the man"), the nearest.
   const near = (a: ActorState): number => Math.hypot(sim.p.x - a.x, (sim.p.y - a.y) * 2);
   const npcs = sim.rs.actors.filter((a) => a.kind === 'npc').sort((a, b) => near(a) - near(b));
-  const rest = sim.rs.actors.filter((a) => a.kind !== 'npc').sort((a, b) => near(a) - near(b));
+  // (But called by what they are, "the pike chief", "the archer", that one before whoever is nearer.)
+  const called = (a: ActorState): number => Number(calledBy(c.enemies[a.ref], typedNow));
+  const rest = sim.rs.actors.filter((a) => a.kind !== 'npc').sort((a, b) => called(b) - called(a) || near(a) - near(b));
   for (const actor of [...npcs, ...rest]) {
     if (actor.kind === 'npc') {
       const def = c.chars[actor.ref];
@@ -414,16 +416,29 @@ function goWay(sim: Sim, dir: string): boolean {
   const p = sim.p;
   // Never by way of a door: walking north past the inn is not going into it.
   const doors = (sim.room.doors ?? []).filter((d) => !(p.x >= d.x0 && p.x <= d.x1 && p.y >= d.y0 && p.y <= d.y1));
-  const seen = reachable(sc, p.x, p.y, (x, y) => doors.some((d) => x >= d.x0 - 2 && x <= d.x1 + 2 && y >= d.y0 - 2 && y <= d.y1 + 2));
+  const door = (x: number, y: number): boolean => doors.some((d) => x >= d.x0 - 2 && x <= d.x1 + 2 && y >= d.y0 - 2 && y <= d.y1 + 2);
+  // Nor over ground that somebody is keeping, if there is a way that goes round it.
+  const kept = grounds(sim);
+  let seen = reachable(sc, p.x, p.y, (x, y) => door(x, y) || kept.some((g) => g.has(x, y)));
   let best = null as [number, number] | null;
   // Not in the very corner, if there is anywhere else: a long step there goes off the wrong side.
-  const far = (x: number, y: number): number => Math.hypot(x - p.x, (y - p.y) * 2) + ((side === 'n' || side === 's') && (x < 14 || x > PW - 15) ? 60 : 0);
+  const far = (x: number, y: number): number => Math.hypot(x - p.x, (y - p.y) * 2) + ((side === 'n' || side === 's') && (x < 14 || x > PW - 15) ? 60 : 0) + ((side === 'e' || side === 'w') && (y < sc.walkTop + 8 || y > footOf() - 10) ? 60 : 0);
   const consider = (x: number, y: number): void => {
     if (!seen[y * PW + x]) return;
     if (!best || far(x, y) < far(...best)) best = [x, y];
   };
-  if (side === 'n' || side === 's') for (let x = 7; x < PW - 7; x++) consider(x, side === 'n' ? sc.walkTop + 1 : footOf() - 3);
-  else for (let y = sc.walkTop + 1; y < footOf() - 2; y++) consider(side === 'w' ? 7 : PW - 8, y);
+  const along = (): void => {
+    if (side === 'n' || side === 's') for (let x = 7; x < PW - 7; x++) consider(x, side === 'n' ? sc.walkTop + 1 : footOf() - 3);
+    else for (let y = sc.walkTop + 1; y < footOf() - 2; y++) consider(side === 'w' ? 7 : PW - 8, y);
+  };
+  along();
+  if (!best && kept.length) {
+    seen = reachable(sc, p.x, p.y, door);
+    along();
+    // Through the middle of them is not to be walked by accident.
+    const theirs = kept.find((g) => !g.foe.id.includes(':hold'));
+    if (best && theirs && sim.minded(theirs.foe, `go ${dir}`)) return true;
+  }
   const found = best as [number, number] | null;
   if (!found) {
     sim.say(sim.text('wayTo', dir).replace('%r', wayName(sim, sim.room.exits[side]!, side)));
@@ -585,7 +600,8 @@ function goTo(sim: Sim, s: Subject, line: string | null): boolean {
   const near = (d.reach ?? 30) < 200 ? d.reach ?? 30 : 40;
   if (sim.within(d.x, d.y, near)) return false;
   // A fire with somebody hostile sitting at it is nobody's to stroll up to: that is said, and nobody is walked onto a knife.
-  if (kindOf(sim, s) === 'fire' && sim.rs.actors.some((a) => hostile(sim, a) && keeping(sim, a) && !atPeace(sim, a) && Math.hypot(a.x - d.x, (a.y - d.y) * 2) < 90)) return sim.say(sim.text('theirFire')), true;
+  const at = kindOf(sim, s) === 'fire' && sim.rs.actors.find((a) => hostile(sim, a) && keeping(sim, a) && !atPeace(sim, a) && Math.hypot(a.x - d.x, (a.y - d.y) * 2) < 90);
+  if (at) return sim.say(sim.text(isMan(sim.content.enemies[at.ref]) || sim.content.enemies[at.ref].undead ? 'theirFire' : 'beastFire')), true;
   const [x, y] = nearestGround(sim.scene(), d.x, d.y + 4, 12);
   if (sim.within(x, y, 24)) return false;
   sim.approach({ x, y, d: 22 }, line);
@@ -1277,7 +1293,7 @@ function whatIsAbout(sim: Sim): string[] {
     const how = keeping(sim, a) ? 'keeps' : a.ai.seen && def.ai !== 'prey' ? 'coming' : 'about';
     const sp = (sim.room.spawns ?? []).find((x) => x.id === a.id);
     // An animal living its own life is told of at whatever it is doing.
-    const keeps = how === 'keeps' ? (def.rests && atPeace(sim, a) ? def.rests : sp?.keeps) : how === 'about' ? doingWords(def, a, sim.state.room) ?? sp?.about : undefined;
+    const keeps = how === 'keeps' ? (def.rests && atPeace(sim, a) ? def.rests : greatHands.unaware?.(sim, a) ?? sp?.keeps) : how === 'about' ? doingWords(def, a, sim.state.room) ?? sp?.about : undefined;
     // Those keeping ground together, in words of their own, are told of together, whatever their
     // kinds; and so are any two of whom the same words would be said (a reaver and the bigger
     // reaver who speaks for him), so that nothing is said twice over.
@@ -1893,7 +1909,7 @@ function personal(sim: Sim, verb: string, nouns: string[]): boolean {
   // To give is to give to the last named ("give the boy to his mother"); anything else is done to the first.
   let who: Who | undefined = verb === 'give' ? people[people.length - 1] : people[0];
   // "The man", where there are several: the one who speaks for the rest, if he is about.
-  if (who?.k === 'enemy' && !who.def.warn) {
+  if (who?.k === 'enemy' && !who.def.warn && !calledBy(who.def, typedNow)) {
     const noun = nouns.find((n) => who!.def.nouns?.includes(n)) ?? '';
     const near = (a: ActorState): number => Math.hypot(sim.p.x - a.x, (sim.p.y - a.y) * 2);
     const other = [...sim.rs.actors]

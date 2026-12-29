@@ -9,7 +9,7 @@ import { coldBlow, coldBreath, warm } from './cold';
 import { placed, underground } from './heard';
 import { auroraUp } from './rare';
 import { keepStill, letGo } from './magic';
-import { bandOf, holdAt, parseWild } from './frontier';
+import { bandOf, fitFor, holdAt, parseWild } from './frontier';
 import { all, run } from './rules';
 import { depart } from './leave';
 import { PW, footOf } from './scene';
@@ -53,6 +53,19 @@ export function inTheWay(sim: Sim, at: { x: number; y: number; d: number }): Act
     return false;
   });
 }
+
+/** A berth round a point. Whoever is already within it may go round it or away, never nearer. */
+export function berth(p: { x: number; y: number }, cx: number, cy: number, r: number): (x: number, y: number) => boolean {
+  const now = Math.hypot(p.x - cx, (p.y - cy) * 2);
+  const keep = now < r ? now - 1 : r;
+  return (x, y) => Math.hypot(x - cx, (y - cy) * 2) < keep;
+}
+/** How wide of somebody keeping ground a walk goes. (A beast answers for more of it once the wind brings it the player, and that may be halfway round.) */
+export const aside = (sim: Sim, a: ActorState): number => Math.max(postOf(sim, a) + 10, isMan(sim.content.enemies[a.ref]) ? 0 : a.ai.post * 1.2 + 4);
+/** The ground that is being kept here, by whom, with a berth round it: a walk goes round that. */
+export const grounds = (sim: Sim): { foe: ActorState; has: (x: number, y: number) => boolean }[] =>
+  sim.rs.actors.filter((a) => a.kind === 'enemy' && hostile(sim, a) && !((a.ai.lag ?? 0) > 0) && sim.content.enemies[a.ref]?.ai !== 'boss' && keeping(sim, a) && !atPeace(sim, a))
+    .map((foe) => ({ foe, has: berth(sim.p, foe.ai.px, foe.ai.py, aside(sim, foe)) }));
 
 /** How near the side of the picture somebody with a bow will back. */
 const EDGE = 34;
@@ -118,15 +131,20 @@ const might = (a: ActorState): number => 1 + 0.25 * (a.ai.lv ?? 0);
  * How tough a foe out in the open country is: as its place makes it, and never so soft that somebody
  * well armed and well hardened has nothing to fear from it. Only the wary and the desperate still
  * come at a mail coat. Near home that only goes so far: there, somebody who has grown strong is meant to feel it.
+ * And whoever is up to the next country out, and comes back, finds this one easier: half of that is gone,
+ * and all of it for somebody up to the one after. A fort goes by the ground it stands on.
  * The fights set by hand are what they are, and so is everything when fights are gentle.
  */
 export function keepsUp(sim: Sim, def: EnemyDef, level: number): number {
   if (sim.state.flags.gentle || def.ai === 'prey' || (def.alone && !def.firm) || sim.content.rooms[sim.state.room]) return level;
   const p = sim.p;
   const arms = Math.max(0, ...Object.keys(p.inv).map((id) => (sim.content.items[id]?.kind === 'weapon' ? sim.content.items[id].power ?? 0 : 0)));
-  const at = parseWild(sim.state.room);
+  const fort = /^keep_(-?\d+)_(-?\d+)_/.exec(sim.state.room);
+  const at = parseWild(sim.state.room) ?? (fort && ([Number(fort[1]), Number(fort[2])] as [number, number]));
   const most = at ? Math.min(6, 2 + 2 * bandOf(sim.content, ...at)) : 6;
-  return Math.max(level, Math.min(most, Math.floor((p.maxHp - 40) / 25 + armourOf(sim) / 25 + Math.max(0, arms - 7) / 4)));
+  const kit = Math.min(most, Math.floor((p.maxHp - 40) / 25 + armourOf(sim) / 25 + Math.max(0, arms - 7) / 4));
+  const past = at && bandOf(sim.content, ...at) > 0 ? [1, 2].filter((n) => fitFor(sim.content, ...at, n) > fitFor(sim.content, ...at) && p.level >= fitFor(sim.content, ...at, n)).length : 0;
+  return level + Math.max(0, Math.ceil((kit - level) * (1 - past / 2)));
 }
 
 function knock(sim: Sim, a: ActorState, dx: number, dy: number): void {
@@ -159,7 +177,7 @@ function rouses(sim: Sim, a: ActorState): void {
   for (const b of sim.rs.actors) if (b.id.includes(':hold') && b.ai.post > 0 && hostile(sim, b)) [b.ai.post, b.ai.seen] = [0, 1];
 }
 
-/** How far off one of a company sees what is done to another. */
+/** How far off one of a company sees what is done to another. (Within four walls, there is no missing it.) */
 const SIGHT = 130;
 /**
  * The same of any others who keep a place together, out in the wild or under it, of whatever sort they
@@ -168,7 +186,7 @@ const SIGHT = 130;
 function noticed(sim: Sim, a: ActorState): void {
   if (sim.state.flags.gentle || a.id.includes(':hold') || sim.content.enemies[a.ref].ai === 'prey' || !!sim.content.rooms[sim.state.room]) return;
   const sort = (b: ActorState): string => { const d = sim.content.enemies[b.ref]; return d.undead ? 'dead' : isMan(d) ? 'man' : 'beast'; };
-  const mates = sim.rs.actors.filter((b) => b.ai.post > 0 && hostile(sim, b) && !atPeace(sim, b) && (b === a || (sort(b) === sort(a) && Math.hypot(b.x - a.x, (b.y - a.y) * 2) < SIGHT)));
+  const mates = sim.rs.actors.filter((b) => b.ai.post > 0 && hostile(sim, b) && !atPeace(sim, b) && (b === a || (sort(b) === sort(a) && Math.hypot(b.x - a.x, (b.y - a.y) * 2) < (sim.state.room.startsWith('keep_') ? 400 : SIGHT))));
   for (const b of mates) [b.ai.post, b.ai.seen, b.ai.spoke, b.ai.pose] = [0, 1, 1, 0];
   if (mates.some((b) => b !== a)) sim.note(sim.content.fight!.words.roused[sort(a)]);
 }
@@ -513,7 +531,7 @@ function pluralWord(w: string): string {
   if (/(deer|elk|ptarmigan|sheep)$/.test(w)) return w;
   if (/\box$/.test(w)) return w + 'en';
   if (/man$/.test(w)) return w.slice(0, -2) + 'en';
-  if (/f$/.test(w)) return w.slice(0, -1) + 'ves';
+  if (/[^e]f$/.test(w)) return w.slice(0, -1) + 'ves';
   if (/(x|s|ch|sh)$/.test(w)) return w + 'es';
   return w + 's';
 }

@@ -4,7 +4,8 @@
 import { describe, expect, it } from 'vitest';
 import { atlas } from '../src/engine/atlas';
 import { command } from '../src/engine/commands';
-import { chart, roomOf } from '../src/engine/frontier';
+import { chart } from '../src/engine/atlas';
+import { roomOf } from '../src/engine/frontier';
 import { tasks } from '../src/engine/goals';
 import { lived } from '../src/engine/settle';
 import type { Shell } from '../src/engine/shell';

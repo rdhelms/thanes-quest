@@ -2,7 +2,8 @@
 // seen, told by the words as the picture draws them, and what is to be had for looking at them.
 
 import { describe, expect, it } from 'vitest';
-import { chart, edgeOf, kindAt, roomOf, wildId } from '../src/engine/frontier';
+import { chart } from '../src/engine/atlas';
+import { edgeOf, kindAt, roomOf, wildId } from '../src/engine/frontier';
 import { warmth } from '../src/engine/cold';
 import { groundOf, heightAt, isTop, partOf, prospect, riverAt } from '../src/engine/land';
 import { landHears, lieOf, overlook } from '../src/engine/outlook';

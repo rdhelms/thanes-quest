@@ -1,15 +1,130 @@
 // What the map has on it: the country the player knows, and what each place is drawn as. How it is
 // drawn is the browser's affair (src/chart.ts, and the inks in src/inks.ts); nothing here needs one.
 
-import { chart, countryAt, depthOf, edgeOf, placeAt, type MapCell } from './frontier';
+import { cellOf, countryAt, crossingAt, depthOf, edgeOf, handAt, kindAt, parseWild, placeAt, roomOf, sights, STEP, wildId } from './frontier';
+import { greatAt, greatHands, shapeOf } from './greats';
+import { holds, houseName } from './home';
 import { clamp } from './noise';
+import { inLand } from './land';
+import { overlook } from './outlook';
 import { all } from './rules';
-import { chartRoads } from './settle';
+import { beside, chartRoads } from './settle';
 import type { Sim } from './sim';
 import { thawAt } from './thaw';
-import type { RegionDef } from './types';
+import type { Content, RegionDef } from './types';
 
 export type Side = 'n' | 's' | 'e' | 'w';
+
+export interface MapCell {
+  x: number;
+  y: number;
+  /** Empty for a place known of but not yet walked. */
+  mark: string;
+  name: string;
+  here: boolean;
+  /** Somewhere the player has been asked to go. */
+  goal?: boolean;
+  /** A place with a name of its own: made by hand, or where one of the hand-written sights stands. */
+  named?: boolean;
+  /** Not walked to yet, but seen from the top of a hill. */
+  spied?: boolean;
+  /** Who has come to live there, since the winter. */
+  folk?: string;
+}
+
+const MARKS: Record<string, string> = { pines: 'wood', deadwood: 'dead', crags: 'crag', ruin: 'stone', pass: 'crag', camp: 'open' };
+
+/** On the map: what has been seen from the tops that have been climbed, and not walked to yet. */
+function spied(c: Content, flags: Record<string, unknown>, cells: Map<string, MapCell>): void {
+  for (const k of Object.keys(flags)) {
+    const at = k.startsWith('spy.') && flags[k] ? inLand(c, k.slice(4)) : null;
+    if (!at) continue;
+    const from = flags[k];
+    for (const [x, y] of typeof from === 'number' && greatHands.seen ? greatHands.seen(c, ...at, from) : overlook(c, ...at)) {
+      const kind = kindAt(c, x, y);
+      const was = cells.get(`${x},${y}`);
+      if (!kind || kind === 'valley' || was?.mark) continue;
+      cells.set(`${x},${y}`, { ...(was ?? { x, y, name: '', here: false }), mark: MARKS[kind] ?? kind, spied: true });
+    }
+  }
+  // And the great landmarks, from as far off as they were made out.
+  for (const k of Object.keys(flags)) {
+    const at = k.startsWith('far.') && flags[k] ? inLand(c, k.slice(4)) : null;
+    const g = at && greatAt(c, ...at);
+    const was = g && cells.get(at.join(','));
+    if (g && (!was?.mark || was.spied)) cells.set(at.join(','), { ...(was ?? { x: at[0], y: at[1], here: false }), name: g.def.far, mark: `great.${shapeOf(g)}`, spied: true });
+  }
+}
+
+/** The map as the player knows it: everywhere visited, and the unvisited places those lead to. */
+export function chart(c: Content, flags: Record<string, unknown>, here: string): MapCell[] {
+  const at = cellOf(c, here);
+  const cells = new Map<string, MapCell>();
+  const key = (x: number, y: number): string => `${x},${y}`;
+  const visited = new Set<string>([c.start.room]);
+  for (const k of Object.keys(flags)) if (k.startsWith('seen.') && flags[k]) visited.add(k.slice(5));
+  // Wherever you are standing, you have plainly been.
+  if (at) visited.add(handAt(c, at[0], at[1]) ?? wildId(at[0], at[1]));
+  const outdoors = [...visited].filter((id) => (c.frontier?.grid[id] ?? parseWild(id)) && roomOf(c, id));
+  for (const id of outdoors) {
+    const def = roomOf(c, id)!;
+    const [x, y] = (c.frontier?.grid[id] ?? parseWild(id))!;
+    cells.set(key(x, y), { x, y, mark: def.mark ?? 'open', name: def.name, here: false });
+    if (c.frontier?.grid[id] || sights(c).has(id) || crossingAt(c, x, y) || greatAt(c, x, y)) cells.get(key(x, y))!.named = true;
+  }
+  for (const id of outdoors) {
+    const [x, y] = (c.frontier?.grid[id] ?? parseWild(id))!;
+    for (const [side, to] of Object.entries(roomOf(c, id)!.exits ?? {}) as [Side, string][]) {
+      const k = key(x + STEP[side][0], y + STEP[side][1]);
+      if (to && !cells.has(k)) cells.set(k, { x: x + STEP[side][0], y: y + STEP[side][1], mark: '', name: '', here: false });
+    }
+  }
+  spied(c, flags, cells);
+  // The player's own hut, under the name they gave it; and their outposts.
+  for (const id of holds(flags)) {
+    const at = parseWild(id);
+    const home = at && cells.get(key(at[0], at[1]));
+    if (home) Object.assign(home, { mark: flags[`post.${id}`] ? 'post' : 'home', named: true, name: houseName(c, flags, id) || home.name });
+  }
+  // The empty places the player has seen could be lived in, by name; and wherever there is smoke at a roof again.
+  for (const at of Object.keys(c.settle?.sites ?? {})) {
+    const [x, y] = at.split(',').map(Number);
+    const cell = cells.get(key(x, y));
+    if (cell?.mark && (flags[`told.${wildId(x, y)}`] || flags[`back.${wildId(x, y)}.roof`])) cell.named = true;
+  }
+  for (const [k, v] of Object.entries(flags)) {
+    const lit = /^back\.(wild_.*)\.lit$/.exec(k);
+    const at = lit && v ? parseWild(lit[1]) : null;
+    const cell = at && cells.get(key(at[0], at[1]));
+    if (cell && cell.mark && cell.mark !== 'home') cell.mark = 'lived';
+    if (cell && at && flags[`back.${lit![1]}.come`]) cell.folk = c.chars[(cell.mark === 'home' && c.settle ? beside(c.settle, c.settle.sites[at.join(',')]) : c.settle?.sites[at.join(',')])?.who ?? '']?.name;
+  }
+  // What has been built stands there for good, and is known by name.
+  for (const [k, v] of Object.entries(flags)) {
+    const cell = k.startsWith('raised.') && cellOf(c, k.slice(7));
+    const it = cell && cells.get(key(cell[0], cell[1]));
+    if (it && it.mark) Object.assign(it, { mark: `built.${v}`, named: true });
+  }
+  if (at) {
+    const here = cells.get(key(at[0], at[1]));
+    if (here) here.here = true;
+  }
+  // Flags named "goal" or "goal.something" name rooms the player has been sent to; they are shown
+  // even before they are found.
+  for (const [name, room] of Object.entries(flags)) {
+    if ((name !== 'goal' && !name.startsWith('goal.')) || typeof room !== 'string') continue;
+    const goal = c.frontier?.grid[room] ?? parseWild(room);
+    if (!goal) continue;
+    const k = key(goal[0], goal[1]);
+    if (!cells.has(k)) cells.set(k, { x: goal[0], y: goal[1], mark: '', name: '', here: false });
+    const cell = cells.get(k)!;
+    cell.goal = true;
+    // You were told its name when you were sent, so the map can say it before you have been.
+    cell.name ||= roomOf(c, room)?.name ?? '';
+  }
+  return [...cells.values()];
+}
+greatHands.chart = chart;
 
 /** A length of a march's wall along one side of a place: `gap` where a pass goes through it. */
 export interface Wall {

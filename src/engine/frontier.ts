@@ -5,17 +5,17 @@
 
 import { buildGround } from './build';
 import { mix, stream } from './noise';
-import { dealt } from './glimpse';
+import { isMan } from './foes';
+import { dealt, once } from './glimpse';
 import { GREAT, greatAt, greatHands, greatSpot, shapeOf, greatsNear, type Great } from './greats';
 import { BEYOND, passAt, passList, SIDES, weighed, zoneAt } from './marches';
 import type { Cond, Content, CrossingDef, DoorDef, Effect, FindDef, LayerDef, LookWhen, NpcDef, PropDef, RegionDef, RoomDef, Rule, SightDef, SpawnDef, StoodDown, ThingDef, Told, TollDef, TrailWords } from './types';
 import { landPass } from './land';
-import { spied } from './outlook';
 import { crossing, fillTrail, legAt, type Leg } from './trails';
 import { blockedEdges, canReach, reachable } from './walk';
 import { plantLook } from './brew';
 import { parseVaultRoom, planOf, vaultAt, vaultRoom, vaultRoomId, towerPlan, ARRIVE, type VaultPlan } from './vaults';
-import { claimRule, GO_IN, holds, homeId, homeRoom, houseDoor, houseName, indoorsOf, mine, parseHome } from './home';
+import { claimRule, GO_IN, holds, homeId, homeRoom, houseDoor, indoorsOf, mine, parseHome } from './home';
 import { lieAbout } from './make';
 import { populate } from './wildlife';
 import { weatherPass } from './weather';
@@ -346,92 +346,6 @@ export function cellOf(c: Content, id: string): [number, number] | null {
   return null;
 }
 
-export interface MapCell {
-  x: number;
-  y: number;
-  /** Empty for a place known of but not yet walked. */
-  mark: string;
-  name: string;
-  here: boolean;
-  /** Somewhere the player has been asked to go. */
-  goal?: boolean;
-  /** A place with a name of its own: made by hand, or where one of the hand-written sights stands. */
-  named?: boolean;
-  /** Not walked to yet, but seen from the top of a hill. */
-  spied?: boolean;
-  /** Who has come to live there, since the winter. */
-  folk?: string;
-}
-
-/** The map as the player knows it: everywhere visited, and the unvisited places those lead to. */
-export function chart(c: Content, flags: Record<string, unknown>, here: string): MapCell[] {
-  const at = cellOf(c, here);
-  const cells = new Map<string, MapCell>();
-  const key = (x: number, y: number): string => `${x},${y}`;
-  const visited = new Set<string>([c.start.room]);
-  for (const k of Object.keys(flags)) if (k.startsWith('seen.') && flags[k]) visited.add(k.slice(5));
-  // Wherever you are standing, you have plainly been.
-  if (at) visited.add(handAt(c, at[0], at[1]) ?? wildId(at[0], at[1]));
-  const outdoors = [...visited].filter((id) => (c.frontier?.grid[id] ?? parseWild(id)) && roomOf(c, id));
-  for (const id of outdoors) {
-    const def = roomOf(c, id)!;
-    const [x, y] = (c.frontier?.grid[id] ?? parseWild(id))!;
-    cells.set(key(x, y), { x, y, mark: def.mark ?? 'open', name: def.name, here: false });
-    if (c.frontier?.grid[id] || sights(c).has(id) || crossingAt(c, x, y) || greatAt(c, x, y)) cells.get(key(x, y))!.named = true;
-  }
-  for (const id of outdoors) {
-    const [x, y] = (c.frontier?.grid[id] ?? parseWild(id))!;
-    for (const [side, to] of Object.entries(roomOf(c, id)!.exits ?? {}) as [Side, string][]) {
-      const k = key(x + STEP[side][0], y + STEP[side][1]);
-      if (to && !cells.has(k)) cells.set(k, { x: x + STEP[side][0], y: y + STEP[side][1], mark: '', name: '', here: false });
-    }
-  }
-  spied(c, flags, cells);
-  // The player's own hut, under the name they gave it; and their outposts.
-  for (const id of holds(flags)) {
-    const at = parseWild(id);
-    const home = at && cells.get(key(at[0], at[1]));
-    if (home) Object.assign(home, { mark: flags[`post.${id}`] ? 'post' : 'home', named: true, name: houseName(c, flags, id) || home.name });
-  }
-  // The empty places the player has seen could be lived in, by name; and wherever there is smoke at a roof again.
-  for (const at of Object.keys(c.settle?.sites ?? {})) {
-    const [x, y] = at.split(',').map(Number);
-    const cell = cells.get(key(x, y));
-    if (cell?.mark && (flags[`told.${wildId(x, y)}`] || flags[`back.${wildId(x, y)}.roof`])) cell.named = true;
-  }
-  for (const [k, v] of Object.entries(flags)) {
-    const lit = /^back\.(wild_.*)\.lit$/.exec(k);
-    const at = lit && v ? parseWild(lit[1]) : null;
-    const cell = at && cells.get(key(at[0], at[1]));
-    if (cell && cell.mark && cell.mark !== 'home') cell.mark = 'lived';
-    if (cell && at && flags[`back.${lit![1]}.come`]) cell.folk = c.chars[(cell.mark === 'home' && c.settle ? beside(c.settle, c.settle.sites[at.join(',')]) : c.settle?.sites[at.join(',')])?.who ?? '']?.name;
-  }
-  // What has been built stands there for good, and is known by name.
-  for (const [k, v] of Object.entries(flags)) {
-    const cell = k.startsWith('raised.') && cellOf(c, k.slice(7));
-    const it = cell && cells.get(key(cell[0], cell[1]));
-    if (it && it.mark) Object.assign(it, { mark: `built.${v}`, named: true });
-  }
-  if (at) {
-    const here = cells.get(key(at[0], at[1]));
-    if (here) here.here = true;
-  }
-  // Flags named "goal" or "goal.something" name rooms the player has been sent to; they are shown
-  // even before they are found.
-  for (const [name, room] of Object.entries(flags)) {
-    if ((name !== 'goal' && !name.startsWith('goal.')) || typeof room !== 'string') continue;
-    const goal = c.frontier?.grid[room] ?? parseWild(room);
-    if (!goal) continue;
-    const k = key(goal[0], goal[1]);
-    if (!cells.has(k)) cells.set(k, { x: goal[0], y: goal[1], mark: '', name: '', here: false });
-    const cell = cells.get(k)!;
-    cell.goal = true;
-    // You were told its name when you were sent, so the map can say it before you have been.
-    cell.name ||= roomOf(c, room)?.name ?? '';
-  }
-  return [...cells.values()];
-}
-
 /** How far the valley reaches from the middle of the map. Without one, the hand-made places sit edge to edge in the middle three by three. */
 const reachOf = (c: Content): number => c.frontier?.valley?.reach ?? 1;
 
@@ -686,11 +600,21 @@ export function onlyCountry(c: Content, X: number, Y: number): boolean {
 
 function settledKind(c: Content, X: number, Y: number): string | null {
   const kind = rolledKind(c, X, Y);
-  if (bandOf(c, X, Y) < 1 || !kind || !onlyCountry(c, X, Y)) return kind;
+  if (bandOf(c, X, Y) < 1 || !kind || (!crowded(c, X, Y) && !onlyCountry(c, X, Y))) return kind;
   const great = greatAt(c, X, Y);
   if (great) return great.def.kind;
   const odds = countryAt(c, X, Y)?.odds;
   return odds ? weighed(odds, mix(X, Y, c.frontier!.seed, 6211)) : kind;
+}
+
+/** Would a camp stand here within a short walk of another, out in the far countries? Of any that would, one does, and the rest is only country. */
+function crowded(c: Content, X: number, Y: number): boolean {
+  const camp = (x: number, y: number): boolean => rolledKind(c, x, y) === 'camp' && !!countryAt(c, x, y) && !c.frontier!.kinds?.[`${x},${y}`];
+  if (!camp(X, Y) || sights(c).has(wildId(X, Y)) || vaultAt(c, X, Y) || c.frontier!.haunts?.some((h) => String(lair(c, h.kind)) === `${X},${Y}`)) return false;
+  const rank = (x: number, y: number): number => mix(x, y, c.frontier!.seed, 6217);
+  for (let dy = -2; dy <= 2; dy++)
+    for (let dx = -2; dx <= 2; dx++) if ((dx || dy) && dx * dx + dy * dy <= 4 && rank(X + dx, Y + dy) < rank(X, Y) && camp(X + dx, Y + dy)) return true;
+  return false;
 }
 
 function rollKind(c: Content, X: number, Y: number): string | null {
@@ -1638,7 +1562,10 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
   // Where people's trail ends, it is always the same one, whichever attempt this is, even the bare one.
   const fledEnd = ends && leg!.trail.by === 'fled';
   // Where a creature's trail ends, its ground is what is found there.
-  const finding = (bare && (!fledEnd || attempt > 5)) || (ends && !fledEnd) || valley || sight || hold || vault || great ? null : chooseFind(c, X, Y, biome, depth, fledEnd ? 0 : attempt);
+  const chosen = (bare && (!fledEnd || attempt > 5)) || (ends && !fledEnd) || valley || sight || hold || vault || great ? null : chooseFind(c, X, Y, biome, depth, fledEnd ? 0 : attempt);
+  // (Out in the far countries a box in the ice is a rare thing, but where somebody's trail comes to one.)
+  const outland = !!countryAt(c, X, Y);
+  const finding = outland && !fledEnd && chosen?.def.id === 'icebox' && mix(X, Y, f.seed, 4561) % 100 < 65 ? null : chosen;
   const boxed = !!finding?.def.thing.nouns.includes('chest');
 
   // Small things to find.
@@ -1662,23 +1589,29 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
         const silver = 6 + level * 4 + Math.floor(roll() * 6);
         // Where somebody keeps their own ground it is their chest; anywhere else, one left behind.
         // Of the ways each can be told, the place's own.
-        const theirs = spawns.some((s) => s.post) && !!f.text.chestKept?.length && !!f.text.chestKeptOpen?.length;
+        const theirs = spawns.some((s) => s.post && isMan(c.enemies[s.kind])) && !!f.text.chestKept?.length && !!f.text.chestKeptOpen?.length;
         const one = (v: string | string[]): string => (Array.isArray(v) ? v[mix(X, Y, f.seed, 4501) % v.length] : v);
         const [chestLook, chestOpen] = theirs ? [one(f.text.chestKept!), one(f.text.chestKeptOpen!)] : [one(f.text.chest), one(f.text.chestOpen)];
         // One left behind is a rare thing; and what is in either is more often something to use than silver.
-        const lies = !boxed && (theirs || (ends && leg!.trail.by === 'folk') || mix(X, Y, f.seed, 4531) % 100 < 45);
-        const own = goodsAt(c, X, Y, 4543);
-        const goods = own ?? (f.stores?.length && mix(X, Y, f.seed, 4537) % 100 < 82 ? f.stores[mix(X, Y, f.seed, 4543) % f.stores.length] : null);
-        const coins = goods ? Math.ceil(silver / (own ? 2 : 3)) : silver;
-        const opens = goods ? f.text.chestGoods!.replace('%g', goods.say).replaceAll('%s', String(coins)) : chestOpen.replaceAll('%s', String(silver));
-        if (lies) things.push({ id: 'cache', nouns: ['chest'], x: at[0], y: at[1], reach: 28, icon: 'chest', try: ['open chest'], tryWhen: [{ if: [{ flag: `loot.${id}` }], try: [] }], look: chestLook, lookWhen: [{ if: [{ flag: `loot.${id}` }], look: f.text.chestEmpty }] });
+        const lies = !boxed && (theirs || (ends && leg!.trail.by === 'folk') || mix(X, Y, f.seed, 4531) % 100 < (outland ? 12 : 45));
+        const own = greatHands.goods?.(c, X, Y, silver);
+        const goods = f.stores?.length && mix(X, Y, f.seed, 4537) % 100 < 82 ? f.stores[mix(X, Y, f.seed, 4543) % f.stores.length] : null;
+        const coins = own ? Math.ceil(silver / 2) : goods ? Math.ceil(silver / 3) : silver;
+        const opens = own ? own.opens : goods ? f.text.chestGoods!.replace('%g', goods.say).replaceAll('%s', String(coins)) : chestOpen.replaceAll('%s', String(silver));
+        const got: Effect[] = own ? own.got : (goods?.give ?? []).map(([item, n]): Effect => ({ give: item, n }));
+        // (Followed here by the furrow a sack made in the snow, it is the sack that is asked for.)
+        const sack = ends && leg!.trail.by === 'folk';
+        const AT = ['open chest', 'take chest', ...(sack ? ['open grain', 'take grain'] : [])];
+        if (lies) things.push({ id: 'cache', nouns: ['chest', ...(sack ? ['grain'] : [])], x: at[0], y: at[1], reach: 28, icon: 'chest', try: ['open chest'], tryWhen: [{ if: [{ flag: `loot.${id}` }], try: [] }], look: chestLook, lookWhen: [{ if: [{ flag: `loot.${id}` }], look: f.text.chestEmpty }] });
         if (lies) rules.push(
-          { on: ['open chest', 'take chest'], if: [{ flag: `loot.${id}` }], do: [{ say: f.text.chestEmpty }] },
+          { on: AT, if: [{ flag: `loot.${id}` }], do: [{ say: f.text.chestEmpty }] },
+          // (Nobody has their own chest broken open in front of them, and sits there.)
+          ...(theirs && f.again ? [{ on: [...AT, 'attack chest', 'chop chest'], if: [{ near: 'cache', d: 60 }, { not: { quiet: true } }], do: [{ say: f.again.watched }] } as Rule] : []),
           {
-            on: ['open chest', 'take chest'], if: [{ near: 'cache' }],
-            do: [{ set: `loot.${id}` }, { gold: coins }, ...(goods?.give ?? []).map(([item, n]): Effect => ({ give: item, n })), { sound: 'take' }, { score: 3, id: `loot.${id}` }, { say: opens }, { chance: 0.35, do: [{ give: 'potion', took: 'And a red draught, still sealed.' }] }],
+            on: AT, if: [{ near: 'cache' }],
+            do: [{ set: `loot.${id}` }, { gold: coins }, ...got, { sound: 'take' }, { score: 3, id: `loot.${id}` }, { say: opens }, { chance: 0.35, do: [{ give: 'potion', took: 'And a red draught, still sealed.' }] }],
           },
-          { on: ['open chest', 'take chest'], do: [{ say: 'You are not close enough.' }] },
+          { on: AT, do: [{ say: 'You are not close enough.' }] },
         );
       }
     }
@@ -1955,29 +1888,6 @@ export function chooseFind(c: Content, X: number, Y: number, biome: string, dept
   return def ? { def, roll, id: wildId(X, Y) } : null;
 }
 
-/** What is put by in this place, if it is in one of the far countries: that country's own. */
-function goodsAt(c: Content, X: number, Y: number, salt: number): { give: [string, number][]; say: string } | null {
-  const look = countryAt(c, X, Y)?.look;
-  const list = look && c.frontier!.farther?.goods[look];
-  // (Dealt round, not thrown for: no two places within a short walk of each other have the same.)
-  return list ? list[(((X + 3 * Y + salt) % list.length) + list.length) % list.length] : null;
-}
-
-/** ...and how a find that has it in it is told of there. A box that is broken open has half of the first thing left in it, and the rest comes of mending it. */
-function farWords(c: Content, X: number, Y: number, id: string): Record<string, string> {
-  const goods = goodsAt(c, X, Y, 4549);
-  const looks = goods && c.frontier!.farther!.boxes[id]?.[countryAt(c, X, Y)!.look!];
-  if (!goods || !looks) return {};
-  const said = (list: [string, number][]): string => list.filter(([, n]) => n > 0).map(([item, n]) => `${item}*${n}`).join(' ');
-  const [[first, n], ...more] = goods.give;
-  const half = Math.ceil(n / 2);
-  const silver = id === 'store' ? '' : ' silver*{half}';
-  return {
-    look: saidAt(looks, X, Y), take: said(goods.give) + silver, takeHalf: said([[first, half]]), half_: 'some of it', takeRest: said([[first, n - half], ...more]) + silver, rest_: 'the rest of it',
-    inside: `${silver ? 'Inside' : 'Under them'}: ${goods.say}.${silver && ' Below that is {half} silver.'}`, holds: goods.say, orun: `${goods.say[0].toUpperCase()}${goods.say.slice(1)}.`,
-  };
-}
-
 function placeFind(
   c: Content, chosen: { def: FindDef; roll: () => number; id: string }, level: number,
   layers: LayerDef[], props: PropDef[], things: ThingDef[], clear: (x: number, y: number, r: number) => boolean,
@@ -2011,7 +1921,7 @@ function placeFind(
   if (def.variants?.length) roll();
   const trinket = f.trinkets?.length ? f.trinkets[Math.floor(roll() * f.trinkets.length)] : '';
   const words: Record<string, string> = {
-    ...dealt(def.id, def.variants, def.spares?.length ? { ...def.spare, ...def.spares[mix(...parseWild(id)!, 4549) % def.spares.length] } : def.spare), ...farWords(c, ...parseWild(id)!, def.id), here: id, purse: String(purse), half: String(Math.floor(purse / 2)),
+    ...dealt(def.id, def.variants, def.spares?.length ? { ...def.spare, ...def.spares[mix(...parseWild(id)!, 4549) % def.spares.length] } : def.spare), ...greatHands.farWords?.(c, ...parseWild(id)!, def), here: id, purse: String(purse), half: String(Math.floor(purse / 2)),
     ...(trinket ? { trinket, trinketName: withArticle(c.items[trinket]?.name ?? trinket) } : {}),
   };
   // A variant's words may themselves hold words to fill in ("{purse} silver"): one more pass does them.

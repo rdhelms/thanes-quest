@@ -49,6 +49,8 @@ export const sense: SenseDef = {
     { thing: 'smoke', on: '^(?:climb|go|get|step|use|descend|take|head)\\b.*\\b(?:rungs?|ladder)\\b.*$', as: 'enter smoke', whole: true },
     { thing: 'bellows', on: '^(?:climb|go|get|use|take|head)\\b.*\\b(?:rungs?|ladder)\\b.*$', as: 'leave', whole: true },
     { thing: 'coal', on: '^(?:climb|go|get|use|take|head)\\b.*\\b(?:rungs?|ladder)\\b.*$', as: 'leave', whole: true },
+    // A lock that a blade would get round, however that is put.
+    { thing: 'door', on: '^(?:pick|force|jemmy|jimmy|work|prise|pry|cut|hack|get|go) (?:(?:at|round|around|open|out|through) )*(?:the )?lock\\b.*$', as: 'chop the lock', whole: true },
     // What is in the bag, by its plain name.
     { has: 'livecoal', on: '\\b(?:live |living )?(?:coal|coals|ember)\\b', as: 'living coal', unless: 'ember' },
     { has: 'coalcharm', on: '\\b(?:live |living )?(?:coal|coals|ember)\\b', as: 'coal in a cage', unless: 'ember' },

@@ -4,8 +4,8 @@
 
 import { threat } from './combat';
 import { warm } from './cold';
-import { countryAt, edgeOf, homes, kindAt, nameAt, wayTo, wildId, type MapCell, type Side } from './frontier';
-import { greatAt, greatHands, shapeOf } from './greats';
+import { countryAt, edgeOf, homes, kindAt, nameAt, wayTo, wildId, type Side } from './frontier';
+import { greatHands } from './greats';
 import { practiseOnce } from './growth';
 import { SIGHT, groundOf, heightAt, inLand, isTop, lies_, partOf, riverAt, sourceOf, standOf, type River } from './land';
 import { mix } from './noise';
@@ -196,30 +196,6 @@ export function overlook(c: Content, X: number, Y: number, reach = 5, up = 2): [
       if (!hid) out.push([X + dx, Y + dy]);
     }
   return out;
-}
-
-const MARKS: Record<string, string> = { pines: 'wood', deadwood: 'dead', crags: 'crag', ruin: 'stone', pass: 'crag', camp: 'open' };
-
-/** On the map: what has been seen from the tops that have been climbed, and not walked to yet. */
-export function spied(c: Content, flags: Record<string, unknown>, cells: Map<string, MapCell>): void {
-  for (const k of Object.keys(flags)) {
-    const at = k.startsWith('spy.') && flags[k] ? inLand(c, k.slice(4)) : null;
-    if (!at) continue;
-    const from = flags[k];
-    for (const [x, y] of typeof from === 'number' && greatHands.seen ? greatHands.seen(c, ...at, from) : overlook(c, ...at)) {
-      const kind = kindAt(c, x, y);
-      const was = cells.get(`${x},${y}`);
-      if (!kind || kind === 'valley' || was?.mark) continue;
-      cells.set(`${x},${y}`, { ...(was ?? { x, y, name: '', here: false }), mark: MARKS[kind] ?? kind, spied: true });
-    }
-  }
-  // And the great landmarks, from as far off as they were made out.
-  for (const k of Object.keys(flags)) {
-    const at = k.startsWith('far.') && flags[k] ? inLand(c, k.slice(4)) : null;
-    const g = at && greatAt(c, ...at);
-    const was = g && cells.get(at.join(','));
-    if (g && (!was?.mark || was.spied)) cells.set(at.join(','), { ...(was ?? { x: at[0], y: at[1], here: false }), name: g.def.far, mark: `great.${shapeOf(g)}`, spied: true });
-  }
 }
 
 /** Go up to the top of the hill here, and say what is to be seen from it. */

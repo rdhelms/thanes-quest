@@ -8,7 +8,8 @@
 //   npm run qa -- raise [days]      (VERBOSE=1 for each day; ONLY=bridge,mill for one order;
 //                                    ALONE=1 for somebody nobody owes anything)
 
-import { chart, roomOf } from '../src/engine/frontier';
+import { chart } from '../src/engine/atlas';
+import { roomOf } from '../src/engine/frontier';
 import { holds } from '../src/engine/country';
 import { spared, stageAt } from '../src/engine/raise';
 import { tasks } from '../src/engine/goals';

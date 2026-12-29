@@ -3,13 +3,17 @@
 // a day's walk of each other are seldom alike, and one is always the same one.
 // (Fetched with what is under the ground, src/game/under.ts.)
 
-import { bandOf, kindAt, parseWild, toward, wildId } from './frontier';
+import { isMan } from './foes';
+import { bandOf, countryAt, keeperAt, kindAt, parseWild, toward, wildId } from './frontier';
+import { once } from './glimpse';
 import { greatAt, greatHands, greatsNear } from './greats';
-import { hash2 } from './noise';
+import { huntAt } from './jobs';
+import { hash2, mix } from './noise';
 import { R } from './palette';
 import { PROPS } from './props';
 import type { Scene } from './scene';
 import type { Sim } from './sim';
+import { legAt } from './trails';
 import type { Cond, Content, Effect, PropDef, RoomDef, Rule, ThingDef } from './types';
 
 /** Something put by at a place, to be had once: how it is asked for, and what is said of it before and after. */
@@ -57,9 +61,12 @@ export interface AgainDef {
   rings: {
     /** What the noon shows, and gives, in one ring and another; what is said of it after; and what cannot be done till the hands are free. */
     noon: { say: string; give?: [string, number][]; silver?: number }[];
+    /** ...and in any there are after those. */
+    spent: { say: string; silver: number };
     after: string;
-    /** What is cut on the stones: %f is what is to be made out from afar, %w the way to it. */
+    /** What is cut on the stones: %f is what is to be made out from afar, %w the way to it. `said`: once every other way of saying it has been met. */
     runes: string[];
+    said: string;
     known: string;
     none: string[];
   };
@@ -79,6 +86,52 @@ export const houseWay = (c: Content, X: number, Y: number): HouseWay | null | un
 
 // ---------------------------------------------------------------------------------------------
 // Camps
+
+/** Of robbers out in the far countries who would be next to each other, or a little way from others of the very same sort, one lot has gone: nobody robs a road twice in a day. */
+const gone = new WeakMap<Content, Map<string, boolean>>();
+function movedOn(c: Content, X: number, Y: number): boolean {
+  let known = gone.get(c);
+  if (!known) gone.set(c, (known = new Map()));
+  const had = known.get(`${X},${Y}`);
+  if (had !== undefined) return had;
+  const mine = robbers(c, X, Y);
+  let out = false;
+  // (Where a trail comes to them, they are there to be come to.)
+  if (mine && legAt(c, X, Y)?.to !== null && !huntAt(c, X, Y))
+    for (let y = Y - 2; y <= Y + 2 && !out; y++)
+      for (let x = X - 2; x <= X + 2 && !out; x++) {
+        const other = (x !== X || y !== Y) && robbers(c, x, y);
+        if (!other || (other !== mine && Math.max(Math.abs(x - X), Math.abs(y - Y)) > 1)) continue;
+        const [a, b] = [mix(x, y, c.frontier!.seed, 8219), mix(X, Y, c.frontier!.seed, 8219)];
+        out = legAt(c, x, y)?.to === null || ((a < b || (a === b && (x < X || (x === X && y < Y)))) && !movedOn(c, x, y));
+      }
+  known.set(`${X},${Y}`, out);
+  return out;
+}
+/** Which robbers keep a place in one of the far countries, if any do. */
+function robbers(c: Content, X: number, Y: number): string | null {
+  const kind = countryAt(c, X, Y) && !greatAt(c, X, Y) ? keeperAt(c, X, Y) : null;
+  return kind && isMan(c.enemies[kind]) ? kind : null;
+}
+const oustedWas = greatHands.ousted;
+greatHands.ousted = (c, X, Y) => !!oustedWas?.(c, X, Y) || (!!c.frontier?.again && movedOn(c, X, Y));
+
+/** A place with whoever kept it gone, and what they had there with them. */
+function vacated(c: Content, room: RoomDef): RoomDef {
+  return {
+    ...room,
+    spawns: room.spawns?.filter((s) => !(s.post && isMan(c.enemies[s.kind]))),
+    things: room.things?.filter((t) => t.id !== 'cache'),
+    rules: room.rules?.filter((r) => !JSON.stringify([r.if ?? [], r.do]).includes(`"loot.${room.id}"`) && !(room.things?.some((t) => t.id === 'cache') && r.on?.includes('take chest'))),
+  };
+}
+
+/** Has a camp got anybody in it, but whoever passes? */
+export const manned = (c: Content, room: RoomDef): boolean => !!room.spawns?.some((s) => s.post && !c.enemies[s.kind]?.undead);
+
+/** The fire goes out in a camp with nobody to feed it. */
+const cold = (p: PropDef): PropDef => (p.t === 'campfire' ? { ...p, v: 'ash' } : p);
+const deserted = (room: RoomDef): RoomDef => ({ ...room, scene: { ...room.scene, props: room.scene.props.map(cold), ...(room.scene.when ? { when: room.scene.when.map((w) => (w.props ? { ...w, props: w.props.map(cold) } : w)) } : {}) } });
 
 const HALF: Record<string, number> = { tent: 26, bigtent: 28, campfire: 15, crag: 26, wall: 26, tower: 20, stone: 8, signpost: 8 };
 
@@ -144,15 +197,16 @@ function put(lot: Lot, flag: string, x: number, y: number, watched: string): [Th
 
 const READ = ['read rune', 'read menhir', 'read shrine', 'read cairn', 'read inscription', 'read tracks'];
 
-function ring(c: Content, X: number, Y: number, room: RoomDef): RoomDef {
+const had = (n: { give?: [string, number][]; silver?: number }): string => [...(n.give ?? []).map(([item, k]) => `${item}*${k}`), ...(n.silver ? [`silver*${n.silver}`] : [])].join(' ');
+
+function ring(c: Content, room: RoomDef): RoomDef {
   const d = def(c).rings;
-  const noon = d.noon[turn(X, Y, d.noon.length)];
   const flag = `noon.${room.id}`;
   // (What somebody else has written there is read as it always was.)
   const theirs = (room.rules ?? []).some((r) => r.on?.includes('read inscription'));
   const read = theirs ? READ.filter((l) => !/cairn|inscription/.test(l)) : READ;
   const rules: Rule[] = [
-    { on: 'sol', if: [{ not: { flag } }], do: [{ set: flag }, ...(noon.silver ? [{ gold: noon.silver }] : []), ...(noon.give ?? []).map(([give, n]) => ({ give, n })), { sound: 'take' }, { score: 3, id: flag }, { say: noon.say }] },
+    { on: 'sol', if: [{ not: { flag } }], do: [{ set: flag }, { run: 'spoils', arg: once('ring.noon', ...([d.spent, ...d.noon].map(had) as [string, ...string[]])) }, { sound: 'take' }, { score: 3, id: flag }, { say: once('ring.noon', d.spent.say, ...d.noon.map((n) => n.say)) }] },
     { on: 'sol', do: [{ say: d.after }] },
     { on: read, if: [{ near: 'shrine', d: 60 }], do: [{ run: 'runesRead' }] },
     { on: read, do: [{ say: 'You are not close enough.' }] },
@@ -171,14 +225,14 @@ function runes(sim: Sim): void {
   // (Not over a wall: whoever cut them had not been there either.)
   const near = greatsNear(c, X, Y, 12).filter((g) => (g.X !== X || g.Y !== Y) && Math.abs(bandOf(c, g.X, g.Y) - bandOf(c, X, Y)) <= (bandOf(c, X, Y) ? 0 : 1));
   const key = `runes.${sim.state.room}`;
-  const told = near.find((g) => wildId(g.X, g.Y) === f[key]) ?? near.find((g) => !f[`far.${wildId(g.X, g.Y)}`] && !f[`great.${wildId(g.X, g.Y)}`]) ?? near[0];
-  if (!told) return sim.say(d.none[turn(X, Y, d.none.length)]);
+  const told = near.find((g) => wildId(g.X, g.Y) === f[key]) ?? near.find((g) => { const id = wildId(g.X, g.Y); return !f[`far.${id}`] && !f[`great.${id}`] && !f[`seen.${id}`] && !f[`post.${id}`] && !sim.state.rooms[id]; });
+  if (!told) return sim.say(once('ring.none', d.none[0], ...d.none.slice(1)));
   const id = wildId(told.X, told.Y);
   const fresh = !f[`far.${id}`] && !f[`seen.${id}`];
   if (!f[key]) sim.award(key, 1);
   f[key] = id;
   f[`far.${id}`] = true;
-  const words = d.runes[turn(X, Y, d.runes.length)].replace('%f', told.def.far).replace('%w', toward(told.X - X, told.Y - Y));
+  const words = once('ring.runes', d.said, ...d.runes).replaceAll('%f', told.def.far).replaceAll('%w', toward(told.X - X, told.Y - Y));
   sim.say(fresh ? `${words} ${c.land!.words.say.marked}` : `${words} ${d.known}`);
 }
 greatHands.runs = { ...greatHands.runs, runesRead: runes };
@@ -187,11 +241,13 @@ greatHands.runs = { ...greatHands.runs, runesRead: runes };
 
 const roomWas = greatHands.room;
 greatHands.room = (c, X, Y, was) => {
-  const room = roomWas?.(c, X, Y, was) ?? was;
+  let room = roomWas?.(c, X, Y, was) ?? was;
   if (!c.frontier?.again || greatAt(c, X, Y)) return room;
+  if (movedOn(c, X, Y)) room = vacated(c, room);
   const kind = kindAt(c, X, Y);
-  if (kind === 'camp') return camp(c, X, Y, room);
-  return kind === 'shrine' && room.things?.some((t) => t.id === 'shrine') ? ring(c, X, Y, room) : room;
+  // (Nobody lives any way at all in a camp with nobody in it: what is there instead is in oddments.ts.)
+  if (kind === 'camp') return manned(c, room) || !countryAt(c, X, Y) ? camp(c, X, Y, room) : deserted(room);
+  return kind === 'shrine' && room.things?.some((t) => t.id === 'shrine') ? ring(c, room) : room;
 };
 
 // ---------------------------------------------------------------------------------------------

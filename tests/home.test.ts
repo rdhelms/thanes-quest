@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { chart, roomOf, wildId } from '../src/engine/frontier';
+import { chart } from '../src/engine/atlas';
+import { roomOf, wildId } from '../src/engine/frontier';
 import { homeId, houses, indoorsOf } from '../src/engine/home';
 import { all } from '../src/engine/rules';
 import type { Sim } from '../src/engine/sim';

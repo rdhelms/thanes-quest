@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
-import { chart, edgeOf, isPass, kindAt, parseWild, roomOf, sights, wildId } from '../src/engine/frontier';
+import { chart } from '../src/engine/atlas';
+import { edgeOf, isPass, kindAt, parseWild, roomOf, sights, wildId } from '../src/engine/frontier';
 import { drift } from '../src/engine/cold';
 import { journeyBar, journeyTime } from '../src/engine/journey';
 import { byRoad, chartRoads, lacking, lived, onRoads, places, roadParts, roadSides, settled, settleSleep, settling, windowNear } from '../src/engine/settle';
