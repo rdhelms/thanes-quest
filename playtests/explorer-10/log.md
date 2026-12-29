@@ -112,3 +112,26 @@ Meat: "Something has had the best of the meat, and something else has had the re
 But crossing back and forth I have now read the "Two long grooves, a sledge's width apart..." page 3 times and "Whatever it was, it has been
 decided" 3 times, and every time I enter Jorunn's Corner three (new?) dead men are going north and the game stops me again with "You stand
 still and let it go by". First time magic, fourth time traffic.
+**14:52** The bear let me go by to the inner door on the "Go deeper" button (typing SNEAK TO THE DEEPER DOOR: "You try it. Nothing comes of it."
+Meh.) The Rootway: "The builders dug down, and met the trees coming the other way. There is more root than wall here, and most of what is
+holding up the roof is alive." That's two sentences and I have the whole place. "At the far end the way on is grown over from top to bottom,
+as close as a basket." OK: an obstacle, clear, out of the place itself.
+Roots: look, "dry on the outside and wet within. There is air coming through them, and it smells of mushrooms." SOL did nothing much. BURN THE
+ROOTS WITH THE TORCH: "A living tree will not catch from a spark, with the snow on it and the sap frozen in it." DOESN'T FIT: I'm underground,
+there's no snow on it, and I was holding a torch not a spark. Then a CUT THE ROOTS button appeared and it worked with the sword. OK, easy.
+Next: "Two borers, each as long as you are, are eating the wall. They have mushrooms on their backs, and the mushrooms are lit." YES. That's
+new. Never seen that anywhere.
+**15:00** Tried to walk past the two borers. They came at me, "The borer clicks, twice, and snips at you" with a ! and a white outline: clear warning.
+I held Shift. Took about 20 damage, my torch went out (nothing said why), everything black but the mushrooms on their backs. My man kept
+walking (from Go deeper) and stumbled through the far door. "It is pitch dark. Something nearby is breathing, and you hope it is you." Lit the torch and
+THE OLD BORER was filling half the screen with a boss bar over it. OH MY. That is the WOW, and it was half accident. (e1-old-borer)
+**15:10** THE OLD BORER. LOOK: "It is the size of a hay-cart, and has a small wood of its own growing on it. Every tunnel down here is as wide as
+it is, because it made them. The great roots are the only thing it has not got through yet." That's how you describe a monster. Got off
+three fire arrows as it came (about 3% each, a bit weedy). Then: white ! = quick, guard; yellow ! guard too; red ! = step aside. Stepped aside from the
+big red one and "The Old Borer goes by like a cart with nobody on it", Staggered! Loved it. But I still had the bow in hand. "Ready the sword" button
+pressed three times in the scrum and three times nothing happened (possibly the test tool, which stops when a blow is coming); typing SWAP did
+it at once. Riposte after a guard takes a sixth of his bar: great feel. Levelled to 10 in the middle of it.
+Then "The chewing stops. Lights turn round in the dark." and one of the small ones walked in behind me (nice line). I dodged a white one when I should have
+guarded, died. "They have no use for you. The mushrooms have." Best death line I've read in years. And under it, it TOLD me my mistake: "Too
+quick to step round: it turned with you. That is one for a guard." Fair death. He was down to a third. I want him.
+Not sure about yellow !: nobody explains it.
