@@ -538,3 +538,16 @@ Then the strongroom door in full sight of two men who "watch you", and nobody st
 e4-strongroom: "The key turns as if it had been waiting to. They kept everything they had in it." 240 silver, four lumps of iron-stone, a steel longsword (the same one as at Cold Hearths, last-but-one evening). DOESN'T FIT: the text doesn't say what was IN it. I had to go and read my bag to find I had a sword.
 CLIMB OUT THROUGH THE HOLE -> "You climb out over the logs, and down into the yard." Yes!! In by the front, robbed him in his sleep, out through the wall. That's a heist, and I made it up as I went. Renown +20.
 That whole fort is the best half hour since the Old Borer. Evening's nearest to "wow": "It is warm."
+
+15:01 (5:16) Went back in over the broken wall ("CLIMB THE BROKEN WALL": "on your hands and knees, over the top, and down the other side in the dark onto a sack of something." Lovely). It's day; he's up. "This is my hall," says the chief. "Buy it, or get out of it."
+He hasn't noticed his key has gone. ASK THE CHIEF ABOUT THE KEY -> the arrow-from-chest-to-knee line. ASK ABOUT THE DOOR -> "I can hear you from here. Here is where I'm staying." DOESN'T FIT: both of those are stock lines I had at last night's camp, and the arrow one belongs to a bowman. I robbed this man blind an hour ago! He should KNOW. Or I should be able to dangle the key at him.
+DOESN'T FIT: LOOK AT THE TABLE -> "A long table, with everybody's initials in it" when the room says it's a ship's door laid flat with the knocker still on. The two rooms-worth of writing don't agree.
+I have 1298 and he wants 500. I'm going to have a go at it first.
+
+15:02 (5:19) Dead in his hall. Two pikes, one in front and one behind. Archer went in five blows (the longsword does matter! First time a new weapon has FELT like something), then the marks from two men come on top of each other, and the message line can only tell me about one. A sidestep out of one pike puts me on the other.
+One more try with less in my pack. If not, I'll buy him out with his own money.
+
+15:03 (5:25) Two down, chief alone on nearly full, and he finished me. ATTACK THE CHIEF walked me straight up the pike while the red mark was showing; that one's my fault, I typed it. Draughts give a sliver back at this level: one drink, a tenth of the bar; one pike, a third.
+DOESN'T FIT: the new perk said draughts do "half as much again". Can't see it.
+Third time with "the kind that gets up again". It's the best death line in the game but it doesn't stand three goes.
+Enough. I'm buying him out. 240 of it is his.
