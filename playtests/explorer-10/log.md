@@ -233,3 +233,30 @@ people's things, in a heap: boots, a saddle with no horse, a lamp, a good many b
 the tents. SEARCH FOR THE SACK: "Whatever was in the sack is here somewhere." TAKE SACK: "You pull at the sack. Stiff as a board, and frozen fast to whatever is underneath." There's no
 sack on the screen. I tracked those people across three screens for that sack. Cost: 5 minutes and the point of the job.
 Also: "carriers" materialise in ten seconds in the emptiest place in the world. Silly, but I'd rather have the house.
+**14:16** "Where would I find that?" for a reindeer pen tells me about firewood and says nothing of the shed antlers, the thing I actually don't know how to get. Reindeer to halve my
+journeys! Want. Stall also gives rides to Hollowmere. Good.
+West: a ruin, two rune stones, a fox stalking a hare, a tidy mound. READ RUNES "Old stones, set upright, with a rune cut in each." Flat; what does the rune SAY? OPEN THE MOUND "You
+put your hand flat on the mound, and think about it, and take your hand away." MOVE THE STONES: opens it, twelve arrows. Two sensible verbs, one refused with a poem. "The game does
+not know the word 'between'", oh dear, a Sierra flashback. (It printed "between" is unknown for STAND BETWEEN THE STONES.)
+SAY SOL here: "For a breath it is noon in the ruin, and the shadows of walls that are no longer there lie across the snow, as sharp as the ones that are." WOW. That's the best idea
+I've seen in a game this year: the word shows you what stood here. I'll be saying SOL everywhere now. Nothing on screen though: I wanted to SEE those shadows. DOESN'T FIT, sort of.
+Bear tracks with drag marks going north, to its den. Obviously I'm following. Cold's coming on: "Chilled". Mittens were in the bag, not on my hands.
+**14:17** Over the rise: night, green aurora, a moon, a beehive hut of stone and two huge white bears shoulder to shoulder in front of it. Stopped just to look. (e2-two-bears) WOW, purely
+the picture. LOOK AT BEARS gave me yesterday's joke word for word ("It was asleep until you came...") about two bears on their feet. Threw them the venison from the reindeer I'd shot for no reason
+an evening-hour ago: "One of them gets up, and has it, and is off with it; and then they are all off after it. They will be back, but not before tomorrow." No fight, by being a
+hunter. That's the good stuff. TOLD: they'll be back tomorrow.
+DOESN'T FIT: LOOK says "A single hut of logs stands here". The hut is a stone beehive, drawn in loving detail. Inside: "The walls are stones, laid dry, and go in over your head a hand
+at a time until there is no more room to. Nothing is holding them up but each other", superb, and then "the thatch has fallen in", with rafters. A corbelled dome has no thatch. And a
+hole appeared in the outside only when I claimed it. (e2-hut-of-logs-is-stone). Cost: broke the world for a moment; the stone line was the best house description so far and the
+next box threw it away.
+SEARCH THE BONES: "Among them a traveller's pack." TAKE THE PACK: "Your pack is on your back." OPEN THE PACK: "Nothing but frost." The den's prize, and nothing. Second time tonight I'm told about loot I can't
+have. Is it a job for somebody? Nobody says.
+Same chores as last night's hut: roof, snow, stool with a leg off, empty chest, same sentences. I did it only for the bed. Slept: "for a moment you do not know where you are; and then you do." Nice.
+Level 13. Next: "a great round drum of stone with a bite out of it" to the north-east. Yes please.
+**14:18** Clicking the tower on the map gives nothing (no name, no walk there). Typed GO TO THE BROCH (doesn't know "broch", fair, I'm showing off), GO TO THE DRUM OF STONE: "You see nothing like
+that here", though it's been telling me for three screens that I can see it. DOESN'T FIT. So how do I go there? Compass walk.
+A chest at the bears' den: "Their chest: iron-bound, with the snow kicked off it and the hasp worn bright with opening." WHOSE? Bears'? It's a robbers' chest in a bear's den. Worst mismatch tonight
+as far as sense goes. In it though: "one lump of iron the size of a fist, pitted all over like an orange, and too heavy to be from here". Sky-iron! Now that's treasure, and it didn't say what it was. I know what I'd want
+made of that.
+North, Bolli's Moor: a chest with mittens in it (useless, I'm wearing some), an antler. TAKE ANTLER: "You leave the bones where they are. They have been carried far enough." with the antler named one
+line above; click on it worked. One more antler and I can build the pen. Ha, I have a shopping list.
