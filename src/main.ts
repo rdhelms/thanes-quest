@@ -242,6 +242,8 @@ window.addEventListener('blur', () => shell.pause());
 document.addEventListener('visibilitychange', () => document.hidden && (shell.keep(), shell.pause()));
 window.addEventListener('pagehide', () => shell.keep());
 window.addEventListener('pointerdown', wake);
+// (A finger is only taken at its word once it is lifted.)
+window.addEventListener('pointerup', wake);
 
 // Nothing is heard from a page that is not being looked at, and nothing is spent on it.
 document.addEventListener('visibilitychange', () => whole?.restSound(document.hidden));
