@@ -144,3 +144,26 @@ There's a button that says "Bathe in the spring". With two bears. You bet I'm pr
 - **DOESN'T FIT:** the bones dangle a pack, and three sensible tries get three answers that contradict each other. I can't tell if it is empty, frozen, or mine. Cost: I am about to pick a fight with two bears for something that may not exist.
 - SET A SNARE: "You would have to go right up to the snow bear for that, and that is asking for a fight. Say it again, if you mean to." Fair warning, politely put. I like that it asks.
 - THAW THE PACK WITH SOL: "It blackens, and stinks, and goes out. There is too much ice in it." So SOL has now been told no, and I'm told the pack is burning and frozen. Fourth different answer. Fine. Bears it is. I have eight fire arrows I stole from a fort for exactly this.
+
+### 01:49 — two bears (clock 1 h 49)
+
+- I shot first. Four arrows, two of them on fire, took about a tenth off a bear: "The rest of them are up, and coming." I thought I had killed myself. Then with a sword and SOL it turned round: the red ! means get out of the way, the pale ! means take it, and I beat one to death while the other waited its turn. The second ran. (shots/e2-one-bear-down.png)
+- "The snow bear has gone quiet. Head low, ears back." That is the best fight telegraph I've seen here. It's how you'd describe a dog about to bite.
+- Mouse and buttons: "Ready the sword" as a button did nothing in the middle of a charge, twice, and I was hitting a bear with a bow for three turns before I noticed the status line. Typing READY SWORD took. **DOESN'T FIT** (kind: controls; cost: a third of my health).
+- Arrows feel like nothing at level 13. Fire arrows on a furry animal in particular: "fire arrow" should be the answer to a bear, and I couldn't tell it from an ordinary one.
+- No level-up and no renown for a bear "bigger again" than me. Hm.
+- Loot: a white bearskin, weight 15, and I was full. The game asked what to put down and offered "Carry it all the same: slowly". That is better than Skyrim's version of this. I dropped three eagle's feathers.
+- The bones again, bears gone: OPEN THE TRAVELLER'S PACK: "You get your fingers into a fold of the pack and look. Nothing but frost." DIG UP: "The ground under the snow is like iron." So the bears weren't guarding anything. The pack was scenery and nobody told it. The Sierra version of this has a letter in it, or a boot with a foot in it.
+
+### 01:51 — Bolli's Lair: the pikemen again (clock 1 h 56)
+
+- One screen south: tents, a fire, three spears. "They have a pot on, and all of them look at it, and then at you, and it is quite clear which they would sooner share. Go round, and nobody will get up." That is the best arrival line of the evening. A whole deal in two sentences, and it made me want to be a nuisance.
+- Same three men as Greywatch, though: chief in fur, two pikes. That's the third time I've met this gang.
+- The chief: "Everything you're carrying," he says, "and then we'll see." TELL THEM I TOOK GREYWATCH: "I heard you," he says. He is looking at your boots now. "Them too." I laughed out loud. ASK TO SIT AT THE FIRE: "Keep talking," he says. "It's your breath."
+- TELL THEM THE NEWS: I tell a pikeman I "tracked a beast as big as a barn, and brought it down." His answer: "You brought down a great beast? Who told you that?" and then "You say you saw it." **DOESN'T FIT:** I am the one who did it. It's a rumour line wearing a boast's hat. Cost: small, but it's the joke of the moment and it lands wrong.
+- THREATEN THEM: 'The game does not know the word "threaten".' With a sword out, at bandits. **DOESN'T FIT:** (kind: a word it should know).
+- HOW MUCH TO LEAVE: "He shrugs, and does not lower the sword." There's a "Pay them to leave here" button and after Greywatch took my 300 without asking, I asked the price first. It won't say. So I'm not pressing it.
+- TALK TO THE WOMAN: "There is nobody like that here." From behind it's long blonde hair and a white skirt. It's a man in a fur cloak. My mistake, or the sprite's.
+- While I stood there talking, night turned to day and a fog came down between one line and the next. Pretty.
+- "You are now level 13. All of this has hardened you." The bar has said Level 13 since the last fort. **DOESN'T FIT:** congratulated an hour late, for nothing, while talking.
+- Three of them, and one of them took three draughts to put down. Going round, as invited.
