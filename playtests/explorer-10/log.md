@@ -582,3 +582,43 @@ Did I feel stronger at 24 than at 9? No. Not once, except for five blows with th
 - **Best thing:** taking a warm key off a snoring man's belt, and then buying his fort with his own silver.
 - **Worst thing:** "Whoever is keeping watch up here was watching the other way", and I couldn't push him.
 - **Next evening?** Yes. I've got a fort to see to, and something black in the lake that I owe a fishing line.
+
+# At the end
+
+Written 15:05, all four evenings done, 5 h 33 min on the play clock.
+
+## From memory
+
+(Before rereading anything above.)
+
+What I'd tell somebody in a pub, in the order it comes to me:
+
+1. The key was warm. I took it off a snoring man's belt, breathing when he breathed.
+2. I froze my own boots to run up a volcano. Nobody told me to.
+3. "We never liked it here." I bought his fort with his own money.
+4. The bear that sat down and watched me go.
+5. The room under the snow with the fire laid ready, "for whoever is first back. Light it." And Einar, who came back and it was still cold. I lit it. That one is the only thing in the game that was sad, and I still think about Einar.
+6. The big beetle lit up by its own mushrooms. Two deaths, then I had it.
+7. The slag dinosaur that has to spit out its fire before you can hurt it. The coal.
+8. The dead going north, in ice, not looking at me. I never found out where to.
+9. The black glass that stopped humming when I hummed, and then one started again, a bit flat.
+10. The map filling in from my own tower.
+11. The eagle in the broken place in the rocks.
+12. A box with a child's wooden bird, mended.
+13. Something black going over the drowned boat.
+
+What I remember being annoyed by:
+
+1. The same robbers. Tent, fire, three of them, a price. Five or six times in four evenings, three in a row at the volcano.
+2. The boxes. The one at the end of the dying man's footprints most of all.
+3. Not being allowed to push the watchman off the tower.
+4. Being told it doesn't know the word "take".
+5. GO SOUTH walking me through the middle of three armed men.
+6. GO TO (the thing I can see on the horizon and on the map) never once working.
+7. Never feeling any stronger. Level 9, 12, 15, 24, all the same to me.
+8. A full pack. Every evening.
+9. Messages in a fight pushing out the one I needed.
+
+What I cannot remember at all, and had to be reminded I'd been: most of the names of the places I crossed. What renown is for. What any perk did.
+
+People: I don't remember anybody's name but Einar's and the dead family in chalk, and none of the living. I had no proper conversation in five and a half hours. There's a girl in a hall who needs a black bottle and I was carrying it the whole time and nobody brought it up again after the first line of each evening. I walked away from a sick child four evenings running and the game didn't mind. I did, slightly.
