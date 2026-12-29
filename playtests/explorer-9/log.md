@@ -167,3 +167,31 @@ There's a button that says "Bathe in the spring". With two bears. You bet I'm pr
 - While I stood there talking, night turned to day and a fog came down between one line and the next. Pretty.
 - "You are now level 13. All of this has hardened you." The bar has said Level 13 since the last fort. **DOESN'T FIT:** congratulated an hour late, for nothing, while talking.
 - Three of them, and one of them took three draughts to put down. Going round, as invited.
+
+### 01:52 — Ingolf's Yard (clock 2 h 00)
+
+- An A-frame up to its eaves in ice, a drystone wall, a rock to climb, a cairn, tracks, and "There are people in a gap in it, to the east, sitting round a fire with their weapons by them." That is five things to do on one screen. More like it.
+- "Somebody has heaped stones over something here, too carefully for it to be a grave." Great hook. SEARCH only repeats the sentence. MOVE THE STONES: "...takes half an hour and most of the skin off your knuckles. Under them: eiderdown, a great deal more of it than seemed possible, and it goes on coming out." Funny. But it's eiderdown, and I already have four bundles of it from the last chest. A good mystery paid in feathers.
+- CLIMB TO THE TOP: Greywatch NW, "to the south, a great round stone with something like a face; a long way west, a row of white posts, bent over all one way." **TOLD:** a stone with a face, south. TOLD: a row of bent white posts, a long way west. Whale ribs, I bet. This is the Elden Ring thing, when it does it: a place you can want before you can name it.
+- The hut is the same hut as Yrsa's and the robbers' on evening 1. In I go: "It is pitch dark. Something nearby is breathing, and you hope it is you."
+
+### 01:53 — the roof of the drowned hall (clock 2 h 05)
+
+- SOL in the dark: "The ropes go up in two bright lines. The boat does not." What boat? Then the light came up and: "You are standing in the roof of a great hall, on the lake that filled it. There is a boat in the middle of the floor, on its side, and two ropes swinging over it." **Closest thing to WOW tonight along with the ruin's shadows.** I had written this hut off from outside as the same hut again. It isn't a hut, it is the gable end of something enormous, and I'm walking on the lake inside it. (shots/e2-roof-of-the-drowned-hall.png) The picture is the best interior I've seen in the game: ice steps, a net on the wall, a black hole going on at the right.
+- Two dead walkers came round the boat. "The dead walker lifts an arm, as slowly as a gate." The SOL had already taken four-fifths off them. Easy, after the bears. Fair.
+- The boat: "Under the canvas, packed for a journey: a net, a pair of oars, and 114 silver." Two ropes cut. I work it out for myself: they hung a boat in the roof, for when the water came up, and cut it down, and it fell on its side on ice. Nobody tells me. Exactly what I want from a place.
+- LOOK AT THE NET: "You see nothing like that here." There's a net drawn on the wall the size of a cow, and one in the boat. **DOESN'T FIT.** RIGHT THE BOAT just repeats the room. SEARCH THE WALKERS: "You see nothing like that here," with the two of them dead at my feet.
+- CLIMB THE ROPE: "They are holding up all they can already." They are two cut ends holding up nothing. Mismatch.
+
+### 01:53 — the Drowned Hall (clock 2 h 07)
+
+- "A hall, with old carved pillars in it, and a lake on top." The floor has gone, there's black ice in the hole, and "The way on is across it." **An obstacle.** LOOK AT THE ICE: "Lying flat, a person might be spread thin enough." So it tells me one way (crawl). I have FROST, so I tried that: "The black goes grey, and the grey goes white. You try it with one foot, and then with the other. It would bear a horse." And the picture changes to white ice. That is a **good puzzle**: I could see it, I could work it out, it had more than one answer, it took ten seconds and I felt clever.
+- Level 14, new perk Vigour. SOL's light went out half way over and I stood in the black. TORCH: "The dark backs off a few paces and waits." Lovely.
+
+### 01:54 — clawbacks, and then the Millclaw (clock 2 h 11)
+
+- Next room: "The floor crunches. It is mussel shells, from wall to wall, blue and white, and in the heaps along the side of the room they come up to your waist. Somebody is fond of mussels." And two crayfish as tall as me, with their backs turned, "opening mussels, one after another, with great patience." **Wow, and I laughed.** (shots/e2-clawbacks-and-mussels.png) I have never seen this in any game. I love that they are just having their dinner.
+- LOOK AT THEM: "It carries its claws in front of it like somebody bringing in two armfuls of firewood." Then the "Think before you close with it" stamp again. TAKE A MUSSEL: "All empty. Whoever did this does not leave any." **TOLD:** something bigger is eating these.
+- SNEAK PAST THEM: "A crow watches you do it, and says nothing." **DOESN'T FIT:** a crow, in a hall under a lake. And I wasn't sneaking either, I hadn't moved.
+- One reared up behind me, red !, "The clawback lifts a claw over its head. (Step aside.)" Great pose. GO DEEPER kept walking for me while I pressed the fighting buttons, so I ended up running clean past them into the next room by accident. Worked out well.
+- "The hall ends in the biggest room of it. The roof is all ice, and green, with the day a long way up in it... pine trunks lying about the floor, cut through as clean as cheese... something the size of a cottage is sitting among the shells with its claws folded." And there it is, two-thirds of the screen wide, with a health bar: **The Millclaw. WOW. No hedging.** (shots/e2-the-millclaw.png) That is an Elden Ring door opening. TOLD held true in one room.
