@@ -488,3 +488,15 @@ Then I walked over, broke open THEIR chest in full daylight, twenty feet from th
 DOESN'T FIT: the tracks said "Whatever was in the sack is here somewhere." What sack? Nobody's told me about a sack this evening.
 DOESN'T FIT: the chief talks about toll; a "pike chieves" plural again.
 Level 24 now, let's see what I'm made of.
+
+14:49 (4:28) Got pasted. ONE pike chief, level 24 me. "The pike chief lines the point up with you, from well out of reach." You have to get inside the pike; clever fight, fair marks, and the archer's arrows arrive from the back while I'm reading the chief's. He was down a fifth, I was down four fifths. Ran for the lake. They let me go. 
+So at level 24 three men round a fire still beat me hollow, same as at 16. I don't FEEL stronger. Everything out here goes up exactly as fast as I do. In Skyrim I'd have come back at 24 and wiped the floor with a camp, once, for the fun of it. That's what levels are FOR.
+
+14:49 (4:31) Correction: they did NOT let me go. The chief alone came over the ice after me, one valley, then two. Good! That got me him on his own, which is what I'd have wanted. I had him down to under half on a second frozen mere. Then his pike.
+"The chief leans on the pike, and waits to see if you are the kind that gets up again." Best death line in the game. I am that kind.
+In the middle of the fight a line went by: "It does not leave the ice, and you have." WHAT doesn't leave the ice? Something was under there with us. There's a long black crack of open water behind us. Nothing explained, and I was busy. DOESN'T FIT as a message in a fight, brilliant as a sentence.
+DOESN'T FIT: "lines the point up with you, from well out of reach" while standing on my toes.
+
+14:51 (4:35) A FORT. e4-stockade. Watchtower, red flag, sharpened logs, ox skull over the gate. "Somebody has set a ring of whole trees on end here, sharpened them, and called it a fort." and "This is ours," somebody calls from the wall. "Walk round it." NOW we're talking. This is a proper bandit fort and I want in.
+Good: GO IN AT THE GATE -> "You would have to go right up to the pikeman for that, and that is asking for a fight. Say it again, if you mean to." Exactly the warning I wanted from GO SOUTH last night.
+DOESN'T FIT: LOOK AT THE PIKEMAN describes "a thin robber with a short bow". Wrong man. TALK TO THE PIKEMAN: the bowman again, "nocks another arrow". Second time for that arrow line. LOOK AT THE WALL -> "nothing like that here", in front of a wall of trees.
