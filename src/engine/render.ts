@@ -1,6 +1,7 @@
 // Draws one frame into a 320x200 indexed framebuffer from the simulation and interface state.
 // Pure with respect to the game: it reads state and keeps only caches.
 
+import { greatHands } from './greats';
 import { above, below, type Beyond } from './beyond';
 import { coldOn, fireLow, stage as coldStage, warmth } from './cold';
 import { breathes, rears, sunk, charSprite, type Facing, type Sprite } from './doll';
@@ -1183,7 +1184,7 @@ export class Renderer {
           // A struck figure flashes a tone brighter.
           const tone = flash ? -1 : lightAt(a.x, a.y);
           // Far off in a fog or a storm, only a shape in it, or nothing; never the hero, or what is at his heel.
-          const veil = key.startsWith('hero') || key === 'heel' ? 0 : this.veilAt(a.x, a.y, Math.round(a.x), Math.round(a.y), shell.uiTick, foe ? FOE_VEIL : THING_VEIL);
+          const veil = /^(hero|heel|hound)/.test(key) ? 0 : this.veilAt(a.x, a.y, Math.round(a.x), Math.round(a.y), shell.uiTick, foe ? FOE_VEIL : THING_VEIL);
           // The very moment a blow lands, the one struck shows white all over: but not something that would fill the picture with it.
           this.drawSprite(sc, this.sprite(key, spec, a.dir, a.act, a.act === 'idle' || a.act === 'sit' ? (shell.uiTick >> (a.act === 'sit' ? 4 : 3)) & 3 : a.frame), a.x, a.y, a.dir === 'left', tone, dark, white && !dark && !breathes.has(spec.body ?? '') ? UI.white : -1, lift, veil, wild ? this.night : 0, key.startsWith('hero') && showing(sc, Math.round(a.x), Math.round(a.y)) < HIDDEN, sunk.has(spec.body ?? '') && (a.act === 'idle' || a.act === 'walk' || a.act === 'sit') && !((a.ai?.open ?? 0) > 0));
         },
@@ -1322,6 +1323,8 @@ export class Renderer {
       const heel = Object.keys(p.inv).map((id) => (p.inv[id] > 0 ? sim.content.items[id]?.follows : undefined)).find(Boolean);
       if (heel && (outdoors || heel.body !== 'sledge')) person('heel', heel, this.heel(st.room, st.tick, p, heel.body === 'sledge' ? 27 : 16), false);
       else this.trail = null;
+      const hound = greatHands.hound?.(sim);
+      if (hound) person(hound.key, hound.spec, hound.at, false);
       // While ISKA holds, every fire in sight lies down flat on its sticks, and does not flicker.
       // In a wind they lean with it, and so does their smoke.
       const lean = sky && !stilled ? sky.wind * sky.way : 0;

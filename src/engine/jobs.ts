@@ -39,7 +39,7 @@ const defOf = (c: Content): JobsDef => c.frontier!.jobs!;
 const huntWords = (c: Content, kind: string): Record<string, string> => ({ ...defOf(c).hunt, ...defOf(c).beasts[kind]?.says });
 const fill = (text: string, by: Record<string, string | number>): string => text.replace(/%([a-z])/g, (m, k: string) => (k in by ? String(by[k]) : m));
 /** "just to the west", "a long way to the south". */
-const wayTo = (from: Cell, to: Cell): string => toward(to[0] - from[0], to[1] - from[1]).replace(/(?=\b(?:north|south|east|west))/, 'to the ');
+export const wayTo = (from: Cell, to: Cell): string => toward(to[0] - from[0], to[1] - from[1]).replace(/(?=\b(?:north|south|east|west))/, 'to the ');
 const levelAt = (c: Content, [X, Y]: Cell): number => Math.max(0, Math.min(TOUGHEST, depthOf(c, X, Y) - 1));
 
 // ---------------------------------------------------------------------------------------------
@@ -233,7 +233,7 @@ function huntRoom(c: Content, X: number, Y: number, def: RoomDef, { hunt, k }: {
 }
 
 /** Which side a shelter stands: well over to one, with open ground before it. */
-const sideOf = (at: Cell): number => ((at[0] + at[1]) % 2 ? 222 : 98);
+export const sideOf = (at: Cell): number => ((at[0] + at[1]) % 2 ? 222 : 98);
 
 function shelterRoom(c: Content, def: RoomDef, s: Shelter): RoomDef {
   const { goods, haul } = defOf(c);
@@ -246,7 +246,7 @@ function shelterRoom(c: Content, def: RoomDef, s: Shelter): RoomDef {
     ...(def.things ?? []),
     {
       id: 'shelter', nouns: ['hut', 'bell', 'chest', 'sledge', 'roof'], x, y: 126, reach: 400, look: String(haul.look), lookWhen: [{ if: [due], look: String(haul.lookDue) }, { if: load, look: String(haul.lookLoad) }],
-      tryWhen: [{ if: [due, ours], try: ['ring the bell'] }, { if: load, try: ['see to the sledge'] }],
+      try: ['ring the bell'], tryWhen: [{ if: [due, ours], try: ['ring the bell'] }, { if: load, try: ['ring the bell', 'see to the sledge'] }],
     },
   ];
   // The carriers' own places are let alone.
@@ -460,19 +460,22 @@ function openIt(sim: Sim, s: Shelter): void {
   sim.say(`${good.opened} ${haul.opened}`);
 }
 
+/** Who comes to the bell (traders.ts): told what was paid for a load that has just been brought in, if one has. */
+export const bell: { rung?: (sim: Sim, s: Shelter, paid: { n: number; less: boolean } | null) => void } = {};
+
 function ring(sim: Sim, s: Shelter): void {
   const w = defOf(sim.content).haul;
   const f = sim.state.flags;
   const l = loadOut(sim);
   sim.sound('bell', { k: 3 });
-  if (l?.to.id !== s.id) return sim.say(String(w.rungFor));
-  if (!hauling(sim) && f['haul.left'] !== s.id) return sim.say(String(w.wants));
+  const due = l?.to.id === s.id;
+  if (!due || (!hauling(sim) && f['haul.left'] !== s.id)) return due ? sim.say(String(w.wants)) : bell.rung!(sim, s, null);
   const n = worth(sim, l);
   over(sim);
   sim.p.gold += n;
   f.hauled = Number(f.hauled ?? 0) + 1;
   sim.award(`haul.${l.from.id}`, 3);
-  sim.say(String(n < l.pay ? w.rungLess : w.rung).replace('%n', String(n)));
+  bell.rung!(sim, s, { n, less: n < l.pay });
 }
 
 /** On the road with it: whoever was waiting for somebody to come by with one. Once to a load at most. */

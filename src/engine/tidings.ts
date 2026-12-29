@@ -62,7 +62,7 @@ function listeners(sim: Sim): Listener[] {
   const far = (a: ActorState): number => (last(a) && sim.within(a.x, a.y, 160) ? -1 : Math.hypot(sim.p.x - a.x, (sim.p.y - a.y) * 2) + (a.kind === 'npc' ? 0 : sim.content.enemies[a.ref]?.warn ? 1000 : 2000));
   return [...sim.rs.actors].sort((a, b) => far(a) - far(b)).flatMap((a) => {
     const ch = a.kind === 'npc' ? sim.content.chars[a.ref] : undefined;
-    if (ch) return ch.id === 'kneeler' || ch.nouns.includes('dog') ? [] : [person(sim, ch, a)];
+    if (ch) return !sim.content.voices?.[ch.id] ? [] : [person(sim, ch, a)];
     const e = a.kind === 'enemy' && a.act !== 'dead' ? sim.content.enemies[a.ref] : undefined;
     return e && (e.hail || e.leaves === 'silver') && !e.undead && !threat(sim, a) && !beaten(a) ? [keeper(sim, e, a)] : [];
   });
@@ -332,7 +332,7 @@ export function greeted(sim: Sim, def: CharDef): boolean {
   if (!d) return false;
   const f = sim.state.flags;
   const b = live(sim, def.talk);
-  if (!b || def.nouns.includes('dog') || def.id === 'kneeler') return false;
+  if (!b || !sim.content.voices?.[def.id]) return false;
   const last = tally(b.say ?? '');
   const was = num(sim, `word.s.${def.id}`);
   const fresh = Math.abs(was) !== last;

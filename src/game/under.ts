@@ -22,6 +22,10 @@ import '../engine/jobart';
 import '../engine/jobs';
 import '../engine/nativeart';
 import '../engine/natives';
+import '../engine/traderart';
+import '../engine/traders';
+import '../engine/traderwares';
+import '../engine/hound';
 import '../engine/mouthart';
 import '../engine/mouths';
 import '../engine/letfall';
@@ -49,6 +53,7 @@ import { again } from './data/again';
 import { sense } from './data/sense';
 import { outpostFeats, outpostOffers, outposts } from './data/outposts';
 import { undercroft } from './data/tower';
+import { hound, traderFeats, traders } from './data/traders';
 
 export function dig(content: Content): void {
   // The far country was made without knowing how what stands in it is drawn, or where that can be walked.
@@ -58,9 +63,12 @@ export function dig(content: Content): void {
   content.frontier!.posts = outposts;
   content.frontier!.forts = forts;
   content.offers!.push(...outpostOffers);
-  content.feats!.push(...outpostFeats, ...fortFeats, ...jobFeats, ...nativeFeats, ...farFeats);
+  content.feats!.push(...outpostFeats, ...fortFeats, ...jobFeats, ...traderFeats, ...nativeFeats, ...farFeats);
   content.frontier!.jobs = jobs;
   content.tidings!.facts.push(...jobTidings);
+  content.frontier!.traders = traders;
+  content.frontier!.hound = hound;
+  Object.assign(content.chars, traders.chars);
   content.frontier!.natives = natives;
   content.frontier!.sense = sense;
   content.frontier!.again = again;

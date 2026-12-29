@@ -417,12 +417,18 @@ the game:
   can a held fort. It gets a flag, a name (`call it Farhold`) and a place on the map. Build there, a piece at a
   time and from what that country gives: a house to sleep in, a wall that keeps hunters out, a lookout that marks
   the country round, a stall that buys and sells, and one piece of the country's own. With stalls at two, a carrier
-  takes you between them. Without a wall, somebody may come in the night. `outposts` lists yours.
+  takes you between them. Whatever a piece still wants can be sent for and paid for in silver (`send for the house`).
+  Without a wall, somebody may come in the night. `outposts` lists yours.
 - **Jobs out there.** Nobody gives them. A great beast (a boar, a white bear, a snow lion, or one of three dragons: black to
   the south, red to the east, white to the west) leaves prints at its kill, which lead over several screens to where it sleeps
   (`follow the tracks`); hurt, it runs, and is found by its blood. Its head sells, hangs on a wall at home, or makes one piece
-  of gear. At a carriers' shelter there may be a loaded sledge to haul to another, for silver (`see to the sledge`, `ring the
-  bell`). And a pass opened out there may be taken back by reavers: smoke over it says so.
+  of gear. At a carriers' shelter there may be a loaded sledge to haul to another, for silver (`see to the sledge`). And a
+  pass opened out there may be taken back by reavers: smoke over it says so.
+- **Carriers to trade with.** `Ring the bell` at any carriers' shelter and one of three comes, always the same one there. All of
+  them sell supplies, buy what the country gives (three times over for what they want that day, and double for what is
+  not from there), mark a way down, a sight or a great beast on the map (`ask the way`), and take you to places you know.
+  Svala has a far-glass and a coat full of pockets; Botolf has a hound, who follows you, fights beside you, carries, and
+  answers to a name (`call her Soot`, `pet the hound`, `fetch`, `howl`); Torvi has arms. All of them sell fire pots (`throw a fire pot`).
 - **Making things.** What the country gives can be made into things that change how you play. By a
   fire, Make something (or `what can i make`, `make mittens`, `what could the hide become`) lists
   what there is stuff for: mittens, a fur hood and hide boots, each of which stops one thing the cold does to
@@ -606,6 +612,7 @@ src/engine/          the engine; nothing in here knows about this particular gam
   outposts.ts postart.ts   camps claimed and built up: what can be done there, and how the pieces are drawn
   natives.ts nativeart.ts   what lives in one far country and no other: where, how it behaves, and how it is drawn
   jobs.ts jobart.ts greatbeasts.ts dragon.ts   the jobs out there, and how what is in them is drawn; the dragons
+  traders.ts traderwares.ts hound.ts traderart.ts   the carriers who come to the bell, what they sell, the hound, how they are drawn
   matter.ts          how things answer the plain verbs and the runewords by what they are made of
   growth.ts price.ts leave.ts   skills and what practice builds; what things cost; paying reavers to go
   spellwork.ts       what each spell does to things and weather: targets, buttons, costs, typed wording
@@ -643,6 +650,7 @@ src/game/            the game itself, as data
   data/forts.ts      who holds a fort, what they say, what the chief and the hired hands cost
   data/outposts.ts   what can be built at an outpost, what it costs, and what a stall buys and sells
   data/jobs.ts jobgear.ts   the great beasts, the carriers' loads, a pass retaken; what is made of a head
+  data/traders.ts    the three carriers who trade: what they sell and buy, for how much, what they say; and the hound
   data/answers.ts    what people and places say to the plain verbs a typist tries in a story
                      scene (hold her hand, give him the boy, sit by the fire)
   data/frontier.ts   where the hand-made places stand, settings and wording for generated country
