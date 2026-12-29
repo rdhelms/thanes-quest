@@ -619,3 +619,18 @@ With one warning. That's the order after evening 4. After the first twenty minut
 > A big frozen open world that looks like 1989 and plays like something else. You walk, climb, look, and go where you saw something. Half of what you find on top of the snow you've seen before: the same fort, the same box of small change, wolves again. What's under it is wonderful. I followed a glow for an hour and it was a fallen star, and next to it was a forge that had never been told to stop. Nobody explains anything and you can work all of it out. The fights are fair and they'll kill you. You can type nearly anything, and it's brilliant about two times in three. The third time it tells you you've snow down your neck, in a furnace.
 >
 > Buy it if you're the sort who can't walk past a hole in the ground. Don't if you want people to talk to; out here there aren't any.
+
+## Paying
+
+**Would I pay $20?** Yes. I'd have paid it on evening 1 for the dead at the wall, been grumpy at the third fort, and been glad again by the end of evening 3. If I'd only seen the first twenty minutes of evening 4, two bears and three wolves at a tarn, I might've asked for it back.
+
+**Would I tell a friend?** Yes, one in particular, who also had King's Quest IV. I'd say: "There's a furnace that gets up and walks. You beat it by throwing frost down its throat when it opens the door to breathe on you, and when it dies it just sits down and is a forge again. And there's a mine I'm not going to tell you about."
+
+## Anything else
+
+- **I play with one hand on a tool.** It stops the world when something's about to strike, and lets go of held keys. That made reading the warnings easier than a person would find it, and running away harder. I'd trust me on whether the warnings are clear. I wouldn't trust me on how fast the fights are.
+- **I was told some things I shouldn't have been.** The project's own notes (a list of its documents and two of the notes) were put in front of me without my asking, more than once, the last time during evening 4. They're about how sessions are run and who plays. They said nothing about any place I went to. I haven't used them.
+- **These were borrowed games.** I never saw a beginning, a town, or home. When I say there's nobody to talk to, that's the far country, not the whole game. Same for "nothing to spend it on".
+- **What I took from box to box.** I ended with 2091 silver, about 850 of it found or won in 74 minutes, and never once wanted any. The four things I did want: the star-iron, the anvil hammer, the millclaw maul, and the sledge-load I was too proud to haul.
+- **The names are half wonderful.** Steinvor's Kindling, the Thump, the Bare Shins, Fang Gap, Bolli's Lair. Two Ingolfs in two evenings, and I've a soft spot for him now.
+- **Don't touch:** the death lines, "somebody comes up to see who is working", the tally on the post, the forge sitting down, the hammer that hits two at once, the dead turning their faces from the light.
