@@ -736,3 +736,22 @@ Evening 4
 30. **The hall.** Three ways: steal, fight, pay. I did all three. Fair. The fight's hard: the marks of two pikemen on top of each other can't be read in time.
 
 Nothing arbitrary in thirty. Not once did I have to rub a fish on a door. By the standards of the games I grew up on that's extraordinary. The unfair ones are all of one kind: the words offered me a thing the game hadn't got.
+
+## Against the bar
+
+Nearest to "wow" in each evening: the Old Borer lit by its own mushrooms (1). The kept room, "FOR WHOEVER IS FIRST BACK. LIGHT IT." (2). Frost on my boots, up the volcano (3). "It is warm." (4), and the map filling in from my own tower.
+If I can only have one it's the kept room. It's the only place that changed how I felt about something, and it did it with chalk.
+
+Furthest: the box at the end of the dying man's footprints. Then the third robber camp.
+
+Does it feel vast? Yes. More than it has any right to. There was a ring of country past the mountains, and then another wall of mountains beyond that, and every climb gave me three things I wanted to go to. I left more unseen than seen each night.
+Does it feel deep? In places. The cellars, the kiln, the fort: deep. The camps, boxes, stones and huts between them: a kit. After about the second evening I could tell within two seconds which kind I was standing in, and that is the crack in it.
+Did the story affect me? Einar did. The bird did. The living didn't get the chance: I never had one proper conversation. A warlord asleep and an empty hut are better company here than any of the people awake.
+Is typing the richer way? Yes, clearly, and it's the best thing about it. Boots, SOL at the ruin, LISTEN at the door, humming at the glass. When it doesn't hear me it hurts more than it would in another game, because it has just been so good.
+Four places or one? Evening 1's woods, 2's moor, 3's fire country, 4's lakes: they look different and the third IS different. The furniture in them is the same.
+
+What a hard editor would cut: every second paragraph that comes round again word for word; the sentence after the good one ("The room is warm, the way it was meant to be when somebody came back to it"); the three-page LOOK at a hut; "like a ..." at the end of things that were already clear; "have not turned for you" after the second time.
+
+What I can't judge: the sound, I had none. The music, same. How the mouse feels in the hand, and the fight at real speed with real fingers: I play through a thing that takes turns and is slower than hands, so I may have died more than a person would. Whether the start of the game is any good; I was dropped in at level 9 each time with somebody else's kit. The main story, I never touched it.
+
+**The one change:** one thing in every place that is only there. If the prints lead to a box, the box has his thing in it. If there's a third camp of robbers, it's three who hate the first two. Fewer places if need be. I'd give up half the map for that and not miss it.
