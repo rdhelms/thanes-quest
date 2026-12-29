@@ -1299,6 +1299,7 @@ export class Sim {
     if (this.state.tick % 20 === 0) countryOf(this)?.tick(this);
     howls(this);
     this.holding(() => updateCombat(this));
+    greatHands.tick?.(this);
     if (p.dead) return;
     this.checkTriggers();
   }

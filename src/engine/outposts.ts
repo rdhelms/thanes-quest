@@ -17,6 +17,7 @@ import { ofLand } from './farkind';
 import { bandOf, cellOf, countryAt, depthOf, edgeOf, kindAt, onDeadRoad, lair, parseWild, placeAt, roomOf, sights, toward, TOUGHEST, wildId } from './frontier';
 import { greatAt, greatHands, greatSpot } from './greats';
 import { gainSkill, sparing } from './growth';
+import { ROW } from './font';
 import { goInside, holds, houseDoor, houseKey, houseName, mine } from './home';
 import { spare } from './leave';
 import { mix } from './noise';
@@ -211,6 +212,29 @@ const lacking = (sim: Sim, id: string, piece: OutpostPiece): string[] => [
   ...(piece.silver && sim.p.gold < piece.silver ? [`${piece.silver} silver`] : []),
 ];
 
+/** What the carriers want for bringing the rest of what a piece takes; or nothing, if it is all there, or the silver is not. */
+function sendFor(sim: Sim, id: string, piece: OutpostPiece): number {
+  const d = defOf(sim.content);
+  const short = wanting(sim, id, piece).map(([item, n]): [string, number] => [item, n - spare(sim, item)]).filter(([, n]) => n > 0);
+  return short.reduce((n, [item, k]) => n + k * 2 * (d.buys[item] ?? 2 * (d.sells[item] ?? 4)), 0);
+}
+/** Pay to have it all brought, and put the piece up. */
+function sent(sim: Sim, p: Post, x: OutpostPiece): void {
+  const w = defOf(sim.content).words;
+  const f = sim.state.flags;
+  if (has(f, p.id, x.id)) return sim.say(w.built);
+  if (sim.rs.actors.some((a) => threat(sim, a))) return sim.say(w.busy);
+  const cost = sendFor(sim, p.id, x);
+  if (!cost) return build(sim, p, x);
+  if (sim.p.gold < cost + (x.silver ?? 0)) return sim.say(w.noSilver);
+  sim.p.gold -= cost;
+  // (It is brought to the place, and goes into the work: none of it is carried.)
+  for (const [item, n] of wanting(sim, p.id, x)) f[`${pieceFlag(p.id, x.id)}.${item}`] = putIn(sim, p.id, x, item) + Math.max(0, n - spare(sim, item));
+  sim.sound('take');
+  sim.note(w.sent.replace('%n', String(cost)));
+  build(sim, p, x);
+}
+
 /** Everything there is still to build, and what each wants. */
 function menu(sim: Sim, p: Post): void {
   const w = defOf(sim.content).words;
@@ -221,6 +245,7 @@ function menu(sim: Sim, p: Post): void {
     const had = Object.keys(x.of).flatMap((item) => { const n = putIn(sim, p.id, x, item); return n ? [sim.named(item, n)] : []; });
     const some = wanting(sim, p.id, x).some(([item]) => spare(sim, item) > 0);
     const want = wanting(sim, p.id, x).find(([item, n]) => spare(sim, item) < n);
+    const cost = sendFor(sim, p.id, x);
     const title = [
       `${x.label}.`, x.why, w.takes.replace('%s', listed([...needs(sim, x).map(([item, n]) => sim.named(item, n)), ...(x.silver ? [`${x.silver} silver`] : [])])),
       had.length && w.in.replace('%s', listed(had)), short.length && w.want.replace('%s', listed(short)),
@@ -229,6 +254,7 @@ function menu(sim: Sim, p: Post): void {
       label: `${x.label}${short.length ? '' : ' *'}`, title,
       rows: [
         ...(!short.length ? [{ label: w.goBuild, line: `build ${x.named}` }] : some ? [{ label: w.goPut, line: `build ${x.named}` }] : []),
+        ...(cost && sim.p.gold >= cost + (x.silver ?? 0) ? [{ label: w.send.replace('%n', String(cost)), line: `send for ${x.named}` }] : []),
         ...(want ? [{ label: w.from, line: `where from ${want[0]}` }] : []), { label: w.leave },
       ],
     };
@@ -314,50 +340,68 @@ function useWork(sim: Sim, p: Post, u: NonNullable<OutpostPiece['use']>): void {
   if (u.note) sim.note(u.note);
 }
 
-/** The silver in the box at a stall: what was there, and what the carriers have put in since. */
-function box(sim: Sim, id: string): number {
-  const f = sim.state.flags;
-  const b = defOf(sim.content).box;
-  const was = Number(f[`post.${id}.box`] ?? 0);
-  return Math.max(was, Math.min(b.holds, was + Math.floor(((sim.state.tick - Number(f[`post.${id}.at`] ?? 0)) * b.day) / 9600)));
+/** Somewhere things are bought and sold: a stall, with a box for the silver; or a trader (traders.ts), with a purse. */
+export interface Counter {
+  /** What its flags begin with. */
+  key: string;
+  look: Look;
+  buys: Record<string, number>;
+  /** The most silver there is in it, how much more there is each day, and whether it begins full. */
+  box: { holds: number; day: number; full?: true };
+  /** One kind of thing that is wanted just now, and fetches three times as much. */
+  wants?: string;
+  words: Record<string, string>;
 }
-const setBox = (sim: Sim, id: string, n: number): void => void ((sim.state.flags[`post.${id}.box`] = n), (sim.state.flags[`post.${id}.at`] = sim.state.tick));
+/** A row with a price on it, in as many words as there is room for. */
+export const priced = (what: string, n: number): string => (`${what}, ${n} silver`.length <= ROW ? `${what}, ${n} silver` : `${what}, ${n}`);
+const counterOf = (sim: Sim, p: Post): Counter => { const d = defOf(sim.content); return { key: `post.${p.id}`, look: lookAt(sim.content, p.X, p.Y), buys: d.buys, box: d.box, words: d.words }; };
+
+/** The silver there: what there was, and what has been put in since. */
+export function till(sim: Sim, k: Counter): number {
+  const f = sim.state.flags;
+  if (k.box.full && f[`${k.key}.box`] === undefined) return k.box.holds;
+  const was = Number(f[`${k.key}.box`] ?? 0);
+  return Math.max(was, Math.min(k.box.holds, was + Math.floor(((sim.state.tick - Number(f[`${k.key}.at`] ?? 0)) * k.box.day) / 9600)));
+}
+const setTill = (sim: Sim, k: Counter, n: number): void => void ((sim.state.flags[`${k.key}.box`] = n), (sim.state.flags[`${k.key}.at`] = sim.state.tick));
 
 /** Which country a thing comes from, if it is one of those only one of them has. */
 const landOf = (c: Content, item: string): string | undefined => c.make?.lie?.find((l) => l.item === item)?.land;
 /** What the carriers give for a thing here. */
-function fetches(sim: Sim, p: Post, item: string): number {
+function fetches(sim: Sim, k: Counter, item: string): number {
   const land = landOf(sim.content, item);
-  return defOf(sim.content).sells[item] * (land && land !== lookAt(sim.content, p.X, p.Y) ? 2 : 1);
+  return defOf(sim.content).sells[item] * (item === k.wants ? 3 : land && land !== k.look ? 2 : 1);
 }
 
-function stall(sim: Sim, p: Post): void {
+/** The rows for buying, and for selling if there is anything to sell. */
+export function counterRows(sim: Sim, k: Counter): ChoiceRow[] {
   const c = sim.content;
   const d = defOf(c);
-  const w = d.words;
-  const till = box(sim, p.id);
+  const w = k.words;
+  const title = w.box.replace('%n', String(till(sim, k)));
   const cap = (s: string): string => s[0].toUpperCase() + s.slice(1);
-  const buys = Object.entries(d.buys).map(([item, n]): ChoiceRow => {
+  const buys = Object.entries(k.buys).map(([item, n]): ChoiceRow => {
     const most = Math.min(5, Math.floor(sim.p.gold / n), sim.space(item));
-    const row = (k: number): ChoiceRow => ({ label: `${cap(sim.named(item, k))}, ${k * n} silver`, line: `buy ${k} ${sim.content.items[item].name}` });
-    return { label: `${cap(sim.named(item, 1))}, ${n} silver`, title: w.box.replace('%n', String(till)), ...(most > 1 ? { rows: [1, 2, 3, 5].filter((k) => k <= most).map(row) } : { line: row(1).line }) };
+    const row = (m: number): ChoiceRow => ({ label: priced(cap(sim.named(item, m)), m * n), line: `buy ${m} ${c.items[item].name}` });
+    return { label: priced(cap(sim.named(item, 1)), n), title, ...(most > 1 ? { rows: [1, 2, 3, 5].filter((m) => m <= most).map(row) } : { line: row(1).line }) };
   });
   const sells = Object.keys(d.sells).flatMap((item): ChoiceRow[] => {
     const n = spare(sim, item);
     if (!n) return [];
-    const each = fetches(sim, p, item);
-    const row = (k: number): ChoiceRow => ({ label: `${cap(sim.named(item, k))}, ${k * each} silver`, line: `sell ${k} ${c.items[item].name}` });
-    const land = landOf(c, item);
-    return [{ ...row(n), ...(n > 1 ? { title: [w.box.replace('%n', String(till)), land && each > d.sells[item] ? w.far : ''].filter(Boolean).join(' '), rows: [row(1), row(n)] } : {}) }];
+    const each = fetches(sim, k, item);
+    const row = (m: number): ChoiceRow => ({ label: priced(cap(sim.named(item, m)), m * each), line: `sell ${m} ${c.items[item].name}` });
+    return [{ ...row(n), ...(n > 1 ? { title: [title, item !== k.wants && landOf(c, item) && each > d.sells[item] ? w.far : ''].filter(Boolean).join(' '), rows: [row(1), row(n)] } : {}) }];
   });
-  sim.emit({
-    t: 'choose', title: w.box.replace('%n', String(till)),
-    rows: [{ label: w.buy, title: w.box.replace('%n', String(till)), rows: buys }, ...(sells.length ? [{ label: w.sell, title: w.box.replace('%n', String(till)), rows: sells }] : []), { label: w.ride, line: 'ride with a carrier' }, { label: w.leave }],
-  });
+  return [{ label: w.buy, title, rows: buys }, ...(sells.length ? [{ label: w.sell, title, rows: sells }] : [])];
+}
+
+function stall(sim: Sim, p: Post): void {
+  const k = counterOf(sim, p);
+  sim.emit({ t: 'choose', title: k.words.box.replace('%n', String(till(sim, k))), rows: [...counterRows(sim, k), { label: k.words.ride, line: 'ride with a carrier' }, { label: k.words.leave }] });
 }
 
 /** Which of these things somebody means by what they typed: the one of just that name, or all that the word would do for. */
-function meant(sim: Sim, phrase: string, list: string[]): string[] {
+export function meant(sim: Sim, phrase: string, list: string[]): string[] {
   const l = phrase.replace(/^(?:the|my|some|a|an|more|of)\s+/g, '').trim();
   const items = sim.content.items;
   const exact = list.filter((id) => [items[id].name, items[id].plural ?? `${items[id].name}s`, id].some((n) => n.toLowerCase() === l));
@@ -368,21 +412,21 @@ function meant(sim: Sim, phrase: string, list: string[]): string[] {
 const NUMBERS = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
 
 /** "Buy two draughts", "sell all the pelts", "sell everything". */
-function deal(sim: Sim, p: Post, verb: 'buy' | 'sell', said: string): void {
+export function deal(sim: Sim, k: Counter, verb: 'buy' | 'sell', said: string): void {
   const d = defOf(sim.content);
-  const w = d.words;
+  const w = k.words;
   const m = /^(\d+|no|one|two|three|four|five|six|seven|eight|nine|ten|all|every|both|a|an|the|my)\s+(?:of\s+)?(.+)$/.exec(said);
   const many = !m ? 0 : /^\d+$/.test(m[1]) ? Number(m[1]) : NUMBERS.includes(m[1]) ? NUMBERS.indexOf(m[1]) : /^an?$/.test(m[1]) ? 1 : 0;
   const what = m ? m[2] : said;
   const plural = /s$/.test(what);
   if (verb === 'buy') {
-    const [item] = meant(sim, what, Object.keys(d.buys));
-    if (!item) return sim.say(w.notSold.replace('%s', listed(Object.keys(d.buys).map((id) => sim.content.items[id].plural ?? `${sim.content.items[id].name}s`))));
+    const [item] = meant(sim, what, Object.keys(k.buys));
+    if (!item) return sim.say(w.notSold.replace('%s', listed(Object.keys(k.buys).map((id) => sim.content.items[id].plural ?? `${sim.content.items[id].name}s`))));
     const n = Math.max(1, many);
-    const cost = n * d.buys[item];
+    const cost = n * k.buys[item];
     if (sim.p.gold < cost) return sim.say(w.noSilver);
     if (!sim.fits(item, n)) return sim.say(w.noRoom);
-    setBox(sim, p.id, box(sim, p.id) + cost);
+    setTill(sim, k, till(sim, k) + cost);
     sim.p.gold -= cost;
     sim.give(item, n);
     sim.sound('take');
@@ -395,11 +439,11 @@ function deal(sim: Sim, p: Post, verb: 'buy' | 'sell', said: string): void {
   let paid = 0;
   let left = many || (everything || plural || m?.[1] === 'all' ? Infinity : 1);
   for (const item of items) {
-    const each = fetches(sim, p, item);
-    const n = Math.min(left, spare(sim, item), Math.floor(box(sim, p.id) / each));
+    const each = fetches(sim, k, item);
+    const n = Math.min(left, spare(sim, item), Math.floor(till(sim, k) / each));
     if (n <= 0) continue;
     left -= n;
-    setBox(sim, p.id, box(sim, p.id) - n * each);
+    setTill(sim, k, till(sim, k) - n * each);
     sim.lose(item, n);
     paid += n * each;
     gone.push(sim.named(item, n));
@@ -435,7 +479,7 @@ function ride(sim: Sim, to: string): void {
   if (!list.length) return sim.say(w.noRide);
   const l = to.toLowerCase();
   const it = list.find((q) => l.includes(q.name.toLowerCase())) ?? (/\b(?:home|back|village|town)\b/.test(l) ? list.find((q) => q.id === villageOf(sim.content)) : undefined);
-  if (!it) return void sim.emit({ t: 'choose', title: w.whereTo, rows: [...list.map((q) => ({ label: `${q.name}, ${q.cost} silver`, line: `ride to ${q.name}` })), { label: w.leave }] });
+  if (!it) return void sim.emit({ t: 'choose', title: w.whereTo, rows: [...list.map((q) => ({ label: priced(q.name, q.cost), line: `ride to ${q.name}` })), { label: w.leave }] });
   if (sim.p.gold < it.cost) return sim.say(w.noSilver);
   sim.p.gold -= it.cost;
   sim.passTime(it.ticks);
@@ -537,6 +581,9 @@ function outpostLine(sim: Sim, typed: string, afoot: boolean): boolean {
   const m = BUILD.exec(l);
   const x = m && pieces.find((q) => new RegExp(`^(?:${q.on})$`).test(m[1]));
   if (x) return done(build(sim, p, x));
+  const order = /^(?:send|pay|order)(?: \d+ silver)?(?: away)? (?:for|up)?\s*(?:the (?:rest|timber|wood|stuff) (?:for|of) )?(?:(?:a|an|the|my) )?(.+)$/.exec(l);
+  const paid = order && pieces.find((q) => new RegExp(`^(?:${q.on})$`).test(order[1]));
+  if (paid) return done(sent(sim, p, paid));
   const up = (piece: string): boolean => has(f, p.id, piece);
   const it = /^(?:look at|look|examine|inspect|x) (?:the |my |a )?(.+)$/.exec(l);
   const seen = it && pieces.find((q) => up(q.id) && new RegExp(`^(?:${q.on})$`).test(it[1]));
@@ -551,6 +598,6 @@ function outpostLine(sim: Sim, typed: string, afoot: boolean): boolean {
   if (up('work') && new RegExp(use.on).test(l)) return !by(sim, 'outpost.work', typed, afoot) || done(useWork(sim, p, use));
   if (TRADING.test(l)) return up('stall') ? !by(sim, 'outpost.stall', typed, afoot) || done(stall(sim, p)) : done(sim.say(w.noStall));
   const trade = /^(buy|sell)(?:\s+(.+))?$/.exec(l);
-  if (trade && up('stall')) return !by(sim, 'outpost.stall', typed, afoot) || done(trade[2] ? deal(sim, p, trade[1] as 'buy' | 'sell', trade[2]) : stall(sim, p));
+  if (trade && up('stall')) return !by(sim, 'outpost.stall', typed, afoot) || done(trade[2] ? deal(sim, counterOf(sim, p), trade[1] as 'buy' | 'sell', trade[2]) : stall(sim, p));
   return false;
 }

@@ -7,7 +7,7 @@ import { bandOf, countryAt, edgeOf, onDeadRoad, onlyCountry, homes, type Side } 
 import { BEYOND, zoneAt } from './marches';
 import { mix } from './noise';
 import type { Behaviour, Sim } from './sim';
-import type { ActorState, Chore, Content, FarHouse, EnemyDef, GreatDef, RoomDef } from './types';
+import type { ActorState, CharSpec, Chore, Content, FarHouse, EnemyDef, GreatDef, HoundState, RoomDef } from './types';
 
 /** How far across a block of country with one landmark in it is, in cells. */
 const BLOCK = 7;
@@ -139,6 +139,11 @@ export const greatHands: {
   /** A game saved when the far country lay another way: what was the player's there comes with it (moved.ts). */
   moved?: (sim: Sim) => void;
   gets?: (sim: Sim, a: ActorState, def: EnemyDef, dmg: number, skill: string) => number;
+  /** The player's hound (hound.ts): its turn, each tick; and how it is drawn, if there is one. */
+  tick?: (sim: Sim) => void;
+  /** What there is in the pack to be used in a fight, as buttons. */
+  thrown?: (sim: Sim) => { label: string; line: string }[];
+  hound?: (sim: Sim) => { key: string; spec: CharSpec; at: HoundState } | null;
   /** What those jobs have data call by name: a game already going has its behaviours before they come. */
   runs?: Record<string, Behaviour>;
 } = {};

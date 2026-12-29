@@ -7,6 +7,7 @@
 // What is kept for one is in its `ai`: `mv` what it is doing, `plan` what it will do next, `nv` the
 // nerve it has left, `open` how long it is left open, and `bolt`, `yield` or `cow` once it has had enough.
 
+import { greatHands } from './greats';
 import { byFire, coming, hitEnemy, hostile, keeping, plural } from './combat';
 import { parseWild } from './frontier';
 import { regarded } from './goals';
@@ -845,6 +846,7 @@ export function fightOffers(sim: Sim): { label: string; line: string }[] {
   out.push({ label: p.sp < cost * 0.6 ? 'Step aside (no breath left)' : `Step aside (${cost} breath${laden(sim) > 0 ? ', heavy pack' : ''})`, line: 'step aside' });
   out.push({ label: p.sp < p.maxSp * 0.6 ? 'Stand, and get your breath' : 'Stand your ground', line: 'stand your ground' });
   out.push({ label: `Back away, facing ${foes.length > 1 || isMan(defOf(sim, foes[0])) ? 'them' : 'it'}`, line: 'back away' });
+  out.push(...(greatHands.thrown?.(sim) ?? []));
   const men = robbers(sim);
   if (men.length && p.gold > 0) out.push({ label: `Give them ${ransom(sim)} silver to stop`, line: 'yield' });
   const beast = hungry(sim);

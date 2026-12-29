@@ -97,7 +97,7 @@ export interface Faces {
 export type Held = 'bow' | 'spear' | 'axe' | 'rake' | 'buckets' | 'knife' | 'cup' | 'pen' | 'lamb' | 'shield' | 'knives';
 
 export interface CharSpec {
-  body?: 'human' | 'wolf' | 'bear' | 'deer' | 'sheep' | 'hare' | 'fox' | 'bird' | 'rat' | 'boar' | 'icebear' | 'lion' | 'wyrm' | 'redwyrm' | 'palewyrm' | 'sledge' | 'troll' | 'pike' | 'eagle' | 'cinderback' | 'borer' | 'clawback' | 'owl' | 'clinker';
+  body?: 'human' | 'wolf' | 'bear' | 'deer' | 'sheep' | 'hare' | 'fox' | 'bird' | 'rat' | 'boar' | 'icebear' | 'lion' | 'wyrm' | 'redwyrm' | 'palewyrm' | 'sledge' | 'troll' | 'pike' | 'eagle' | 'cinderback' | 'borer' | 'clawback' | 'owl' | 'clinker' | 'hound';
   /** Drawn this many times life size (1 if absent). For beasts, `skin` is the colour of the coat. */
   size?: number;
   skin: RampName;
@@ -1549,6 +1549,23 @@ export interface JobsDef {
   fell: { every: number; near: number; toll: number; holds: number; chest: number } & Record<string, string | number>;
 }
 
+/** The carriers who come to the bell at a shelter, to trade (traders.ts). */
+export interface TradersDef {
+  who: { id: string; /** What only this one of them sells, and for how much. */ fine: { item: string; cost: number; pitch: string; sold: string; /** Only to somebody who has this. */ after?: string }[]; /** What is said on coming, first and by turns; and to being talked to. */ comes: string[]; talk: string[]; /** Of a way down, a landmark and a great beast: `%w` is which way. */ ways: Record<'way' | 'sight' | 'beast', string>; words: Record<string, string> }[];
+  chars: Record<string, CharDef>;
+  buys: Record<string, number>;
+  /** Which of the things they buy one of them may be after, by the day, at three times the price. */
+  wants: string[];
+  purse: { holds: number; day: number };
+  /** For being told of somewhere, by how far out it is; and for being taken somewhere, and how long each cell takes. */
+  tell: Record<'way' | 'sight' | 'beast', number>;
+  ride: { base: number; each: number; pace: number };
+  words: Record<string, string>;
+}
+
+/** The hound that can be had of one of them (hound.ts). */
+export interface HoundDef { spec: CharSpec; packed: CharSpec; /** What a button offers to call her. */ names: string[]; words: Record<string, string>; says: Record<string, string[]> }
+
 /** Outposts (outposts.ts): what they are called, what they are made of, and what is said about them. */
 export interface OutpostDef {
   names: Record<string, string[]>;
@@ -1634,6 +1651,8 @@ export interface FrontierDef {
   /** What is inside a fort out there (forts.ts). */
   forts?: FortsDef;
   jobs?: JobsDef;
+  traders?: TradersDef;
+  hound?: HoundDef;
   /** What lives in one far country and in no other (natives.ts). */
   natives?: NativesDef;
   /** Cells whose kind of country is settled by hand, not by the dice: "x,y" to a kind (a steading somebody is to live at, say). */
@@ -2539,7 +2558,11 @@ export interface GameState {
   rewards?: number;
   rank?: number;
   looked?: Looked;
+  /** The player's hound (hound.ts): where it is, and what it is about. */
+  hound?: HoundState;
 }
+
+export interface HoundState { room: string; x: number; y: number; dir: Dir; act: Act; frame: number; t: number; /** Ticks until it will go in again; and whom it is after. */ rest: number; at?: string }
 
 // ---------------------------------------------------------------------------------------------
 // Messages in and out of the simulation

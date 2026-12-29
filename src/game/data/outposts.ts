@@ -109,6 +109,8 @@ export const outposts: OutpostDef = {
     goBuild: 'Build it',
     goPut: 'Put in what you have',
     from: 'Where would I find that?',
+    send: 'Send for the rest, %n silver',
+    sent: 'You pay the carriers %n silver, and they bring what was wanted.',
     leave: 'Leave it',
     built: 'You have that already.',
     first: 'Claim the place first, and then build on it.',
