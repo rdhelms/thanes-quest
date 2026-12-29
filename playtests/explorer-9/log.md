@@ -441,3 +441,12 @@ What happened there? The sun went. A family of miners, or a few families, went i
 
 - "At the far side stands a hearth as tall as a house, with the fire in, and **an anvil hanging from the end of its arm**." (shot: e4-the-walking-forge) A furnace with a chimney on its shoulder and two yellow eyes. This is the best monster design in the game and I'd put it on the box. WOW, again. Four in one evening.
 - An hour in, and I'm not stopping now.
+
+### 02:28 — I beat it (clock 4 h 36)
+
+- First try, by the skin of my teeth. How it went: FROST at it as it came, slow. "The Walking Forge **pushes at you with the flat of the anvil**. (Guard.)" "lifts the anvil over its chimney. (Step aside.)" (shot: e4-anvil-overhead) Then, on a lucky swing with frost on the blade: "**The frost goes in at the open door and down the draught. There is a crack like a pot in a cold sink.**" (shot: e4-pot-in-a-cold-sink) and the whole thing went *grey*, fire out, stars over its head. (shot: e4-forge-goes-cold) So that's the trick! When it breathes in the door opens, and the game tells me to step aside, and the right thing is to *not* step aside and put the frost down its throat. I worked that out in the middle of a fight. I haven't been that pleased with myself since I was twelve.
+- One of the heap men came in behind me from the last room, because I'd run past them. Fair! Serves me right.
+- When the fire got me: "The furnace door opens on you. **When it breathes in, get to one side of it. The fire only goes straight.**" (shot: e4-fire-only-goes-straight) It taught me while it was killing me. More of this, please, everywhere.
+- Finished with no draughts, a sliver of health each, door open, frost: "**The fire in its chest goes from white to yellow, and from yellow to red, and it sits down against the wall it came out of, and is a forge.** There is work lying finished in the bottom of the hearth." (shot: e4-and-is-a-forge) I actually felt sorry for it. Level 33.
+- **DOESN'T FIT** (aim): door open, I typed CAST FROST AT THE FORGE and it went at the clinker behind me. "Rime runs over the clinker." I'd named my target. Cost me a third of my health.
+- **BROKE** (for whoever fixes things): at the moment the last frost killed it, the play tool reported a page error, "Cannot read properties of undefined (reading 'from')". Nothing looked wrong on the screen.
