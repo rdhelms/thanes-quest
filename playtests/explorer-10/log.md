@@ -274,3 +274,18 @@ Down: casks, crocks, sacks. Chalk on the beam: "RANNVEIG, EINAR, BRYNJA, LITTLE 
 ...Just Einar. WOW. That's the whole game in a dozen words. No editor touches that.
 OPEN CASK: "It is not yours. They are coming back for it." Good. But LOOK IN SACKS: "Nobody came back for any of it." DOESN'T FIT: Einar did, it says so on the beam. Took the edge off a perfect thing.
 Next cellar: "the droppings are not as small as all that. Six cellar rats, each the size of a cat". Rats in a cellar. In this of all games. Groan, but funny.
+**14:23** Third cellar: a nest "of sacking and straw and somebody's good curtains", and "Something is sitting on the nest with its back to you, eating, with a tail like a ship's rope lying out behind it." Boss bar: THE CELLARER.
+I grinned. LOOK: "This one could keep out the cat, and the dog, and whoever came down to see about the noise. It has been at the flour." Best joke tonight.
+Fight: 5 minutes. (Guard.) and (Step aside.) told me what to do whenever something hadn't written over them: "Riposte!" and my own frost spell's sentence both wiped the warning. "Freeze the ground" is a great toy but once I'd opened
+More to press it, the button row STAYED on page 2 and Guard/Step aside/Drink weren't on screen for the whole fight. That's bad with something the size of a pony on you; I typed them instead.
+Same shape as last night's beetle: big thing on its own, at half a small one walks in from the side, then both wind up at once wanting opposite answers. Won first time with a sliver of health left, on the last blow. Fair and tense.
+"that is the end of the housekeeping. You can hear the rest of them going, a long way off, behind the stones."
+**14:24** Reward: "a boning knife... Against something with its guard up it is a kitchen knife. Against something without, it is the end of the matter." Good, a reason to choose.
+Locked door: "A blade would get round the lock, in time". PICK THE LOCK WITH THE KNIFE / WITH THE SWORD: "You take hold of the lock and pull." I had just been told a blade. CUT AROUND THE LOCK worked. Cost: a minute. LOOK AT THE FLOOR "You see
+nothing like that here". Come on. BREAK THE DOOR after it was open: "You kick the door. It is a good stout door". And at level 14 it told me "You are now level 13." three draughts' worth of old messages late.
+DOESN'T FIT x3, all small.
+Then the last room. "The last room, the kept room: a hearth with a fire laid ready in it, a good chair beside it, a cradle". READ THE CHALK on the hearthstone: "FOR WHOEVER IS FIRST BACK. LIGHT IT."
+I lit it. "The kindling catches at the first spark, as if it had been waiting". The whole room goes warm. Strongbox: 157 silver, "a child's first shoes, tied together", "You take the silver and the cloth, and
+leave the shoes." 
+Einar came back and didn't light it. That's what I worked out, sitting there. This is the best thing I've found in a game in a long time and it's under an unmarked patch of snow. WOW, capital letters. (e2-kept-room)
+Hard editor: "The room is warm, the way it was meant to be when somebody came back to it" explains it to me. Cut that. The chalk did it.
