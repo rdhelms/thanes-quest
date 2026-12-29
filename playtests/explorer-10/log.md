@@ -323,3 +323,10 @@ Against the bar: nearest to wow is the kept room, and it isn't "for a small game
 
 **Best:** the kept room at the back of the Last Cellars. **Worst:** tracking a stolen sack to a camp, buying the camp, and the sack isn't anywhere; with the giant footprints nobody will talk about close behind.
 **Next evening?** Yes. I'd have looked at the clock and lied about the time.
+
+(PS to evening 2: LOOK AT THE STEEL LONGSWORD, out of a dead lord's box in a broch nobody remembers: "Odd is quietly proud of it." DOESN'T FIT. Who's Odd, and how did he get his sword in here? A shop description on a treasure.)
+
+# Evening 3
+Started 14:30 real time. Server and browser restarted as planned.
+**14:30** Level 15, same kit plus a "dry log" and cloth. Brown fell again: looks like last night's country, which I already know. An arch on the map right beside me, so I get my arch after all. The Needle: "The rock goes up here, and over, and comes down again on the
+other side, with nothing under it but wind." Beautiful, big, and there's a "Climb the arch" button. Of course I'm climbing it.
