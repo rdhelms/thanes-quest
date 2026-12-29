@@ -516,3 +516,25 @@ DOESN'T FIT, and it's the biggest missed chance tonight. The line SETS IT UP. Th
 DOESN'T FIT: CLIMB THE LADDER -> "There is no climbing the ladder." The room text says "A ladder goes up to the lookout". It has to be CLIMB THE STAIR, because the button says stair.
 
 14:56 (4:55) One archer, one platform. Three arrows, dead. I went in at half health like a fool, but one arrow takes nearly a quarter of a level 24 hero in a mail shirt. Ridiculous. And the same death line about the gap twice in one evening; it was funny once.
+
+14:58 (5:00) Got the watchman, pinned against the rail in his own corner. And as he fell the northern lights came out over the tower. e4-my-tower-aurora. I stopped and looked at it for a bit. Nearest to "wow" tonight so far, and it was partly luck. 
+LOOK OUT OVER THE COUNTRY at night: "You climb up and look at the dark. There is a lot of it." Good.
+DOESN'T FIT: TAKE DOWN THE FLAG -> "Stiff as a board, and frozen fast". It is waving about in the picture. Taking the flag is the FIRST thing anyone does on a captured tower. Second tower thing I've been refused.
+DOESN'T FIT: LOOK AT THE NORTHERN LIGHTS -> nothing at all.
+Now: hall. Resting first.
+
+14:59 (5:06) Listened at the hall door first: LISTEN AT THE HALL DOOR -> "Through the wall you can hear snoring." YES. The game answers that!
+THE HALL. e4-hall. "The hall of the stockade, all bark and pegs: a hearth you could stand in, a long table, and one good chair. The fire is low, and the chief is snoring. There is a big iron key on the chief's belt. The table is a ship's door, laid flat. It still has the knocker on it."
+The ship's door with the knocker! Whose ship? That's the first bit of "what happened here" the fort has given me.
+Three ways in front of me: buy him out for 500 (I have 1058, a real choice, finally something worth the money), fight three, or have the key off a snoring man. You know which.
+DOESN'T FIT: he's drawn standing up in the picture, pike in hand, staring at me, while the text has him snoring in his chair. And "keeps to his own ground, and watches you" one breath after "the chief is snoring".
+DOESN'T FIT: TALK TO THE PIKE CHIEF -> "It does not answer. Things rarely do." He is a THING.
+
+15:00 (5:11) SNEAK UP AND TAKE THE KEY FROM HIS BELT -> 'The game does not know the word "take".' DOESN'T FIT. It knows TAKE. It's the first word of the genre. The moment I most wanted to be understood tonight and it told me it doesn't know TAKE.
+SNEAK: "You stand very still in a corner. It is a good corner, but you are not a small person." Ha.
+TAKE THE KEY: "You breathe when the chief breathes, and lift the key off the belt. It is warm."
+IT IS WARM. Three words. Best line in the game. I was holding my breath in my own chair.
+Then the strongroom door in full sight of two men who "watch you", and nobody stirs. DOESN'T FIT, a bit; I'd have liked them asleep as well, or drunk, or one creak on the floor. It was too easy after a line like that. 
+e4-strongroom: "The key turns as if it had been waiting to. They kept everything they had in it." 240 silver, four lumps of iron-stone, a steel longsword (the same one as at Cold Hearths, last-but-one evening). DOESN'T FIT: the text doesn't say what was IN it. I had to go and read my bag to find I had a sword.
+CLIMB OUT THROUGH THE HOLE -> "You climb out over the logs, and down into the yard." Yes!! In by the front, robbed him in his sleep, out through the wall. That's a heist, and I made it up as I went. Renown +20.
+That whole fort is the best half hour since the Old Borer. Evening's nearest to "wow": "It is warm."
