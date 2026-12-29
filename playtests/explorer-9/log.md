@@ -367,3 +367,38 @@ What happened there? The sun went. A family of miners, or a few families, went i
 
 - Hitting the ice woke the bear up. Fair! I liked that a lot, nobody warned me and I should have known. Second bear done by the book: guard, hit, hit, guard. Cost me half my health and won clean. So the coin toss is down to me, and I can read it now. That's good fighting. Still a level 12 fight.
 - North: Kolbein's Loop. Gorgeous frozen mere, burnt trees on the hill behind. Three grey wolves ambling over the ice, and something small and dark right behind me. My heart sank after last night. Three screens, two bears, four wolves.
+
+### 02:17 — Three wolves, my revenge (clock 3 h 47)
+
+- "Three mere wolves are trotting along the edge of the ice, and have not seen you." They had by the time I'd read it (does reading stop the world? The first page seemed to, and then they were on me behind the next box. A pack should wait for me to finish a sentence they're described in.) **DOESN'T FIT**, small.
+- "The game does not know the word 'pup'." It was a raven on a carcass. My mistake.
+- The fight: gold, guard, hit, hit; red, step; SOL in the middle of it which turned the whole sky blue and stopped them for a moment. Finished on **"Riposte! Riposte! The mere wolf goes down. You take the pelt."** with three sets of paws in the air (shot: e4-three-wolves-dead). Best ordinary fight of the four evenings. Same rules as the five at the gap, but three I can keep in my head and five I can't. The outline round the wolf that is about to bite, in the colour of its warning, is what makes it possible.
+- The line said "The ice is thick here. You would want a hatchet to it, or **the word that breaks things**." There's a word that breaks things! Nobody's ever said that before. **TOLD**. Want it.
+- The box: "two pieces of rime ice that have **never once thought of melting**, and a red draught, and 65 silver." Good line, same change. Pack was at 82 of 82, three bearskins at 15 each. Dropped them, because I've 1457 silver and there's no shop for a hundred miles. White bearskins ought to be the best thing I own.
+- "Kneel, and shade your eyes, and you can see weed down there": I typed KNEEL AND LOOK THROUGH THE ICE and got **"The game does not know the word 'look'."** Very silly. It told me to kneel. **DOESN'T FIT** (parser; cost: a laugh at it, not with it).
+
+### 02:17 — Ingolf's Uprights: the burnt wood (clock 3 h 51)
+
+- Oh, now *this* is new. Black sticks of trees, ash on the snow, two threads of smoke going up behind a wall of rock with a white lip on it, and a long strip of ice, and two of the frozen dead walking in it. (shot: e4-burnt-wood) First screen tonight that I'd have taken a picture of for myself.
+- "Ingolf's" again: Ingolf's Yard last-but-one night. Is he everywhere, or are the names drawn out of a hat? I've decided he's one unlucky man.
+- "What is left of a forest, **which is the uprights**." Ha! That's the name explained, in five words. "To the north is **the wall, as it has been for miles**." THE wall. "**Somebody has a fire going at the foot of it, a long way to the north-west.**" A person! (TOLD.) And the glow is now due east. And the dead walk north "and has not looked round at you", straight at a wall they can't climb. After last night's mine that hits a lot harder.
+- Theory: everything dead goes north, and somebody put a wall in the way. Is there a heap of them at the bottom of it? That'd be a thing to see.
+- CLIMB THE WALL: "You get a hand on the rock, and then a foot, and then **the ice decides the matter for you. You sit in the snow at the bottom of it and think kindly of passes.**" Best refusal of the four evenings. LOOK AT THE SMOKE: "Smoke, out of the ground, with no chimney to it and nobody minding it. It smells of struck flint." Now I want to know what's burning. LOOK AT THE TREES: "Burnt trees, black to the heart. Your glove comes away with it on. One ridge north there is a burnt wood." I'm *in* the burnt wood. Tiny **DOESN'T FIT**.
+
+### 02:18 — Steinvor's Kindling: the glow (clock 3 h 54)
+
+- **Wow.** One screen east and the ground's cracked and burning under the ash. Orange seams running between dead trees, with a frozen river going straight through the middle of it. (shot: e4-steinvors-kindling) That's the glow on the ground, two nights I've been told about it, and **it held**, and it's better than I'd imagined. And it's nothing like the other three evenings. And whoever Steinvor is, that's the best place name in the game.
+- And then I typed at it. LOOK AT THE GLOW: "**Just to the east** you can see a glow on the ground". TOUCH THE FIRE: "**Stone cold.**" WARM MY HANDS: "You blow on your fingers. They stay cold. **Everything stays cold.**" I'm standing on fire. There's more lava on this screen than snow. **DOESN'T FIT** (kind: the words don't know what the picture is; shot: e4-steinvors-kindling; cost: a big one, it was the wow of the night and it went flat in three commands).
+- LOOK AT THE CRACKS, though: "There is red at the bottom of them, a good way down, and **it brightens and dulls, as if something there were asleep**. You can put a foot across." So the right word was there and it's lovely. "cracks" wasn't written anywhere I'd seen; "glow" and "fire" were. Give those words to the same answer. Then WARM MY HANDS AT THE CRACK: "Everything stays cold." No it doesn't!
+- "Something black shines in the ash." TAKE THE BLACK THING gave me the whole description of the wood again; TAKE THE SHINY BLACK STONE "nothing like that here"; TAKE OBSIDIAN: "You wrap the glass in a rag before you put it away." I only got it because I guessed. A **DOESN'T FIT** of the parser kind: two sensible phrasings refused.
+
+### 02:19 — Nothing Wasted?: the star (clock 4 h)
+
+- **WOW.** It's a *star*. A lump of iron as high as a house, cracked, still red in the cracks, in a bowl of ash with white hares sitting in it. (shot: e4-the-star) So the burnt wood, the smoke with no chimney, the cracks in the ground, "it went all at once", the glow I've seen from every hilltop for two nights: all one thing, and I put it together on the walk in, in the right order, without one word of explanation. **This is the best thing the game has done.** That's how you do a place.
+- "Something came down out of the sky here, and **the ground has not got over it**." Perfect.
+- LOOK: "A lump of black iron as high as a house, split and still red in the cracks." TOUCH: "You take your glove off, hold your hand near it, and put your glove back on." Perfect again. WARM MY HANDS AT THE STAR: "Everything stays cold." Argh. **DOESN'T FIT**, third time in ten minutes.
+- There's a button: CHIP AT THE STAR.
+- CHIP AT THE STAR: "**You hit it, and it rings, and you hit it where it rang.** A piece as big as a loaf drops off. You carry it wrapped up, because it is still hot." The best thing I've picked up in four nights, and I'd walked to it. Now I *do* want a smith. A thing you find that makes you want to go home: that's what loot should be.
+- MAKE A WISH: "You wish, briefly and hard. **Nothing changes, which is the usual arrangement.**" Ha! It could have done better *next to a fallen star* though. That's the one place in the world everybody will type that.
+- SLEEP BY THE STAR: "Lie down out here without a fire and you would not get up." Next to a house of hot iron. Fourth time tonight the game doesn't know the star is hot. **DOESN'T FIT.**
+- "To the north, to a ruin". Another ruin, uphill of a star. Obviously.
