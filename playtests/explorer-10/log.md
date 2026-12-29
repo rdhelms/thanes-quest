@@ -96,3 +96,19 @@ hour cutting isn't drawn, before or after.
 Followed the sledge grooves west: "One person, pulling a load meant for two, or for a pony." and walked into Jorunn's Corner: an uprooted
 giant tree, roots standing "higher than a house", with a black doorway in the root plate, and THREE DEAD MEN walking north "with snow on their
 shoulders, and have not looked round at you". WOW of the evening. (shot e1-three-dead-by-the-tree). I want in that hole.
+**14:40** The dead men are done beautifully: "A dead walker is close by, going north, and has not seen you. You stand still and let it
+go by." It walked right past my nose round the root plate. Nobody told me to hold my breath but I did. No fight. Rare for a game.
+Then the chest: "two lengths of heartwood, oiled, and tied together with a good knot". FIFTH. "No room in your pack: 2 lengths of
+heartwood stay where they lie." My pack is full of heartwood. This is now the game's running gag and it's hurting it: the places are
+made with care and the treasure is one line copied. (It also left a red draught that the words did not mention.)
+**14:45** Under the roots: "A hollow under the roots, as big as a barn, and dry. The daylight stops half way across it. Against the far wall
+the earth has dropped away into something older. In the middle of the floor, on a bed of twigs, a white bear is asleep. One paw is on a
+pack." and then "The bear breathes in, and does not breathe out." WOW no. 2, better than the first. Gorgeous picture. (e1-bear-asleep)
+A doorway beyond it. This is exactly why I go into every hole. Saved.
+LOOK AT BEAR: "It was asleep until you came. It would like you to know that." funny, but DOESN'T FIT: it's still asleep.
+TAKE THE PACK warns me it's a fight, "Say it again, if you mean to." Fair. Old Sierra brain: MEAT. I left smoked meat by the pool next
+door because I didn't notice it hadn't gone in my bag. Going back for it, because I want to.
+Meat: "Something has had the best of the meat, and something else has had the rest. You leave it to the ravens." Ha, fair enough, ten minutes.
+But crossing back and forth I have now read the "Two long grooves, a sledge's width apart..." page 3 times and "Whatever it was, it has been
+decided" 3 times, and every time I enter Jorunn's Corner three (new?) dead men are going north and the game stops me again with "You stand
+still and let it go by". First time magic, fourth time traffic.
