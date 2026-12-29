@@ -500,3 +500,7 @@ DOESN'T FIT: "lines the point up with you, from well out of reach" while standin
 14:51 (4:35) A FORT. e4-stockade. Watchtower, red flag, sharpened logs, ox skull over the gate. "Somebody has set a ring of whole trees on end here, sharpened them, and called it a fort." and "This is ours," somebody calls from the wall. "Walk round it." NOW we're talking. This is a proper bandit fort and I want in.
 Good: GO IN AT THE GATE -> "You would have to go right up to the pikeman for that, and that is asking for a fight. Say it again, if you mean to." Exactly the warning I wanted from GO SOUTH last night.
 DOESN'T FIT: LOOK AT THE PIKEMAN describes "a thin robber with a short bow". Wrong man. TALK TO THE PIKEMAN: the bowman again, "nocks another arrow". Second time for that arrow line. LOOK AT THE WALL -> "nothing like that here", in front of a wall of trees.
+
+14:52 (4:40) Dead at the gate. Ward up, sword rimed, hit the archer first. I had both of them on their last sliver and we all went down practically together. "An arrow finds the one gap in your attention. It was not a small gap." Swearing and laughing. Close is good. Going again.
+
+14:53 (4:43) GOT THEM. Second go at the gate. Went at the archer and stayed on him; the rime slowed him and he never got his distance; then the pike alone. A plan that came out of losing. "Nobody is left at the gate. You could go in." YES. That was a good fight, hard and fair. The rule I've learned: archer first, always.
