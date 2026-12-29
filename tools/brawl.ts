@@ -35,6 +35,8 @@ export function brawl(sim: Sim, who: Skill, maxTicks = 4000): { hp: number; tick
   let sawWind = -1;
   let parries = 0;
   let met = -1;
+  // Where it last stood, and which way it is going round something in its way, for how long.
+  let [lx, ly, round, way] = [-1, -1, 0, 1];
   const start = sim.state.tick;
   // HALT=n: walks n ticks at a time, then stands n ticks looking, as somebody does who walks by
   // tapping, or plays with a slow hand.
@@ -120,7 +122,16 @@ export function brawl(sim: Sim, who: Skill, maxTicks = 4000): { hp: number; tick
         wait = 8 + who.react;
       }
     } else if (halt && t % (halt * 2) >= halt) it.push({ t: 'move', dx: 0, dy: 0 });
-    else it.push({ t: 'move', dx: Math.abs(dx) >= near - 4 ? Math.sign(dx) : 0, dy: Math.abs(dy) > 3 ? Math.sign(dy) : 0 });
+    else if (round > 0 || (p.x === lx && p.y === ly && Math.abs(dy) > 6)) {
+      if (!round) [round, way] = [70, Math.sign(dx) || 1];
+      else if (p.x === lx && p.y === ly) way = -way;
+      round--;
+      // Along it, and past the end of it as soon as there is a way.
+      const on = !sim.scene().blocked(p.x, p.y + Math.sign(dy) * 4) && !sim.scene().blocked(p.x - way * 5, p.y + Math.sign(dy) * 4);
+      it.push({ t: 'move', dx: on ? 0 : way, dy: on ? Math.sign(dy) : 0 });
+      if (Math.abs(dy) <= 6) round = 0;
+    } else it.push({ t: 'move', dx: Math.abs(dx) >= near - 4 ? Math.sign(dx) : 0, dy: Math.abs(dy) > 3 ? Math.sign(dy) : 0 });
+    [lx, ly] = [p.x, p.y];
     send(it);
   }
   return { hp: p.dead ? 0 : Math.round(p.hp), ticks: sim.state.tick - start, parries };

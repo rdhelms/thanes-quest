@@ -159,7 +159,7 @@ const SIGHT = 130;
  * are: nobody stands and watches while the one beside them is struck down.
  */
 function noticed(sim: Sim, a: ActorState): void {
-  if (sim.state.flags.gentle || a.id.includes(':hold') || sim.content.enemies[a.ref].ai === 'prey' || !(parseWild(sim.state.room) || underground(sim.state.room))) return;
+  if (sim.state.flags.gentle || a.id.includes(':hold') || sim.content.enemies[a.ref].ai === 'prey' || !!sim.content.rooms[sim.state.room]) return;
   const sort = (b: ActorState): string => { const d = sim.content.enemies[b.ref]; return d.undead ? 'dead' : isMan(d) ? 'man' : 'beast'; };
   const mates = sim.rs.actors.filter((b) => b.ai.post > 0 && hostile(sim, b) && !atPeace(sim, b) && (b === a || (sort(b) === sort(a) && Math.hypot(b.x - a.x, (b.y - a.y) * 2) < SIGHT)));
   for (const b of mates) [b.ai.post, b.ai.seen, b.ai.spoke, b.ai.pose] = [0, 1, 1, 0];
@@ -674,9 +674,14 @@ export function moveToward(sim: Sim, a: ActorState, tx: number, ty: number, spee
   }
   // Blocked going up or down, with next to nothing to make up across: step round it, and keep on
   // round it until the way is clear, rather than straight back into it.
-  if (Math.abs(dx) < 4 && Math.abs(sy) > 0.05 && !free(a.x + sx, a.y + sy)) {
-    if (free(a.x, a.y + sy)) a.y += sy;
-    else {
+  // (All the way along it, where it is a long one: a table with the player on the other side.)
+  a.ai.round = Math.max(0, (a.ai.round ?? 0) - 1);
+  if ((a.ai.round || (Math.abs(dx) < 4 && !free(a.x + sx, a.y + sy))) && Math.abs(sy) > 0.05) {
+    if (free(a.x, a.y + sy)) {
+      a.y += sy;
+      if (a.ai.round && !free(a.x + sx, a.y)) a.ai.round = 12;
+    } else {
+      a.ai.round = 12;
       const slide = a.ai.slide || (sim.rand() < 0.5 ? 1 : -1);
       const nx = a.x + slide * speed;
       // Only the side it is stepping toward has to be clear: it may be wedged against the other.

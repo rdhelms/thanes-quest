@@ -15,11 +15,11 @@ const key = (x: number, y: number): number => (x + 5000) * 10000 + y + 5000;
 /** North of the last wall, where there is one road and nothing to either side of it. */
 export const BEYOND = -1;
 
-interface Shape { zone: Map<number, number>; passes: Map<number, Side> | null; was: Map<number, number> }
+interface Shape { zone: Map<number, number>; raw: Map<number, number>; passes: Map<number, Side> | null; was: Map<number, number> }
 const shapes = new WeakMap<Content, Shape>();
 const shapeOf = (c: Content): Shape => {
   let s = shapes.get(c);
-  if (!s) shapes.set(c, (s = { zone: new Map(), passes: null, was: new Map() }));
+  if (!s) shapes.set(c, (s = { zone: new Map(), raw: new Map(), passes: null, was: new Map() }));
   return s;
 };
 
@@ -64,7 +64,15 @@ function zoned(c: Content, X: number, Y: number): number {
   const other = beside.find((n) => n !== z && beside.filter((m) => m === n).length >= 3);
   return other ?? (beside.includes(z) ? z : beside[0] ?? z);
 }
+/** Each is asked for by its neighbours too, so it is worked out once. */
 function rawZone(c: Content, X: number, Y: number): number {
+  const { raw } = shapeOf(c);
+  const k = key(X, Y);
+  let z = raw.get(k);
+  if (z === undefined) raw.set(k, (z = worked(c, X, Y)));
+  return z;
+}
+function worked(c: Content, X: number, Y: number): number {
   const f = c.frontier!;
   if (-Y > northAt(c, X)) return BEYOND;
   const rings = f.marches!.rings;
@@ -85,7 +93,10 @@ function rawZone(c: Content, X: number, Y: number): number {
     const gap = Math.min(rings[k] - rings[k - 1], (rings[k + 1] ?? Infinity) - rings[k]);
     const amp = Math.min(3.4, gap * 0.42);
     // With its corners taken off, it is let out a little, so as to hold as much country as it did.
-    if (d <= rings[k] + 0.5 + rings[k] * 0.05 + amp * round(t, rings[k], 300 + 31 * k)) return k;
+    const line = rings[k] + 0.5 + rings[k] * 0.05;
+    // (Further from it than it ever wanders, either way, there is no need to ask how it wanders.)
+    if (d > line + amp) continue;
+    if (d < line - amp || d <= line + amp * round(t, rings[k], 300 + 31 * k)) return k;
   }
   return rings.length;
 }

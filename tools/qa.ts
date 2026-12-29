@@ -175,7 +175,11 @@ function fights(): void {
           else if (side === 's') sim.enterRoom(room, 160, 196, 'up');
           else if (side === 'e') sim.enterRoom(room, 300, 150, 'left');
           else if (side === 'w') sim.enterRoom(room, 20, 150, 'right');
-          else sim.enterRoom(room, 300, 140, 'left');
+          else {
+            // (Indoors, as somebody does who comes in from the room before.)
+            const by = room.startsWith('keep_') ? def.doors!.flatMap((d) => roomOf(content, d.to)!.doors ?? []).find((d) => d.to === room) : undefined;
+            sim.enterRoom(room, by?.x ?? 300, by?.y ?? 140, by?.dir ?? 'left');
+          }
           // ONLY=archer: the room with nobody else in it, as it is come back to after the rest are dead.
           if (process.env.ONLY) sim.rs.actors = sim.rs.actors.filter((a) => a.kind !== 'enemy' || a.ref === process.env.ONLY);
           if (kit.items.includes('bow')) sim.p.weapon = 'bow';

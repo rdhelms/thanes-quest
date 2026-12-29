@@ -82,12 +82,11 @@ greatHands.line = (sim, line, afoot) => {
   return true;
 };
 
-/** Have whatever is to be had here. */
-function have(sim: Sim, g: Great): void {
+/** Have whatever is to be had here: or, of a fort, in the strongroom of it (forts.ts), where it is told in other words, and there may be no silver. */
+export function have(sim: Sim, g: Great, id = sim.state.room, say?: string, silvered = true): void {
   const c = sim.content;
   const { use } = g.def;
   const f = sim.state.flags;
-  const id = sim.state.room;
   const p = sim.p;
   const key = `great.${id}`;
   if (use.view) {
@@ -98,7 +97,7 @@ function have(sim: Sim, g: Great): void {
   if (use.time) sim.passTime(use.time);
   const first = f[key] === undefined;
   f[key] = use.every ? sim.state.tick + use.every : true;
-  const out = [use.say];
+  const out = [say ?? use.say];
   if (use.view) {
     f[`spy.${id}`] = use.view;
     out.push(greatHands.spy!(sim, g.X, g.Y), sim.content.land!.words.say.marked);
@@ -107,7 +106,7 @@ function have(sim: Sim, g: Great): void {
   if (use.warms) warm(sim, use.warms);
   // (What has been drunk or bathed in lasts as long as the longest of it.)
   if (use.boon) f[use.boon[0]] = Math.max(Number(f[use.boon[0]] ?? 0), sim.state.tick + use.boon[1]);
-  const silver = use.silver ? use.silver * (1 + bandOf(c, g.X, g.Y)) : 0;
+  const silver = use.silver && silvered ? use.silver * (1 + bandOf(c, g.X, g.Y)) : 0;
   const kit = use.kit?.find((it) => !p.inv[it]);
   const lots = c.frontier!.farther?.greats[g.id];
   const got = [...(lots?.[mix(g.X, g.Y, c.frontier!.seed, 4551) % lots.length] ?? use.gives ?? []), ...(kit ? [[kit, 1] as [string, number]] : [])];

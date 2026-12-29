@@ -116,6 +116,8 @@ export const greatHands: {
   house?: (c: Content, X: number, Y: number) => FarHouse | undefined;
   /** The first room under a tower (crypt.ts), or down whatever its country has for one (mouths.ts). */
   crypt?: (c: Content, X: number, Y: number) => RoomDef | undefined;
+  /** The rooms inside a fort (forts.ts). */
+  keep?: (c: Content, id: string) => RoomDef | undefined;
   /** Of the jobs there are out there (jobs.ts): the ones under way; and of a sledge on its rope, how much slower it makes whoever has it (0 to 2), what a blow does to it, and why nobody can take it on a journey. */
   chores?: (sim: Sim) => Chore[];
   drag?: (sim: Sim) => number;
