@@ -611,3 +611,11 @@ What would I play tonight, if I'd an evening free?
 4. **An old Sierra game.** I love them and I'd play this before I'd replay one. It's funnier than I expected, the death lines are as good, and it doesn't leave me stuck for a week. King's Quest still answers more of what I type in the room I'm in.
 
 With one warning. That's the order after evening 4. After the first twenty minutes of any evening, before I'd found the hole, it would've been last.
+
+## A public review
+
+**Recommended.** 4.7 hours by the game's clock.
+
+> A big frozen open world that looks like 1989 and plays like something else. You walk, climb, look, and go where you saw something. Half of what you find on top of the snow you've seen before: the same fort, the same box of small change, wolves again. What's under it is wonderful. I followed a glow for an hour and it was a fallen star, and next to it was a forge that had never been told to stop. Nobody explains anything and you can work all of it out. The fights are fair and they'll kill you. You can type nearly anything, and it's brilliant about two times in three. The third time it tells you you've snow down your neck, in a furnace.
+>
+> Buy it if you're the sort who can't walk past a hole in the ground. Don't if you want people to talk to; out here there aren't any.
