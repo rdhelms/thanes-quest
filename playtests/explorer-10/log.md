@@ -381,3 +381,32 @@ But: same camp, same tent, same price talk as Wolf's-Head Cut last night. I paid
 DOESN'T FIT: the same man, sitting still and civil, on TALK TO THE KNIFE CHIEF: "Put it all down and walk on," says the robber, and nocks another arrow to help you decide." He was in the middle of being too warm to get up. A robbing line in a truce.
 DOESN'T FIT: WHAT NEWS -> "there is nobody here to ask", with three men sitting there. ASK ABOUT THE VOLCANO -> silence, no reply at all; ASK THE REAVERS ABOUT THE VOLCANO works.
 DOESN'T FIT: GO TO THE VOLCANO -> "You see nothing like that here", with it on the map and its smoke in the sky. Third evening of that. It could at least say "south".
+
+14:40 (3:38) Dead. Smoke Cut. Wanted to go round them and typed GO SOUTH. The hero walked straight through the middle of their camp, past the fire, and up to the chief's elbow. I was at under half health and dead in about eight seconds, three of them on me.
+DOESN'T FIT (costliest of the evening so far): they've just told me "Keep your distance", and the game's own GO SOUTH doesn't. Skyrim followers have better sense. One death.
+Good: "The chief puts away one knife, and then, after a look at you, the other. You were a long way out past what you are up to yet. Come back stronger." And it tells me the trick: "One knife can be guarded against, and two cannot. Step aside when they cross." Learning from a death is fair.
+"Try again from Smoke Cut" puts me at the edge of the screen, so nothing lost. Kind.
+
+14:41 (3:42) Went the long way round with the arrow keys and found out why they're here. There's a pit on the far side, a straw lid, a bucket on a rope.
+"A hole, waist deep, and a bucket on a rope. They have gone down through the snow, and the turf, and got to stones that somebody laid."
+That got me. They are DIGGING FOR SOMETHING. I take back what I said about it being the same camp.
+CLIMB INTO THE HOLE -> "Not with them looking." Perfect answer. Four words and I've got a plan to make.
+WANT, not have-to. The volcano can wait ten minutes.
+Asked them what they're after: "Walk on. I shan't ask it often." and the arrow moving "from your chest to your knee, and back". Nice menace.
+Choices as I see them: 38 silver, wait for dark, or fight. I've got 499 silver and nothing to spend it on, but it's the same trick as last night. Fight, with a snare down first and the bow.
+
+14:41 (3:45) Dead again. Arrow took maybe a tenth off the archer; two chiefs crossed the camp and I lasted about half a minute. The game says so straight: "past what you are up to yet." Fair enough, but the camp gave me no word of that BEFORE, and the cinderback I'd just beaten was four times their size. I can't read by looking how strong anybody is. Three men in coats are worse than a burning dinosaur.
+DOESN'T FIT: SET A SNARE between me and three knives -> "you have seen no sign of hares here". Ankles. I meant ankles. A sensible trick that should have worked, or been laughed at.
+Pay, then. Wallet's fat.
+
+14:42 (3:49) Paid. "It is shared out on the spot, with some argument. Then they are gone, and they have left the pot." Good.
+Down the hole: "Under it is a clay pot, and in the pot is amber." Hm. Two deaths, 38 silver and stones somebody laid, for one lump of amber. The question was better than the answer. WHO buried it?
+DOESN'T FIT: READY THE SWORD put the old watch-captain's sword in my hand, not the steel longsword I'd been using and had put away for the bow a minute before.
+DOESN'T FIT: MELT THE ICE WITH THE COAL (I am carrying a coal that never goes out, the best tool in the world for this) -> the hero scrapes up twigs and "coaxes a fire out of them against the ice" for most of an hour, with the robbers' campfire burning a foot from the box. Coal ignored, campfire ignored.
+
+14:42 (3:51) South again, and ANOTHER robber camp, next door to the first, same tents, same coats. e3-second-camp-next-door. DOESN'T FIT: two gangs of three, one screen apart, and neither has noticed the other. That's a spawn, not a place.
+But then: "One of them is asleep with his boots on. The others look at him, and at you, and put their fingers to their lips; and with the other hand they pick up their axes. Go round, quietly." Oh that is GOOD. Best robber writing in the game. The game undercuts itself by putting it next door to the last lot.
+Told them the news (a button!). "You brought down a great beast? Who told you that?" You say you saw it. "The bandit looks at you differently." I like being able to brag. DOESN'T FIT: the man at the front was called a knifeman, a reaver, a bandit and a knife chief in one minute.
+DOESN'T FIT: back at the empty camp "they have left the pot": TAKE THE POT -> "You see nothing like that here". LOOK IN THE TENT -> "You have been as far down as there is" (it thought I meant the pit).
+The iced box: iron-stone, black glass, 56 silver. So I am 18 silver up on the deal.
+Going round, quietly. With the arrow keys, since GO SOUTH got me killed.
