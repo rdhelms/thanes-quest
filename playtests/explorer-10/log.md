@@ -729,7 +729,7 @@ Evening 3
 
 Evening 4
 25. **The box under the lake.** Same as 5, first time now that I knew. Fishing should have worked.
-26. **The gate.** Two pikes... one pike and a bow. Died once, learned archer first, won. Fair.
+26. **The gate.** One pike and one bow. Died once, learned archer first, won. Fair.
 27. **The watchman.** Died once. Pushing him should have worked.
 28. **The chief's key.** LISTEN at the door, hear snoring, TAKE THE KEY. Fair, and wonderful.
 29. **Getting out.** Hole in the wall. Fair; seen from inside, not from outside.
