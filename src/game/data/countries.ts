@@ -223,12 +223,12 @@ export const greats: Record<string, GreatDef> = {
     look: 'One tower, a gate with half a door in it, and a wall coming down a stone at a time.',
     far: 'a broken tower', try: ['go in at the gate'],
     held: {
-      bands: [['bandit', 'archer'], ['bandit', 'archer', 'bandit'], ['chief', 'archer', 'bandit'], ['chief', 'archer', 'bandit', 'archer']],
+      bands: [['bandit'], ['bandit', 'archer'], ['bandit', 'archer'], ['bandit', 'archer']],
       warn: '"This is ours," somebody calls from the wall. "Walk round it."',
       left: 'The fort is empty. You could go in at the gate.',
     },
     use: {
-      on: '^(?:go|walk|step|get|look)\\b.*\\b(?:in|into|inside|through)\\b|^(?:enter|search|loot|explore|raid)\\b', time: 100, silver: 16, gives: [['ironarrows', 6], ['potion', 2]], kit: ['mail', 'longsword', 'shield'],
+      on: '^(?:go|walk|step|get|look)\\b.*\\b(?:in|into|inside|through)\\b|^(?:enter|search|loot|explore|raid)\\b', time: 100, silver: 40, gives: [['ironarrows', 6], ['potion', 2]], kit: ['mail', 'longsword', 'shield'],
       say: 'There is a dry room under the tower, and they kept what they had in it.',
       after: 'An empty room, a cold hearth, and somebody\'s other boot.',
     },

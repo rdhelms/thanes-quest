@@ -198,6 +198,9 @@ function claim(sim: Sim, p: Post): void {
   sim.note(w.claimedNote.replace('%s', name));
 }
 
+/** The same, said inside a fort. */
+export const claimPost = (sim: Sim, id: string): void => claim(sim, { id, X: parseWild(id)![0], Y: parseWild(id)![1] });
+
 /** What a piece takes, all told, and what of it has not been put in yet. */
 const needs = (sim: Sim, piece: OutpostPiece): [string, number][] => Object.entries(piece.of).map(([item, n]) => [item, item === sim.content.cold?.fuel ? sparing(sim, n) : n]);
 const putIn = (sim: Sim, id: string, piece: OutpostPiece, item: string): number => Number(sim.state.flags[`${pieceFlag(id, piece.id)}.${item}`] ?? 0);

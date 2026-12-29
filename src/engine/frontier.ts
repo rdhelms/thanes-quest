@@ -322,7 +322,7 @@ export function roomOf(c: Content, id: string): RoomDef | undefined {
       // (What it was before the inside had come is not what it will be.)
       if (!indoorsOf(c)) return def;
     }
-    else if (deep) def = vaultRoom(c, deep[0], deep[1], deep[2]);
+    else def = deep ? vaultRoom(c, deep[0], deep[1], deep[2]) : greatHands.keep?.(c, id);
   }
   mine.set(id, def);
   return def;

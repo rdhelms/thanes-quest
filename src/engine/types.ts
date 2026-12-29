@@ -1543,6 +1543,22 @@ export interface OutpostDef {
   words: Record<string, string>;
 }
 
+/** The inside of the far country's forts (forts.ts). */
+export interface FortsDef {
+  /** Who is in each room but the strongroom, by how far out it is. */
+  crew: Record<'guard' | 'hall' | 'top', string[][]>;
+  /** What the chief wants to go, in silver, for each country out it is and one more; and what each hand after the last wants to stay. */
+  pay: number;
+  hire: number[];
+  /** By the country: what hands put by, turn about; and what was done to the place by whoever had it. */
+  brings: Record<string, string[]>;
+  signs: Record<string, Record<'guard' | 'hall', string[]>>;
+  /** Said as each hand comes; and by any of them, spoken to. */
+  hired: string[];
+  handTalk: string[];
+  words: Record<string, string>;
+}
+
 export interface FrontierDef {
   seed: number;
   /**
@@ -1588,6 +1604,8 @@ export interface FrontierDef {
   greats?: Record<string, GreatDef>;
   /** What can be made of a camp out past the first wall, by somebody who claims it (outposts.ts). */
   posts?: OutpostDef;
+  /** What is inside a fort out there (forts.ts). */
+  forts?: FortsDef;
   jobs?: JobsDef;
   /** What lives in one far country and in no other (natives.ts). */
   natives?: NativesDef;

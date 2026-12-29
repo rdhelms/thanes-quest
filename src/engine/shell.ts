@@ -1340,9 +1340,9 @@ export class Shell {
     const inside = wary.filter((z) => z.has(b.x, b.y));
     if (wary.length && !inside.some((z) => !z.moving)) {
       // Going round keeps off the very top and foot of the picture too, unless that is the way it
-      // is going: a step too far there is a step into the next screen.
+      // is going: a step too far there is a step into the next screen. (No further than the walk begins.)
       const [goN, goS] = [b.on?.[1] === -1, b.on?.[1] === 1];
-      const round = routeTo(sc, p.x, p.y, b.x, b.y, (x, y) => !!blocked?.(x, y) || (!goS && y > footOf() - 8) || (!goN && y < sc.walkTop + 4) || wary.some((z) => z.has(x, y)));
+      const round = routeTo(sc, p.x, p.y, b.x, b.y, (x, y) => !!blocked?.(x, y) || (!goS && y > Math.max(footOf() - 8, p.y)) || (!goN && y < Math.min(sc.walkTop + 4, p.y)) || wary.some((z) => z.has(x, y)));
       const end = round[round.length - 1] ?? { x: p.x, y: p.y };
       const last = plain[plain.length - 1] ?? { x: p.x, y: p.y };
       // Round it is a way there, or as near as the plain way gets (off an edge, that is the edge).
@@ -2275,7 +2275,7 @@ export class Shell {
     const once = (list: Offer[]): Offer[] => list.filter((o) => !seen.has(o.line) && seen.add(o.line));
     const fixed = once(belt);
     // (One way in at a door is enough.)
-    const free = once(here.some((o) => o.line === 'go inside') ? here.filter((o) => o.line !== 'go in') : here);
+    const free = once(here.some((o) => /^go (in(side$| at )|down$)/.test(o.line)) ? here.filter((o) => o.line !== 'go in') : here);
     // The numbers: the belt's first, in its own order; then what is here, in the order shown.
     [...fixed, ...free].forEach((o, i) => {
       const n = slot.get(o.line) ?? (i < first ? i : i + unused);

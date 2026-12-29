@@ -4,6 +4,7 @@
 import { describe, expect, it } from 'vitest';
 import './whole';
 import { bandOf, chart, countryAt, edgeOf, kindAt, roomOf, wildId } from '../src/engine/frontier';
+import { keepId } from '../src/engine/forts';
 import { greatAt, greatSpot, greatsNear, type Great } from '../src/engine/greats';
 import { hostile } from '../src/engine/combat';
 import { cleared } from '../src/engine/foes';
@@ -55,9 +56,9 @@ describe('the great landmarks', () => {
   });
 
   it('are offered, are walked up to, and give what they have', () => {
-    for (const g of greats) {
+    // (What a held one has is inside it: tests/forts.test.ts.)
+    for (const g of greats.filter((q) => !q.def.held)) {
       const sim = at(g);
-      if (g.def.held) clear(sim);
       const [x, y] = greatSpot(g);
       const inv = { ...sim.p.inv };
       const gold = sim.p.gold;
@@ -117,11 +118,13 @@ describe('the great landmarks', () => {
     const g = one('ruinfort');
     const sim = at(g);
     const id = wildId(g.X, g.Y);
-    expect(sim.rs.actors.filter((a) => hostile(sim, a)).length).toBeGreaterThan(1);
-    expect(does(sim, g.def.try[0])).toBe(content.land!.words.say.foes);
+    expect(sim.rs.actors.filter((a) => hostile(sim, a)).length).toBeGreaterThan(0);
     clear(sim);
+    // (The yard of it: what is inside is another matter, and tests/forts.test.ts has it.)
+    expect(sim.state.flags[`fort.${id}.yard`]).toBeTruthy();
+    expect(offered(sim)).toContain('go in at the gate');
+    for (const part of ['guard', 'hall'] as const) sim.enterRoom(keepId(g.X, g.Y, part), 160, 150), clear(sim);
     expect(sim.state.flags[`fort.${id}`]).toBeTruthy();
-    expect(does(sim, g.def.try[0])).toContain(g.def.use.say);
     sim.enterRoom(wildId(g.X, g.Y + 1), 160, 100);
     sim.state.tick += DAY_LENGTH * 6;
     sim.enterRoom(id, 160, 160);
