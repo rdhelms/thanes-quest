@@ -260,3 +260,17 @@ as far as sense goes. In it though: "one lump of iron the size of a fist, pitted
 made of that.
 North, Bolli's Moor: a chest with mittens in it (useless, I'm wearing some), an antler. TAKE ANTLER: "You leave the bones where they are. They have been carried far enough." with the antler named one
 line above; click on it worked. One more antler and I can build the pen. Ha, I have a shopping list.
+**14:19** Ravens dropping out of the sky to the east, so I went east: Odd's Rocks, four white wolves and ravens on a kill. (LOOK: "loping along the skyline, and have not seen you". They're
+twenty yards off standing on a carcass. DOESN'T FIT, small; and "Something in a coat of ice is walking north" gets old by the fourth time.) Crept up and opened a chest under their noses: "four lumps of
+iron-stone, which explains the weight". Ha. Pack full, of course.
+Shot at them to see. Four wolves came in a heap, frost spell knocked three flat, and this time the game TELLS me: "(Guard.)" "(Step aside.)" after each wind-up. Where was that last night with the beetle?
+Then: "The fell wolf has had enough. It goes, and looks back once." They broke and left. Fair, quick, about a minute, and I barely got touched. Too easy? A little. Loved the ending.
+Climbed: the map fills in and there's a stone tower NE, an arch, a ring of figures in a frozen lake, and a black CRATER with red cracks way out east that nobody's mentioned. I want all of them. This map is the best
+quest log I've ever had. (e2-map). Broch first.
+**14:20** The Forgotten Bid: two rune stones and "the snow lies flatter and squarer in one place than anywhere else." Good clue... and a button beside it saying "Look at the hatch". DOESN'T FIT: the button gave away the find
+before I'd found it. Scraped the boards anyway. Hatch frozen: "Something warm would free it; or a blade, given long enough; or a word that throws." SOL. "The ice in the cracks runs out of them like water out of a sieve,
+and steams." Hatch drawn open. 
+Down: casks, crocks, sacks. Chalk on the beam: "RANNVEIG, EINAR, BRYNJA, LITTLE KOL; and under the names, BACK AT THAW. Under that, in another hand, a good deal later: CAME BACK. STILL COLD. EINAR."
+...Just Einar. WOW. That's the whole game in a dozen words. No editor touches that.
+OPEN CASK: "It is not yours. They are coming back for it." Good. But LOOK IN SACKS: "Nobody came back for any of it." DOESN'T FIT: Einar did, it says so on the beam. Took the edge off a perfect thing.
+Next cellar: "the droppings are not as small as all that. Six cellar rats, each the size of a cat". Rats in a cellar. In this of all games. Groan, but funny.
