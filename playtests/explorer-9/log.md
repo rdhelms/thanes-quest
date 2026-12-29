@@ -195,3 +195,31 @@ There's a button that says "Bathe in the spring". With two bears. You bet I'm pr
 - SNEAK PAST THEM: "A crow watches you do it, and says nothing." **DOESN'T FIT:** a crow, in a hall under a lake. And I wasn't sneaking either, I hadn't moved.
 - One reared up behind me, red !, "The clawback lifts a claw over its head. (Step aside.)" Great pose. GO DEEPER kept walking for me while I pressed the fighting buttons, so I ended up running clean past them into the next room by accident. Worked out well.
 - "The hall ends in the biggest room of it. The roof is all ice, and green, with the day a long way up in it... pine trunks lying about the floor, cut through as clean as cheese... something the size of a cottage is sitting among the shells with its claws folded." And there it is, two-thirds of the screen wide, with a health bar: **The Millclaw. WOW. No hedging.** (shots/e2-the-millclaw.png) That is an Elden Ring door opening. TOLD held true in one room.
+
+### 01:57 — the Millclaw fight, and out (clock 2 h 25)
+
+- LOOK AT THE MILLCLAW: "Each of its claws is the size of a millstone, and as heavy, and it shuts them in front of it like a pair of doors. There are pine poles about the floor that it has cut through, to see if it could." "To see if it could" is the best four words of the night.
+- So I look at the pine poles and think: jam one in the claw. TAKE A PINE POLE: "You try the pole, and it is fixed too well to come away in the hand." **DOESN'T FIT:** they're described twice as lying about the floor, cut through, and the game knows them as something fixed. And no pole is drawn on the floor. I read those trunks as the trick to the boss. Cost: the one clever idea I had. There may be a clever way. I never found a sign of one, so I hit it.
+- The ice roof with the day in it: LOOK gives the same sentence back. I had SOL ready to bring it down. Didn't try in the end, the roof answer put me off.
+- The fight: "The Millclaw lifts a claw to the roof. It takes some lifting. (Step aside.)" The claw goes up out of the top of the picture. (shots/e2-millclaw-lifts.png) Red !, step aside, hit it twice, step again. Rime on the sword slowed it: "Rime runs over the Millclaw, and it slows." My breath ran out because my pack was full of feathers, a clawback came in behind me to help its mother, and I pressed **Drop your pack, draughts and all**: things scattered on the floor, sidestep went from 12 breath to 6, and I won with a sliver of breath. **That is a real decision in a real fight.** I've never had an encumbrance system give me a good moment before.
+- Honest complaint: the Millclaw has one move. Step, hit, hit, step. Four minutes of it. It looked like a boss from Elden Ring and fought like the gate guard. It never once snapped at me sideways or moved off its spot. Not hard once I'd read it. Fair, though: I always knew what was coming.
+- "The Millclaw folds up, joint by joint, and the claws come down last, and the floor shakes. There are things among the shells behind it that did not grow there." (shots/e2-millclaw-dead.png)
+- Loot: 67 silver and **a millclaw maul**: "The last joint of a claw, on a pole of black oak. What it lands on squarely stays landed on, and anything that has left itself open will not get the chance to be sorry." The boss's own claw as a weapon. Perfect. It was put straight into my hand without asking, in the middle of a fight, and I'd have liked a moment held up for it. I killed both clawbacks with it on the way out, twice as fast as with the sword. **Something I won, wanted, and used.**
+- SEARCH THE SHELLS: "Mussels, and pike bones, and half an oar." Half an oar! So one of the people in the boat got this far. Two plus two. Excellent.
+- **DOESN'T FIT:** the body of a thing the size of a cottage was gone a minute later, while I was still in the room, and LOOK AROUND never mentions it. The clawback that came to help just wasn't there any more either, and when I went back a room both were stood with their backs to me opening mussels again as if nothing had happened, and I appeared in between them. Funny, but it broke it.
+- **DOESN'T FIT:** renown didn't move when it died (566). It jumped to 589 when I walked out of the room.
+- ATTACK a dead one: "It is past minding." Ha.
+- Longsword from the fort: dropped on the floor for the bearskin. Never used it, my old sword was as good. So the fort's prize was worth nothing.
+
+## Retelling, evening 2
+
+Tonight I went south through lake country in the fog. I got into the same fort as last night with different men in it, nearly died to a man with a long pike, and then typed one careless word and paid their chief every coin I had. I found a ruin on a hill that did nothing by day, waited for dark, said SOL, and saw the shadows of walls that aren't there any more. I followed bear prints south to a hot spring with two snow bears asleep by it, had a bath, killed one of the bears for its skin, and never found out what was in the pack among the bones. Below them was a camp whose chief looked at my boots and said "Them too." And then there was a hut up to its eaves in a frozen lake, and it wasn't a hut. It was the roof of a hall, somebody had hung a boat in it for when the water came up, and under the floor was a room knee-deep in mussel shells and a crayfish as big as a cottage. I threw my pack down to get my breath back, and I killed it, and I'm carrying its claw.
+
+What happened there? A lake drowned a hall. They'd seen it coming, they'd packed a boat, and they didn't get out. One got as far as the shells with half an oar.
+
+**Against the bar:** wow three times. The shadows in the ruin, the roof of the hall, the Millclaw. The last hour is the best this game has been. It fell short where it always does: the fort I'd already done, the same pikemen at three doors, and things the text puts in front of me (the pack in the bones, the pine poles, the net) that go dead when I touch them.
+
+- **Best thing:** the Drowned Hall, top to bottom, from "The boat does not" to the claw.
+- **Worst thing:** the 300 silver taken at Greywatch without a price or a question. The bones with the pack run it close.
+- **Would I play tomorrow?** Yes, and I'd be thinking about the stone with a face and the row of white posts at work.
+- Clock: 1 h 20 min (1 h 05 to 2 h 25). I went over the hour because I was in the middle of the hall.
