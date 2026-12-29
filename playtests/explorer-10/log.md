@@ -504,3 +504,15 @@ DOESN'T FIT: LOOK AT THE PIKEMAN describes "a thin robber with a short bow". Wro
 14:52 (4:40) Dead at the gate. Ward up, sword rimed, hit the archer first. I had both of them on their last sliver and we all went down practically together. "An arrow finds the one gap in your attention. It was not a small gap." Swearing and laughing. Close is good. Going again.
 
 14:53 (4:43) GOT THEM. Second go at the gate. Went at the archer and stayed on him; the rime slowed him and he never got his distance; then the pike alone. A plan that came out of losing. "Nobody is left at the gate. You could go in." YES. That was a good fight, hard and fair. The rule I've learned: archer first, always.
+
+14:55 (4:50) INSIDE. e4-gate-room. "Gate's shut," says somebody by the fire, not looking round. Then they look round. That is a joke told with timing. In a parser game.
+"A fishing line runs from wall to wall, with socks on it." I love that they have socks.
+Two pikemen, both down in about three minutes. I'm getting the pike: when the point lines up, step aside, then get in under it and stay in.
+DOESN'T FIT: the second one stood by the fire with his pike up and watched me kill his friend from start to finish, six feet away. Never moved. Outside, "There is a shout, and the rest of them come at you." Indoors, nothing. Suited me, looked daft.
+
+14:56 (4:53) Up the tower. e4-lookout. "Whoever is keeping watch up here was watching the other way."
+One man, back turned, on a high platform with a low rail. There isn't a player alive who doesn't think what I thought. PUSH THE ARCHER OFF THE TOWER -> "You set your shoulder to the tower and push until you see lights. The stone has seen off better." PUSH THE ARCHER -> he starts a non-conversation with a portrait. 
+DOESN'T FIT, and it's the biggest missed chance tonight. The line SETS IT UP. This is precisely what typing is for; the boots on the volcano proved the game can do it. (And it's a log tower, not stone.)
+DOESN'T FIT: CLIMB THE LADDER -> "There is no climbing the ladder." The room text says "A ladder goes up to the lookout". It has to be CLIMB THE STAIR, because the button says stair.
+
+14:56 (4:55) One archer, one platform. Three arrows, dead. I went in at half health like a fool, but one arrow takes nearly a quarter of a level 24 hero in a mail shirt. Ridiculous. And the same death line about the gap twice in one evening; it was funny once.
