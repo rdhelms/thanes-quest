@@ -10,8 +10,11 @@ that outposts, landmarks and jobs are meant to exist. I also saw CLAUDE.md (the 
 
 # Evening 1
 
+Correction: the times of day I first put at the head of each stretch of this evening were guesses, not read off a clock, and were wrong, so I
+have taken them out (each is now **--**). The evening ran from 13:51 to 14:10 of real time and 0:00 to 1:19 on the play clock. From evening 2 the times are from `date`.
+
 Tool note: one run (Continue) went out without TESTER set and made a stray playtests/tester folder; I removed it.
-**13:55** Borrowed game. Level 9, sword, bow, 5 draughts, 180 silver. Help is a stack of seven screens; I read the
+**--** Borrowed game. Level 9, sword, bow, 5 draughts, 180 silver. Help is a stack of seven screens; I read the
 first properly and flicked through the rest. The map is the first thing I liked: real parchment, inked, with my
 borrowed hero way out north-east on his own with one ruin beside him and home in the corner. Quest line says
 "Runa's black bottle is for the girl in the Elder's hall". Not my problem tonight, apparently (oh well, girl).
@@ -32,7 +35,7 @@ things." No hatchet, so I lit a torch and typed MELT THE ICE WITH THE TORCH and 
 sits in a little pool of meltwater in the picture. That's the Sierra feeling. Box: two lengths of heartwood, 24 silver. Fine.
 What is heartwood for? No idea yet.
 DOESN'T FIT: (small) LIGHT TORCH at noon in sun: "The dark backs off a few paces and waits." There is no dark.
-**14:00** North to Hogni's Ward, "Somebody had a stronghold here. The weather has it now." OK. Typed MAKE BOW with three
+**--** North to Hogni's Ward, "Somebody had a stronghold here. The weather has it now." OK. Typed MAKE BOW with three
 heartwoods, 1 pine resin: DOESN'T FIT: "You strike a spark off the bow. It is good for that. It will not burn." It
 read me as making a fire. Actually told moments ago "It could go into a heartwood bow". So how? Cost: don't know how to craft.
 A dead traveller: "Bones, in what is left of a coat, with their back to a drift as if it were a wall. Whoever it was
@@ -48,7 +51,7 @@ East: Asvor's Chimney, a hut under a cliff. "One hut, one woodpile, one barrel, 
 chest lying in the snow which the words never mention. It holds "two lengths of heartwood, oiled, and tied together
 with a good knot, and 22 silver". That is word for word the box from six minutes ago ("two lengths of heartwood, oiled, and
 tied together with a good knot... 24 silver"). First crack: I can see the loot table. There's a "Claim the hut" button! Now that I want.
-**14:05** Inside Asvor's Chimney. Three boxes of text for one LOOK at one empty hut: skimmed the first, clicked the rest.
+**--** Inside Asvor's Chimney. Three boxes of text for one LOOK at one empty hut: skimmed the first, clicked the rest.
 "Nobody lives here. Somebody has been through it since whoever did, and not carefully." Good.
 Claimed it: "It wants everything doing to it. It is yours now: nobody else is going to come for it." YES. This is what I
 play Skyrim for. Swept the snow out, fixed the stool, CAST MEND ON THE ROOF: "the thatch gets up off the floor and lies
@@ -61,13 +64,13 @@ answer. Goal: a deer. Fetched wood from the pile ("You knock the ice off the top
 went from blue-black to gold. (shot e1-hut-warm) Outside, my patch of roof is new yellow thatch against the old. Lovely.
 Oddity: GO UP TO THE LOFT "You think better of it." when the text spoke of a beam "for whoever is overhead to stand on". No loft.
 Named it Borrowed Time. Naming tells you to type "call it", fine.
-**14:12** Bolli's Ladle, a tarn. Elk standing on the ice ("stripping the bark off a tree" say the words; there is no tree within
+**--** Bolli's Ladle, a tarn. Elk standing on the ice ("stripping the bark off a tree" say the words; there is no tree within
 four yards of it. DOESN'T FIT, small). Shot at it three times with Space: it just vanished, no word whether I hit it, no blood,
 no tracks. "The trail crosses another, and that one a third, and all of them turn out to be yours" is a joke, okay, but where's my elk?
 Bundle on a cord: SHOOT THE CORD: "You nock, and draw, and wait for the bundle to stop turning. The arrow takes the cord a
 hand's width above the knot, and the bundle drops into the snow like a shot hare." 12 arrows, 16 silver. That's three
 different little puzzles in a row, all taking the obvious thing I typed. Properly good.
-**14:20** Geirrid's Kettle: empty diggers' camp right under the great wall. "Tents, and nobody in them. A pot stands by the fire with
+**--** Geirrid's Kettle: empty diggers' camp right under the great wall. "Tents, and nobody in them. A pot stands by the fire with
 something frozen to the bottom of it." DOESN'T FIT: the fire is drawn burning high. Frozen pot next to a blazing fire, and I still
 get a "Make a fire" button. If the fire's alight, somebody left ten minutes ago, so I looked for them. LOOK AT FIRE answers
 "A tent, pitched beside a hole. They have been digging". LOOK AT BUCKET -> "You have been as far down as there is." The bucket is not a hole.
@@ -81,12 +84,12 @@ TOLD: need a pass to get over the wall to the ship.
 And in the box: "two lengths of heartwood, oiled, and tied together with a good knot. Below that is 26 silver." THIRD time, in
 twenty minutes. I laughed, not kindly. I now own seven lengths of heartwood and need two. The best moment of the evening (SOL)
 paid me in a joke. If the box in the ice says the same thing every time I'll stop opening boxes.
-**14:26** Reedglass Washing, a pool with a dark shape under the ice. (Made a fire in passing and my man sat down by it. Nice touch.) Clicked:
+**--** Reedglass Washing, a pool with a dark shape under the ice. (Made a fire in passing and my man sat down by it. Nice touch.) Clicked:
 "a log sledge under the ice here, on the bottom, with a box chained to it... The ice was not thick enough for it, and somebody
 had to be the one to find that out." Said SOL at it: "the whole sheet of ice lights up from underneath like a window. You can see a
 long way down. Something down there turns away from the light." OH. That's the best line of the night and it wasn't telling me what to feel.
 (But LOOK AT THE THING UNDER THE ICE just repeated "A pool in a hollow of the land", had to click it.) How do I get that box?
-**14:33** BREAK THE ICE (sword): "most of an hour's work... Something comes up with it: a box, lashed to a sledge-rail, turning slowly. It
+**--** BREAK THE ICE (sword): "most of an hour's work... Something comes up with it: a box, lashed to a sledge-rail, turning slowly. It
 is already starting to go down." Panic! I typed DIVE FOR THE BOX ("Not in this. You would not come up.") and PULL THE CHAIN (the words
 had said "a box chained to it"; "Nothing comes of it but cold hands"), wandered off, came back, did it again, GRAB THE BOX: "The
 cold takes your arm to the shoulder, and then takes your breath, and you get your fingers under the rope at the very last. You haul
@@ -96,12 +99,12 @@ hour cutting isn't drawn, before or after.
 Followed the sledge grooves west: "One person, pulling a load meant for two, or for a pony." and walked into Jorunn's Corner: an uprooted
 giant tree, roots standing "higher than a house", with a black doorway in the root plate, and THREE DEAD MEN walking north "with snow on their
 shoulders, and have not looked round at you". WOW of the evening. (shot e1-three-dead-by-the-tree). I want in that hole.
-**14:40** The dead men are done beautifully: "A dead walker is close by, going north, and has not seen you. You stand still and let it
+**--** The dead men are done beautifully: "A dead walker is close by, going north, and has not seen you. You stand still and let it
 go by." It walked right past my nose round the root plate. Nobody told me to hold my breath but I did. No fight. Rare for a game.
 Then the chest: "two lengths of heartwood, oiled, and tied together with a good knot". FIFTH. "No room in your pack: 2 lengths of
 heartwood stay where they lie." My pack is full of heartwood. This is now the game's running gag and it's hurting it: the places are
 made with care and the treasure is one line copied. (It also left a red draught that the words did not mention.)
-**14:45** Under the roots: "A hollow under the roots, as big as a barn, and dry. The daylight stops half way across it. Against the far wall
+**--** Under the roots: "A hollow under the roots, as big as a barn, and dry. The daylight stops half way across it. Against the far wall
 the earth has dropped away into something older. In the middle of the floor, on a bed of twigs, a white bear is asleep. One paw is on a
 pack." and then "The bear breathes in, and does not breathe out." WOW no. 2, better than the first. Gorgeous picture. (e1-bear-asleep)
 A doorway beyond it. This is exactly why I go into every hole. Saved.
@@ -112,7 +115,7 @@ Meat: "Something has had the best of the meat, and something else has had the re
 But crossing back and forth I have now read the "Two long grooves, a sledge's width apart..." page 3 times and "Whatever it was, it has been
 decided" 3 times, and every time I enter Jorunn's Corner three (new?) dead men are going north and the game stops me again with "You stand
 still and let it go by". First time magic, fourth time traffic.
-**14:52** The bear let me go by to the inner door on the "Go deeper" button (typing SNEAK TO THE DEEPER DOOR: "You try it. Nothing comes of it."
+**--** The bear let me go by to the inner door on the "Go deeper" button (typing SNEAK TO THE DEEPER DOOR: "You try it. Nothing comes of it."
 Meh.) The Rootway: "The builders dug down, and met the trees coming the other way. There is more root than wall here, and most of what is
 holding up the roof is alive." That's two sentences and I have the whole place. "At the far end the way on is grown over from top to bottom,
 as close as a basket." OK: an obstacle, clear, out of the place itself.
@@ -121,11 +124,11 @@ ROOTS WITH THE TORCH: "A living tree will not catch from a spark, with the snow 
 there's no snow on it, and I was holding a torch not a spark. Then a CUT THE ROOTS button appeared and it worked with the sword. OK, easy.
 Next: "Two borers, each as long as you are, are eating the wall. They have mushrooms on their backs, and the mushrooms are lit." YES. That's
 new. Never seen that anywhere.
-**15:00** Tried to walk past the two borers. They came at me, "The borer clicks, twice, and snips at you" with a ! and a white outline: clear warning.
+**--** Tried to walk past the two borers. They came at me, "The borer clicks, twice, and snips at you" with a ! and a white outline: clear warning.
 I held Shift. Took about 20 damage, my torch went out (nothing said why), everything black but the mushrooms on their backs. My man kept
 walking (from Go deeper) and stumbled through the far door. "It is pitch dark. Something nearby is breathing, and you hope it is you." Lit the torch and
 THE OLD BORER was filling half the screen with a boss bar over it. OH MY. That is the WOW, and it was half accident. (e1-old-borer)
-**15:10** THE OLD BORER. LOOK: "It is the size of a hay-cart, and has a small wood of its own growing on it. Every tunnel down here is as wide as
+**--** THE OLD BORER. LOOK: "It is the size of a hay-cart, and has a small wood of its own growing on it. Every tunnel down here is as wide as
 it is, because it made them. The great roots are the only thing it has not got through yet." That's how you describe a monster. Got off
 three fire arrows as it came (about 3% each, a bit weedy). Then: white ! = quick, guard; yellow ! guard too; red ! = step aside. Stepped aside from the
 big red one and "The Old Borer goes by like a cart with nobody on it", Staggered! Loved it. But I still had the bow in hand. "Ready the sword" button
@@ -141,14 +144,14 @@ as I guessed from the description. Then the small borer joins, both hit at once,
 The ! colours: I think white/yellow/red say how much it would hurt me NOW, not what kind of blow it is, because "gets its horns down under you" was white at
 full health and red at half. I'd had it down as white=guard, red=dodge. The words tell you the kind. That took me two deaths to work out.
 Try three: Ward first (never used it), pack lightened, use the roots.
-**15:35** Try three was much better (Ward up, took a third off him unhurt). But: "Your blow finds only air. A blow lands only on what is within
+**--** Try three was much better (Ward up, took a third off him unhurt). But: "Your blow finds only air. A blow lands only on what is within
 arm's reach..." lands in the same line as his wind-up, so it wiped out the words I was relying on to know guard from dodge. DOESN'T FIT is wrong word;
 it's just costly. SOL in the fight: "For a moment it is noon here" and creatures that live in the dark and glow don't so much as blink. I wanted that
 to matter. Twice I pressed Step aside for "gets its horns down under you" and got "The horns pick you up, and put you down somewhere else" (funny) with no hint why
 the step failed. Ran for the door at a fifth health; healed next door between two borers; went back: full health again. Not a word that he'd
 healed. That's standard, but it stung. On re-entry I got the room text I'd missed by falling in in the dark: "a hill of dead leaves with
 a wood of small lights growing on it. It is breathing." Superb, and a shame it's hidden from whoever comes in with the torch out.
-**15:50** GOT HIM, 1 h 06 by the clock, at a fifth of my health, on the fourth go (3 tries + one retreat). "The Old Borer goes over on its back like a boat,
+**--** GOT HIM, 1 h 06 by the clock, at a fifth of my health, on the fourth go (3 tries + one retreat). "The Old Borer goes over on its back like a boat,
 and the lights on it go out, the little ones first. It had been lying on something." I actually went quiet. Then: "a borer's-horn blade... as black as a boot,
 with an edge that has been through whole trees. It is hollow, and weighs nothing much, and you hardly breathe harder for swinging it."
 THAT is a reward. It's a piece of him, it says what it's for. (e1-old-borer-dead). Best 17 minutes of the evening. About 2 minutes too long because of the
@@ -157,14 +160,14 @@ Annoyance: getting hit or whiffing replaces the "what's coming" line, and the he
 The hero sits down cross-legged beside the upturned beetle for an hour. Lovely. There's a round black tunnel in the wall ("Tunnels come into this one... as round
 as if they had been drilled") that I badly want to crawl into: LOOK IN THE TUNNEL "You see nothing like that here." DOESN'T FIT: it's the biggest thing on
 the screen, and the room text says "The biggest of the tunnels comes out here".
-**16:00** Killed the two small borers with the new blade and hardly breathed. "You pick the glowcaps off its back." Good loot from a good beast. (My Step aside
+**--** Killed the two small borers with the new blade and hardly breathed. "You pick the glowcaps off its back." Good loot from a good beast. (My Step aside
 button was gone for one moment while a ! was still up, so I ate one. Don't know why.) Now that bear's pack. Bears like berries. I have crowberries.
 THROW CROWBERRIES TO THE BEAR: "You put down the handful of crowberries." No reaction at all. Then TAKE THE PACK (it had warned me twice): "You ease it out from
 under, an inch at a time. In it: 99 silver, and a round of white cheese that has kept very well." HA. Then he woke. Threw him the cheese: "You put down the round
 of white cheese." Told by the game's own help: THROW IT SOME MEAT. Fine, cheese isn't meat, but a bear that ignores cheese... Then BACK AWAY: "The snow bear
 sits down, and watches you go." OH that's beautiful. I didn't kill it and it didn't kill me. Best encounter of the evening after the beetle.
 But the way out is past the bear.
-**16:10** 1:15. Followed the grooves west, because I wanted to know. "The grooves come in from the east and go straight out onto the ice, a long way out, to where
+**--** 1:15. Followed the grooves west, because I wanted to know. "The grooves come in from the east and go straight out onto the ice, a long way out, to where
 the ice is new. They do not come back. One pair of prints does: running, and then walking, and then sitting down in the snow at the edge for a long
 time." Oh. That got me. Two plus two. Nobody says a word about what happened. THE line of the evening, better than the boss.
 (Though there was already a log sledge at the bottom of the pool next door, where these grooves START. So two sledges drowned in two pools a mile apart? For a
@@ -177,7 +180,7 @@ let the air out. And then: "Inside, dry as the day it was packed: 59 silver, a h
 silver." Damn. A family. With the prints that sat down at the edge. That pays off the whole trail and nobody explained it. I didn't have to be told I took the silver.
 North again: Moon Sump: a broad trail "trodden by a great many people walking one behind another. It goes north, and nobody has come back down it."
 
-## Stopped (evening 1), 1 h 19 min, about 16:15
+## Stopped (evening 1), 1 h 19 min by the clock (14:10 real time)
 At Moon Sump, bag full, daylight going grey with weather. Stopped because I'd had a proper evening: a boss, a house, a sad thing at a lake. A natural end, not boredom.
 
 ## Retelling
