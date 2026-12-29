@@ -157,3 +157,42 @@ Annoyance: getting hit or whiffing replaces the "what's coming" line, and the he
 The hero sits down cross-legged beside the upturned beetle for an hour. Lovely. There's a round black tunnel in the wall ("Tunnels come into this one... as round
 as if they had been drilled") that I badly want to crawl into: LOOK IN THE TUNNEL "You see nothing like that here." DOESN'T FIT: it's the biggest thing on
 the screen, and the room text says "The biggest of the tunnels comes out here".
+**16:00** Killed the two small borers with the new blade and hardly breathed. "You pick the glowcaps off its back." Good loot from a good beast. (My Step aside
+button was gone for one moment while a ! was still up, so I ate one. Don't know why.) Now that bear's pack. Bears like berries. I have crowberries.
+THROW CROWBERRIES TO THE BEAR: "You put down the handful of crowberries." No reaction at all. Then TAKE THE PACK (it had warned me twice): "You ease it out from
+under, an inch at a time. In it: 99 silver, and a round of white cheese that has kept very well." HA. Then he woke. Threw him the cheese: "You put down the round
+of white cheese." Told by the game's own help: THROW IT SOME MEAT. Fine, cheese isn't meat, but a bear that ignores cheese... Then BACK AWAY: "The snow bear
+sits down, and watches you go." OH that's beautiful. I didn't kill it and it didn't kill me. Best encounter of the evening after the beetle.
+But the way out is past the bear.
+**16:10** 1:15. Followed the grooves west, because I wanted to know. "The grooves come in from the east and go straight out onto the ice, a long way out, to where
+the ice is new. They do not come back. One pair of prints does: running, and then walking, and then sitting down in the snow at the edge for a long
+time." Oh. That got me. Two plus two. Nobody says a word about what happened. THE line of the evening, better than the boss.
+(Though there was already a log sledge at the bottom of the pool next door, where these grooves START. So two sledges drowned in two pools a mile apart? For a
+second I thought I'd misread. DOESN'T FIT, slightly: it muddled the reveal.)
+And then: "Something is moving on the slope to the north: a long line of deer, nose to tail, going by at a walk. You stop to count them, and give it up."
+DEER! I need a hide. Where?
+SHOOT DEER: "They are a ridge off, and they do not stop. By the time you were over there they would be a ridge further on." Good honest answer.
+Broke the ice, grabbed the box: the same paragraphs, word for word, as at the first pool ("You lie flat on the ice and reach in..." to the last comma), which
+let the air out. And then: "Inside, dry as the day it was packed: 59 silver, a horn spoon, and a child's wooden bird with one wing broken off and mended. You take the
+silver." Damn. A family. With the prints that sat down at the edge. That pays off the whole trail and nobody explained it. I didn't have to be told I took the silver.
+North again: Moon Sump: a broad trail "trodden by a great many people walking one behind another. It goes north, and nobody has come back down it."
+
+## Stopped (evening 1), 1 h 19 min, about 16:15
+At Moon Sump, bag full, daylight going grey with weather. Stopped because I'd had a proper evening: a boss, a house, a sad thing at a lake. A natural end, not boredom.
+
+## Retelling
+So a mate lent me his save and I'm this blond bloke in a red coat in the middle of a frozen nowhere. I climbed a hill and the map filled in like someone was drawing it.
+I found an empty hut under a cliff and the game just let me have it: I cleared the snow, magicked the roof shut, lit the fire, called it Borrowed Time, and it's on the
+map with smoke coming out of the chimney. Then I followed some sledge tracks. On the way there was a fallen tree as high as a house with dead men walking past it who
+didn't look at me, and under the roots a bear asleep on somebody's pack, and past the bear a tunnel, and in the tunnel a glowing beetle the size of a hay-cart.
+It killed me twice. When I got it, its lights went out, the little ones first, and I've got its horn for a sword. Stole the bear's pack on the way out, backed off,
+and the bear sat down and watched me go. Then I came to the end of the sledge tracks, and they went out onto a lake. I got the box up. There was a kid's toy in it.
+Oh, and I own nine lengths of the same bit of wood.
+
+Against the bar: nearest to wow, the Old Borer lit only by its own mushrooms, and the sledge tracks that don't come back. Furthest: opening the fourth box to read "two
+lengths of heartwood, oiled, and tied together with a good knot" again. What stays: the wooden bird.
+
+The first hour: would I pay $20 now? Yes. The hour had a house, a boss and a story I worked out myself. I'd want to know there's more than this one kit of boxes.
+
+**Best:** the hollow under Jorunn's Corner, bear to beetle. **Worst:** the same heartwood in five boxes out of seven, and prose I'd loved ten minutes before coming round again word for word.
+**Next evening?** Yes, without being asked. The ship is still over that wall.
