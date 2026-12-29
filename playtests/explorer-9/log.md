@@ -552,3 +552,37 @@ Most costly first. I've put ones with the same cause together, because meeting t
 - **False:** "You can get round by the south" (evening 1, as far as I could find). "Make it five silver, and you can have it" (evening 1: one man left, the rest stayed and fought). "Among them a traveller's pack" (evening 2, empty). The bear asleep in a heap of snow (evening 4).
 - **Unchecked:** the mast with rags on it, tried and not reached (1); two towers in the wall, a gate, a long way west (1); a great round stone with something like a face, and a row of white posts all bent one way (2); the black hill with smoke, tried and not reached (3); the glow in evening 3's country (3); somebody who'd know about the mine (3); something long and dark going by under the river ice (3); something horned that goes through whole trees (4); "the word that breaks things" (4); somebody's fire at the foot of the wall to the north-west (4); a cliff with a white stripe; old stones in a ring (4).
 - **Held, and worth saying so:** the road of the dead; the arch; evening 4's glow, burnt wood and chimney.
+
+## Puzzles
+
+Every obstacle that stopped me, in order.
+
+| | Obstacle | How I learned what to do | How I passed | Fair? | Sensible things it should have taken |
+|---|---|---|---|---|---|
+| 1 | Evening 1, the fort at Hold Hard | Talking at the gate | Boasted, paid 5 silver, then fought the chief | Half. The fight yes, the deal no: I'd paid | THREATEN; telling the hall I'd bought it |
+| 1 | The cliff in front of the ship | "You can get round by the south" | Didn't | No, the directions go in a circle | WHERE IS THE MAST, which is on my map |
+| 1 | Bundle on an iced cord in a pine | CUT THE CORD said iced through | SHOOT THE CORD | Yes, a joy | |
+| 1 | Box under the ice | Looking at the pond | BREAK THE ICE, then grab | Yes (and again on evening 2, word for word) | |
+| 2 | The fort at Greywatch | The evening before | Fought in, typed PAY, lost 300 silver | No, no price said | Going in by the hole round the back |
+| 2 | A ruin that does nothing by day | A guess, helped by its words | Waited for dark, SOL | Yes, best sort of guess | |
+| 2 | Two bears at the spring | "asking for a fight" | Fire arrows, sword | Fair fight, no prize behind it | Thawing the pack |
+| 2 | Black ice in the Drowned Hall | "Lying flat, a person might be spread thin enough" | FROST on it | Yes, two answers | |
+| 2 | The Millclaw | "lifts a claw to the roof" | Step aside, hit twice, again and again | Fair, a bit simple | A pine pole in the claw; bringing down the ice roof |
+| 3 | Boards on the mine | Looking | BREAK THE BOARDS, an hour | Yes, and the bar on the inside is the story | |
+| 3 | Black water | "It is not frozen: down here it never was" | FROST | Fair, but the same key as the hall's | The leaning timber as a bridge |
+| 3 | Four blind hounds | "It is listening to you" | Fought them | The fight, yes. The puzzle, no | Throwing a stone to make a noise; SNEAK |
+| 3 | Bad air | "It does not smell of anything. That is the trouble with it." | Pressed Open the door | Yes, though the button did it for me | |
+| 3 | The White Dam | "She has lost you" | Stood still, walked round her | Lovely, and I don't know how I did it | SNEAK; cutting the props it points at |
+| 3 | Three bears at the Bare Shins | Seeing them | Died, then went round | Fair | |
+| 3 | Five wolves in Fang Gap | Red, gold and white marks | Didn't, three deaths | Not to me. Too many to read at once, and no other way in that I could find | Meat for the wolves; night; a way round |
+| 4 | Iced box | Two evenings of them | SOL | Yes | |
+| 4 | The rope on the bellows | "If somebody were to hang on that rope" | PULL THE ROPE | Yes, but for the word | HANG ON THE ROPE |
+| 4 | Two clinkers | The light growing in them | Second try: Ward, rimed blade | Yes. Best ordinary fight in the game | |
+| 4 | Channel of melted stone | "One of the columns on this side has come loose, and leans" | FROST (then pushed the column too) | Yes, best puzzle of the four | |
+| 4 | The anvil | "it wants something of yours under it" | Button, USE THE ANVIL | Yes, once I'd found the button under More | PUT THE BLADE ON THE ANVIL; anything at all with star-iron |
+| 4 | Three clinkers at the slag | "not easy to be sure which are only heaps" | Ran through, came back with the hammer | Yes | HIDE BEHIND THE HEAP, PRETEND TO BE A HEAP |
+| 4 | The Walking Forge | A lucky rimed blow: "in at the open door and down the draught" | FROST when it opens its door | Yes. The best boss | Naming it as my target |
+
+FROST opened four of these. It never felt lazy, because each time I had to see that it would do, but another one and it will.
+
+**Hint book:** opened once, evening 3, for the wolves. It had nothing on them or the gap. I took one clue (`dying`, 1 of 3), which told me about the gold mark, which I'd just worked out. I'd also have looked up how to reach the ship (evening 1) and what to do with star-iron (evening 4), and I didn't, because the list had no such headings.
