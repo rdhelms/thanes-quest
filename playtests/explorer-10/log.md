@@ -289,3 +289,10 @@ I lit it. "The kindling catches at the first spark, as if it had been waiting". 
 leave the shoes." 
 Einar came back and didn't light it. That's what I worked out, sitting there. This is the best thing I've found in a game in a long time and it's under an unmarked patch of snow. WOW, capital letters. (e2-kept-room)
 Hard editor: "The room is warm, the way it was meant to be when somebody came back to it" explains it to me. Cut that. The chalk did it.
+SLEEP BY THE FIRE: "In the morning the fire is ash. You sweep the hearth, and lay another fire, as you found it, for whoever is first back after you." I had to stop for a minute. My hero did the right thing without being asked. That's going to
+stay with me. (PUT THE SILVER BACK: "You think about it, and it stays in your purse." Aw. I meant it. Let me. WRITE ON THE HEARTHSTONE: "nothing to write with. It is probably as well.") A person would maybe stop here; I'm at 1:08 and
+that tower is two screens off, so a quick look.
+**14:26** On the way: a sleeping snow leopard ("It is asleep. One ear is not." ha) beside THREE ENORMOUS CLAWED FOOTPRINTS as long as the cat. (e2-giant-prints) LOOK AT THE BIG FOOTPRINTS: "Deer have come and gone this way many times".
+Clicked them: silence. DOESN'T FIT, and a big one: something colossal walked through here and the game won't say a word. I followed "tracks" and it took me after deer, the wrong way, south. Cost 2 min and a mystery.
+Picked up the second antler. The pen is on! Then wolves on a kill with ravens circling and a chest, the same scene as Odd's Rocks, four of them again "loping along the skyline" while standing on dinner. Passed it by. Beautiful frozen waterfall though.
+And then the tower: Cold Hearths. "A round tower stands here, as wide as it is tall, put up without mortar by somebody nobody remembers." It IS a broch. Real one, broken open down one side. Somebody here has been to Scotland. (e2-broch)
