@@ -64,14 +64,14 @@ export const traders: TradersDef = {
         { item: 'houndpack', cost: 120, after: 'hound', pitch: 'Two bags and a strap, to go over a dog. "She\'d sooner be useful," says Botolf. You could carry a good deal more, with her to carry some of it.', sold: 'Botolf buckles it on, and she walks up and down in it to show everybody.' },
       ],
       comes: [
-        'For some time nobody comes. Then the snow under the trees gets up and is dogs, five of them, and behind them an old man with a pony. "Botolf," he says. That seems to be all of it.',
-        'The dogs come first, to see whether it is you. It is you. Botolf comes after them, with the pony.',
+        'For some time nobody comes. Then a heap of snow by the trees gets up and is a dog, and behind it there is an old man with a pony. "Botolf," he says. That seems to be all of it.',
+        'The dog comes first, to see whether it is you. It is you. Botolf comes after it, with the pony.',
         'Botolf ties up the pony and nods to you. For him, this is a long speech.',
       ],
       talk: [
         'Botolf thinks. "Cold," he says.',
         '"Svala talks," says Botolf, after a while. "Torvi cuts herself. I\'ve got dogs."',
-        'Botolf looks at the sky, and then at the biggest of the dogs, to see whether it agrees with him.',
+        'Botolf looks at the sky, and then at the dog, to see whether it agrees with him.',
       ],
       ways: {
         way: 'Botolf points %w, and then points down. He puts it on your map. "Dogs won\'t go in," he says.',
@@ -80,8 +80,8 @@ export const traders: TradersDef = {
       },
       words: {
         name: 'Botolf', shrug: 'Botolf thinks about it, for long enough that you wonder whether he heard. "No," he says.',
-        haggle: 'Botolf looks at the dogs. The dogs look at you. One of them wags. He takes a tenth off.',
-        haggleOver: 'The dogs have stopped wagging. The tenth goes back on.',
+        haggle: 'Botolf looks at the dog. The dog looks at you, and wags. He takes a tenth off.',
+        haggleOver: 'The dog has stopped wagging. The tenth goes back on.',
       },
     },
     {
