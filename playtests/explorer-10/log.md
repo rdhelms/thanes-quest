@@ -470,3 +470,21 @@ How it compares with the other evenings: this did NOT feel like evening 1 or 2 a
 - **Best thing:** I froze my own boots to climb a volcano, and nobody had told me to.
 - **Worst thing:** three copies of the same robbers in a row, and the stock box at the end of the best trail in the game.
 - **Next evening?** Yes. This is the first evening I stopped because I had to and not because I'd had enough. I want the hut, the posts, and to know what's north.
+
+# Evening 4
+Started 14:47 real time. Server and browser restarted as planned.
+14:47 (4:15) Level 24. Alder Looking-Glass. e4-start. "Black ice, and a whole forest of reeds shut up in it." Frozen lake, birches, black-and-white ducks. 900 silver. The map is nearly all blank parchment and I'm on the far left edge of nowhere, which is just how it should feel. Bag has no longsword, no live coal. Different life. I'm sorry about the coal.
+"A band of people in heavy boots went through here. The prints go east." And to the south-east "a lookout on legs, over a row of sharp stakes". Somebody lives out HERE?
+Plan: the thing under the ice first (always), then the stakes.
+
+14:48 (4:21) SOL on black ice: "For a breath it is noon on the mere, and the whole sheet of ice lights up from underneath like a window. You can see a long way down." Yes please. And LOOK AT THE DARK THING: "There is a boat under the ice here, on the bottom, the right way up, with a box in it. A long black shape goes over it, slowly, and turns, and goes over it again." OH NO. Lovely.
+Hacked the box out. "The cold takes your arm to the shoulder, and then takes your breath, and you get your fingers under the rope at the very last. You haul the box out and lie there beside it a while, not thinking of anything." Good. In it amber drilled for fishing sinkers, a hook and line, and 96 silver. A fisherman's box. That fits the boat. 
+DOESN'T FIT: it's a boat when I look, but the box comes up "lashed to a sledge-rail", and after, "The sledge is still down there." Boat or sledge.
+DOESN'T FIT: FISH IN THE HOLE, with a hook and line I've just fished out of it -> "Not in this. You would not come up." It thinks I want to swim. The black shape: nothing more to be had. I hand it a fishing line, a hole and a monster and it does nothing. THAT is a wasted scene. Would have spent half an hour on it.
+
+14:48 (4:25) Crow's Kettle. A robber camp again (tent, fire, three of them), but in blue with pikes. e4-pike-camp. "Toll," says the chief. "It's whatever you've got. Today that's all of it." 
+LOOK AT THE PIKE CHIEF: "Bigger than the others, better fed, in a good fur cloak that was not made for him... Whoever this is has outlived everybody who ever came at them. You would as soon not be next." So looking DOES tell you when somebody's too much for you. I should have looked at the knife chiefs last night. Put that one on me, not the game (though a hint to look first would be nice).
+Then I walked over, broke open THEIR chest in full daylight, twenty feet from three men with pikes, took 47 silver and a chest of eiderdown "a great deal more of it than seemed possible, and it goes on coming out", and they stood there. DOESN'T FIT: last night it was "Not with them looking". Tonight they watched me do it. Very funny, but somebody forgot something.
+DOESN'T FIT: the tracks said "Whatever was in the sack is here somewhere." What sack? Nobody's told me about a sack this evening.
+DOESN'T FIT: the chief talks about toll; a "pike chieves" plural again.
+Level 24 now, let's see what I'm made of.
