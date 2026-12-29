@@ -6,7 +6,7 @@
 import { buildGround } from './build';
 import { mix, stream } from './noise';
 import { dealt } from './glimpse';
-import { GREAT, greatAt, greatHands, greatSpot, greatsNear, type Great } from './greats';
+import { GREAT, greatAt, greatHands, greatSpot, shapeOf, greatsNear, type Great } from './greats';
 import { BEYOND, passAt, passList, SIDES, weighed, zoneAt } from './marches';
 import type { Cond, Content, CrossingDef, DoorDef, Effect, FindDef, LayerDef, LookWhen, NpcDef, PropDef, RegionDef, RoomDef, Rule, SightDef, SpawnDef, StoodDown, ThingDef, Told, TollDef, TrailWords } from './types';
 import { landPass } from './land';
@@ -24,7 +24,7 @@ import { beside, settlePass } from './settle';
 type Biome = 'pines' | 'open' | 'mere' | 'ruin' | 'camp' | 'crags' | 'deadwood' | 'shrine' | 'steading' | 'valley' | 'pass';
 
 export type Side = 'n' | 's' | 'e' | 'w';
-const STEP: Record<Side, [number, number]> = { n: [0, -1], s: [0, 1], e: [1, 0], w: [-1, 0] };
+export const STEP: Record<Side, [number, number]> = { n: [0, -1], s: [0, 1], e: [1, 0], w: [-1, 0] };
 const BACK: Record<Side, Side> = { n: 's', s: 'n', e: 'w', w: 'e' };
 
 export const wildId = (x: number, y: number): string => `wild_${x}_${y}`;
@@ -268,7 +268,7 @@ export function parseWild(id: string): [number, number] | null {
 const cache = new WeakMap<Content, Map<string, RoomDef | undefined>>();
 
 /** Which hand-made room, if any, sits on a cell of the map. */
-function handAt(c: Content, x: number, y: number): string | undefined {
+export function handAt(c: Content, x: number, y: number): string | undefined {
   return Object.entries(c.frontier?.grid ?? {}).find(([, at]) => at[0] === x && at[1] === y)?.[0];
 }
 
@@ -477,6 +477,9 @@ export interface PassHold {
   beaten: string;
   held: string;
   slip: string;
+  /** What is said to somebody who got to the far end with nothing of theirs near enough to stop them, and how else it might be done. Only of those that can be outrun. */
+  outrun?: string;
+  how?: string;
   open: string;
   far: string;
   mark: 'fire' | 'bones' | 'none';
@@ -509,6 +512,7 @@ export function holdAt(c: Content, X: number, Y: number): PassHold | null {
     beaten: cross?.beaten ?? byPlace(base.beaten, k),
     held: cross?.held ?? byPlace(base.held, k),
     slip: cross?.slip ?? byPlace(base.slip, k),
+    ...(base.outrun && !cross ? { outrun: byPlace(base.outrun, k), how: base.how } : {}),
     open: cross?.open ?? byPlace(base.open, k),
     far: cross?.far ?? byPlace(base.far, k),
     mark: cross?.mark ?? base.mark,
@@ -518,12 +522,16 @@ export function holdAt(c: Content, X: number, Y: number): PassHold | null {
   };
 }
 
-/** The ways round, where a place is shut on one side: whichever ways across it lead somewhere that is open on that side. */
+/** The ways round, where a place is shut on one side: whichever ways across it lead somewhere that is open on that side (or, out in the country, that do come round to it: rounds.ts). */
 export function waysRound(c: Content, room: string, side: Side): Side[] {
   const exits = roomOf(c, room)?.exits ?? {};
   if (exits[side]) return [];
-  return (side === 'n' || side === 's' ? (['w', 'e'] as const) : (['n', 's'] as const)).filter((s) => exits[s] && roomOf(c, exits[s]!)?.exits?.[side]);
+  const across = (side === 'n' || side === 's' ? (['w', 'e'] as const) : (['n', 's'] as const)).filter((s) => exits[s]);
+  return greatHands.round?.(c, room, side, across) ?? across.filter((s) => roomOf(c, exits[s]!)?.exits?.[side]);
 }
+
+/** How far off, and which way. */
+export const alongTo = (far: number, way: string): string => `${far === 1 ? 'close by ' : far >= 4 ? 'a long way ' : ''}to the ${way}`;
 
 /** How many screens off a way through a wall is still told of. */
 const TOLD = 90;
@@ -531,7 +539,7 @@ const TOLD = 90;
  * From a place under the wall of a march, the nearest ways through that same wall, by how far it
  * is to walk to them: passes, or a gate made by hand. How far, where, and whether it is the gate.
  */
-function waysThrough(c: Content, X: number, Y: number, wall: Side): { far: number; at: [number, number]; gate: boolean }[] {
+export function waysThrough(c: Content, X: number, Y: number, wall: Side): { far: number; at: [number, number]; gate: boolean }[] {
   const mine = zoneAt(c, X, Y);
   const over = zoneAt(c, X + STEP[wall][0], Y + STEP[wall][1]);
   const north = over === BEYOND;
@@ -562,7 +570,7 @@ function waysThrough(c: Content, X: number, Y: number, wall: Side): { far: numbe
   return out;
 }
 /** Which way something lies, as somebody would say who could see the smoke of it: "north", or "south-west". */
-function bearing(dx: number, dy: number): string {
+export function bearing(dx: number, dy: number): string {
   const [ns, ew] = [dy < 0 ? 'north' : 'south', dx < 0 ? 'west' : 'east'];
   return Math.abs(dx) > 2 * Math.abs(dy) ? ew : Math.abs(dy) > 2 * Math.abs(dx) ? ns : `${ns}-${ew}`;
 }
@@ -1082,7 +1090,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
       const d = Y - g.Y;
       if (d < 1 || Math.abs(g.X - X) > d || great || bandOf(c, g.X, g.Y) !== bandOf(c, X, Y)) continue;
       const seen = `${g.def.far[0].toUpperCase()}${g.def.far.slice(1)}, ${d > 1 ? 'some way off ' : ''}${g.X === X ? 'to the north' : g.X < X ? 'to the north-west' : 'to the north-east'}.`;
-      sighted.push({ prop: { t: 'far', x: Math.round(160 + ((g.X - X) / d) * 120), y: hz + 4, v: g.id, r: d, seed: mix(X, Y, 7) % 900 }, nouns: [g.def.nouns[0]], seen, at: wildId(g.X, g.Y) });
+      sighted.push({ prop: { t: 'far', x: Math.round(160 + ((g.X - X) / d) * 120), y: hz + 4, v: shapeOf(g), r: d, seed: mix(X, Y, 7) % 900 }, nouns: [g.def.nouns[0]], seen, at: wildId(g.X, g.Y) });
     }
   const clear = (x: number, y: number, r: number): boolean => x - r > 14 && x + r < 306 && Math.abs(x - 160) > 16 + r && (y < 124 || y > 150);
   // The way down into a vault is placed first, so that nothing else is put where it must stand.
@@ -1146,17 +1154,17 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
     // It has one side of the picture, and hardly anything else is let near it.
     peaceful = !great.def.held;
     chest = false;
-    mark = `great.${great.id}`;
+    mark = `great.${shapeOf(great)}`;
     const [gx, gy] = greatSpot(great);
-    const it: PropDef = { t: great.id, x: gx, y: gy, seed: mix(X, Y, 6311) % 900 };
+    const it: PropDef = { t: shapeOf(great), x: gx, y: gy, seed: mix(X, Y, 6311) % 900 };
     const gone: Cond = { flag: `fort.${id}` };
     // Where somebody has it, it flies their colours until they are seen off, and there is nothing to be had until then.
     if (held) {
-      when.push({ if: [{ not: gone }], props: [{ ...it, v: 'held' }] }, { if: [gone], props: [it] });
+      when.push({ if: [{ not: gone }], props: [great.def.keepers === 'beasts' ? it : { ...it, v: 'held', ...(great.def.keepers ? { ramp: 'blue' as const } : {}) }] }, { if: [gone], props: [it] });
       rules.push({ cleared: true, if: [{ not: gone }], do: [{ set: `fort.${id}` }, { sound: 'quest' }, { score: 5, id: `fort.${id}` }, { note: held.left }] });
     } else props.push(it);
     things.push({
-      id: GREAT, nouns: great.def.nouns, x: gx, y: gy + 8, reach: 400, look: great.def.look, try: held ? [] : great.def.try,
+      id: GREAT, nouns: great.def.nouns, x: gx, y: gy + 8, reach: 400, look: great.def.look, ...(great.def.hot ? { hot: great.def.hot } : {}), try: held ? [] : great.def.try,
       tryWhen: [...(great.def.use.view || great.def.use.every === 1 ? [] : [{ if: [great.def.use.every ? { not: { due: `great.${id}` } } : { flag: `great.${id}` }], try: [] }]), ...(held ? [{ if: [gone], try: great.def.try }] : [])],
     });
     for (let k = 0; k < 3 && !bare; k++) {
@@ -1387,7 +1395,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
   const packs = (sp: SpawnDef): boolean => c.enemies[sp.kind]?.spec.body === 'wolf';
   const first = spawns.find((sp) => sp.kind === 'bear' || packs(sp));
   if (first) for (let k = spawns.length - 1; k >= 0; k--) if (packs(first) ? spawns[k].kind === 'bear' : packs(spawns[k])) spawns.splice(k, 1);
-  const dwellers = spawns.filter((sp) => !c.enemies[sp.kind]?.undead && c.enemies[sp.kind]?.ai !== 'prey');
+  const dwellers = spawns.filter((sp) => (held || !c.enemies[sp.kind]?.undead) && c.enemies[sp.kind]?.ai !== 'prey');
   // Where the ground keeper's den holds bones of its own, the country's other bones keep away from it.
   let remains = false;
   // Whoever keeps it goes home when the winter ends.
@@ -1414,7 +1422,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
     const warn = held?.warn ?? (far && !beasts ? saidAt(ways, X, Y) : ways[Math.floor(drawn * ways.length)]);
     // Further out, some beasts do not wait to be come near. (Never those with a name of their own to be sent after, nor by a sight.)
     const odds = f.marches?.hunts ?? [];
-    const hunts = beasts && !sight && stream(mix(X, Y, f.seed, 523))() < (odds[Math.min(odds.length - 1, bandOf(c, X, Y))] ?? 0);
+    const hunts = beasts && !sight && !held && stream(mix(X, Y, f.seed, 523))() < (odds[Math.min(odds.length - 1, bandOf(c, X, Y))] ?? 0);
     dwellers.forEach((sp, k) => {
       if (hunts) sp.hunts = fitFor(c, X, Y) + KNOWN;
       sp.x = Math.round(Math.max(30, Math.min(290, cx + (k === 0 ? 0 : (k % 2 ? -1 : 1) * (12 + 6 * k)))));
@@ -1440,7 +1448,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
     }
     // A kill is left lying where it was made, to be looked at, whoever is keeping it; and what is
     // left on it can be had, by somebody who has seen off whatever was keeping it.
-    if (beasts && !den && f.text.kill) {
+    if (beasts && !den && !held && f.text.kill) {
       things.push({ id: 'kill', nouns: ['carcass'], x: cx - 4, y: Math.min(170, cy + 8), reach: 34, icon: 'bones', look: f.text.kill });
       if (f.text.killTake) {
         const TAKE = ['take carcass', 'take venison', 'skin carcass', 'chop carcass', 'eat carcass', 'take venison carcass', 'skin', 'chop'];
@@ -1452,7 +1460,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
       }
     }
     // A bear drags home more than deer.
-    if (den && f.text.den) {
+    if (den && !held && f.text.den) {
       remains = true;
       const silver = 10 + level * 4 + Math.floor(kr() * 8);
       things.push({ id: 'remains', nouns: ['bones'], x: cx + 6, y: Math.min(170, cy + 8), reach: 34, icon: 'bones', try: ['search the bones'], look: f.text.den, lookWhen: [{ if: [{ flag: `den.${id}` }], look: f.text.denEmpty ?? f.text.den }], tryWhen: [{ if: [{ flag: `den.${id}` }], try: [] }] });
@@ -1558,7 +1566,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
   // are by day, more of them by night. The living and the dead do not keep company: where
   // something living is, it is alone with whatever comes after dark. On the dead's own road
   // there are no more of them by night than by day: they are always on it.
-  const living = spawns.some((sp) => sp.when !== 'day' && !c.enemies[sp.kind]?.undead);
+  const living = !!held || spawns.some((sp) => sp.when !== 'day' && !c.enemies[sp.kind]?.undead);
   const dark = (count > 0 && !living && !deadRoad) || (empty && still() < 0.3 && !atWall);
   if (might && night?.length && !valley) {
     const abroad = night[tier(night.length)];
@@ -1785,7 +1793,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
   }
 
   // Where the dead walked by day, they are still to be seen once they walk no longer.
-  const walker = spawns.find((sp) => sp.when !== 'night' && c.enemies[sp.kind]?.undead);
+  const walker = held ? undefined : spawns.find((sp) => sp.when !== 'night' && c.enemies[sp.kind]?.undead);
   const rested = !!(walker && c.rest && f.text.deadRest);
   const deadRestSeen = f.text.deadRestSeen && saidAt(f.text.deadRestSeen, X, Y);
   if (walker && rested) {
@@ -1820,7 +1828,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
     return found.length ? (other ? [found[0], other] : [found[0]]) : [];
   })();
   const tells = [...throughs, ...(hold ? [] : gaps.map((w) => ({ way: WAY[w], far: 0, at: [X + STEP[w][0], Y + STEP[w][1]] as [number, number], gate: false })))].map((t) => {
-    const along = `${t.far === 1 ? 'close by ' : t.far >= 4 ? 'a long way ' : ''}to the ${t.way}`;
+    const along = alongTo(t.far, t.way);
     const keeper = t.gate ? null : holdAt(c, t.at[0], t.at[1]);
     const toward = t.gate ? f.text.scarpGate ?? '' : keeper?.far ?? '';
     return {
@@ -1909,7 +1917,7 @@ function compose(c: Content, X: number, Y: number, attempt: number, bare: boolea
     music: valley ? valley.music : peaceful ? f.calm : empty && q ? q.music : f.music,
     mark,
     ...(valley || peaceful ? { haven: true } : {}),
-    ...(hold && out && !hold.cross?.kept ? { holds: { [out]: hold.held }, slips: { [out]: hold.slip } } : {}),
+    ...(hold && out && !hold.cross?.kept ? { holds: { [out]: hold.held }, slips: { [out]: hold.slip }, ...(hold.outrun ? { outrun: { [out]: hold.outrun }, holdHow: hold.how } : {}) } : {}),
     // The prints, last: at the end of a trail they come to whatever was found there.
     look: `${found ? `${look} ${found.fill(saidAt(found.def.seen, X, Y))}` : look}${trailSeen ? ' ' + trailSeen : ''}`,
     ...(lookWhen.length ? { lookWhen: trailSeen ? lookWhen.map((e) => ({ ...e, look: `${e.look} ${trailSeen}` })) : lookWhen } : {}),

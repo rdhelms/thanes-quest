@@ -22,7 +22,8 @@ type For = 'silver' | 'meat';
 
 /** Those who keep the ground here and would leave it for this, if it is all of them, and nothing has been started. */
 function keepers(sim: Sim, what: For): ActorState[] {
-  if (!parseWild(sim.state.room)) return [];
+  // (Out in the country; and beasts, inside whatever they have moved into there.)
+  if (!parseWild(sim.state.room) && !(what === 'meat' && sim.state.room.startsWith('keep_'))) return [];
   const here = sim.rs.actors.filter((a) => a.kind === 'enemy' && a.act !== 'dead' && sim.content.enemies[a.ref]?.ai !== 'prey');
   // One that is only hungry stops for meat whatever it was about.
   if (what === 'meat' && here.length && here.every((a) => sim.content.enemies[a.ref]?.fed)) return here;
@@ -207,6 +208,8 @@ export function leaveLine(sim: Sim, line: string): boolean {
   if (/^(?:pay|bribe|buy off|pay off)\s+(?:the |these |those )?(?:them|him|her|it|men|man|reavers?|bandits?|robbers?|camp|both|all)?(?:\s+(?:off|to\s+.*|silver|money|\w+ silver))?$/.test(l) && wouldLeave(sim, 'silver')) return payOff(sim), true;
   if (/^(?:ask|tell|get|make)\s+(?:the |these |those )?(?:them|him|her|men|man|reavers?|bandits?|robbers?)\s+(?:to\s+)?(?:leave|go|move|clear off|be off)\b/.test(l) && wouldLeave(sim, 'silver')) return payOff(sim, 'ask'), true;
   if (/^(?:throw|toss|give|feed|chuck|leave|drop|offer)\s+(?:(?:them|it|the wol(?:f|ves)|wol(?:f|ves))\s+)?(?:the |some |a |my )?(?:strip of |haunch of )?(?:smoked )?(?:meat|venison|haunch|hare|fish|char|ptarmigan|bird|food)(?:\s+(?:to|at|for|past|near|by)\s+.*)?$/.test(l) && wouldLeave(sim, 'meat')) return lure(sim), true;
+  if (/^(?:how much\b(?!.*\b(?:gold|silver|money|health|mana|food|time|do i|have i)\b)|what(?:'s| is| would be) (?:the|your) price|what (?:would|will) it (?:take|cost)|what do you want|name (?:a|your) price|(?:ask|say|find out) (?:the |their |his |your )?price)/.test(l) && wouldLeave(sim, 'silver')) return payOff(sim, 'ask'), true;
+  if (/^(?:threaten|menace|intimidate|warn|scare)\b/.test(l) && wouldLeave(sim, 'silver')) return sim.say(sim.content.frontier!.text.leave.threat), true;
   // Nobody here, or not in a mood for it.
   if (/^(?:pay|bribe)\b.*\bto (?:leave|go|move|clear off|be off|go away)$/.test(l) && !sim.parser.parse(line).ok) return greatHands.line?.(sim, line, true) || (sim.say(sim.content.frontier!.text.leave.nobody), true);
   return false;

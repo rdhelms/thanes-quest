@@ -74,7 +74,7 @@ export const onKnees = (sim: Sim): ActorState[] => sim.rs.actors.filter((a) => a
 /** What it has in it to do, hurt as it is. */
 const able = (sim: Sim, a: ActorState, t: TemperDef): MoveDef[] => {
   const left = a.hp / (a.ai.max ?? defOf(sim, a).hp);
-  return t.moves.filter((m) => left > (m.over ?? 0) && left <= (m.under ?? Infinity));
+  return t.moves.filter((m) => (!m.over || left > m.over) && left <= (m.under ?? Infinity));
 };
 
 const byOdds = (sim: Sim, list: MoveDef[]): MoveDef => {
@@ -639,10 +639,12 @@ const STANDS: Record<string, string> = {
   pine: 'tree', hungpine: 'tree', greatoak: 'tree', deadtree: 'tree', hangtree: 'tree', boulder: 'boulder', crag: 'rock', stone: 'stone', tallystone: 'stone', dolmen: 'stones', cairn: 'cairn',
   tent: 'tent', bigtent: 'tent', cart: 'cart', sledge: 'sledge', handcart: 'cart', woodpile: 'woodpile', logpile: 'woodpile', haystack: 'haystack', stonewall: 'wall', tower: 'tower', tollhouse: 'wall', pillar: 'pillar', sarcophagus: 'tomb', bookcase: 'bookcase', barrel: 'barrel', caskrack: 'casks', pitprop: 'prop', slagheap: 'slag', loosecolumn: 'column', deepanvil: 'anvil', table: 'table', throne: 'chair', rubble: 'stones',
 };
+const THIN = ['tree', 'stone', 'pillar', 'prop', 'column', 'barrel', 'chair', 'anvil', 'slag'];
 /** What the thing standing at a spot is called, for somebody with their back to it. */
 function standing(sim: Sim, x: number, y: number): string {
   const near = (sim.room.scene.props ?? []).filter((p) => STANDS[p.t]).map((p) => ({ p, d: Math.hypot(p.x - x, (p.y - y) * 2) })).sort((a, b) => a.d - b.d)[0];
-  return near && near.d < 70 ? STANDS[near.p.t] : sim.room.scene.kind === 'outdoor' ? 'rock' : 'wall';
+  // (Something thin is only what it is from right beside it: further off, it is the wall that is meant.)
+  return near && near.d < (THIN.includes(STANDS[near.p.t]) ? 30 : 70) ? STANDS[near.p.t] : sim.room.scene.kind === 'outdoor' ? 'rock' : 'wall';
 }
 
 /** An arrow in a tree: said when it was the player's, or was meant for them. */
@@ -655,12 +657,26 @@ type Cover = { x: number; y: number; what: string } | null;
 /** The last answer, which holds for as long as nobody has moved: it is asked for at every picture drawn. */
 const lastCover = new WeakMap<Sim, { key: string; at: Cover }>();
 
-/** The nearest spot with something solid beside it; from a bow, the nearest with something solid in between. */
+/** How far a spot is from the straight line between two others. */
+function offLine(from: { x: number; y: number }, to: { x: number; y: number }, at: { x: number; y: number }): number {
+  const [dx, dy, ax, ay] = [to.x - from.x, (to.y - from.y) * 2, at.x - from.x, (at.y - from.y) * 2];
+  const k = Math.max(0, Math.min(1, (ax * dx + ay * dy) / (dx * dx + dy * dy || 1)));
+  return Math.hypot(ax - k * dx, ay - k * dy);
+}
+/** Would going there be going to them? Past somebody, or up to them, or nearer to them than now. */
+const intoThem = (sim: Sim, foes: ActorState[], to: { x: number; y: number }): boolean =>
+  foes.some((a) => {
+    const now = off(sim, a);
+    return offLine(sim.p, to, a) < Math.min(36, now - 2) || Math.hypot(a.x - to.x, (a.y - to.y) * 2) < Math.min(48, now - 2);
+  });
+
+/** The nearest spot with something solid beside it, and nobody on the way to it; from a bow, the nearest with something solid in between. */
 function coverSpot(sim: Sim): Cover {
   const p = sim.p;
   const bow = fightOn(sim).find((a) => defOf(sim, a).ai === 'archer');
   const [px, py] = [Math.round(p.x / 4) * 4, Math.round(p.y / 4) * 4];
-  const key = `${sim.state.room} ${px} ${py} ${bow ? Math.round(bow.x / 8) : ''}`;
+  const foes = fightOn(sim);
+  const key = `${sim.state.room} ${px} ${py} ${bow ? Math.round(bow.x / 8) : ''} ${foes.map((a) => `${Math.round(a.x / 8)},${Math.round(a.y / 6)}`).join(' ')}`;
   const last = lastCover.get(sim);
   if (last?.key === key) return last.at;
   const sc = sim.scene();
@@ -670,7 +686,7 @@ function coverSpot(sim: Sim): Cover {
       const d = Math.hypot(x - px, (y - py) * 2);
       if (best && d >= best.d) continue;
       const side = [-12, 12].find((s) => (!bow || Math.sign(bow.x - x) === Math.sign(s)) && solid(sim, x + s, y, sc));
-      if (side && clear(sim, x, y, sc)) best = { x, y, d, side };
+      if (side && clear(sim, x, y, sc) && !intoThem(sim, foes, { x, y })) best = { x, y, d, side };
     }
   const at = best && { x: best.x, y: best.y, what: standing(sim, best.x + best.side, best.y) };
   lastCover.set(sim, { key, at });

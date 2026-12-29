@@ -156,6 +156,7 @@ export const weather: WeatherDef = {
     fogComing: 'The snow is smoking: a mist is rising off it in the hollows.',
     clearing: 'There is a brightness low down under the edge of the cloud.',
     noSigns: 'Nothing in it says anything different is coming.',
+    waitHot: 'You keep close in to where it is warm, and turn the other side to it now and then, and wait. It is hours before the storm blows itself out. The snow never gets as far as the ground here.',
     waitFire: 'You keep the fire fed and your back to the wind, and wait. It is hours before the storm blows itself out, and the fire sees you through it.',
     waitRoof: 'You sit it out under the roof, listening to the wind try the door. Hours later it blows itself out.',
     waitOpen: 'You hunker down with your back to it, and wait. It is a long time before the storm blows itself out, and the cold has had all that time to get in.',

@@ -172,7 +172,19 @@ export function flare(sim: Sim, at?: ThingDef): void {
 /** Is there a fire burning within reach? The player's own, or any the place has. Not while a word holds every flame flat. `low`: one that somebody only just keeps in will do. */
 export function fireNear(sim: Sim, d = FIRE_REACH, low = false): boolean {
   if (Number(sim.state.flags.stilled ?? 0) > sim.state.tick || fireLow(sim)) return false;
-  return sim.scene().flames.some((f) => (low || !f.flat) && sim.within(f.x, f.y, d));
+  return !!hotHere(sim) || sim.scene().flames.some((f) => (low || !f.flat) && sim.within(f.x, f.y, d));
+}
+
+/**
+ * Is the place itself burning, with nobody feeding it: a floor of slag under the ground, a hill with a fire
+ * in it or a star that fell, close to, or ground with red showing in the cracks?
+ */
+export function hotHere(sim: Sim): 'under' | 'thing' | 'ground' | null {
+  const { scene, things } = sim.room;
+  if (scene.kind !== 'outdoor') return scene.layers.some((l) => l.t === 'slagfloor') ? 'under' : null;
+  const great = things?.find((t) => t.hot);
+  if (great && sim.within(great.x, great.y, great.hot!)) return 'thing';
+  return things?.some((t) => t.id === 'cracks') ? 'ground' : null;
 }
 
 // ---------------------------------------------------------------------------------------------
@@ -287,6 +299,8 @@ export function coldThings(sim: Sim): ThingDef[] {
 export function drift(sim: Sim): number {
   const c = sim.content.cold!;
   if (c.spare && all(sim, c.spare)) return 0;
+  // (Warm ground is not a fire: it only gives back what the wind takes.)
+  if (hotHere(sim) === 'ground' && !sim.scene().flames.some((f) => !f.flat && sim.within(f.x, f.y, FIRE_REACH))) return 0;
   if (fireNear(sim)) return c.fire;
   // By a hot spring it is as warm as by a fire.
   const hot = sim.room.things?.find((t) => t.id === 'hotspring');
@@ -302,7 +316,7 @@ export function drift(sim: Sim): number {
 }
 
 /** What stands up high enough to keep the wind off whoever is close under it. */
-const WALLS = ['hall', 'tollhouse', 'tower', 'rootplate', 'gable', 'cleft', 'stack', 'crag', 'bole', 'columns', 'greatfir', 'stonehead', 'iceship', 'ruinfort', 'greatfall'];
+const WALLS = ['hall', 'tollhouse', 'tower', 'rootplate', 'gable', 'cleft', 'stack', 'crag', 'bole', 'columns', 'greatfir', 'stonehead', 'iceship', 'ruinfort', 'logfort', 'gatefort', 'broch', 'greatfall'];
 /** What was last found of it, for each game: where it was looked for, and the answer. Asked every tick. */
 const lee = new WeakMap<Sim, { at: string; is: boolean }>();
 /** Is the player close under a wall, out of the worst of the wind? */

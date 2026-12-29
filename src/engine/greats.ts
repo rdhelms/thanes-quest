@@ -3,7 +3,7 @@
 // which of its country's it is goes turn and turn about, so that the next one is never the same.
 // (greatart.ts draws them.)
 
-import { bandOf, countryAt, edgeOf, onDeadRoad, onlyCountry, homes } from './frontier';
+import { bandOf, countryAt, edgeOf, onDeadRoad, onlyCountry, homes, type Side } from './frontier';
 import { BEYOND, zoneAt } from './marches';
 import { mix } from './noise';
 import type { Behaviour, Sim } from './sim';
@@ -13,6 +13,10 @@ import type { ActorState, Chore, Content, FarHouse, EnemyDef, GreatDef, RoomDef 
 const BLOCK = 7;
 
 export interface Great { id: string; def: GreatDef; name: string; X: number; Y: number }
+/** What is drawn for it: its own kind's picture, or another. */
+export const shapeOf = (g: Great): string => g.def.shape ?? g.id;
+/** One of its kind, by name, with whatever is different about that one. */
+const formed = (def: GreatDef, name: string): GreatDef => (def.forms?.[name] ? { ...def, ...def.forms[name] } : def);
 const cache = new WeakMap<Content, Map<string, Great | null>>();
 
 /** May one stand here: open country with no wall by it, nobody living beside it, and nothing written there already? */
@@ -53,7 +57,8 @@ function dealt(c: Content): Map<string, Great | null> {
       const def = f.greats![id];
       const nth = said.get(id) ?? 0;
       said.set(id, nth + 1);
-      out.set(blockOf(X, Y), { id, def, X, Y, name: def.names[nth % def.names.length] });
+      const name = def.names[nth % def.names.length];
+      out.set(blockOf(X, Y), { id, def: formed(def, name), X, Y, name });
     });
   }
   return out;
@@ -73,7 +78,8 @@ function inBlock(c: Content, bx: number, by: number): Great | null {
   const turn = (of: string[], n: number): string => of[((n % of.length) + of.length) % of.length];
   const id = turn(all, bx + 3 * by);
   const def = c.frontier!.greats![id];
-  const found = at && { id, def, X: at[0], Y: at[1], name: turn(def.afar, bx + 2 * by) };
+  const name = turn(def.afar, bx + 2 * by);
+  const found = at && { id, def: formed(def, name), X: at[0], Y: at[1], name };
   mine.set(k, found);
   return found;
 }
@@ -112,6 +118,9 @@ export const greatHands: {
   /** What an outpost could make of a place (outposts.ts); and is one with a wall to it near enough by that nothing hunts here? */
   room?: (c: Content, X: number, Y: number, def: RoomDef) => RoomDef;
   calm?: (sim: Sim) => boolean;
+  /** Of a place shut on one side (rounds.ts): which of the ways across it come round to what is there, or null if that is not for this to say; and which way the nearest way through the wall is, and how far. */
+  round?: (c: Content, room: string, side: Side, across: Side[]) => Side[] | null;
+  through?: (c: Content, room: string, side: Side) => string | null;
   /** What kind of house stands at a place in the far country (farhuts.ts). */
   house?: (c: Content, X: number, Y: number) => FarHouse | undefined;
   /** The first room under a tower (crypt.ts), or down whatever its country has for one (mouths.ts). */

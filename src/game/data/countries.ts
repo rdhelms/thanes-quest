@@ -112,6 +112,33 @@ export const countries: RegionDef[] = [
   },
 ];
 
+
+// The forts are not all built alike, nor held alike (engine/forts.ts).
+const STOCKADE: Partial<GreatDef> = {
+  shape: 'logfort', opens: 'Somebody has set a ring of whole trees on end here, sharpened them, and called it a fort.',
+  look: 'Logs as thick as you are, with points on them, and a lookout on four legs behind. At one end they have begun to fall over.', far: 'a lookout on legs, over a row of sharp stakes',
+};
+const GATEHOUSE: Partial<GreatDef> = {
+  shape: 'gatefort', opens: 'There was a wall here, a long one, and this was the gate in it. The gate has outlasted the wall.',
+  look: 'Two square towers, shoulder to shoulder, with a black way in between them. One of them still has its top.', far: 'two towers side by side, one shorter than the other',
+};
+const BROCH: Partial<GreatDef> = {
+  shape: 'broch', opens: 'A round tower stands here, as wide as it is tall, put up without mortar by somebody nobody remembers.',
+  look: 'Flat stones, laid dry, thousands of them. Where a side has come down you can see that it is two walls, with a stair going up between.', far: 'a great round drum of stone with a bite out of it',
+};
+const GARRISON: Partial<GreatDef> = {
+  keepers: 'dead',
+  held: {
+    bands: [['watchman'], ['watchman', 'watchbowman'], ['watchman', 'watchbowman'], ['watchman', 'watchbowman']],
+    warn: '"Who comes?" There is no breath with it, in this cold.', left: 'Nobody is on the gate.',
+  },
+  more: [{ on: '^(?:take|get|pull|tear|burn)\\b.*\\b(?:flag|banner)\\b', say: 'It was a flag once. It is mostly the stitching now.' }],
+};
+const DEN: Partial<GreatDef> = {
+  keepers: 'beasts',
+  held: { bands: [['wolf'], ['wolf', 'wolf'], ['wolf', 'wolf'], ['wolf', 'wolf']], warn: 'Something in the gateway gets up. It had been lying with its chin on its paws.', left: 'The gateway is empty. You could go in.' },
+  more: [{ on: '^(?:take|get|pull|tear|burn)\\b.*\\b(?:flag|banner)\\b', say: 'There is a pole. Something has had the flag for a bed.' }],
+};
 export const greats: Record<string, GreatDef> = {
   greatfir: {
     names: ['The Grandfather', "Crow's Ladder", 'The Long Fir', 'The Mast', 'Old Upright', 'The Green Tower'],
@@ -233,13 +260,18 @@ export const greats: Record<string, GreatDef> = {
       after: 'An empty room, a cold hearth, and somebody\'s other boot.',
     },
     more: [{ on: '^(?:take|get|pull|tear|burn)\\b.*\\b(?:flag|banner)\\b', say: 'It is a red blanket on a stick, and it has fleas.' }],
+    forms: {
+      Greywatch: GATEHOUSE, 'Crow Hold': STOCKADE, 'The Shut Gate': STOCKADE, 'Grim Corner': STOCKADE, 'Three Chimneys': BROCH,
+      'Last Muster': { ...GATEHOUSE, ...GARRISON }, 'Stand Fast': { ...GATEHOUSE, ...GARRISON }, 'The Long Watch': { ...GATEHOUSE, ...GARRISON }, 'The Late Relief': GARRISON,
+      'Cold Hearths': { ...BROCH, ...DEN }, 'Half a Roof': DEN, 'Hungry Keep': { ...BROCH, ...DEN },
+    },
   },
   kettle: {
     names: ['The Kettle', 'Old Smoky', 'The Black Cook', 'Hob\'s Chimney', 'The Pot', 'Grumbler', 'The Cauldron'],
     afar: ['The Copper', 'Uncle Soot', 'The Slow Boil', 'The Lid', 'Hot Head', 'Mother Clinker', 'The Porridge Pot', 'Bad Temper', 'The Smoking Hat', 'Simmer'], kind: 'open', nouns: ['firehill', 'mountain', 'barrow', 'tarn'],
     opens: 'The hill here is on fire inside. It smokes at the top, and there is a hot pool at the foot of it.',
     look: 'Black rock, too warm for snow. Now and then it clears its throat.',
-    far: 'a black hill with smoke coming out of it', try: ['bathe in the pool'],
+    hot: 110, far: 'a black hill with smoke coming out of it', try: ['bathe in the pool'],
     use: {
       on: '^(?:bathe|wash|swim|soak|paddle|dip|warm|bath|have a bath|take a bath)\\b|^(?:get|sit|step|climb|go|jump)\\b.*\\b(?:pool|water|bath)\\b', time: 240, every: 1, mends: true, warms: 100, boon: ['warm.until', 19200],
       say: 'You get in by inches, saying things as you go. After a while you stop saying them.',
@@ -258,7 +290,7 @@ export const greats: Record<string, GreatDef> = {
     afar: ['The Long Drop', 'Cinder Egg', 'The Uninvited', 'Sky Iron', 'The Dent', 'Warm Stone', 'Lost Lantern', 'The Thump', 'Moon\'s Tooth', 'The Late Arrival'], kind: 'open', nouns: ['fallenstar', 'sky', 'menhir'],
     opens: 'Something came down out of the sky here, and the ground has not got over it.',
     look: 'A lump of black iron as high as a house, split and still red in the cracks.',
-    far: 'a glow on the ground, like a fire with no smoke to speak of', try: ['chip at the star'],
+    hot: 84, far: 'a glow on the ground, like a fire with no smoke to speak of', try: ['chip at the star'],
     use: {
       on: '^(?:chip|break|chop|hit|strike|take|hack|get|mine|knock|smash|pry|prise|attack|cut)\\b.*\\b(?:star|iron|lump|stone|piece|rock|bit|it)\\b', time: 120, gives: [['stariron', 1]],
       say: 'You hit it, and it rings, and you hit it where it rang. A piece as big as a loaf drops off. You carry it wrapped up, because it is still hot.',

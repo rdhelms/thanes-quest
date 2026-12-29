@@ -5,7 +5,7 @@
 import { threat } from './combat';
 import { warm } from './cold';
 import { countryAt, edgeOf, homes, kindAt, nameAt, wayTo, wildId, type MapCell, type Side } from './frontier';
-import { greatAt, greatHands } from './greats';
+import { greatAt, greatHands, shapeOf } from './greats';
 import { practiseOnce } from './growth';
 import { SIGHT, groundOf, heightAt, inLand, isTop, lies_, partOf, riverAt, sourceOf, standOf, type River } from './land';
 import { mix } from './noise';
@@ -218,7 +218,7 @@ export function spied(c: Content, flags: Record<string, unknown>, cells: Map<str
     const at = k.startsWith('far.') && flags[k] ? inLand(c, k.slice(4)) : null;
     const g = at && greatAt(c, ...at);
     const was = g && cells.get(at.join(','));
-    if (g && (!was?.mark || was.spied)) cells.set(at.join(','), { ...(was ?? { x: at[0], y: at[1], here: false }), name: g.def.far, mark: `great.${g.id}`, spied: true });
+    if (g && (!was?.mark || was.spied)) cells.set(at.join(','), { ...(was ?? { x: at[0], y: at[1], here: false }), name: g.def.far, mark: `great.${shapeOf(g)}`, spied: true });
   }
 }
 

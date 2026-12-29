@@ -49,7 +49,7 @@ describe('the great landmarks', () => {
       expect(kindAt(content, g.X, g.Y), id).toBe(g.def.kind);
       expect(legAt(content, g.X, g.Y), id).toBeNull();
       expect(vaultAt(content, g.X, g.Y), id).toBeFalsy();
-      expect((({ props, when }) => [...props, ...(when ?? []).flatMap((w) => w.props ?? [])])(roomOf(content, id)!.scene).some((p) => p.t === g.id), id).toBe(true);
+      expect((({ props, when }) => [...props, ...(when ?? []).flatMap((w) => w.props ?? [])])(roomOf(content, id)!.scene).some((p) => p.t === (g.def.shape ?? g.id)), id).toBe(true);
     }
     const names = greats.map((g) => g.name);
     expect(new Set(names).size).toBe(names.length);
@@ -109,7 +109,7 @@ describe('the great landmarks', () => {
       if (!sim.state.flags[`far.${wildId(g.X, g.Y)}`]) continue;
       seen++;
       const cell = chart(content, sim.state.flags, sim.state.room).find((q) => q.x === g.X && q.y === g.Y);
-      expect(cell?.mark, g.id).toBe(`great.${g.id}`);
+      expect(cell?.mark, g.id).toBe(`great.${g.def.shape ?? g.id}`);
     }
     expect(seen).toBeGreaterThan(greats.length / 2);
   });

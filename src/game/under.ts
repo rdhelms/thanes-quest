@@ -30,6 +30,7 @@ import '../engine/farfights';
 import '../engine/farhuts';
 import '../engine/sense';
 import '../engine/forts';
+import '../engine/rounds';
 import { forget } from '../engine/frontier';
 import type { Content } from '../engine/types';
 import { below } from './data/below';
@@ -37,6 +38,7 @@ import { deepfar } from './data/deepfar';
 import { farEnemies, farFeats, farTempers } from './data/deepfoes';
 import { depthEnemies, depths, depthTempers, uneasy } from './data/depths';
 import { farther } from './data/farther';
+import { fitting } from './data/fitting';
 import { fortFeats, forts } from './data/forts';
 import { house } from './data/house';
 import { headPrices, jobEnemies, jobFeats, jobFixtures, jobs, jobTempers, jobTidings } from './data/jobs';
@@ -52,6 +54,7 @@ export function dig(content: Content): void {
   // The far country was made without knowing how what stands in it is drawn, or where that can be walked.
   forget(content);
   content.frontier!.home!.inside = { ...house, fixtures: [...house.fixtures, ...jobFixtures] };
+  content.fitting = fitting;
   content.frontier!.posts = outposts;
   content.frontier!.forts = forts;
   content.offers!.push(...outpostOffers);

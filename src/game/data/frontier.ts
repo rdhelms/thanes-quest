@@ -770,6 +770,12 @@ export const frontier: FrontierDef = {
           'You walk through between them. The nearest of them follows you with its eyes, and nothing else of it can. As you come out of the far end of the gap the word lets go of them, and behind you something howls, and is answered. Nothing comes after you. They keep the gap; they do not keep you.',
           'You go up the gap through the middle of the pack while the word holds them, so close that you could put a hand on a grey back. When it lets go you are through, and they are left snapping at the place where you were.',
         ],
+        // Got to with none of them in reach, or none that is any use for the moment.
+        outrun: [
+          'You are into the gap with nothing on your heels but noise, and you do not stop running until it is all behind you. They keep the gap. They do not keep you.',
+          'You go up the gap with your cloak in one hand and your teeth shut. Something snaps, a long way too late. When you look back they are standing in the mouth of it, watching you go.',
+        ],
+        how: 'You could beat them, or throw them enough meat, or stop them for long enough to get clear of them.',
         open: ['Nothing is left alive in the gap. The way through the wall is open.', 'The last of the pack is down, and the gap is open.'],
         far: [
           'Something howls at the foot of it, %s, and is answered.',
@@ -984,6 +990,7 @@ export const frontier: FrontierDef = {
     ],
     scarpGap: 'A gap goes through it to the %s.',
     scarpWay: 'There is a gap through it %s.',
+    scarpRound: ' The nearest way through it is %s.',
     scarpGate: 'Two towers stand in it, %s.',
     scarpLook: 'Grey rock, sheer, glazed with ice where meltwater has run down it and frozen. It runs on out of sight both ways, and you can see no way up it.',
     scarpLookPass: 'Grey rock, sheer, glazed with ice where meltwater has run down it and frozen. It runs on out of sight both ways.',
@@ -1079,6 +1086,7 @@ export const frontier: FrontierDef = {
         ['Then he picks up what he can carry and goes off over the snow, and does not look round.', 'He has done this before: he is packed before you have put your purse away, and gone.', 'Then he is gone, and he has left the pot.', 'He goes off, and a good way out he lifts a hand, not very high.'],
       ),
       nobody: 'There is nobody here who would take silver to go.',
+      threat: 'You say what is going to happen if this place is not empty by dark. It is heard out with some interest. "He did it better," somebody says, "the last one." Silver, now, might be another matter.',
       lured: 'You throw %s out as far as you can, past them. One of them gets up, and has it, and is off with it; and then they are all off after it. They will be back, but not before tomorrow.',
       luredOne: 'You throw %s out as far as you can. The wolf looks at it, and at you, and goes after it, and keeps going with it. It will be back, but not before tomorrow.',
       luredBear: 'You throw %s out as far as you can. The bear looks at it, and at you, and goes after it in its own time, and lies down over it a good way off. It will be back, but not before tomorrow.',

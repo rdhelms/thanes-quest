@@ -26,6 +26,10 @@ const said: PlainLine[] = [
   { like: /^look at (?:the )?(?:sleeping|sleepy|frightened|cold) (?:person|people|man|woman|one|ones|folk)$/, as: 'look at people' },
   { like: /^(?:i )?(?:try to|attempt to|try and) (.+)$/, as: '$1' },
   { like: /^help (?:(?:him|her|them|asgerd|the \w+|to) )*(dig|bury|pull|push|lift|carry|cut|light|mend|stack|build|drag|move|take|hang|sweep|wash|lay|untie|lower)\b(.*)$/, as: '$1$2' },
+  // Getting behind something is hiding, whatever it is; and so is going by on tiptoe.
+  { like: /^(?:hide|crouch|duck|kneel|lie down|get down) (?:down )?(?:behind|under|beneath|among|between|beside|next to) .+$/, if: [CALM], as: 'hide' },
+  // Told to kneel by a pool, and shade their eyes: looking is what it is for.
+  { like: /^(?:kneel|kneel down|bend|bend down|crouch|lie down|shade my eyes)(?:,? and| to)+ (?:look|peer|see|shade my eyes(?: and look)?)\b (.+)$/, as: 'look $1' },
   // How it is done is by the way.
   { like: /^(?:slowly|quietly|carefully|gently|softly|calmly) (.+)$/, as: '$1' },
   { like: /^(.+?),? (?:slowly|quietly|carefully|gently|softly|calmly|one more time|once more)$/, as: '$1' },
@@ -281,6 +285,7 @@ const said: PlainLine[] = [
 
 /** What nothing else had an answer to but a refusal. */
 const instead: PlainLine[] = [
+  { like: /^(?:threaten|menace|intimidate)\b.*$/, as: 'shout' },
   { like: /^(?:throw|lob|toss|shy) (?:a |the |one |another )?snowballs? (?:at|to) .+$/, say: 'You pack one and throw it. It goes wide, and bursts without a sound.' },
   { like: /^tell (?:some |the |my |any )?news$/, if: [{ not: { thing: 'person' } }], say: 'There is nobody here to tell.' },
   { like: /^look for (?:the |a |any )?(?:\w+ )?(?:woman|man|girl|boy|people|person|anybody|anyone|somebody|her|him|them)$/, say: 'You look about you. There is nobody of that sort here.' },

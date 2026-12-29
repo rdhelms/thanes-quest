@@ -17,7 +17,22 @@ export const sense: SenseDef = {
     night: 'You lie down on the warm rock by the pool, and turn over every hour or so, like something on a griddle. In the morning you are whole, and warm through, and a little pink on both sides.',
     day: 'You lie on the warm rock by the pool for an hour, and get up the better for it.',
   },
+  noise: {
+    goes: 'It goes off into the dark, clattering, and every ear in the place goes after it.',
+    again: 'It clatters away down the far end. They go after it again, not quite so fast.',
+    known: 'It clatters away down the far end. An ear or two turns to it. They have heard that one.',
+  },
+  star: {
+    done: 'It will not go red. You wait, and it goes white, and then it is soft all at once, like bread. You lay it along the %s and lift the hammer, and at every blow something small and bright runs up the edge and off the end. When it has cooled there is a pattern in it, like water going over stones.',
+    had: 'You put another lump in, and it sits there, black. Whatever the fire had for it the first time, it has had.',
+    bare: 'It is no use by itself. It wants a weapon in your hand to go into.',
+    anvil: 'It would go white in here, and run away down a crack. It wants an anvil under it, and a hammer over it.',
+  },
   called: [
+    // A rope that somebody has said somebody ought to hang on.
+    { thing: 'bellows', on: '^(?:hang|swing|climb|heave|haul|jump|tug|lean|grab|hold|put (?:my |your )?weight)\\b.*\\brope\\b.*$|^(?:work|pump|squeeze|use) (?:the )?bellows$', as: 'pull the rope', whole: true },
+    // Glass, by the look of it.
+    { thing: 'lie.blackglass', on: '\\b(?:shiny |black |shining |glassy )+(?:thing|stone|rock|glass|lump|object|splinter|shard)\\b|\\bobsidian\\b', as: 'black glass' },
     // Down the lake: the cupboard behind the water, and the stone box in it.
     { thing: 'fall', has: undefined, on: '^(?:reach|put (?:my |your |an |a )?(?:arm|hand)|feel) (?:in|into|inside|behind|through)\\b.*$', as: 'take the treasure', whole: true, unless: 'barrow' },
     { thing: 'fall', on: '^(?:take|get|open|empty|search|look in|look inside|look into) .*\\b(?:cupboard|box|gold|silver|coins|money)$', as: 'take the treasure', whole: true, unless: 'barrow' },

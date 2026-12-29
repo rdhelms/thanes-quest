@@ -2,7 +2,7 @@
 // keys into intent messages. It owns no world state; in a networked game this is the client.
 // Still no DOM here, so tests can drive it.
 
-import { hostile, keeping, postOf, threat, warded } from './combat';
+import { atPeace, hostile, keeping, postOf, threat, warded } from './combat';
 import { bagRows, groundRows, itemActions, loadText, storedRows, storeHere, weighed } from './commands';
 import { wrap } from './font';
 import { hangs, type Cue } from './heard';
@@ -763,7 +763,7 @@ export class Shell {
   get between(): boolean {
     const { sim } = this;
     if (this.modal || this.talkingTo || this.hushed || this.wanted || this.input || this.cameTo !== sim.state.room) return false;
-    if (this.pressed() || !/^(?:walk|idle)$/.test(sim.p.act) || sim.rs.actors.some((a) => threat(sim, a))) return false;
+    if (this.pressed() || !/^(?:walk|idle)$/.test(sim.p.act) || this.watched) return false;
     const quiet = this.uiTick - Math.max(this.closed, this.cameIn);
     if (this.parted === this.closed && this.cameIn < this.closed) return quiet >= PAUSE / 2;
     return quiet >= (this.openRoad || this.settled ? LULL : STILLNESS);
@@ -778,9 +778,18 @@ export class Shell {
     return !this.modal && !this.talkingTo && !this.hushed && !this.wanted;
   }
 
+  /**
+   * Is somebody after the player, or near enough and awake enough that they soon may be? Whoever has
+   * fallen back to their own ground in the middle of a fight has not finished with it.
+   */
+  private get watched(): boolean {
+    const { sim } = this;
+    return sim.rs.actors.some((a) => threat(sim, a) || (a.act !== 'sit' && hostile(sim, a) && !atPeace(sim, a) && Math.hypot(a.x - sim.p.x, (a.y - sim.p.y) * 2) < Math.max(0, a.ai.post) + 50));
+  }
+
   /** The next of what has been earned, for a screen that shows it with a card of its own (`boards`). */
   nextGain(): Gain | undefined {
-    return this.gains.length && this.quiet ? this.gains.shift() : undefined;
+    return this.gains.length && this.quiet && !this.watched ? this.gains.shift() : undefined;
   }
 
   /** The player's renown as the bar over the picture has it. It does not go up in the middle of a scene, either. */

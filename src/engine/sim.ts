@@ -4,13 +4,14 @@
 import { houseIn, houseName, indoorsOf } from './home';
 import { notice } from './tidings';
 import { building } from './build';
-import { ENTER_CALM, hostile, inTheWay, keeping, keepsUp, mend, playerAttack, raiseGuard, swingHit, threat, updateCombat } from './combat';
+import { ENTER_CALM, hostile, inReach, inTheWay, keeping, keepsUp, mend, playerAttack, raiseGuard, swingHit, threat, updateCombat } from './combat';
 import { command } from './commands';
 import { campKey, campParts, canStride, coldThings, numbStep, passCold, updateCold } from './cold';
 import { brokenKey, brokenThings, unbroken } from './matter';
 import { without } from './directions';
 import { toldAt } from './glimpse';
 import { leavingTick, type Leaving } from './leave';
+import { fitted } from './fitting';
 import { thawDrawn, thawScene, thawed, inSeason } from './thaw';
 import { brewEnter, brewLook } from './brew';
 import { makeGiven, makeLook } from './make';
@@ -409,12 +410,11 @@ export class Sim {
   told(text: string, flags = this.state.flags): string {
     return priced(this, thawed(this, toldAt(this.gravely(text), this.state.room, flags)));
   }
-  /** A line that could be said anywhere, and is a joke, as it is said beside the dead. */
+  /** A line that could be said anywhere: as it is said beside the dead, if it is a joke, and otherwise as it is true of the place (fitting.ts). */
   private gravely(text: string): string {
     const g = this.content.grave;
-    if (!g) return text;
-    const as = g.says[text] ?? Object.entries(g.starts).find(([k]) => text.startsWith(k))?.[1];
-    return as && g.when.some((c) => all(this, c)) ? as : text;
+    const as = g?.says[text] ?? Object.entries(g?.starts ?? {}).find(([k]) => text.startsWith(k))?.[1];
+    return as && g!.when.some((c) => all(this, c)) ? as : fitted(this, text);
   }
   /** The hero has spoken with them, at least once. */
   met(id: string): boolean {
@@ -1447,8 +1447,15 @@ export class Sim {
     const why = typeof told === 'string' ? told : told?.find((t) => all(this, t.if))?.text;
     // A wall drawn along that side is its own reason.
     const rock = scene.kind === 'outdoor' && scene.props.some((p) => p.t === 'scarp' && p.v?.includes(side));
-    return (why ?? this.text(rock ? 'noWayRock' : 'noWay', words[side])) + (round.length ? this.text('roundBy', round.map((s) => words[s]).join(' or the ')) : '');
+    return (why ?? this.text(rock ? 'noWayRock' : 'noWay', words[side])) + (round.length ? this.text('roundBy', round.map((s) => words[s]).join(' or the ')) : this.wayThrough(side));
   }
+  private wayThrough(side: Side): string {
+    const near = greatHands.through?.(this.content, this.state.room, side);
+    return near ? (this.content.frontier!.text.scarpRound ?? '').replace('%s', near) : '';
+  }
+
+  /** The held side last walked at, so that why it is shut is told in full once. */
+  private triedHeld = '';
 
   /** Move the player if the ground allows, or into the next room at an edge. */
   private tryStep(dx: number, dy: number): boolean {
@@ -1471,14 +1478,21 @@ export class Sim {
       // is through, and leaves them holding it still.
       const held = this.room.holds?.[side];
       const holders = held ? this.rs.actors.filter((a) => hostile(this, a) && !a.id.startsWith('dyn:')) : [];
-      if (held && holders.some((a) => !((a.ai.frozen ?? 0) > 0))) {
-        if (!(p.cd.held > 0)) {
+      const able = holders.filter((a) => !((a.ai.frozen ?? 0) > 0));
+      const ran = this.room.outrun?.[side];
+      if (held && able.some((a) => !ran || inReach(this, a))) {
+        // In full, and with the world stopped to read it, the first time; in passing, after that.
+        if (ran && this.triedHeld !== this.state.room + side) {
+          this.triedHeld = this.state.room + side;
+          p.cd.held = 80;
+          this.say(`${held}\n\n${this.room.holdHow ?? ''}${this.wayThrough(side)}`);
+        } else if (!(p.cd.held > 0)) {
           p.cd.held = 80;
           this.note(held);
         }
         return false;
       }
-      const slipped = holders.length ? this.room.slips?.[side] : undefined;
+      const slipped = able.length ? ran : holders.length ? this.room.slips?.[side] : undefined;
       const after = this.hunters(to);
       const [fromX, fromY] = [p.x, p.y];
       const from = this.state.room;

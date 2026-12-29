@@ -5,7 +5,7 @@
 // each point, and the light finds the shape of it.
 
 import { Near, NearFbm, clamp, fbm, hash2, vnoise } from './noise';
-import { R } from './palette';
+import { R, isRamp } from './palette';
 import { PROPS } from './props';
 import { PH, PW, Scene, line } from './scene';
 import { SKYLINE } from './still';
@@ -394,23 +394,15 @@ function giantribs(sc: Scene, p: P): void {
   bank(sc, x + 6, y + 3, 78, 9, seed);
 }
 
-/** What is left of a fort: a gate, a length of wall with its teeth out, and one tower open to the sky. */
-function ruinfort(sc: Scene, p: P): void {
-  const { x, y } = p;
-  const seed = p.seed ?? 1;
-  const held = p.v === 'held';
-  sc.blockRect(x - 68, y - 8, x - 9, y);
-  sc.blockRect(x + 13, y - 8, x + 68, y);
-  sc.blockRect(x - 9, y - 12, x + 13, y - 4);
-  if (sc.bare) return;
+/** Cut stone in courses, each a little unlike the next; and a stretch of wall of it, its top broken as it likes. */
+function masonry(sc: Scene, y: number, seed: number) {
   const [grain, bite] = [new NearFbm(seed + 1, 3), new Near(seed + 2)];
-  const course = (px: number, py: number, lit: number): void => {
+  const course = (px: number, py: number, lit: number, foot = y): void => {
     const row = Math.floor(py / 6);
     const col = Math.floor((px + (row & 1 ? 5 : 0) + 3 * hash2(row, 1, seed)) / 11);
     const seam = py % 6 === 0 || Math.floor((px + (row & 1 ? 5 : 0) + 3 * hash2(row, 1, seed)) % 11) === 0;
-    sc.put(px, py, R.rock, lit + (hash2(col, row, seed) - 0.5) * 0.2 + (grain.at(px * 0.2, py * 0.2) - 0.5) * 0.22 - (seam ? 0.2 : 0), y);
+    sc.put(px, py, R.rock, lit + (hash2(col, row, seed) - 0.5) * 0.2 + (grain.at(px * 0.2, py * 0.2) - 0.5) * 0.22 - (seam ? 0.2 : 0), foot);
   };
-  /** A stretch of wall: from x0 to x1, so high, its top broken as it likes. */
   const wall = (x0: number, x1: number, top: (px: number) => number, lit: (px: number) => number): void => {
     for (let px = Math.floor(x0); px <= x1; px++) {
       const t = top(px);
@@ -420,18 +412,51 @@ function ruinfort(sc: Scene, p: P): void {
       }
     }
   };
-  const tooth = (px: number): number => (((Math.floor(px) % 12) + 12) % 12 < 7 ? 6 : 0);
-  // The far wall, seen over the near one through the break.
-  for (let px = x + 8; px < x + 58; px++) for (let py = Math.floor(y - 47 - 6 * bite.at(px * 0.1, 2)); py < y - 14; py++) sc.put(px, py, R.rock, 0.62 + (grain.at(px * 0.2, py * 0.2) - 0.5) * 0.2 - (py % 6 ? 0 : 0.1), y - 1);
-  wall(x + 12, x + 68, (px) => 44 * clamp(1.02 - ((px - x - 12) / 56) * 0.85) + 9 * (bite.at(px * 0.13, 3) - 0.5) + (px < x + 26 ? tooth(px) : 0), () => 0.4);
-  // The gatehouse, with the way in black under its arch.
-  wall(x - 20, x + 20, (px) => 56 + tooth(px + 4) - (px > x + 9 ? 7 * bite.at(px * 0.3, 5) : 0), (px) => (px < x - 12 ? 0.58 : 0.44));
+  return { grain, bite, course, wall };
+}
+/** The way in, black under a round arch, and one leaf of the gate hanging in it. */
+function gateway(sc: Scene, x: number, y: number, ramp = R.rock): void {
   for (let up = 0; up < 33; up++) {
     const half = up < 21 ? 10 : Math.sqrt(Math.max(0, 100 - (up - 21) ** 2 * 0.75));
-    for (let dx = -half - 2.4; dx <= half + 2.4; dx++) sc.put(x + 2 + dx, y - up, Math.abs(dx) > half ? R.rock : R.ink, Math.abs(dx) > half ? 0.72 - 0.02 * up + (dx > 0 ? -0.24 : 0) : 0, y);
+    for (let dx = -half - 2.4; dx <= half + 2.4; dx++) sc.put(x + 2 + dx, y - up, Math.abs(dx) > half ? ramp : R.ink, Math.abs(dx) > half ? 0.72 - 0.02 * up + (dx > 0 ? -0.24 : 0) : 0, y);
   }
-  // One leaf of the gate, hanging.
   for (let up = 1; up < 24; up++) for (let k = 0; k < 7; k++) sc.put(x - 7 + k - up * 0.06, y - up - k * 0.3, up === 6 || up === 18 ? R.metal : R.wood, up === 6 || up === 18 ? 0.3 : 0.42 - (k % 3 ? 0 : 0.2), y);
+}
+/** What flies over a place, if anybody has it: from the top of a wall, on a pole. */
+function colours(sc: Scene, p: P, x: number, from: number, y: number): void {
+  if (p.v !== 'held') return;
+  const ramp = p.ramp && isRamp(p.ramp) ? R[p.ramp] : R.red;
+  line(sc, x, from, x, from - 34, R.wood, 0.3, y, 1.8);
+  for (let k = 0; k < 20; k++) for (let d = 0; d < 12 - (k > 13 ? (k - 13) * 1.2 : 0); d++) if (ramp === R.red || hash2(k, d, 5) > (k - 8) / 22) sc.put(x + 1 + k, from - 33 + d + Math.sin(k * 0.5) * 1.6, ramp, 0.42 + 0.3 * Math.sin(k * 0.5 + 1) - (d > 9 ? 0.2 : 0), y);
+}
+/** Where a wall has come down, at the low end of it. */
+function rubble(sc: Scene, x: number, y: number, seed: number): void {
+  for (let k = 0; k < 9; k++) {
+    const [bx, r] = [x + 20 + k * 6.4, 2 + 4 * hash2(k, 7, seed)];
+    for (let dy = -r; dy <= 0; dy++) for (let dx = -r; dx <= r; dx++) sc.put(bx + dx, y + 3 + dy + 2 * hash2(k, 8, seed), dy < -r + 1.6 ? R.snow : R.rock, dy < -r + 1.6 ? 0.95 : dx < 0 ? 0.52 : 0.3, y + 3);
+  }
+}
+/** What stands in the way in any of them: all of it but the gate. */
+function fortBlocks(sc: Scene, x: number, y: number): void {
+  sc.blockRect(x - 68, y - 8, x - 9, y);
+  sc.blockRect(x + 13, y - 8, x + 68, y);
+  sc.blockRect(x - 9, y - 12, x + 13, y - 4);
+}
+const teeth = (px: number): number => (((Math.floor(px) % 12) + 12) % 12 < 7 ? 6 : 0);
+
+/** What is left of a fort: a gate, a length of wall with its teeth out, and one tower open to the sky. */
+function ruinfort(sc: Scene, p: P): void {
+  const { x, y } = p;
+  const seed = p.seed ?? 1;
+  fortBlocks(sc, x, y);
+  if (sc.bare) return;
+  const { grain, bite, course, wall } = masonry(sc, y, seed);
+  // The far wall, seen over the near one through the break.
+  for (let px = x + 8; px < x + 58; px++) for (let py = Math.floor(y - 47 - 6 * bite.at(px * 0.1, 2)); py < y - 14; py++) sc.put(px, py, R.rock, 0.62 + (grain.at(px * 0.2, py * 0.2) - 0.5) * 0.2 - (py % 6 ? 0 : 0.1), y - 1);
+  wall(x + 12, x + 68, (px) => 44 * clamp(1.02 - ((px - x - 12) / 56) * 0.85) + 9 * (bite.at(px * 0.13, 3) - 0.5) + (px < x + 26 ? teeth(px) : 0), () => 0.4);
+  // The gatehouse, with the way in black under its arch.
+  wall(x - 20, x + 20, (px) => 56 + teeth(px + 4) - (px > x + 9 ? 7 * bite.at(px * 0.3, 5) : 0), (px) => (px < x - 12 ? 0.58 : 0.44));
+  gateway(sc, x, y);
   // The tower: round, its top fallen in, a window or two.
   for (let px = x - 68; px <= x - 20; px++) {
     const u = (px - x + 44) / 24;
@@ -447,16 +472,161 @@ function ruinfort(sc: Scene, p: P): void {
   }
   for (const [wx, up] of [[-48, 72], [-39, 40]]) for (let k = 0; k < 11; k++) for (let dx = 0; dx < 3; dx++) sc.put(x + wx + dx, y - up + k, R.ink, 0, y);
   line(sc, x - 49, y - 62, x - 44, y - 62, R.snow, 0.98, y, 1.4);
-  // What flies over it now, if anybody has it.
-  if (held) {
-    line(sc, x + 12, y - 58, x + 12, y - 92, R.wood, 0.3, y, 1.8);
-    for (let k = 0; k < 20; k++) for (let d = 0; d < 12 - (k > 13 ? (k - 13) * 1.2 : 0); d++) sc.put(x + 13 + k, y - 91 + d + Math.sin(k * 0.5) * 1.6, R.red, 0.42 + 0.3 * Math.sin(k * 0.5 + 1) - (d > 9 ? 0.2 : 0), y);
-  }
-  for (let k = 0; k < 9; k++) {
-    const [bx, r] = [x + 20 + k * 6.4, 2 + 4 * hash2(k, 7, seed)];
-    for (let dy = -r; dy <= 0; dy++) for (let dx = -r; dx <= r; dx++) sc.put(bx + dx, y + 3 + dy + 2 * hash2(k, 8, seed), dy < -r + 1.6 ? R.snow : R.rock, dy < -r + 1.6 ? 0.95 : dx < 0 ? 0.52 : 0.3, y + 3);
-  }
+  colours(sc, p, x + 12, y - 58, y);
+  rubble(sc, x, y, seed);
   bank(sc, x - 46, y + 2, 34, 8, seed);
+}
+
+/** A stockade: whole trees set on end and sharpened, a lookout on legs behind them, and a gap where some have rotted through. */
+function logfort(sc: Scene, p: P): void {
+  const { x, y } = p;
+  const seed = p.seed ?? 1;
+  fortBlocks(sc, x, y);
+  if (sc.bare) return;
+  const bark = new NearFbm(seed + 1, 3);
+  /** One trunk, on end: its foot, how tall, how thick, and how far it leans over at the top. */
+  const trunk = (cx: number, foot: number, tall: number, w: number, lean = 0, dim = 0): void => {
+    for (let up = 0; up <= tall; up++) {
+      const point = Math.max(0, up - (tall - w * 1.9)) / (w * 1.9);
+      const half = (w / 2) * (1 - point * 0.92);
+      const mid = cx + lean * (up / tall) ** 2;
+      for (let dx = Math.floor(-half); dx <= half; dx++) {
+        const u = dx / Math.max(1, w / 2);
+        const cut = point > 0;
+        if (cut && up > tall - 3.5 && u < 0.4) sc.put(mid + dx, foot - up, R.snow, 0.97 - dim, foot);
+        else sc.put(mid + dx, foot - up, cut ? R.cream : R.wood, (cut ? 0.42 : 0.4) - 0.2 * u - dim + (bark.at((mid + dx) * 0.5, up * 0.07) - 0.5) * 0.34, foot);
+      }
+    }
+  };
+  // The lookout, on four legs: a floor, a rail, and a roof of boughs with the snow on it.
+  const [tx, ty] = [x - 44, y - 6];
+  for (const [dx, d] of [[-15, 0.14], [13, 0.18], [-19, 0], [17, 0.06]]) line(sc, tx + dx, ty, tx + dx * 0.72, ty - 70, R.wood, 0.42 - d, ty, 3);
+  line(sc, tx - 16, ty - 40, tx + 12, ty - 62, R.wood, 0.3, ty, 1.8), line(sc, tx + 15, ty - 40, tx - 12, ty - 62, R.wood, 0.36, ty, 1.8);
+  for (let dx = -20; dx <= 20; dx++) for (let k = 0; k < 5; k++) sc.put(tx + dx, ty - 70 + k, R.wood, k ? 0.34 - 0.004 * dx : 0.62, ty);
+  for (let dx = -18; dx <= 18; dx++) for (let k = 0; k < 14; k++) if (dx % 5 < 4 || k < 2) sc.put(tx + dx, ty - 84 + k, R.wood, (k < 2 ? 0.6 : 0.44) - 0.005 * dx - (k === 2 ? 0.2 : 0), ty);
+  for (let dx = -14; dx <= 14; dx += 28) line(sc, tx + dx, ty - 84, tx + dx, ty - 98, R.wood, 0.36, ty, 2.2);
+  for (let k = 0; k < 15; k++) {
+    const half = 25 * (1 - k / 15.5);
+    for (let dx = -half; dx <= half; dx++) sc.put(tx + dx, ty - 96 - k, k > 2 && dx < half * 0.6 ? R.snow : R.wood, k > 2 && dx < half * 0.6 ? 0.96 - 0.12 * (dx / 25) : 0.24, ty);
+  }
+  // The far side of it, over the near one, and then the near one, left and right of the gate.
+  for (let k = 0; k < 15; k++) trunk(x - 60 + k * 8.2, y - 9, 40 + 7 * hash2(k, 4, seed), 7.4, 0, 0.16);
+  for (let k = 0; k < 8; k++) trunk(x - 65 + k * 6.9, y, 46 + 9 * hash2(k, 1, seed), 7.6, 3 * (hash2(k, 2, seed) - 0.5));
+  for (let k = 0; k < 8; k++) {
+    // Down at that end they have gone at the foot, and lie as they fell.
+    const gone = k > 4;
+    trunk(x + 19 + k * 6.9, y, gone ? 26 - (k - 5) * 9 : 45 + 9 * hash2(k, 3, seed), 7.6, gone ? 5 + k : 2 * (hash2(k, 5, seed) - 0.5));
+  }
+  for (const [ax, ay, bx, by] of [[42, 1, 74, -6], [47, 4, 70, 3]]) {
+    line(sc, x + ax, y + ay, x + bx, y + by, R.wood, 0.34, y + 4, 6);
+    line(sc, x + ax, y + ay - 3, x + bx, y + by - 3, R.snow, 0.94, y + 4, 2);
+  }
+  // Two rails along it; and the gate, between two trunks bigger than the rest, with a skull over it.
+  for (const up of [15, 34]) for (let px = x - 68; px < x + 48; px++) if (px < x - 11 || px > x + 15) for (let k = 0; k < 3; k++) sc.put(px, y - up + k, R.wood, k ? 0.2 : 0.56, y);
+  for (let up = 0; up < 36; up++) for (let dx = -10; dx <= 10; dx++) sc.put(x + 2 + dx, y - up, R.ink, 0, y);
+  for (let up = 1; up < 30; up++) for (let k = 0; k < 8; k++) sc.put(x - 7 + k - up * 0.05, y - up - k * 0.3, R.wood, up % 12 < 2 ? 0.24 : 0.46 - (k % 3 ? 0 : 0.2), y);
+  trunk(x - 11, y, 62, 9.5), trunk(x + 15, y, 60, 9.5);
+  for (let dx = -20; dx <= 24; dx++) for (let k = 0; k < 7; k++) sc.put(x + dx, y - 43 + k - dx * 0.03, k < 2 ? R.snow : R.wood, k < 2 ? 0.96 : 0.46 - 0.05 * k, y);
+  for (let k = 0; k < 9; k++) for (let dx = -4 + k * 0.28; dx <= 4 - k * 0.28; dx++) sc.put(x + 2 + dx, y - 34 + k, Math.abs(Math.abs(dx) - 2) < 0.9 && k > 1 && k < 4 ? R.ink : R.cream, Math.abs(Math.abs(dx) - 2) < 0.9 && k > 1 && k < 4 ? 0 : 0.86 - 0.04 * dx, y);
+  for (const s of [-1, 1]) for (let t = 0; t < 1; t += 0.05) sc.put(x + 2 + s * (4 + 9 * t), y - 33 - 8 * t * t + 2 * t, R.cream, 0.74, y), sc.put(x + 2 + s * (4 + 9 * t), y - 32 - 8 * t * t + 2 * t, R.cream, 0.5, y);
+  colours(sc, p, x + 15, y - 58, y);
+  bank(sc, x - 40, y + 2, 32, 7, seed), bank(sc, x + 40, y + 2, 22, 5, seed + 1);
+}
+
+/** A gatehouse, and hardly anything but: two square towers shoulder to shoulder with a way between them, and the wall they were the end of. */
+function gatefort(sc: Scene, p: P): void {
+  const { x, y } = p;
+  const seed = p.seed ?? 1;
+  fortBlocks(sc, x, y);
+  if (sc.bare) return;
+  const { bite, course, wall } = masonry(sc, y, seed);
+  // The wall, going off from each side of it, lower the further it goes.
+  wall(x + 38, x + 70, (px) => 40 * clamp(1 - ((px - x - 36) / 34) * 0.86) + 7 * (bite.at(px * 0.15, 3) - 0.5), () => 0.38);
+  wall(x - 74, x - 34, (px) => 30 + 8 * bite.at(px * 0.11, 4) + (px > x - 58 ? teeth(px) : -6), () => 0.5);
+  // Between the towers, set back, a bridge with a row of slots in it, and the gate below.
+  wall(x - 14, x + 18, (px) => 64 + teeth(px + 2), () => 0.34);
+  for (let k = 0; k < 4; k++) for (let up = 0; up < 9; up++) sc.put(x - 8 + k * 7, y - 46 - up, R.ink, 0, y);
+  for (let px = x - 13; px <= x + 17; px++) for (let k = 0; k < 6; k++) sc.put(px, y - 58 + k * 0.4, R.rock, k ? 0.1 : 0.6, y);
+  gateway(sc, x, y);
+  // One of them has kept its top, and stands out over its own wall on a row of stone brackets. The other has not.
+  const tower = (x0: number, x1: number, tall: number, whole: boolean): void => {
+    const side = x1 - 8;
+    for (let px = x0; px <= x1; px++) {
+      const lit = px > side ? 0.2 : 0.56 - 0.1 * ((px - x0) / (x1 - x0));
+      const top = whole ? tall : tall - 26 * clamp((px - x0) / (x1 - x0)) ** 1.6 - 8 * bite.at(px * 0.22, 9);
+      for (let py = Math.floor(y - top); py <= y; py++) {
+        if (!whole && py - (y - top) < 2.5) sc.put(px, py, R.snow, lit > 0.3 ? 0.97 : 0.66, y);
+        else course(px, py, lit);
+      }
+    }
+    for (const up of [30, 62]) for (let k = 0; k < 12; k++) for (let dx = 0; dx < 3; dx++) sc.put((x0 + side) / 2 + dx - 1, y - up - k, R.ink, 0, y);
+    line(sc, (x0 + side) / 2 - 3, y - 28, (x0 + side) / 2 + 4, y - 28, R.snow, 0.98, y, 1.4), line(sc, (x0 + side) / 2 - 3, y - 60, (x0 + side) / 2 + 4, y - 60, R.snow, 0.98, y, 1.4);
+    if (!whole) return;
+    for (let px = x0 - 4; px <= x1 + 4; px++) {
+      const lit = px > side + 2 ? 0.22 : 0.6;
+      const up = tall + 12 + teeth(px + 1) * 1.3;
+      for (let k = 0; k <= up - tall + 4; k++) sc.put(px, y - up + k, k < 2 ? R.snow : R.rock, k < 2 ? (lit > 0.3 ? 0.97 : 0.68) : lit + (hash2(px >> 3, (k + 40) >> 2, seed) - 0.5) * 0.18, y);
+      if (((px - x0 + 40) % 8) < 4) for (let k = 0; k < 6; k++) sc.put(px, y - tall + 4 + k, R.rock, 0.42 - 0.05 * k, y);
+      else for (let k = 0; k < 5; k++) sc.put(px, y - tall + 4 + k, R.rock, 0.06, y);
+    }
+  };
+  tower(x - 44, x - 13, 84, true);
+  tower(x + 17, x + 46, 78, false);
+  colours(sc, p, x + 2, y - 66, y);
+  rubble(sc, x + 6, y, seed);
+  bank(sc, x - 56, y + 2, 26, 8, seed);
+}
+
+/** A round house of dry stone as big as a hill, two walls thick with a stair going up between them, and a bite out of one side. */
+function broch(sc: Scene, p: P): void {
+  const { x, y } = p;
+  const seed = p.seed ?? 1;
+  fortBlocks(sc, x, y);
+  if (sc.bare) return;
+  const [grain, bite] = [new NearFbm(seed + 1, 3), new Near(seed + 2)];
+  const cx = x - 8;
+  /** How far out the wall stands at a height, and how high it goes: down in steps on the side where it has fallen. */
+  const half = (up: number): number => 58 - 0.2 * up + 0.0008 * up * up;
+  const top = (u: number): number => (u < 0.12 ? 88 + 4 * bite.at(u * 9, 1) : 88 - 74 * clamp((u - 0.12) / 0.8) ** 0.8 + 8 * (bite.at(u * 12, 2) - 0.5));
+  const slab = (px: number, py: number, u: number, lit: number): void => {
+    // Flat stones with no mortar: thin, long, and no two courses the same.
+    const row = Math.floor((py + 2 * u * u) / 4);
+    const long = 8 + 7 * hash2(row, 3, seed);
+    const along = (Math.asin(clamp(u * 0.5 + 0.5) * 2 - 1) * 58 + 200 + 9 * hash2(row, 4, seed)) / long;
+    const seam = Math.floor(py + 2 * u * u) % 4 === 0 || along % 1 < 0.1;
+    sc.put(px, py, R.rock, lit + (hash2(Math.floor(along), row, seed) - 0.5) * 0.24 + (grain.at(px * 0.2, py * 0.2) - 0.5) * 0.2 - (seam ? 0.17 : 0), y);
+  };
+  // The inside of the far wall, seen where the near one is down: ledges, and the dark ways between the two skins of it.
+  for (let px = Math.floor(cx - 4); px <= cx + 50; px++) {
+    const u = (px - cx) / 52;
+    const t = 82 - 30 * clamp(u) ** 2 - 5 * bite.at(px * 0.2, 5);
+    for (let py = Math.floor(y - t); py < y - 6; py++) {
+      const up = y - py;
+      const ledge = up % 22 < 3;
+      const hole = up % 22 > 7 && up % 22 < 16 && (px - Math.floor(cx)) % 17 > 10;
+      if (py - (y - t) < 2) sc.put(px, py, R.snow, 0.8, y - 2);
+      else if (hole) sc.put(px, py, R.ink, 0.02, y - 2);
+      else sc.put(px, py, R.rock, (ledge ? 0.5 : 0.24) + 0.12 * u + (hash2(px >> 3, py >> 2, seed) - 0.5) * 0.12, y - 2);
+    }
+  }
+  for (let px = Math.floor(cx - 60); px <= cx + 60; px++) for (let py = Math.floor(y - 96); py <= y; py++) {
+    const up = y - py;
+    const u = (px - cx) / half(up);
+    if (Math.abs(u) > 1 || up > top(u)) continue;
+    const lit = 0.62 - 0.4 * u - 0.12 * u * u;
+    if (top(u) - up < 2.6) sc.put(px, py, R.snow, u < 0.4 ? 0.98 : 0.7, y);
+    // Broken through on the slant, both skins of it show, with a gap to walk in between.
+    else if (u > 0.14 && top(u) - up < 10) sc.put(px, py, top(u) - up > 4.5 && top(u) - up < 7.5 ? R.ink : R.rock, top(u) - up > 4.5 && top(u) - up < 7.5 ? 0.04 : 0.66 - 0.3 * u, y);
+    else slab(px, py, u, lit);
+  }
+  // Three slots, going round it as the stair does. The way in is low, under one long stone.
+  for (const [dx, up] of [[-38, 34], [-24, 52], [-6, 68]]) for (let k = 0; k < 8; k++) for (let d = 0; d < 3; d++) sc.put(cx + dx + d, y - up - k, R.ink, 0, y);
+  for (let up = 0; up < 27; up++) for (let dx = -10; dx <= 10; dx++) sc.put(x + 2 + dx * (1 - up * 0.008), y - up, R.ink, 0, y);
+  for (let up = 0; up < 27; up++) for (const s of [-1, 1]) for (let k = 0; k < 3; k++) sc.put(x + 2 + s * (10 + k - up * 0.08), y - up, R.rock, (s < 0 ? 0.74 : 0.36) - (up % 7 === 0 ? 0.25 : 0), y);
+  for (let dx = -17; dx <= 17; dx++) for (let k = 0; k < 9 - Math.abs(dx) * 0.2; k++) sc.put(x + 2 + dx, y - 34 + k + Math.abs(dx) * 0.12, k < 2 ? R.snow : R.rock, k < 2 ? 0.98 : 0.66 - 0.05 * k - 0.006 * dx, y);
+  colours(sc, p, cx - 14, y - 88, y);
+  rubble(sc, x + 4, y, seed);
+  bank(sc, x - 44, y + 2, 30, 9, seed);
 }
 
 /** A hill that smokes, black where nothing lies on it, with a hot pool at its foot. */
@@ -588,7 +758,7 @@ const back = (draw: (sc: Scene, p: P) => void, rx: number, dx = 12): (typeof PRO
 
 Object.assign(PROPS, {
   greatfir: back(greatfir, 46), stonehead: back(stonehead, 62), greatfall: back(greatfall, 74, 6), iceship: back(iceship, 74, 4), rockarch: back(rockarch, 0),
-  giantribs: back(giantribs, 74, 14), ruinfort: back(ruinfort, 74), kettle: back(kettle, 0), fallenstar: back(fallenstar, 0), glassspires: back(glassspires, 62, 14),
+  giantribs: back(giantribs, 74, 14), ruinfort: back(ruinfort, 74), logfort: back(logfort, 74), gatefort: back(gatefort, 74), broch: back(broch, 70), kettle: back(kettle, 0), fallenstar: back(fallenstar, 0), glassspires: back(glassspires, 62, 14),
 } satisfies typeof PROPS);
 
 // ---------------------------------------------------------------------------------------------
@@ -647,6 +817,31 @@ Object.assign(SKYLINE, {
     // The tower, its top broken off on the slant; and the wall going down from it, with the gate.
     for (let dx = -t; dx <= t; dx++) for (let k = 0; k <= h * (0.94 - 0.2 * ((dx + t) / (2 * t))) + (dx & 1 ? 1 : 0); k++) if (!(dx === 0 && k > h * 0.6 && k < h * 0.7)) put(x + dx - Math.round(h * 0.4), y - k);
     for (let dx = 0; dx <= h; dx++) for (let k = 0; k <= h * (0.42 - 0.3 * (dx / h)) - (dx % 4 < 2 ? 0 : 1.5); k++) if (Math.abs(dx - h * 0.4) > h * 0.07 || k > h * 0.2) put(Math.round(x - h * 0.4 + t + dx), y - k);
+  },
+  logfort: (put, x, y, d) => {
+    const h = size(22, d);
+    // A lookout on its legs, with a hat of snow, over a row of points.
+    for (let k = 0; k <= h; k++) for (const s of [-1, 1]) put(Math.round(x - h * 0.45 + s * h * 0.13 * (1.3 - 0.4 * (k / h))), y - k);
+    for (let dx = -Math.round(h * 0.2); dx <= h * 0.2; dx++) for (let k = 0; k <= h * 0.2; k++) put(x - Math.round(h * 0.45) + dx, y - Math.round(h * 0.7) - k);
+    shape(put, x - Math.round(h * 0.45), y - h, Math.round(h * 0.2), (u) => h * 0.27 * (1 - u));
+    for (let dx = -Math.round(h * 0.75); dx <= h * 0.75; dx++) for (let k = 0; k <= h * 0.34 - (dx & 1 ? 1 : 0) - (dx > h * 0.5 ? (dx - h * 0.5) * 0.8 : 0); k++) put(x + dx, y - k);
+  },
+  gatefort: (put, x, y, d) => {
+    const h = size(24, d);
+    const w = Math.max(1, Math.round(h * 0.16));
+    // Two towers, one of them short; and a hole between with the sky in the top of it.
+    for (let k = 0; k <= h; k++) for (let dx = -w; dx <= w; dx++) {
+      put(x - Math.round(h * 0.34) + dx, y - k);
+      if (k <= h * 0.8 - (dx + w) * 0.7) put(x + Math.round(h * 0.34) + dx, y - k);
+    }
+    for (let dx = -w - 1; dx <= w + 1; dx++) for (let k = 0; k < Math.max(1, h * 0.1); k++) put(x - Math.round(h * 0.34) + dx, y - h - k);
+    for (let dx = -Math.round(h * 0.34); dx <= h * 0.34; dx++) for (let k = Math.round(h * 0.3); k <= h * 0.58; k++) put(x + dx, y - k);
+    for (let dx = Math.round(h * 0.34); dx <= h * 0.95; dx++) for (let k = 0; k <= h * (0.4 - 0.3 * (dx / h)); k++) put(x + dx, y - k);
+  },
+  broch: (put, x, y, d) => {
+    const h = size(21, d);
+    // A drum, narrower toward the top, with one shoulder gone.
+    for (let k = 0; k <= h; k++) for (let dx = Math.round(-h * (0.62 - 0.12 * (k / h))); dx <= h * (0.62 - 0.12 * (k / h)); dx++) if (dx < h * 0.1 || k < h * (1 - 1.1 * (dx / h - 0.1))) put(x + dx, y - k);
   },
   kettle: (put, x, y, d) => {
     const h = size(20, d);

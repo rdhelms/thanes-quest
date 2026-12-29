@@ -19,6 +19,7 @@ import { featsPage, fresh, goalsPage, look, renown, rewardLine } from './goals';
 import { all, fire, questKey, might, reach, run, speak, test } from './rules';
 import { leaveLine } from './leave';
 import { plainly } from './plainly';
+import { fitted } from './fitting';
 import { thawed } from './thaw';
 import { fightLine, givenUp } from './foes';
 import { tradeLine } from './price';
@@ -1996,7 +1997,7 @@ function refused(sim: Sim): RegExp[] {
 function among(sim: Sim, lines: RegExp[], said: string): boolean {
   if (lines.some((r) => r.test(said))) return true;
   const { fallbacks, rules } = sim.content;
-  return [...fallbacks, ...rules.flatMap((r) => (catchAll(r) && !r.if ? r.do.flatMap((e) => ('say' in e && typeof e.say === 'string' ? [e.say] : [])) : []))].some((t) => thawed(sim, t) === said && lines.some((r) => r.test(t)));
+  return [...fallbacks, ...rules.flatMap((r) => (catchAll(r) && !r.if ? r.do.flatMap((e) => ('say' in e && typeof e.say === 'string' ? [e.say] : [])) : []))].some((t) => thawed(sim, fitted(sim, t)) === said && lines.some((r) => r.test(t)));
 }
 
 /** What the place says instead of a stock answer to a line tried in it, if it has words of its own. */

@@ -1320,35 +1320,6 @@ function wall(sc: Scene, p: P): void {
   sc.blockRect(x - w / 2, y - 4, x + w / 2 + 1, y + 1);
 }
 
-/** A wall of blue ice. With v: 'open', a doorway stands in its foot, edged with light. */
-function icegate(sc: Scene, p: P): void {
-  const { x, y } = p;
-  const w = p.w ?? 100;
-  const h = p.h ?? 74;
-  const seed = p.seed ?? 1;
-  const hw = w / 2;
-  for (let px = Math.floor(x - hw); px <= x + hw; px++) {
-    const nx = (px - x) / hw;
-    const top = y - h * (0.78 + 0.22 * vnoise(px * 0.07, 1, seed)) * (1 - 0.3 * nx * nx);
-    for (let py = Math.floor(top); py < y; py++) {
-      const d = py - top;
-      const streak = vnoise(px * 0.3, py * 0.035, seed + 1);
-      const deep = fbm(px * 0.05, py * 0.05, seed + 2, 3);
-      if (d < 2.2) sc.put(px, py, R.snow, nx < 0.2 ? 0.98 : 0.7, y);
-      else sc.put(px, py, R.ice, 0.5 + 0.34 * streak - 0.22 * nx + 0.2 * (deep - 0.5) - (py > y - 4 ? 0.12 : 0), y);
-    }
-  }
-  if (p.v === 'open') {
-    for (let py = y - 34; py < y; py++)
-      for (let px = x - 11; px <= x + 11; px++) {
-        const a = py < y - 23 ? Math.hypot(px - x, py - (y - 23)) : Math.abs(px - x);
-        if (a < 9) sc.put(px, py, R.ink, 0, y);
-        else if (a < 11) sc.put(px, py, R.glow, 0.9, y);
-      }
-  } else glyph(sc, x, y - 22, 'c', 2.2, R.water, 0.5, y);
-  sc.blockRect(x - hw, y - 5, x + hw + 1, y + 2);
-}
-
 /**
  * The wall of a march: a ridge of sheer rock all along one side of the picture (v: 'n', 's', 'e'
  * or 'w'), too steep to climb. Where there is a pass, w is the width of the gap through it, at
@@ -1475,7 +1446,6 @@ Object.assign(PROPS, {
   banner: draw(banner),
   treasure: draw(treasure),
   rune: draw(rune),
-  icegate: { draw: icegate, shadow: (sc: Scene, p: P, def: { kind: string }): void => void (def.kind === 'outdoor' && sc.shadowEllipse(p.x + 10, p.y + 2, (p.w ?? 100) * 0.56, 5)) },
   deadtree: shaded(deadtree, 6, 10, 2.5),
   greatoak: draw(greatoak),
   bell: shaded(bell, 8, 22, 3.5),

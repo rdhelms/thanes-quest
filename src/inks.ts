@@ -714,6 +714,37 @@ function place(g: Ctx, s: Spot, a: Atlas, put: (y: number, draw: () => void) => 
         tower(g, cx - 15, cy + 16, 19, 44, true, own);
       });
       return open(5, 40);
+    case 'great.logfort':
+      great(14, () => {
+        const log = '#b98d57';
+        for (let k = 0; k < 12; k++) {
+          const [x, h] = [cx - 30 + k * 5.6, 20 - (k > 8 ? (k - 8) * 4 : 0) + (k % 2 ? 2 : 0)];
+          if (k === 5 || k === 6) continue;
+          shape(g, [[x, cy + 16], [x, cy + 16 - h + 4], [x + 2.8, cy + 16 - h], [x + 5.6, cy + 16 - h + 4], [x + 5.6, cy + 16]], log, 0.9);
+        }
+        shape(g, [[cx - 2, cy + 16], [cx - 2, cy + 2], [cx + 9, cy + 2], [cx + 9, cy + 16]], '#2f2018');
+        for (const [a, b] of [[-26, -23], [-10, -13]]) line(g, [[cx + a, cy + 2], [cx + b, cy - 16]], 1.3);
+        shape(g, [[cx - 27, cy - 9], [cx - 9, cy - 9], [cx - 9, cy - 16], [cx - 27, cy - 16]], log, 1);
+        shape(g, [[cx - 30, cy - 18], [cx - 18, cy - 29], [cx - 6, cy - 18]], '#efe8d6', 1);
+      });
+      return open(5, 40);
+    case 'great.gatefort':
+      great(14, () => {
+        shape(g, [[cx - 6, cy + 16], [cx - 6, cy - 8], [cx + 8, cy - 8], [cx + 8, cy + 16]], '#cfcaba', 1);
+        shape(g, [[cx - 4, cy + 16], [cx - 4, cy + 6], [cx + 1, cy + 2], [cx + 6, cy + 6], [cx + 6, cy + 16]], '#2f2018');
+        tower(g, cx - 15, cy + 16, 18, 42, true, own);
+        shape(g, [[cx + 8, cy + 16], [cx + 8, cy - 22], [cx + 12, cy - 18], [cx + 17, cy - 16], [cx + 24, cy - 6], [cx + 24, cy + 16]], '#cfcaba', 1);
+        shape(g, [[cx + 24, cy + 16], [cx + 24, cy + 6], [cx + 31, cy + 9], [cx + 36, cy + 16]], '#cfcaba', 1);
+      });
+      return open(5, 40);
+    case 'great.broch':
+      great(14, () => {
+        shape(g, [[cx - 27, cy + 16], [cx - 23, cy - 6], [cx - 21, cy - 23], [cx + 2, cy - 22], [cx + 9, cy - 12], [cx + 17, cy - 8], [cx + 21, cy + 2], [cx + 27, cy + 6], [cx + 28, cy + 16]], '#cfcaba', 1.3);
+        for (const k of [0, 1, 2, 3]) line(g, [[cx - 23 + k, cy + 9 - k * 8], [cx + (k > 2 ? 0 : 14 - k * 2), cy + 9.6 - k * 8]], 0.6);
+        shape(g, [[cx - 2, cy + 16], [cx - 1, cy + 5], [cx + 8, cy + 5], [cx + 9, cy + 16]], '#2f2018');
+        line(g, [[cx - 5, cy + 4], [cx + 12, cy + 4]], 1.8);
+      });
+      return open(5, 42);
     case 'great.kettle':
       great(14, () => {
         shape(g, [[cx - 38, cy + 18], [cx - 20, cy], [cx - 9, cy - 16], [cx - 3, cy - 13], [cx + 4, cy - 14], [cx + 9, cy - 17], [cx + 20, cy + 1], [cx + 38, cy + 18]], '#6b5f56', 1.4);

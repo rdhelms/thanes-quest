@@ -24,7 +24,10 @@ const forts = ((): Great[] => {
   return out;
 })();
 const near = forts.find((g) => bandOf(content, g.X, g.Y) === 1)!;
-const far = forts.find((g) => bandOf(content, g.X, g.Y) === 3)!;
+const far = forts.find((g) => bandOf(content, g.X, g.Y) === 3 && !g.def.keepers)!;
+const dead = forts.find((g) => g.def.keepers === 'dead')!;
+const den = forts.find((g) => g.def.keepers === 'beasts')!;
+const K = D.keepers;
 const yard = (g: Great): string => wildId(g.X, g.Y);
 const room = (g: Great, part: (typeof PARTS)[number]): string => keepId(g.X, g.Y, part);
 const foes = (sim: Sim) => sim.rs.actors.filter((a) => hostile(sim, a));
@@ -103,7 +106,7 @@ describe('forts', () => {
   });
 
   it('can be walked into by night past whoever has the gate, from either side, and nobody asks if it is meant', () => {
-    for (const [X, Y] of [[8, -5], [-12, -10], [15, 12], [17, -9], [-20, 1], [-16, 16]])
+    for (const [X, Y] of [[8, -5], [-12, -10], [-20, 1], [-16, 16]])
       for (const x of [30, 290]) {
         const sim = at(wildId(X, Y), NIGHT);
         [sim.p.x, sim.p.y] = [x, 165];
@@ -165,7 +168,15 @@ describe('forts', () => {
     sim.p.gold = 5;
     expect(say(sim, W.payTry)).toContain('200 silver');
     sim.p.gold = 500;
-    expect(say(sim, W.payTry)).toContain('counts it twice');
+    // The price is named, and there is a yes to be said to it: nothing is taken for asking.
+    for (const line of [W.payTry, 'how much to leave?', 'pay the chief 20 silver']) {
+      sim.step([{ t: 'say', line }]);
+      const asked = sim.drain().find((e) => e.t === 'choose');
+      expect(asked?.t === 'choose' && asked.title, line).toContain('200 silver');
+      expect(sim.p.gold).toBe(500);
+      if (asked?.t === 'choose' && line === W.payTry) expect(asked.rows![0].line).toBe('pay the chief 200 silver');
+    }
+    expect(say(sim, 'pay the chief 200 silver')).toContain('counts it twice');
     expect(sim.p.gold).toBe(300);
     expect(foes(sim)).toHaveLength(0);
     sim.enterRoom(room(near, 'store'), 160, 140);
@@ -206,6 +217,87 @@ describe('forts', () => {
     const near5 = (dx: number): boolean => { sim.enterRoom(wildId(near.X + dx, near.Y), 160, 140); return !!greatHands.calm!(sim); };
     expect(near5(5)).toBe(true);
     expect(near5(7)).toBe(false);
+  });
+
+  it('are not all built alike, nor held alike', () => {
+    const close = forts.filter((g) => bandOf(content, g.X, g.Y) <= 3);
+    expect(new Set(close.map((g) => g.def.shape ?? g.id)).size).toBe(4);
+    expect(new Set(close.map((g) => g.def.keepers)).size).toBe(3);
+    for (const g of forts) {
+      const kinds = (['guard', 'hall'] as const).flatMap((p) => roomOf(content, room(g, p))!.spawns!).concat(roomOf(content, yard(g))!.spawns!).map((s) => content.enemies[s.kind]).filter((e) => e.ai !== 'prey');
+      expect(kinds.length, g.name).toBeGreaterThan(2);
+      for (const e of kinds) expect(!!e.undead ? 'dead' : e.spec.body && e.spec.body !== 'human' ? 'beasts' : undefined, `${g.name} ${e.id}`).toBe(g.def.keepers);
+      for (const s of roomOf(content, yard(g))!.spawns!.filter((q) => content.enemies[q.kind].ai !== 'prey')) expect(s.post, g.name).toBeTruthy();
+    }
+  });
+
+  it('of the dead watch are not to be bought, nor caught asleep, and can be relieved', () => {
+    const sim = at(room(dead, 'guard'), NIGHT);
+    expect(foes(sim).some((a) => a.act === 'sit')).toBe(false);
+    expect(say(sim, 'relieve the watch')).toBe(K.dead.words.boardFar);
+    sim.enterRoom(room(dead, 'hall'), 160, 150);
+    expect(say(sim, 'pay the chief to go')).toBe(K.dead.words.payNone);
+    expect(say(sim, 'take the key')).toBe(K.dead.words.keyNo);
+    expect(say(sim, 'relieve them')).toBe(K.dead.words.boardHint);
+    const door = roomOf(content, room(dead, 'guard'))!.doors!.find((d) => d.to === room(dead, 'hall'))!;
+    [sim.p.x, sim.p.y] = [door.x, door.y];
+    expect(offered(sim)).toContain(W.boardRead);
+    expect(say(sim, W.boardRead)).toBe(K.dead.words.board);
+    expect(offered(sim)).toContain(W.boardSign);
+    expect(played(sim, W.boardSign, () => !!sim.state.flags[`fort.${yard(dead)}`])).toContain('Fire\'s laid');
+    expect(foes(sim)).toHaveLength(0);
+    for (const part of PARTS) sim.enterRoom(room(dead, part), 160, 140), expect(foes(sim), part).toHaveLength(0);
+    sim.enterRoom(room(dead, 'store'), 160, 140);
+    played(sim, 'open the box', () => !!sim.state.flags[`great.${yard(dead)}`]);
+    expect(sim.state.flags[`great.${yard(dead)}`]).toBe(true);
+    // Once the dead walk no longer, there is nobody to relieve.
+    const after = game();
+    after.state.flags['winter.broken'] = true;
+    after.enterRoom(room(dead, 'hall'), 160, 150);
+    expect(after.state.flags[`fort.${yard(dead)}`]).toBe(true);
+    // Dazzled, the serjeant does not see whose hand it is.
+    const two = at(room(dead, 'hall'));
+    const him = foes(two).find((a) => a.id.endsWith(':0'))!;
+    him.ai.averted = 300;
+    [two.p.x, two.p.y] = [him.x - 30, him.y + 2];
+    expect(say(two, 'take the key')).toBe(K.dead.words.keyTake);
+  });
+
+  it('with a den in them can be emptied with meat, or gone through while whatever lives there is out', () => {
+    const sim = at(room(den, 'hall'));
+    expect(foes(sim)).toHaveLength(1);
+    expect(say(sim, 'take the key')).toBe(K.beasts.words.keyNo);
+    expect(say(sim, 'pay the chief to go')).toBe(K.beasts.words.payNone);
+    sim.give('venison');
+    say(sim, 'throw the meat to the bear');
+    expect(foes(sim)).toHaveLength(0);
+    expect(sim.p.inv.venison ?? 0).toBe(0);
+    expect(sim.state.flags[`fort.${yard(den)}`]).toBeFalsy();
+    expect(offered(sim)).toContain('take the key');
+    played(sim, 'take the key', () => !!sim.state.flags[`fort.${yard(den)}.key`]);
+    expect(offered(sim)).not.toContain('take the key');
+    // It is back the day after.
+    sim.state.tick += DAY_LENGTH;
+    sim.enterRoom(room(den, 'guard'), 160, 150), sim.enterRoom(room(den, 'hall'), 160, 150);
+    expect(foes(sim)).toHaveLength(1);
+    // By night nothing is at home, and a noise brings nobody.
+    const night = at(yard(den), NIGHT);
+    expect(foes(night)).toHaveLength(0);
+    expect(say(night, 'look')).toContain(K.beasts.words.nightYard);
+    night.enterRoom(room(den, 'store'), 160, 140);
+    const box = night.things().find((t) => t.id === 'box')!;
+    [night.p.x, night.p.y] = [box.x, box.y + 10];
+    say(night, 'break the box open');
+    expect(foes(night)).toHaveLength(0);
+    expect(night.state.flags['forts.burgled']).toBeFalsy();
+    // By day it does, and over the wall, since they have no use for a key.
+    const day = at(room(den, 'store'));
+    [day.p.x, day.p.y] = [box.x, box.y + 10];
+    say(day, 'break the box open');
+    expect(foes(day)).toHaveLength(1);
+    let shut = '';
+    shut = played(day, 'go into the hall', () => shut.length > 0);
+    expect(day.state.room).toBe(room(den, 'store'));
   });
 
   it('that were won before there was any inside to them stay won', () => {

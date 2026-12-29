@@ -382,6 +382,8 @@ export interface ThingDef {
   y: number;
   /** How close the player must be to touch it. */
   reach?: number;
+  /** Hot enough to be as good as a fire to anybody this near. */
+  hot?: number;
   look: string;
   /** What it is made of, where its nouns do not say (a kind in Content.matter). */
   of?: string;
@@ -570,6 +572,13 @@ export interface RoomDef {
    */
   slips?: { n?: string; s?: string; e?: string; w?: string };
   /**
+   * Held by what has to be on the spot to hold it: whoever gets to the way out with none of them in
+   * reach (or none that is any use for the moment) is through, and told this. `holdHow`: how else it
+   * might be done, said with `holds` the first time.
+   */
+  outrun?: { n?: string; s?: string; e?: string; w?: string };
+  holdHow?: string;
+  /**
    * Why there is no way out by a side that has none, as it is found out by walking at it: one line,
    * or the first of several whose conditions hold. Every outdoor place made by hand says why.
    */
@@ -729,6 +738,8 @@ export interface EnemyDef {
   hailMore?: string[];
   /** What it would leave the ground it keeps for (see leave.ts): silver, or meat to follow. */
   leaves?: 'silver' | 'meat';
+  /** It goes by its ears, and after whatever they tell it (sense.ts). */
+  ear?: true;
   /** The commoner kind it is one of, for whatever is asked of that by name: the skins it takes for its own, what is said by it and to it. */
   kin?: string;
   /** Though it is no wolf, it goes round behind while another holds the player's eye. */
@@ -1453,10 +1464,22 @@ export interface GreatDef {
   try: string[];
   /** Somebody has it: who, by how far out it is; what the one who speaks for them calls; and how it looks with them gone. */
   held?: { bands: string[][]; warn: string; left: string };
+  /** What is drawn for it, if not what it is called; what kind of holders it has, if not people who live there; and how some of its kind differ in any of this, by name. */
+  shape?: string;
+  keepers?: Keepers;
+  forms?: Record<string, Partial<GreatDef>>;
+  /** How near to it is as good as being by a fire. */
+  hot?: number;
   use: GreatUse;
   /** What else may be said to it by somebody typing, and what comes of that. */
   more?: { on: string; say: string }[];
 }
+
+/** Who has a fort, if nobody living does: its old garrison, still at it; or something with a den in it. */
+export type Keepers = 'dead' | 'beasts';
+
+/** Where a stock line is said, if not out in the snow: where the rock is burning, under the ground, or only under a roof. */
+export type Fit = 'hot' | 'under' | 'inside';
 
 /** What there is to be had by going up to a landmark (greatuse.ts). */
 export interface GreatUse {
@@ -1557,6 +1580,10 @@ export interface FortsDef {
   hired: string[];
   handTalk: string[];
   words: Record<string, string>;
+  /** What is said differently of one that is built another way (GreatDef.shape), and whether its walls are logs. */
+  shapes: Record<string, { logs?: true; words: Record<string, string> }>;
+  /** And of one that nobody living has: who is in it, what they have done to it, and what is said. */
+  keepers: Record<Keepers, Pick<FortsDef, 'crew' | 'words'> & { signs: Record<'guard' | 'hall', string[]> }>;
 }
 
 export interface FrontierDef {
@@ -1713,7 +1740,7 @@ export interface FrontierDef {
        * Every line may be given as a list, one taken by each pass from its position, so that two
        * passes held by the same kind of thing are not told in the same words.
        */
-      id: string; life: string[][]; look: Told; beaten: Told; held: Told; slip: Told; open: Told; first: string[]; far: Told; mark: 'fire' | 'bones';
+      id: string; life: string[][]; look: Told; beaten: Told; held: Told; slip: Told; outrun?: Told; how?: string; open: Told; first: string[]; far: Told; mark: 'fire' | 'bones';
       /**
        * Those who hold a pass for a toll let anybody by who pays it: all the silver they carry.
        * `on` is what pays it (asked once, paid the second time); `offer` the way it is offered among
@@ -1786,6 +1813,8 @@ export interface FrontierDef {
     scarpGap?: string;
     /** Along the wall, which way its nearest way through lies once nobody holds it (%s being "to the west"), and the gate in a wall with no passes. */
     scarpWay?: string;
+    /** After saying that a wall shuts a side: where the nearest way through it is (%s). */
+    scarpRound?: string;
     scarpGate?: string;
     /** The wall, looked at; and climbed. */
     scarpLook?: string;
@@ -1848,7 +1877,7 @@ export interface FrontierDef {
     /** How a camp looks once nobody is left in it. */
     campQuiet: string | string[];
     /** Getting whoever keeps a place to leave it (see leave.ts): %d is what they ask (%D to begin a sentence). */
-    leave: Record<'short' | 'nobody' | 'lured' | 'luredOne' | 'luredBear' | 'luredWanted' | 'nothing' | 'noMeat', string> & Record<'ask' | 'askOne' | 'paid' | 'paidOne', Told>;
+    leave: Record<'short' | 'nobody' | 'threat' | 'lured' | 'luredOne' | 'luredBear' | 'luredWanted' | 'nothing' | 'noMeat', string> & Record<'ask' | 'askOne' | 'paid' | 'paidOne', Told>;
     crag: string;
     deadtrees: string;
     shrineLook: string;
@@ -2332,6 +2361,8 @@ export interface Content {
   grave?: { when: Cond[][]; says: Record<string, string>; starts: Record<string, string>;
     /** What the words of a place say where somebody dead lies in it, laid as they should be; and what such a one is called, besides by name. */
     laid?: { said: RegExp; words: RegExp } };
+  /** What is said anywhere, by how it begins, and how it is said where that would not be true: see fitting.ts. */
+  fitting?: [start: string, as: Partial<Record<Fit, string>>][];
   /** While any of these is so, a big scene is being played out here: nothing earned or explained is shown (see Shell.hushed). */
   big?: Cond[][];
   /** Topics that are small talk: with anybody ("warmth"), or with one of them ("halla.hearth"). Folded away in a long list (see talkRows). */
