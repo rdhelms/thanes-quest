@@ -27,7 +27,7 @@ export function unlockSound(): Soundscape {
     }
   }
   // A phone call, or another app, may have stopped it since.
-  if (ctx!.state !== 'running' && !document.hidden) void ctx!.resume();
+  if (ctx!.state !== 'running' && !document.hidden) start();
   scape.rest(false);
   return scape;
 }
@@ -36,8 +36,13 @@ export function unlockSound(): Soundscape {
 export function restSound(away: boolean): void {
   if (!ctx || !scape) return;
   scape.rest(away);
-  if (document.hidden) void ctx.suspend();
-  else if (!away) void ctx.resume();
+  if (document.hidden) ctx.suspend().catch(() => {});
+  else if (!away) start();
+}
+
+/** A phone may not have its sound to give in the moment of coming back from another app. That is no trouble: the next key or tap asks again. */
+function start(): void {
+  ctx!.resume().catch(() => {});
 }
 
 const ear = new Ear();
