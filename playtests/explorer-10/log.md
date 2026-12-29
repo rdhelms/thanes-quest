@@ -763,3 +763,35 @@ What I'd really play with a free evening: Elden Ring, then this and Skyrim about
 - **Elden Ring** first. It does what this wants to do, a horizon full of things that are each worth walking to, and hardly ever the same thing twice; and when you go back stronger you KNOW it. Its fights are better by a mile. It has never once made me laugh, or asked what I'd like to try.
 - **Skyrim** level. Skyrim has people, and I can become somebody. But I know every draugr. Its bandits never said "The mice go with it", never let me buy them out, and it wouldn't have let me frost my boots. If I had an hour I'd pick this. If I had a rainy weekend, Skyrim.
 - **Old Sierra** last, and I say that with love. This is what I remember them being, not what they were. It answers better, it's fairer, and it never punished me for something I did three hours ago. What they have that this hasn't, in these parts: people with faces who want something from me, and a puzzle that holds you up for a day. The hardest puzzle here lasted ten minutes.
+
+## Public review
+
+**Recommended. 5.5 hours, all of it in the far country, none of it on the main quest.**
+
+You type what you want to do and, more often than you'd think possible, it lets you. I tried to climb a volcano and my boots smoked. I remembered I had a frost spell. I froze my own boots and ran up it, and the game had a sentence waiting for me. I have been playing games for thirty-five years and I can count moments like that on my fingers.
+
+It's a snowbound open world drawn like a game from 1988 and written like nothing from 1988. Things on the skyline are really there. I robbed a bandit chief in his sleep, came back in the morning, lost to him twice, and then bought his fort off him with his own silver. There's a cellar under a snowdrift I'm not going to tell you about.
+
+Now the bad. It repeats itself. You will meet the same three robbers round the same fire many times. You'll open the same box in the same ice and read the same paragraph about it. Some of the finest trails in the game end in a stock item. You'll go up fifteen levels and one arrow will still take a quarter of you. And when the typing fails it fails at the worst moment: I tried to creep up and take a key off a sleeping man, and it told me it didn't know the word "take".
+
+And hardly anybody talks to you. The dead ones are the best company.
+
+I'd still say buy it. Every twenty minutes there's something in it that somebody meant.
+
+## Paying
+
+Twenty dollars? **Yes**, after four evenings as after the first hour. A bit less firmly than I'd have said it after evening 2 and more firmly than after the third robber camp in evening 3. At thirty I'd wait for a sale.
+
+Would I tell a friend? Yes, one in particular, the one who still quotes King's Quest. I'd tell them about the boots and the fort, and I'd say "go into every hole, skip every camp". The one who only plays shooters, no.
+
+Would I play a fifth evening? Yes. I've a fort to man, a coal in the other save that wants a cage, and I still want to know what's north.
+
+## Anything else
+
+- LOOK is the best button in the game and nothing says so. Looking at somebody tells you if they'll kill you; looking at the beast tells you how to kill it. I found that out on evening 4. The help could say: look first.
+- Money bought nothing for three evenings and then bought a fort. More of that.
+- I had 900 silver and a full pack at the start of evening 4 and one evening's worth of weight to spare. Nearly every reward is something heavy I have to put down.
+- Perks turn up in the middle of things, and I couldn't tell you what one of them did for me.
+- Nine deaths: two in evening 1, none in 2, two in 3, five in 4. "Try again from here" makes all nine bearable. The death lines are a treat the first time and a needle the third. Give the big ones three each.
+- The girl who needs the black bottle: first line of every evening, then never again. It's oddly comfortable for a game to let me walk away from a sick child for five hours. I'd have liked one line about it, once, a long way out. Just one.
+- Three words I'd frame: "It is warm."
