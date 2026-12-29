@@ -289,3 +289,29 @@ What happened there? A lake drowned a hall. They'd seen it coming, they'd packed
 - And all three bears came through after me, to the fort, in front of two robbers with a bow and a shield who stood and watched. I had a tenth of my health and I was laughing, because this is the plan, isn't it, bring the bears to the robbers. One claw later: "The bear does not hurry, because it does not have to. Afterwards it goes back to sleep." **Best death message I've had in years.** (shots/e3-dead-between-bears-and-fort.png)
 - First death in three evenings. Three bears at level 15 is not a fight, it's a wall. Fair? The text told me to think before closing with one last night. It didn't let me leave, though.
 - "Try again from Last Muster": one screen back, nothing lost. Good.
+
+### 02:07 — the Old Steps (clock 3 h 08)
+
+- After dying, the message line on the restored game still had two scraps from the dead one glued together: "You are already going as fast as the snow allows. It tastes the way a hearth feels. Your wounds ease." **DOESN'T FIT**, tiny. So RUN WEST had an answer all along, I just never saw it under the bears.
+- Rune-stones and two of the ice men, walking north. (shots/e3-ice-walkers-at-the-stones.png) They look superb, blue and hunched. "The rime-walker does not hear you. Frost grows on the air between you." READ THE STONE: "Old stones, set upright, with a rune cut in each." I can read a rune-word, I've got SOL on my belt, and it won't tell me which rune.
+- SOL: "The dead flinch from it as from a blow, and turn their faces away." After the mine that line means more.
+- I fought one. "The rime-walker puts out both hands, open." Oh. That's the red one. It took a dozen hits; the sword just skids off ice. "It breaks like a dropped jug. There is silver in the pieces." 10 silver, for the longest single fight of the evening. Fair, dull. I'd have thought fire or SOL would crack the ice, and SOL took a tenth off.
+- "The far tops have gone soft and grey, as if somebody were rubbing them out." Weather coming. I looked up from the keyboard at that.
+
+### 02:08 — the Needle (clock 3 h 12)
+
+- **TOLD** and held: the fort's "arch of rock, with the sky in it", and it was inked on my map before I got there, and I walked to it. WATCH THE HARE on the way: a proper little nature note, and it tells you how to snare it. Read it all, which I don't.
+- The Needle. Big, bare, one arch on a brown fell. (shots/e3-the-needle.png) "Nobody built it. There are ledges up the near leg that a goat would call a staircase." WALK THROUGH THE ARCH: "The wind on the other side is the same wind. **You feel you ought to have been asked something.**" That is exactly the joke I had in my head.
+- CLIMB: "some way east, **a black hill with smoke coming out of it**; some way north-east, **a glow on the ground, like a fire with no smoke to speak of**." **TOLD** twice. A volcano? I'm going. That's the hook working.
+- SOL here: "your shadow drops black and hard at your feet, and every crust of snow shines. Then it is winter again, and your eyes take a while to agree." So there are different ones for different places. Which makes the stock one in front of the children's suns worse.
+- Nothing to find at the Needle but the view. The view was enough.
+- Between here and the mine: Old Steps, Crags, Thin Slope, all brown and white and rock. I couldn't tell you which was which tomorrow.
+
+### 02:10 — Ulfar's Jaw and Fang Gap (clock 3 h 20)
+
+- Next screen, an eagle as tall as I am, standing on a dead deer in the middle of the path. **Wow, and I said it.** (shots/e3-the-eagle.png) "An eagle, four paces from tip to tip. When its shadow stops, it is coming down. A blade is no use until it does." It's told me how to fight it in one line. I walked past while it was eating and it let me. The ravens I saw from the Needle were on this. The country hangs together tonight.
+- "The wall of rock closes off the east... Ravens are going up and down over a gap in it, close by to the north, the way they do over a den." So the smoking hill is behind a wall, and the way through is a wolf den. **An obstacle, and I can see why it's there.** Best kind.
+- CLIMB TO THE TOP with two ice men walking away from me: "Not with that about. It would have you by the heels before you were halfway." They haven't looked at me once. **DOESN'T FIT**, small.
+- Fang Gap. Five bone-coloured wolves in the mouth of it. "It has all the room in the world here, and means to use it. You have never seen one like it, and you would as soon not have." That second sentence is the third time tonight (hound, ice man, wolf). A stamp again.
+- I had a torch, wolves hate fire. WAVE THE TORCH AT THE WOLVES from the edge: "There is nothing near enough to need that." OK, fair. In close: "You stand. The fell wolf swerves off, and falls over its own feet." Ha! Swinging the torch stopped one for a second or two. Not five.
+- Dead, one step from the gap. "The wolf was hungry, and you were slow." Fair cop. I could see what each was doing but not what five were doing, and buttons one at a time aren't fast enough for five. Having another go.
