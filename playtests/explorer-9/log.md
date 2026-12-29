@@ -345,3 +345,25 @@ What happened there? The sun went. A family of miners, or a few families, went i
 ### 02:13 — Marsh Tarn, level 32 (clock 3 h 28)
 
 - Level 32, 1240 silver, and a "borer's-horn blade". Birches, a frozen tarn with reeds, an ice-topped hill. Blue again, like evening 2, though birches are new. First impression: pretty, seen it.
+- LOOK AT THE BLADE: "Half of a pair of horns, as long as your arm and as black as a boot, with an edge that has been through whole trees." So there's a thing out there with horns that goes through trees, and somebody's already killed one for me. Now I want to see one. **TOLD**, sort of.
+- "You are on ice again, and not sure when that happened." Ha. And the ice-block-with-straight-sides box, third one in four evenings. BREAK THE ICE: "a good two hours' work, and hard on the edge." SOL: "For a moment it is noon, and **noon in high summer**: the hummock goes clear, then grey, then runs off the box in a hundred little streams. Then it is winter again, and the puddle is freezing round your boots." A lovely bit of magic. In the box: an eiderdown quilt and 85 silver. I have 1240 silver and nothing to spend it on, and that's the fourth lot of eiderdown. At level 32 I'd hoped for something that knew I was level 32.
+- LOOK AROUND: "Just to the south you can see a broken tower." I know what that is now. **I am not going to it.** That's what a third fort does: a tower on the skyline used to be a promise and now it's a warning.
+
+### 02:14 — The High Shelf: one bear, level 32 (clock 3 h 38)
+
+- North, and there's a white bear standing on a river. Picked the fight on purpose to see what level 32 feels like. The new thing I notice: the line of text now says what to do: "The snow bear leans over you, and a shoulder drops. **(Guard.)**" "The snow bear lifts one paw. (Guard.)" Clear, and I like the body language better than the bracket.
+- I mashed Strike through two of its warnings (my own fault) and it took me to a **hair of health**. Then I did it properly, guard and hit, and it went over on its back with four legs in the air: "Riposte! You take the great white pelt." (shot: e4-riposte). Great finish.
+- But. Level 32, a legendary-sounding blade, and **one bear is still a coin toss**. In evening 2 at level 12 a bear was the same coin toss. So what have the twenty levels done? In Skyrim by level 32 I'd be embarrassed for the bear. In Elden Ring the bear would still kill me, but it's a *different bear*. **DOESN'T FIT** (kind: balance; cost: a bit of the point of levelling).
+- Climbed. The list from the top: close pines, "**a burnt wood, three ridges off**", a ruin seven ridges east, old stones in a ring seven west, a broken tower (no), "**a glow on the ground, like a fire with no smoke to speak of**" north-east (TOLD, the same words as last night, so I will find out what that is), and "a cliff with a white stripe down it" to the west. Six things. I know what three of them are already. Burnt wood is new. And this blade has "been through whole trees". North.
+- "Warmth knits you back together." Fine. "You are still in the thick of it, and that cut has stopped bleeding. (Vigour.)" I was not in the thick of anything, the bear was dead on its back. Small **DOESN'T FIT**.
+
+### 02:15 — Hallgerd's Stand (clock 3 h 41)
+
+- Next screen: a white bear, standing on a river, over the same little bones. The same picture as five minutes ago. Then LOOK AROUND: "A heap of snow out in the open has a slow breath going in and out of it. It is a bear, asleep, the colour of the drifts." That is a *beautiful* line and it is **not what is on the screen**: the bear is standing on all fours with its head up on a frozen river. **DOESN'T FIT** (kind: words vs picture; shot: e4-asleep-standing-up; cost: the line was better than the picture and I'd have crept past a heap of snow).
+- The box: "six iron arrows, packed in eiderdown so as not to rattle, and 67 silver." Good detail once. This is a fifth box with eiderdown and small change in it. I'm level 32 with 1392 silver. I'd stop opening boxes here if I weren't me.
+- "Something bumps the ice from below, gently, and thinks again." Love it. That's the Drowned Hall/river thing again. Third night I've read that somebody's under there.
+
+### 02:16 — Two bears, now four wolves (clock 3 h 44)
+
+- Hitting the ice woke the bear up. Fair! I liked that a lot, nobody warned me and I should have known. Second bear done by the book: guard, hit, hit, guard. Cost me half my health and won clean. So the coin toss is down to me, and I can read it now. That's good fighting. Still a level 12 fight.
+- North: Kolbein's Loop. Gorgeous frozen mere, burnt trees on the hill behind. Three grey wolves ambling over the ice, and something small and dark right behind me. My heart sank after last night. Three screens, two bears, four wolves.
