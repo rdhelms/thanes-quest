@@ -229,3 +229,25 @@ What happened there? A lake drowned a hall. They'd seen it coming, they'd packed
 ### 01:58 — Cold Kettle Shelter, level 15 (clock 2 h 25)
 
 - New borrowed game. Not blue any more: brown heather and black rock, a shelter with a thatched roof, a brass bell, a striped pole, a box on a stick like a letterbox, a sledge, and a red flag. Something black and broken on top of the hill. First impression: somewhere else entirely. Good.
+
+- RING THE BELL: "You ring the bell. It is a good bell." Ha. LOOK IN THE BOX (the letterbox thing) gave me a different box: "A small iron-bound chest, sunk to its lid in the snow. Whoever left it here left it in a hurry, or meant it to look that way." 34 silver, a draught. I never saw it in the picture.
+- The sledge is a job: haul bar iron east to Short Commons Shelter for 66 silver, or "Open it, and help yourself", or leave it. Nice little temptation, and I like that it's just lying there rather than a man with a question mark. "Heavy, and slow going" though. I left it. I'm not a lorry.
+- CLIMB THE HILL: "There is no hill here to climb. The nearest high ground is one ridge north." LOOK AROUND a minute ago: "Close by to the north a hill stands over you", and it fills the whole picture. **DOESN'T FIT**, small, and at least it said where to go.
+
+### 01:59 — the Raven Ledges, and a boarded-up mine (clock 2 h 34)
+
+- A boarded doorway in a rock, a frozen waterfall, ptarmigan. BREAK THE BOARDS: "...there is a bar across them **on the inside** that takes as long as all the rest. It is most of an hour. Then they are in pieces in the snow, and the dark behind them breathes out at you: warm." Oh, that is good. Somebody shut themselves in. I stopped skimming.
+- "It is pitch dark. Something nearby is breathing, and you hope it is you." Third time tonight-and-last-night for that line. It was good once.
+- Inside: snowshoes on pegs, cloaks hung up to dry, a sledge on its end. LOOK AT THE STROKES on the post: "Strokes cut into the post in rows of seven: days, and the rows weeks. A great many rows. Partway down the hand changes, smaller and neater; and lower down it changes again, and the last row has three strokes in it." **That's the best bit of writing I've met in this game.** Nobody told me anything. They were here for months, and two of the counters died.
+- SEARCH THE CLOAKS: same line as looking at them. I wanted a pocket.
+- Then: "The gallery dips here, and the dip is full of water from wall to wall: black, and still, and not frozen. It is the first water you have seen since you came north that is not ice." An obstacle, and it knows what country it's in.
+
+### 02:00 — the people in the mine (clock 2 h 39)
+
+- **Obstacle: the water.** LOOK: "It is not frozen: down here it never was." I have FROST, and last night I put FROST on a hole in a floor. So: "the water takes it gladly, as if it had been waiting: it whitens from the edges in, and creaks, and is ice from wall to wall. It holds." Same lock, same key as the Drowned Hall. Nice sentence, no thinking. There's a "Think it over" button too, didn't need it.
+- USE THE LEANING TIMBER AS A BRIDGE: "The leaning is only part of the scenery. Leave it be." **DOESN'T FIT** (kind: it read "leaning" as a noun; a perfectly good plank idea shrugged off).
+- The room. Beds in the rock, a hearth, a table, a cradle. **LOOK AT THE PICTURES: "Pictures scratched into the rock, low down, at the height of a child. A sun, as anybody draws one. A house, and a tree, carefully. Another sun. Then the suns go strange: one with a face, one square, one with a door in it, one standing up on legs. Whoever drew those had never seen one. They had only been told."**
+- I put my coffee down. That is not "good for a small game", that's good. It's drawn on the wall as well, the square one and the one with legs. (shots/e3-suns-by-someone-who-never-saw-one.png, e3-suns-lit.png) **WOW, the quiet kind.** Children born in here, in the dark, in a country where the sun went. With the tally at the door you can do the sum yourself.
+- The table: "bowls on it turned upside down, the way you leave them when you mean to come back to supper."
+- LIGHT THE HEARTH: "The smoke finds its hole and goes up it, as if it remembered the way." Yes.
+- I said SOL in front of the drawings, because of course I did, my magic word is the word for sun. It gave me the stock line, "For a moment it is noon here, whatever the hour." **Missed chance of the evening.** That was the one place in the whole game for it. (kind: typed the right thing, got nothing)
