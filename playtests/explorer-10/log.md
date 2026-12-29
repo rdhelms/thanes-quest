@@ -692,3 +692,47 @@ Most costly first. Kinds: *rule* (the game acts against its own word), *echo* (s
 - "The fort is empty... put your own flag up" (4): held.
 - "They have left the key in the door" (4): **false**. I had it.
 - The giant's ribs, the crater, the stone ring in the lake, the two towers side by side, the bent white posts, the crown of crags: **never got to any of them**. My choice, mostly.
+
+## Puzzles
+
+Hint book: never opened. I'd have wanted it in three places: the sack at Wolf's-Head Cut, the watchman on the tower, and what to do about the thing under the lake. None of those turned out to be a puzzle, as far as I know. That's the trouble with them.
+
+Evening 1
+1. **Box in ice (Marten Trunks).** Told: "You would want a hatchet to it, or the word that breaks things." Passed: torch. Fair. Should have worked: nothing else I tried.
+2. **Bundle on a cord.** Saw it, shot the cord. Fair, lovely.
+3. **Box in ice (Geirrid's Kettle).** Stick from the campfire refused though the fire was blazing; SAY SOL did it. Fair answer, unfair refusal.
+4. **The leaky roof.** CAST MEND ON THE ROOF. Fair, and my favourite small one of the evening.
+5. **The box under the pool.** Cut the ice, then you have one moment to GRAB it. Missed it twice (DIVE, PULL THE CHAIN). Fair on the third go; "pull the chain" should have worked, it said chained.
+6. **The bear on the pack.** Warned that taking it is a fight. Eased it out, then BACK AWAY. Fair. Cheese and berries should have worked on a bear, or been refused by the bear and not by silence.
+7. **The basket of roots.** Fire refused with a daft reason, cut with a sword off a button. Easy.
+8. **The Old Borer.** Two deaths, a retreat, then won. Each death told me what I'd done. Fair. The colours needed explaining.
+9. **The wall of ice** ("think kindly of passes"). Not passed. Fair hint; I went the other way.
+
+Evening 2
+10. **Robbers with a price.** Paid 40. Fair, and very funny.
+11. **The sack.** Not passed. Unfair, or not there.
+12. **The mound.** OPEN refused with a poem, MOVE THE STONES worked. A bit mean.
+13. **Two bears at a hut.** Threw venison I happened to have. Fair, and satisfying because the deer had been for nothing.
+14. **The hatch under the snow.** "Flatter and squarer in one place." A good clue, spoiled by its own button. SOL freed it. Fair.
+15. **The Cellarer.** Won first time, just. Fair; hints on screen helped.
+16. **The locked cellar door.** Told a blade would do it, PICK THE LOCK WITH THE KNIFE refused, CUT AROUND THE LOCK worked. Word-guessing.
+17. **The kept room.** "LIGHT IT." The best puzzle in the game, and it isn't one.
+18. **Broch wolves, then the bear in the hall.** Fair. TAKE THE KEY while it was frozen stiff should have worked.
+
+Evening 3
+19. **Finding the way over the mountains.** Ravens over a gap. Fair, the best-told way-finding in the game.
+20. **Five wolves in the gap.** Told all three ways: beat them, feed them, stop them. Did a bit of the third and mostly the first. Fair.
+21. **Ash wolves.** Told by one sentence of what to watch for. Won at a third. Fair. SHUT THE DOOR or GO INSIDE in a fight wouldn't work.
+22. **The cinderback.** The rule is in the words, and in LOOK. Fair. Best ordinary fight.
+23. **The robbers' hole.** "Not with them looking." Fought twice, died twice, paid 38. Fair in the end; not fair that GO SOUTH walked me into them. A snare across their path should have worked. So should waiting for night (I never tried it).
+24. **Climbing the volcano.** Told: "If they were a good deal colder, you might get there." CAST FROST ON MY BOOTS. **The best puzzle of the four evenings.** Fair, out of the place itself, using a thing I already had, and I got to feel clever.
+
+Evening 4
+25. **The box under the lake.** Same as 5, first time now that I knew. Fishing should have worked.
+26. **The gate.** Two pikes... one pike and a bow. Died once, learned archer first, won. Fair.
+27. **The watchman.** Died once. Pushing him should have worked.
+28. **The chief's key.** LISTEN at the door, hear snoring, TAKE THE KEY. Fair, and wonderful.
+29. **Getting out.** Hole in the wall. Fair; seen from inside, not from outside.
+30. **The hall.** Three ways: steal, fight, pay. I did all three. Fair. The fight's hard: the marks of two pikemen on top of each other can't be read in time.
+
+Nothing arbitrary in thirty. Not once did I have to rub a fish on a door. By the standards of the games I grew up on that's extraordinary. The unfair ones are all of one kind: the words offered me a thing the game hadn't got.
