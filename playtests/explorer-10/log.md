@@ -135,3 +135,16 @@ Then "The chewing stops. Lights turn round in the dark." and one of the small on
 guarded, died. "They have no use for you. The mushrooms have." Best death line I've read in years. And under it, it TOLD me my mistake: "Too
 quick to step round: it turned with you. That is one for a guard." Fair death. He was down to a third. I want him.
 Not sure about yellow !: nobody explains it.
+Second try started right at the door with full health in the dark, only his lights showing (gorgeous, and a kind restart). Got him to a third again
+by guard-then-riposte. Lesson he taught me on the way: "It cannot turn once it is going. Step aside, or give it a root to hit." So the roots matter,
+as I guessed from the description. Then the small borer joins, both hit at once, I drank a draught in the middle of it and died. Same death line; still good.
+The ! colours: I think white/yellow/red say how much it would hurt me NOW, not what kind of blow it is, because "gets its horns down under you" was white at
+full health and red at half. I'd had it down as white=guard, red=dodge. The words tell you the kind. That took me two deaths to work out.
+Try three: Ward first (never used it), pack lightened, use the roots.
+**15:35** Try three was much better (Ward up, took a third off him unhurt). But: "Your blow finds only air. A blow lands only on what is within
+arm's reach..." lands in the same line as his wind-up, so it wiped out the words I was relying on to know guard from dodge. DOESN'T FIT is wrong word;
+it's just costly. SOL in the fight: "For a moment it is noon here" and creatures that live in the dark and glow don't so much as blink. I wanted that
+to matter. Twice I pressed Step aside for "gets its horns down under you" and got "The horns pick you up, and put you down somewhere else" (funny) with no hint why
+the step failed. Ran for the door at a fifth health; healed next door between two borers; went back: full health again. Not a word that he'd
+healed. That's standard, but it stung. On re-entry I got the room text I'd missed by falling in in the dark: "a hill of dead leaves with
+a wood of small lights growing on it. It is breathing." Superb, and a shame it's hidden from whoever comes in with the torch out.
