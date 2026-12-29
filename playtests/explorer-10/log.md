@@ -296,3 +296,30 @@ that tower is two screens off, so a quick look.
 Clicked them: silence. DOESN'T FIT, and a big one: something colossal walked through here and the game won't say a word. I followed "tracks" and it took me after deer, the wrong way, south. Cost 2 min and a mystery.
 Picked up the second antler. The pen is on! Then wolves on a kill with ravens circling and a chest, the same scene as Odd's Rocks, four of them again "loping along the skyline" while standing on dinner. Passed it by. Beautiful frozen waterfall though.
 And then the tower: Cold Hearths. "A round tower stands here, as wide as it is tall, put up without mortar by somebody nobody remembers." It IS a broch. Real one, broken open down one side. Somebody here has been to Scotland. (e2-broch)
+**14:28** Four wolves at the broch, two outside, two in. Every kind of blow has its own answer: guard, step aside, and now "(Stand.)" with a WHITE mark: do nothing, it's bluffing. So colours are: yellow guard, red dodge, white stand. OK! Now it
+all makes sense, and it's clever, but nobody ever says so in the help (help names guard and step aside only) and in the first evening the beetle never told me. Wolf bluffing with its tail up is lovely.
+(Several times the Step aside / Stand button wasn't there in the instant I pressed it: they come and go while the ! is up. Might be my slow tool.)
+Hall: "There is a hollow in the straw by the wall, and another inside it, much smaller." A mother and a child. 2+2 again. "a fire in an iron basket": DOESN'T FIT, there's a cold grey empty basket.
+**14:28** The hall: "Every cupboard has been opened by somebody with no thumbs." and "What you took for a heap of furs by the hearth lifts its head." Superb pair of lines. A bear lives in the lord's hall. (e2-bear-in-hall)
+TAKE THE KEY: "It is on the other side of a bear." Very funny. DOESN'T FIT: the key is hanging right behind my own head and the bear's across the room.
+LIGHT THE HEARTH: "It is somebody else's fire, and they are sitting at it with their weapons across their knees." It's a BEAR. There's no fire. I howled. Funniest bug of the week, but a bug: it's talking about people.
+SHOUT AT THE BEAR: just an echo. I gave my only meat to the other bears. So: fight, with Ward up and the frost.
+**14:30** Killed the bear: guard, riposte, stand when it rears up ("roars, ears up. (Stand.)"). One minute, fair, a bit easy at 14. Felt slightly rotten, "It would rather not have to". While I froze it I tried for the key and still "It is on the other side of a
+bear". Loot "stays where it lies" for the fifth time tonight: the pack is a constant fight, though the "put down X?" menu is civilised. Strongroom: the box, 160 silver, ore, a steel longsword ("The key turns as if it had been waiting to." Same turn of
+phrase as the kindling in the cellar 20 minutes ago. Noticed.)
+Then CLAIM THE TOWER: "You sweep out the tower, light a fire in the yard, and put your flag up where theirs was. The walls are up already. That is the good thing about a fort." and the cold blue hall turned gold, my flag on the wall, fire roaring in that
+hearth. I have a CASTLE. "Hire a hand". WOW. (e2-my-hall)
+
+## Stopped (evening 2) at 2:49 on the play clock, 1 h 29 min of play, real time 14:30
+Sitting by my own fire in my own broch. Couldn't ask for a better place to stop, and it's an hour and a half. Never got to the arch, the giant's ribs, the crater, the stone ring in the lake. Annoyed about that in the good way.
+
+## Retelling
+Tonight I was out on the brown moor. I picked up some boot tracks with a drag mark and followed them to a robber camp. Asked them their price and they said "Forty silver, and it's yours. The mice go with it", and I paid it and they just left, and I put my flag up
+and built a house there. Then I chased off two polar bears with a reindeer leg. Then, and this is the bit, I found a trapdoor under the snow. There's a cellar down there with four names chalked on a beam, "back at thaw", and then underneath in somebody else's writing
+"came back, still cold", and one name. You go through the rats, and there's a rat the size of a pony called The Cellarer, and at the very back there's a room with a cradle and a fire laid ready, and on the hearthstone it says "for whoever is first back, light it".
+And he didn't. So I did. Then in the morning my guy laid it again. After that I took a castle off a bear.
+
+Against the bar: nearest to wow is the kept room, and it isn't "for a small game", I'd put it beside anything. Furthest: the robbers' loot heap that isn't there, and the bear "sitting with their weapons across their knees". What stays: BACK AT THAW.
+
+**Best:** the kept room at the back of the Last Cellars. **Worst:** tracking a stolen sack to a camp, buying the camp, and the sack isn't anywhere; with the giant footprints nobody will talk about close behind.
+**Next evening?** Yes. I'd have looked at the clock and lied about the time.
