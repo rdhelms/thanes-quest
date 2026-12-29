@@ -56,3 +56,43 @@ down where it used to lie. The sky stops coming in." Best line so far and the ho
 DOESN'T FIT: LOOK says "The floor is laid with split pine from end to end" (and boards are drawn); sweeping says "you
 can see the floor, and the floor is earth, beaten hard". Belief wobbled.
 Hearth: "There is no wood to burn. Bring some in" but LOOK outside said "one woodpile". Let's use that.
+MAKE HEARTWOOD BOW: "It takes 2 lengths of heartwood and a deer hide. ... A deer gives one, and Brekka sells them." Good clear
+answer. Goal: a deer. Fetched wood from the pile ("You knock the ice off the top of the pile"), lit the hearth and the whole room
+went from blue-black to gold. (shot e1-hut-warm) Outside, my patch of roof is new yellow thatch against the old. Lovely.
+Oddity: GO UP TO THE LOFT "You think better of it." when the text spoke of a beam "for whoever is overhead to stand on". No loft.
+Named it Borrowed Time. Naming tells you to type "call it", fine.
+**14:12** Bolli's Ladle, a tarn. Elk standing on the ice ("stripping the bark off a tree" say the words; there is no tree within
+four yards of it. DOESN'T FIT, small). Shot at it three times with Space: it just vanished, no word whether I hit it, no blood,
+no tracks. "The trail crosses another, and that one a third, and all of them turn out to be yours" is a joke, okay, but where's my elk?
+Bundle on a cord: SHOOT THE CORD: "You nock, and draw, and wait for the bundle to stop turning. The arrow takes the cord a
+hand's width above the knot, and the bundle drops into the snow like a shot hare." 12 arrows, 16 silver. That's three
+different little puzzles in a row, all taking the obvious thing I typed. Properly good.
+**14:20** Geirrid's Kettle: empty diggers' camp right under the great wall. "Tents, and nobody in them. A pot stands by the fire with
+something frozen to the bottom of it." DOESN'T FIT: the fire is drawn burning high. Frozen pot next to a blazing fire, and I still
+get a "Make a fire" button. If the fire's alight, somebody left ten minutes ago, so I looked for them. LOOK AT FIRE answers
+"A tent, pitched beside a hole. They have been digging". LOOK AT BUCKET -> "You have been as far down as there is." The bucket is not a hole.
+Another box in ice (3rd ice/chest thing). MELT THE ICE WITH A STICK FROM THE FIRE: "You hold a spark to the ice. One of them was always
+going to win, and it was not the spark." There's a roaring campfire! Unfair. But it made me try SAY SOL: "For a moment it is noon,
+and noon in high summer: the hummock goes clear, then grey, then runs off the box in a hundred little streams. Then it is winter
+again, and the puddle is freezing round your boots." WOW, small one. Also got amber out of their hole.
+Cliff: CLIMB THE WALL: "the ice decides the matter for you. You sit in the snow at the bottom of it and think kindly of passes." Ha. A hint: find a pass.
+Map: BORROWED TIME is lettered on it in red with smoke coming off the chimney and a pennant. That made me grin. The ship's just over the wall.
+TOLD: need a pass to get over the wall to the ship.
+And in the box: "two lengths of heartwood, oiled, and tied together with a good knot. Below that is 26 silver." THIRD time, in
+twenty minutes. I laughed, not kindly. I now own seven lengths of heartwood and need two. The best moment of the evening (SOL)
+paid me in a joke. If the box in the ice says the same thing every time I'll stop opening boxes.
+**14:26** Reedglass Washing, a pool with a dark shape under the ice. (Made a fire in passing and my man sat down by it. Nice touch.) Clicked:
+"a log sledge under the ice here, on the bottom, with a box chained to it... The ice was not thick enough for it, and somebody
+had to be the one to find that out." Said SOL at it: "the whole sheet of ice lights up from underneath like a window. You can see a
+long way down. Something down there turns away from the light." OH. That's the best line of the night and it wasn't telling me what to feel.
+(But LOOK AT THE THING UNDER THE ICE just repeated "A pool in a hollow of the land", had to click it.) How do I get that box?
+**14:33** BREAK THE ICE (sword): "most of an hour's work... Something comes up with it: a box, lashed to a sledge-rail, turning slowly. It
+is already starting to go down." Panic! I typed DIVE FOR THE BOX ("Not in this. You would not come up.") and PULL THE CHAIN (the words
+had said "a box chained to it"; "Nothing comes of it but cold hands"), wandered off, came back, did it again, GRAB THE BOX: "The
+cold takes your arm to the shoulder, and then takes your breath, and you get your fingers under the rope at the very last. You haul
+the box out and lie there beside it a while, not thinking of anything." Superb little scene, 37 silver, meat, and ... a length of
+heartwood. Eight now. It's funny at this point. DOESN'T FIT: words say chained, then lashed with rope. And the hole I spent an
+hour cutting isn't drawn, before or after.
+Followed the sledge grooves west: "One person, pulling a load meant for two, or for a pony." and walked into Jorunn's Corner: an uprooted
+giant tree, roots standing "higher than a house", with a black doorway in the root plate, and THREE DEAD MEN walking north "with snow on their
+shoulders, and have not looked round at you". WOW of the evening. (shot e1-three-dead-by-the-tree). I want in that hole.
