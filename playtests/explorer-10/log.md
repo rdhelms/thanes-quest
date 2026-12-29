@@ -628,3 +628,67 @@ There's a lot of it that's the same. You'll see the same robbers, and the same b
 Nobody in it talks to you, really. The best people in it are dead, or asleep."
 
 What changed from the first retelling: evening 1 was a string of sights. By evening 4 it was a thing I did. The fort is the only place of the four evenings that let me fail, change my plan twice and still win something.
+
+## What didn't fit
+
+Most costly first. Kinds: *rule* (the game acts against its own word), *echo* (same thing again), *deaf* (a sensible thing not understood), *words/picture*, *words/words*, *fight*, *slip*. The numbers in brackets are the evening. Nearly all of these are single tries, on one save each.
+
+**Costly: these changed what I did or took something away**
+
+1. (3) **GO SOUTH at Smoke Cut** walks the hero past the fire and up to the chief's elbow, after "keep your distance". Cost: a death. *Rule.* Picture e3-reaver-camp. The fort's gate did it right the next night: "that is asking for a fight. Say it again, if you mean to."
+2. (3) **The box at the end of the dying man's prints** (burnt wood north of Hob's Chimney): "three lumps of iron-stone and two pieces of black glass, rolled in a wet hide that is now a dry one", word for word the robbers' box twenty minutes before. Cost: the end of the best trail in the game. *Echo.* e3-four-in-ice. Also there: "They are not going much further", and then he does.
+3. (1) **"Two lengths of heartwood, oiled, and tied together with a good knot"** in five boxes out of seven. Cost: I stopped wanting to open boxes. *Echo.*
+4. (3) **Three robber camps in three neighbouring valleys** round the volcano, and one the evening before, and one the evening after. Same tent, fire, three people, price. Cost: walked past two of them, one of which had the best line ("fingers to their lips"). *Echo.* e3-second-camp-next-door, e3-third-camp.
+5. (4) **The watchman "was watching the other way"**, and PUSH THE ARCHER OFF THE TOWER -> "You set your shoulder to the tower... The stone has seen off better" (it is a log tower). PUSH THE ARCHER opens a conversation. Cost: the obvious joke, and then a death. *Deaf.* e4-lookout.
+6. (2) **The sack I tracked across three screens** is "here somewhere", isn't drawn, is "frozen fast to whatever is underneath", and the loot heap vanishes when the camp is claimed. Cost: five minutes and the point of the job. *Rule.* e2-robbers-camp.
+7. (2) **Three enormous clawed footprints** as long as a leopard. Looking: "Deer have come and gone this way many times". Clicking: silence. Cost: the biggest question of the evening. *Words/picture.* e2-giant-prints.
+8. (3) **GO EAST at the Iron Columns** came out north, at my hut, three times running, no message. The arrow keys worked. Cost: a few minutes and "is it broken?" *Slip.* e3-go-east-goes-north.
+9. (1, 3, 4) **The fight's message line gets overwritten** when it's holding the warning: by a hit, a miss, "Riposte!", my own spell, the weather ("The sky is clear") and "It does not leave the ice, and you have." Cost: several blows and probably two of the nine deaths. *Fight.*
+10. (1, 2) **The colours of the ! marks** aren't in the help. I worked out yellow guard, red step aside, white stand over two evenings and two deaths, and I'm still not certain of it. *Fight.*
+11. (2, 3) **GO TO (something on the horizon and on the map)** -> "You see nothing like that here": the drum of stone, the volcano. Clicking it on the map does nothing. It could at least say "south". *Deaf.* Every evening.
+12. (4) **SNEAK UP AND TAKE THE KEY FROM HIS BELT** -> 'The game does not know the word "take".' At the best moment in the game. *Deaf.*
+13. (4) **Level 24 felt like level 9.** One arrow, nearly a quarter of my health, in mail. *Rule*, sort of.
+
+**Middling: broke the picture for a moment**
+
+14. (3) The live coal, "it has not gone out", is "as cold as they are" when I warm my hands at it; the ice-melting ignores it twice (once lights twigs, once "You try your weight on the ice"). *Words/words.*
+15. (4) A hook, a line, a hole in the ice and a long black shape: FISH IN THE HOLE -> "Not in this. You would not come up." *Deaf.*
+16. (4) The chief is "snoring" in a chair in the words and standing with a pike in the picture; "watches you" in the same breath. e4-hall. *Words/picture.*
+17. (4) After I'd stolen his key he hadn't noticed; ASK ABOUT THE KEY gives a stock line that belongs to a bowman; and when he left he'd "left the key in the door". *Words/words.*
+18. (4) I broke open the pikemen's chest in front of them and they stood there. The night before it was "Not with them looking." The second gate-room guard watched me kill the first. e4-pike-camp. *Rule.*
+19. (2) "A single hut of logs" is a stone beehive; the stone dome then has a thatch hole and rafters. The brick kiln in (3) the same. e2-hut-of-logs-is-stone. *Words/picture.*
+20. (2) LIGHT THE HEARTH: "sitting at it with their weapons across their knees", about a bear, at no fire. *Slip*, very funny.
+21. (3, 4) TALK/LOOK gets the wrong man: the seated chief "nocks another arrow"; LOOK AT THE PIKEMAN describes the archer; TALK TO THE PIKE CHIEF -> "It does not answer. Things rarely do." *Slip.*
+22. (2) "Nobody came back for any of it" under a beam that says Einar did. *Words/words.*
+23. (2, 3) "Odd is quietly proud of it" on a sword from a lost broch, and on the sword nobody in the kiln could look at. *Words/words.*
+24. (4) TAKE DOWN THE FLAG: "Stiff as a board, and frozen fast" while it waves. LOOK AT THE NORTHERN LIGHTS: nothing. e4-my-tower-aurora. *Words/picture.*
+25. (4) Boat when you look, "sledge-rail" when the box comes up. (1) Chained, then lashed; two sledges drowned in two pools, muddling the grooves. *Words/words.*
+26. (3, 4) The rune stones, same paragraph with a different thing cut on the back; on the second one, the fort next door. e3-stones, e4-stones-again. *Echo.*
+27. (3) SET A SNARE between me and three knives: "you have seen no sign of hares here". *Deaf.*
+28. (1, 2, 3) The huts: same hole, drift, three-legged stool, empty chest, earth floor under a drawn plank floor. *Echo.*
+29. (4) From my tower: smoking hill, black points, white-striped cliff, in the same words as the night before. *Echo.*
+30. (3) The cinderback's death: "Your blade skids off the crust" and then loot. No word that it died. *Fight.*
+31. (1, 2) Lit campfires that don't count as fire: frozen pot beside a blaze, "hold a spark". (3) The robbers' fire a foot from the iced box. *Rule.*
+32. (2) A white reindeer in a grey herd, and nothing to say about it. *Words/picture.*
+33. (1) The big tunnel in the lair: "You see nothing like that here". *Deaf.*
+
+**Small**
+
+34. (4) CLIMB THE LADDER -> "There is no climbing the ladder", when the text says ladder and the button says stair. LOOK AT THE WALL at a wall of trees: nothing there. 35. (4) NAME THIS PLACE WARM KEY -> "Place Warm Key". NAME THE FORT indoors: "the moment passes". 36. (4) "A long table, with everybody's initials in it" and "a ship's door, laid flat". 37. (3) READY THE SWORD draws the old sword, not the one just put away. 38. (3) HOW DO I MAKE A COAL IN A CAGE strikes a spark; so did MAKE BOW (1). 39. (3) The strange robbers' names: knifeman, bandit, reaver, robber, knife chief in one minute. 40. (3, 4) "knife chieves", "pike chieves". 41. (3) "crust", "glowing", "between" and "broch" unknown, two of them its own words. 42. (3) LOOK AT THE POOL gives the volcano's line. LOOK AT MY REFLECTION gives the general line. STRIKE THE GLASS picks up splinters, said twice in one line. 43. (3) "They have left the pot": no pot. (1) Bones "in a coat" with a pack, neither drawn. 44. (1) LIGHT TORCH at noon, "The dark backs off". Elk "stripping bark" on ice. "The snow on it" underground. Bear "was asleep until you came", asleep. 45. (1, 2) SEARCH THE PACK repeats itself; the den's pack can't be had. 46. (2) KNEEL, as the text invites, gives a prayer. 47. (2) A robbers' chest at a bears' den. 48. (2) PICK THE LOCK refused right after being told a blade would do it; kicking an open door. 49. (2) TAKE ANTLER leaves the bones. 50. (2) The key "on the other side of a bear" with the bear on the other side of the room. 51. (2) The Look at the hatch button gives the find away. 52. (2) Wolves "loping along the skyline" twenty yards off on a kill. "Fire in an iron basket", cold. 53. (2, 3) Level messages arriving late. The "not up to this country" warning one screen after the gap. 54. (2, 3) Fight buttons on page 2 after More; Step aside, Stand and Search bones buttons gone in the instant I press them (that may be my slow way of playing, not the game). 55. (3) WHERE IS THE PASS denies knowing, a line after pointing at it. WHAT NEWS: "nobody here to ask", with three people there. PUT THE COAL IN THE VOLCANO: "that is most of what it is good for from here", at its foot. 56. (4) "Whatever was in the sack", when nobody had mentioned a sack.
+
+**What I was told, and whether it held**
+
+- Prints go to the drift; a square thing in the ice (1): held. Every time, in all four evenings.
+- "Think kindly of passes" (1): I never found that one. **Never checked.** The ship over the wall: **never reached**, and it was the first thing I wanted.
+- A great many people walked north and "nobody has come back down it" (1); the dead all going north (1, 2, 3): **never found out**. Largest open question of the four evenings.
+- "Whatever was in the sack is here somewhere" (2): **false**, as far as I could make it.
+- Bears back "not before tomorrow" (2): never checked.
+- Ravens over a gap means a pass (3): held, and fairly told.
+- "You are not up to the country past this wall" (3): half true. I won there, and then died twice.
+- The coal goes in "a coal in a cage" (3): partly checked. It told me the recipe; the nails are a day's walk home.
+- "As if something there were asleep", under the volcano (3): never found out.
+- Prints "not going much further" (3): **false**.
+- "You would as soon not be next" when you look at somebody (4): held, painfully. It's the game's best warning and nothing tells you to look.
+- "The fort is empty... put your own flag up" (4): held.
+- "They have left the key in the door" (4): **false**. I had it.
+- The giant's ribs, the crater, the stone ring in the lake, the two towers side by side, the bent white posts, the crown of crags: **never got to any of them**. My choice, mostly.
