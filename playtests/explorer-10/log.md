@@ -755,3 +755,11 @@ What a hard editor would cut: every second paragraph that comes round again word
 What I can't judge: the sound, I had none. The music, same. How the mouse feels in the hand, and the fight at real speed with real fingers: I play through a thing that takes turns and is slower than hands, so I may have died more than a person would. Whether the start of the game is any good; I was dropped in at level 9 each time with somebody else's kit. The main story, I never touched it.
 
 **The one change:** one thing in every place that is only there. If the prints lead to a box, the box has his thing in it. If there's a third camp of robbers, it's three who hate the first two. Fewer places if need be. I'd give up half the map for that and not miss it.
+
+## Against the alternatives
+
+What I'd really play with a free evening: Elden Ring, then this and Skyrim about level, then an old Sierra game.
+
+- **Elden Ring** first. It does what this wants to do, a horizon full of things that are each worth walking to, and hardly ever the same thing twice; and when you go back stronger you KNOW it. Its fights are better by a mile. It has never once made me laugh, or asked what I'd like to try.
+- **Skyrim** level. Skyrim has people, and I can become somebody. But I know every draugr. Its bandits never said "The mice go with it", never let me buy them out, and it wouldn't have let me frost my boots. If I had an hour I'd pick this. If I had a rainy weekend, Skyrim.
+- **Old Sierra** last, and I say that with love. This is what I remember them being, not what they were. It answers better, it's fairer, and it never punished me for something I did three hours ago. What they have that this hasn't, in these parts: people with faces who want something from me, and a puzzle that holds you up for a day. The hardest puzzle here lasted ten minutes.
