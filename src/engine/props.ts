@@ -600,8 +600,9 @@ function pillar(sc: Scene, p: { x: number; y: number; lit: number }): void {
   sc.blockEllipse(x, y - 2, 14, 4);
 }
 
-function brazier(sc: Scene, p: { x: number; y: number }): void {
+function brazier(sc: Scene, p: { x: number; y: number; v?: string }): void {
   const { x, y } = p;
+  const cold = p.v === 'cold';
   line(sc, x - 5, y - 11, x - 8, y - 1, R.metal, 0.3, y, 1.6);
   line(sc, x + 5, y - 11, x + 8, y - 1, R.metal, 0.22, y, 1.6);
   line(sc, x, y - 11, x, y - 3, R.metal, 0.16, y, 1.6);
@@ -609,11 +610,11 @@ function brazier(sc: Scene, p: { x: number; y: number }): void {
     for (let px = x - 9; px <= x + 9; px++) {
       const d = ((px - x) / 9) ** 2 + ((py - (y - 16)) / 6.5) ** 2;
       if (py < y - 16 || d > 1) continue;
-      if (py === y - 16) sc.put(px, py, R.fire, 0.5 + 0.3 * hash2(px, 1, 80), y);
+      if (py === y - 16) sc.put(px, py, cold ? R.rock : R.fire, cold ? 0.3 + 0.2 * hash2(px, 1, 80) : 0.5 + 0.3 * hash2(px, 1, 80), y);
       else sc.put(px, py, R.metal, 0.42 - 0.2 * ((px - x) / 9) - 0.05 * (py - (y - 16)), y);
     }
   sc.blockEllipse(x, y - 2, 10, 3.5);
-  sc.flames.push({ x, y, up: 16, size: 1 });
+  if (!cold) sc.flames.push({ x, y, up: 16, size: 1 });
 }
 
 /** A stone coffin. `open`: its lid thrown off, the inside dark, and the pieces of the lid on the floor. */

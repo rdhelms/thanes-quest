@@ -83,6 +83,13 @@ export function atPeace(sim: Sim, a: ActorState): boolean {
   return !!truce && all(sim, truce) && !sim.rs.actors.some((b) => b.kind === 'enemy' && sim.content.enemies[b.ref]?.truce && (b.act === 'dead' || b.hp < (b.ai.max ?? sim.content.enemies[b.ref]!.hp)));
 }
 
+/** How many may have a blow under way at once: two can be read, and answered, and a third is only noise. The rest wait for one of them to be done. */
+const AT_ONCE = 2;
+const crowded = (sim: Sim, a: ActorState): boolean => sim.rs.actors.filter((b) => b !== a && b.ai.atk > 0 && hostile(sim, b)).length >= AT_ONCE;
+
+/** Near enough to whoever is making a run for it to have them by the cloak, and in any state to. */
+export const inReach = (sim: Sim, a: ActorState): boolean => Math.hypot(a.x - sim.p.x, (a.y - sim.p.y) * 2) < 46 && !(a.ai.stun > 0 || a.ai.averted > 0) && !beaten(a);
+
 /** Hostile, and out to hurt the player now: not merely keeping its own ground. */
 export const threat = (sim: Sim, a: ActorState): boolean => hostile(sim, a) && !keeping(sim, a);
 
@@ -790,7 +797,9 @@ function enemyAI(sim: Sim, a: ActorState, def: EnemyDef): void {
   if (ai.averted > 0) {
     ai.averted--;
     ai.seen = 0;
-  }
+    // (After a noise somewhere else, and then all round where it came from.)
+    if (ai.hx && Math.hypot(ai.hx - a.x, (ai.hy - a.y) * 2) > 22) return void moveToward(sim, a, ai.hx, ai.hy, speed, beast);
+  } else if (ai.hx) ai.hx = 0;
   if (def.ai !== 'prey' && def.ai !== 'boss' && !ai.seen) {
     // The dead on their way north turn only for somebody who comes close, and each for itself.
     // In a fog or a storm, nothing sees further than anybody can.
@@ -1066,7 +1075,7 @@ function enemyAI(sim: Sim, a: ActorState, def: EnemyDef): void {
   const sheltered = (w: ReturnType<typeof warded>): boolean => !!w && onWard(w, p.x, p.y);
   if (!calm && !(ai.cool > 0) && !sheltered(warded(sim, a))) {
     if (temperOf(sim, def)) {
-      if (begins(sim, a, def, reach, dist, dy)) return face();
+      if (!crowded(sim, a) && begins(sim, a, def, reach, dist, dy)) return face();
     } else if (dist <= reach && Math.abs(dy) <= 6) {
       face();
       ai.atk = 1;

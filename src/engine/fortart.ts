@@ -183,7 +183,15 @@ function furbed(sc: Scene, p: P): void {
 function towertop(sc: Scene, l: LayerDef): void {
   const fl = typeof l.floor === 'number' ? l.floor : 116;
   const seed = typeof l.seed === 'number' ? l.seed : 1;
-  LAYERS.flagstones(sc, { t: 'flagstones', floor: fl }, { kind: 'outdoor' } as never);
+  // A lookout is boards underfoot, and a fence of split logs round them.
+  const logs = l.wall === 'log';
+  if (logs) for (let py = fl; py < PH; py++) for (let px = 0; px < PW; px++) {
+    const t = (py - fl) / (PH - fl);
+    const lx = (px - 160) / (9 + 9 * t) + 60;
+    const b = Math.floor(lx);
+    sc.put(px, py, R.wood, lx - b < 0.09 ? 0.12 : 0.44 + 0.16 * (hash2(b, 4, seed) - 0.5) + (fbm(px * 0.35, py * 0.05 + b * 7, seed, 2) - 0.5) * 0.24, 0);
+  }
+  else LAYERS.flagstones(sc, { t: 'flagstones', floor: fl }, { kind: 'outdoor' } as never);
   // (Out of doors it is the grey of the walls outside, and has the day on it.)
   for (let i = fl * PW; i < PH * PW; i++) if (sc.ramp[i] === R.stone) (sc.ramp[i] = R.rock), (sc.shade[i] = sc.shade[i] * 0.95 + 0.02);
   for (let px = 0; px < PW; px++)
@@ -194,6 +202,15 @@ function towertop(sc: Scene, l: LayerDef): void {
       const tooth = Math.floor((Math.asin(clamp(u, -1, 1)) + 3) * 6.6);
       const high = tooth % 2 === 0;
       const lost = hash2(tooth, 3, seed) > 0.72;
+      if (logs) {
+        const post = ((px % 46) + 46) % 46;
+        const up = foot - py;
+        const [a, b] = [up - 7, up - 20];
+        if (up <= 0) continue;
+        if (post < 7 && up < 33 - Math.abs(post - 3) * 1.4) sc.put(px, py, up > 28 && post < 4 ? R.snow : R.wood, up > 28 && post < 4 ? 0.95 : 0.6 - 0.06 * post, 0);
+        else if ((a >= 0 && a < 8) || (b >= 0 && b < 7)) sc.put(px, py, (a === 7 || b === 6) || (a > 6 && a < 8) || (b > 5 && b < 7) ? R.snow : R.wood, (a > 6 || (b > 5 && b < 7)) && !(a >= 8 && b < 5) ? 0.92 : 0.42 - 0.02 * (a < 8 ? 8 - a : 7 - b) + (fbm(px * 0.08, py * 0.8, seed, 2) - 0.5) * 0.2, 0);
+        continue;
+      }
       const top = foot - (high && !lost ? 30 : 17) - (lost ? 5 * vnoise(px * 0.3, 2, seed) : 0);
       if (py < top || py >= foot) continue;
       const cap = py - top < 3 && py >= top;
@@ -232,11 +249,15 @@ function towerflag(sc: Scene, p: P): void {
   const { x, y } = p;
   const ramp = p.ramp && isRamp(p.ramp) ? R[p.ramp] : R.red;
   line(sc, x, y, x, y - 76, R.wood, 0.62, y, 2);
+  // (`v`: one that has flown there since the garrison put it up, or a pole that something has had the flag off.)
+  if (p.v === 'beasts') return;
+  const worn = p.v === 'dead';
   for (let k = 0; k < 34; k++)
     for (let d = 0; d < 20 - (k > 24 ? (k - 24) * 0.9 : 0); d++) {
       const py = y - 74 + d + Math.sin(k * 0.32) * 2.4;
-      const sun = ramp !== R.red && Math.hypot(k - 14, d - 9) < 5;
-      sc.put(x + 2 + k, py, sun ? R.gold : ramp, (sun ? 0.8 : 0.46) + 0.2 * Math.sin(k * 0.32 + 1.1), y);
+      if (worn && hash2(k >> 1, d, 641) < (k - 8) / 20) continue;
+      const sun = !worn && ramp !== R.red && Math.hypot(k - 14, d - 9) < 5;
+      sc.put(x + 2 + k, py, sun ? R.gold : worn ? R.blue : ramp, (sun ? 0.8 : 0.46) + 0.2 * Math.sin(k * 0.32 + 1.1), y);
     }
 }
 
@@ -251,9 +272,19 @@ function fortboard(sc: Scene, p: P): void {
   }
 }
 
+/** A big key on a nail, with the wood round it bitten. */
+function nailkey(sc: Scene, p: P): void {
+  const { x, y } = p;
+  for (let dy = -3; dy < 17; dy++) for (let dx = -5; dx <= 5; dx++) sc.put(x + dx, y + dy, R.wood, 0.42 + 0.14 * hash2(dx, dy >> 2, 651) - (Math.abs(dx) === 5 ? 0.2 : 0), 96);
+  sc.put(x, y - 1, R.metal, 1, 97);
+  for (let a = 0; a < 16; a++) sc.put(x + 2.6 * Math.cos(a * 0.4), y + 3 + 2.6 * Math.sin(a * 0.4), R.metal, 0.9, 97);
+  for (let k = 5; k < 14; k++) sc.put(x, y + k, R.metal, 0.85, 97);
+  for (const k of [10, 13]) for (let dx = 1; dx < 4; dx++) sc.put(x + dx, y + k, R.metal, 0.75, 97);
+}
+
 const draw = (fn: (sc: Scene, p: P) => void) => ({ draw: fn });
 Object.assign(LAYERS, { towertop });
 Object.assign(PROPS, {
-  fortgate: draw(fortgate), fortboard: draw(fortboard), endarch: draw(endarch), spears: draw(spears), ironbox: draw(ironbox), wallgap: draw(wallgap),
+  fortgate: draw(fortgate), fortboard: draw(fortboard), nailkey: draw(nailkey), endarch: draw(endarch), spears: draw(spears), ironbox: draw(ironbox), wallgap: draw(wallgap),
   furbed: draw(furbed), towerhole: draw(towerhole), towerflag: draw(towerflag),
 });

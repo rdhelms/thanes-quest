@@ -62,7 +62,7 @@ export const depthEnemies: Record<string, EnemyDef> = {
     death: [{ say: 'The howe-king goes down on one knee, and then on the other, and then he is only something that was put in the ground a long time ago.\n\nWhoever else had got up lies down again.' }, { run: 'keepings', arg: 'howeking' }],
   },
   palehound: {
-    id: 'palehound', leaves: 'meat', name: 'pale hound', nouns: ['palehound', 'dog'], ai: 'wolf', temper: 'hound', hp: 13, dmg: 5, speed: 2, run: 2.8,
+    id: 'palehound', ear: true, leaves: 'meat', name: 'pale hound', nouns: ['palehound', 'dog'], ai: 'wolf', temper: 'hound', hp: 13, dmg: 5, speed: 2, run: 2.8,
     spec: { body: 'wolf', skin: 'white', eyes: 'white', ...hound },
     look: 'A hound, or it was once: white all over, long in the leg, with ears like a bat\'s and nothing behind its eyelids. It is not looking at you. It is listening to you.',
     under: ['A white hound is lying in the straw with its chin on its paws and its ears going. It has not made out where you are yet.', '%s are lying in the straw with their ears going. They have not made out where you are yet.'],
@@ -73,7 +73,7 @@ export const depthEnemies: Record<string, EnemyDef> = {
     death: [{ chance: 0.35, do: [{ give: 'pelt', took: 'You take the pelt, such as it is.' }] }],
   },
   whitedam: {
-    id: 'whitedam', firm: true, name: 'the White Dam', nouns: ['whitedam', 'palehound', 'dog'], ai: 'wolf', temper: 'dam', alone: true, reach: 26, hp: 90, dmg: 10, speed: 1.5, run: 2.5,
+    id: 'whitedam', ear: true, firm: true, name: 'the White Dam', nouns: ['whitedam', 'palehound', 'dog'], ai: 'wolf', temper: 'dam', alone: true, reach: 26, hp: 90, dmg: 10, speed: 1.5, run: 2.5,
     spec: { body: 'wolf', size: 1.75, skin: 'white', eyes: 'white', ...hound },
     look: 'The mother of all of them, as big as a calf, white as a root, and blind. Her ears turn by themselves, one and then the other, and wherever you put your foot down they are there before it.',
     does: {
@@ -137,6 +137,16 @@ export const depthEnemies: Record<string, EnemyDef> = {
     dead: 'A dead bowman, and the last of his arrows.',
     kills: 'The bowman walks over, and pulls out his arrow, and looks along it to see if it will do again.',
     death: [{ gold: 5 }],
+  },
+  serjeant: {
+    id: 'serjeant', kin: 'watchman', name: 'dead serjeant', nouns: ['watchman', 'wight'], ai: 'melee', temper: 'watch', undead: true, reach: 26, hp: 52, dmg: 8, speed: 1.05,
+    spec: { ...DEAD_LOOK, hairStyle: 'bald', beard: true, tunic: 'metal', legs: 'rock', boots: 'leather', cloak: 'red', mail: true, armed: true, holds: 'shield', size: 1.12 },
+    look: 'A dead man with a bigger cloak than the others, and a bunch of keys. He looks at your boots first.',
+    notice: 'The serjeant has seen you, and the state of your boots.',
+    strikes: 'The dead serjeant\'s sword, by numbers.',
+    dead: 'The serjeant, stood down.',
+    kills: 'The dead serjeant has you put with the others who were late.',
+    death: [{ gold: 20 }],
   },
   watchcaptain: {
     id: 'watchcaptain', firm: true, name: 'the watch-captain', nouns: ['watchcaptain', 'watchman', 'reaver', 'wight'], ai: 'melee', temper: 'captain', undead: true, alone: true, reach: 27, hp: 84, dmg: 9, speed: 1.15,

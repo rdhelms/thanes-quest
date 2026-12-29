@@ -410,7 +410,9 @@ the game:
 - **Forts.** A held fort is entered at the gate: a guardroom, a hall with the chief in it, an iron-doored strongroom,
   and the top of the tower. Fight through it, a room at a time; or go in at night, when they are mostly asleep, and lift
   the key off the chief's belt; or climb the broken end of the wall, and break the box open for all of them to hear; or
-  pay the chief to go. Once it is yours, `hire a hand`, up to four: nothing hunts near it, and they fill the strongbox.
+  pay the chief to go, at a price that is named first. They are built in four ways (tower, stockade, gatehouse, round
+  tower), and not all held by robbers. In some the old garrison is still on duty, dead: they do not sleep and cannot be
+  paid, but there is something they are waiting for. In others beasts have moved in: they hunt by night, and follow meat by day. Once it is yours, `hire a hand`, up to four: nothing hunts near it, and they fill the strongbox.
 - **Outposts.** A reaver camp out past the first ring, once it is cleared, can be claimed (`claim the camp`), and so
   can a held fort. It gets a flag, a name (`call it Farhold`) and a place on the map. Build there, a piece at a
   time and from what that country gives: a house to sleep in, a wall that keeps hunters out, a lookout that marks

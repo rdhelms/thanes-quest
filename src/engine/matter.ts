@@ -4,7 +4,8 @@
 // and what nobody owns can be broken up.
 
 import { full } from './pack';
-import { deadwood, flare, gather, treesHere } from './cold';
+import { deadwood, flare, gather, hotHere, treesHere } from './cold';
+import { fitted } from './fitting';
 import { hostile, keeping } from './combat';
 import { parseWild, roomOf } from './frontier';
 import { parseHome } from './home';
@@ -72,7 +73,7 @@ export function kindOf(sim: Sim, s: Subject): string {
 /** Is a fire burning at this? If it is only spoken of, at anything here. */
 function lit(sim: Sim, s: Subject): boolean {
   const d = s.def;
-  return sim.scene().flames.some((f) => !d || Math.hypot(f.x - d.x, (f.y - d.y) * 2) <= 60);
+  return (!d && !!hotHere(sim)) || sim.scene().flames.some((f) => !d || Math.hypot(f.x - d.x, (f.y - d.y) * 2) <= 60);
 }
 
 function fillIn(text: string, word: string): string {
@@ -121,7 +122,7 @@ export function matter(sim: Sim, verb: string, s: Subject, enter?: (noun?: strin
       if (v === 'light' && !l.lit && !test(sim, m.spark)) return sim.say(m.noSpark), true;
       if (l.act && !act(sim, l.act, s, enter)) continue;
       if (l.flare) flare(sim, s.def);
-      if (l.say) sim.say(fillIn(l.say, s.word));
+      if (l.say) sim.say(fillIn(fitted(sim, l.say), s.word));
       if (l.warm) run(sim, [{ warm: l.warm }]);
       return true;
     }

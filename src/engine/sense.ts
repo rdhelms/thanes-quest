@@ -3,7 +3,7 @@
 // nobody thought of it: the cold in the open furnace, the boots cooled before going up a burning hill, the
 // square of snow that is a hatch. (Fetched with what is under the ground, src/game/under.ts.)
 
-import { fireNear, warm } from './cold';
+import { fireNear, hotHere, warm } from './cold';
 import { hitEnemy, hostile } from './combat';
 import { command } from './commands';
 import { moveOf } from './foes';
@@ -22,6 +22,10 @@ export interface SenseDef {
   hill: { cooled: string; rim: string; again: string; up: [string, number] };
   /** A sleep by a hot pool, by night and by day. */
   rest: { night: string; day: string };
+  /** Something thrown, where what is about goes by its ears; the second time; after that; and nothing to throw. */
+  noise: { goes: string; again: string; known: string };
+  /** Star-iron, and a fire hot enough for it: beaten into the weapon in hand; had already; nothing in hand; and a fire with no anvil by it. */
+  star: { done: string; had: string; bare: string; anvil: string };
   /** What a thing here, or a thing carried, is called by somebody looking at it, and the word the game has for it. */
   called: { thing?: string; has?: string; on: string; as: string; whole?: boolean; unless?: string }[];
 }
@@ -54,7 +58,11 @@ const FIRE = /\b(?:chest|furnace|bars?|grate|hearth|fire|flames?|belly|stomach|m
 function furnace(sim: Sim, l: string): boolean {
   const a = forge(sim);
   if (!a || !sim.p.spells.includes('frost') || !COLD.test(l)) return false;
-  if (!FIRE.test(l)) return /\bforge$/.test(l) ? (command(sim, 'cast frost'), true) : false;
+  // Named, and with its door shut, it is still the one that is meant, whoever else has come nearer.
+  if (!FIRE.test(l)) {
+    if (!/\bforge$/.test(l)) return false;
+    if (!open(sim, a)) return command(sim, `cast frost at ${sim.content.enemies[FORGE].nouns[0]}`), true;
+  }
   if (!open(sim, a)) return sim.note(def(sim).furnace.shut), true;
   if (pay(sim, 'frost')) quench(sim, a);
   return true;
@@ -67,6 +75,8 @@ greatHands.own = (sim, a, d, go) => {
   // (A bolt of it, or the word, gets in at the door as well as anything.)
   const cold = Math.max(a.ai.slow ?? 0, a.ai.frozen ?? 0);
   if (open(sim, a) && cold > (a.ai.cold ?? 0)) (a.ai.frozen = 0), quench(sim, a);
+  // (And that may have been the end of it: what is a forge again has no turn to take.)
+  if (!hostile(sim, a)) return;
   act();
   a.ai.cold = Math.max(a.ai.slow ?? 0, a.ai.frozen ?? 0);
 };
@@ -137,7 +147,7 @@ const LIE = /^(?:sleep|rest|nap|lie|lie down|go to sleep|turn in|take a nap|have
 /** A fire burning across the way is walked to, and a hot pool is as good as one. */
 function lie(sim: Sim, l: string, line: string, afoot: boolean): boolean {
   const at = parseWild(sim.state.room);
-  if (!at || !LIE.test(l) || sim.rs.actors.some((a) => hostile(sim, a)) || fireNear(sim)) return false;
+  if (!at || !LIE.test(l) || sim.rs.actors.some((a) => hostile(sim, a)) || (fireNear(sim) && !hotHere(sim))) return false;
   const w = def(sim).rest;
   const g = greatAt(sim.content, ...at);
   if (g?.def.use.mends && g.def.use.warms) {
@@ -151,8 +161,79 @@ function lie(sim: Sim, l: string, line: string, afoot: boolean): boolean {
     return true;
   }
   const fire = sim.scene().flames.find((f) => !f.flat);
-  if (!fire || !afoot || !fireNear(sim, 400)) return false;
+  if (fireNear(sim) || !fire || !afoot || !fireNear(sim, 400)) return false;
   sim.approach({ x: fire.x + (sim.p.x < fire.x ? -18 : 18), y: fire.y + 4, d: 34 }, line);
+  return true;
+}
+
+// ---------------------------------------------------------------------------------------------
+// A noise somewhere else
+
+const THROW = /^(?:throw|toss|chuck|hurl|fling|lob|pitch|roll|bounce|skim) (?:the |a |an |my |one |some )*(.+?)(?: (?:at|to|toward|towards|into|across|along|down|against|over|past|away|off|behind|as far|on|for)\b.*)?$/;
+/** There is always one of these underfoot, down there. */
+const LOOSE = /^(?:(?:small|loose|big|little) )?(?:stones?|rocks?|pebbles?|bones?|gravel|something)$/;
+
+/** What hunts by its ears goes after what it hears: a stone thrown to the other end of a place has it off the player for a while. It works twice. */
+function clatter(sim: Sim, l: string): boolean {
+  const m = THROW.exec(l);
+  const ears = m ? sim.rs.actors.filter((a) => hostile(sim, a) && sim.content.enemies[a.ref]?.ear) : [];
+  if (!m || !ears.length) return false;
+  const w = def(sim).noise;
+  const p = sim.p;
+  const loose = LOOSE.test(m[1]);
+  const named = sim.parser.nounsIn(m[1]);
+  const item = loose ? undefined : Object.keys(p.inv).find((id) => p.inv[id] > (sim.onPerson(id) ? 1 : 0) && !sim.content.items[id].keep && sim.content.items[id].nouns.some((n) => named.includes(n)) && /^(?:misc|treasure)$/.test(sim.content.items[id].kind) && !['pelt', 'feather', 'cloth', 'eiderdown'].includes(id));
+  if (!loose && !item) return false;
+  // Away from the player, and from them: the end of the place that is further off.
+  const x = p.x < 160 ? 268 : 52;
+  const y = Math.max(sim.scene().walkTop + 12, 132);
+  if (item) sim.lose(item), sim.putDown(item, 1, x, y);
+  const key = `${sim.state.room}.clatter`;
+  const n = Number(sim.state.flags[key] ?? 0);
+  sim.sound('block');
+  if (n >= 2) return sim.note(w.known), true;
+  sim.state.flags[key] = n + 1;
+  for (const a of ears) {
+    const long = sim.content.enemies[a.ref].alone ? 90 : 320;
+    a.ai.atk = a.ai.wind = a.ai.draw = 0;
+    Object.assign(a.ai, { averted: long, seen: 0, chase: 0, hx: x + ((a.x * 7) % 25) - 12, hy: y + ((a.y * 5) % 17) - 6 });
+  }
+  sim.note(n ? w.again : w.goes);
+  return true;
+}
+
+// ---------------------------------------------------------------------------------------------
+// Iron out of the sky, and a fire nobody lit
+
+const STAR = /\b(?:star[- ]?iron|sky[- ]?iron|star[- ]?metal|meteorite|lump)\b/;
+const WORKS = /^(?:put|place|lay|set|use|hammer|hit|strike|beat|forge|work|temper|melt|heat|throw|drop|give|feed|stick|hold|make|weld|fold|add|smelt|attack|burn|mix|combine|fuse|quench)\b/;
+/** How many steps truer it makes a blade: what Odd would want a week for. */
+const STEPS = 3;
+
+const BLADE = /^(?:put|place|lay|set|hold|stick|heat|hammer|beat|work|forge|sharpen|hone)\b.*\b(?:blade|sword|axe|weapon|knife|spear|hatchet|steel)\b/;
+
+function starwork(sim: Sim, l: string, line: string, afoot: boolean): boolean {
+  // (A blade put on that anvil is there to be worked, whatever it is called.)
+  if (!STAR.test(l) && BLADE.test(l) && hotHere(sim) === 'under' && sim.things().some((t) => t.id === 'anvil')) return command(sim, 'use the anvil', afoot), true;
+  if (!STAR.test(l) || !WORKS.test(l) || !((sim.p.inv.stariron ?? 0) > 0) || hotHere(sim) !== 'under') return false;
+  const w = def(sim).star;
+  const anvil = sim.things().find((t) => t.id === 'anvil');
+  if (!anvil) return sim.say(w.anvil), true;
+  if (sim.rs.actors.some((a) => hostile(sim, a))) return false;
+  if (!sim.within(anvil.x, anvil.y, 70)) return afoot ? sim.approach({ x: anvil.x + (sim.p.x < anvil.x ? -22 : 22), y: anvil.y + 4, d: 40 }, line) : sim.say('You are not close enough.'), true;
+  const key = `${sim.state.room}.starred`;
+  const item = sim.p.weapon && sim.content.items[sim.p.weapon];
+  if (!item || item.kind !== 'weapon') return sim.say(w.bare), true;
+  if (sim.state.flags[key]) return sim.say(w.had), true;
+  const temper = (sim.p.temper ??= { weapon: 0, armor: 0 });
+  sim.lose('stariron');
+  temper.weapon += STEPS;
+  sim.state.flags[key] = true;
+  sim.passTime(200);
+  sim.sound('quest');
+  sim.say(w.done.replace('%s', item.name));
+  sim.note(`${item.name[0].toUpperCase()}${item.name.slice(1)} +${temper.weapon}`);
+  sim.award(`starred.${sim.state.room}`, 6);
   return true;
 }
 
@@ -177,5 +258,5 @@ function called(sim: Sim, l: string, afoot: boolean): boolean {
 const packWas = greatHands.pack;
 greatHands.pack = (sim, line, afoot) => {
   const l = plain(line);
-  return furnace(sim, l) || hill(sim, l, line, afoot) || lie(sim, l, line, afoot) || !!packWas?.(sim, line, afoot) || called(sim, l, afoot);
+  return furnace(sim, l) || clatter(sim, l) || starwork(sim, l, line, afoot) || hill(sim, l, line, afoot) || lie(sim, l, line, afoot) || !!packWas?.(sim, line, afoot) || called(sim, l, afoot);
 };

@@ -15,7 +15,7 @@ import { toldAt } from '../engine/glimpse';
 import { all, run } from '../engine/rules';
 import { DAY_LENGTH, type Behaviour, type Sim } from '../engine/sim';
 import { pileHere, takePile } from '../engine/matter';
-import { burns, camp, coldOn, deadwood, douse, drift, feed, fireNear, inLee, kindle, stage, treesHere, useDeadwood, warm, wornWarmth } from '../engine/cold';
+import { burns, camp, coldOn, deadwood, douse, drift, feed, fireNear, hotHere, inLee, kindle, stage, treesHere, useDeadwood, warm, wornWarmth } from '../engine/cold';
 import { makeById, smokeHang, smokeSettle, smokeTake } from '../engine/make';
 import { carrierSays, listed, needs, settleAsk, settled, settleDo, settleGive, settleMark, settlePane, settlePay, settleSleep, settleTalk, settleTest, settleWait, tamed, type Step } from '../engine/settle';
 import type { ActorState, Want } from '../engine/types';
@@ -729,11 +729,16 @@ export const behaviours: Record<string, Behaviour> = {
     if (fire) feed(sim, sim.state.tick + left + 400);
     if (!roof) sim.state.flags['hero.pose'] = 'sit';
     behaviours.pass(sim, left);
-    sim.say(String(fire ? w.waitFire : roof ? w.waitRoof : w.waitOpen));
+    sim.say(String(hotHere(sim) ? w.waitHot : fire ? w.waitFire : roof ? w.waitRoof : w.waitOpen));
   },
 
   /** An hour sat by a fire, out in the country, feeding it now and then. */
   sitOut: (sim) => {
+    if (hotHere(sim)) {
+      behaviours.pass(sim, 400);
+      sim.state.flags['hero.pose'] = 'sit';
+      return sim.say('You sit where it is warm for an hour, with nothing to feed and nothing to do. Your hands come back to you, and then the rest of you.');
+    }
     feed(sim, sim.state.tick + 400 + 400);
     behaviours.pass(sim, 400);
     sim.state.flags['hero.pose'] = 'sit';
@@ -750,8 +755,16 @@ export const behaviours: Record<string, Behaviour> = {
       warm(sim, 100);
       return sim.say('It is morning, and there is frost on the outside of the quilt and none on the inside. You are whole, and warm through.');
     }
-    feed(sim, sim.state.tick + DAY_LENGTH);
     sim.state.flags['hero.pose'] = 'sit';
+    if (hotHere(sim)) {
+      sim.say('You lie down as near to the heat as you can bear, and turn over whenever one side is done. Nothing comes near. It does not like it.');
+      behaviours.pass(sim, 'dawn');
+      behaviours.rest(sim);
+      warm(sim, 100);
+      sim.state.flags['slept.out'] = true;
+      return sim.say('It is morning, and it has snowed in the night, everywhere but on you. You are whole, and warm through.');
+    }
+    feed(sim, sim.state.tick + DAY_LENGTH);
     sim.say('You build the fire up, lie down with your back to it, and sleep in snatches, waking to feed it. Something comes to the edge of the light once, and looks, and goes away again.');
     behaviours.pass(sim, 'dawn');
     behaviours.rest(sim);

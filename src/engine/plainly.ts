@@ -15,6 +15,8 @@ export function plainly(sim: Sim, line: string, last = false): string | null {
   const bare = (s: string): string => s.toLowerCase().replace(/[.!?]+\s*$/, '').replace(/\s+/g, ' ').trim();
   let l = bare(line);
   let out = line;
+  // Where what is about goes by its ears, a thing thrown is a noise made on purpose (sense.ts).
+  if (/^(?:throw|toss|chuck|hurl|fling|lob|roll) /.test(l) && sim.rs.actors.some((a) => a.act !== 'dead' && sim.content.enemies[a.ref]?.ear)) return out;
   for (const r of sim.content.plain ?? []) {
     if (!!r.last !== last) continue;
     const m = r.like.exec(l);
