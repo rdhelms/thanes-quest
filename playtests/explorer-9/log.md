@@ -129,3 +129,18 @@ Then SOL at midnight. "For a breath it is noon in the ruin, and the shadows of w
 Three SOLs tonight counting last night's, three different answers. I'm now going to say it at everything.
 DOESN'T FIT: (1) the shadows of the walls that aren't there aren't in the picture. I looked for them. That'd have been the wow of the year. (2) With the sky blazing blue, LOOK says: "The sky is clear and the night is cold: nothing between you and the stars." At the mere and with the dead it noticed; here it doesn't. (3) By day: "A clear day: you can see a long way" and in the next breath "The far tops have gone soft and grey, as if somebody were rubbing them out", which I've now read about six times.
 READ THE RUNES: "Old stones, set upright, with a rune cut in each." I can SEE the rune, it's an R. Tell me what it says!
+01:46 Night on Tall Tosti's Silence. Gorgeous. (The moon was a crescent one screen ago and it's nearly full here. DOESN'T FIT, only noticed.) Bear prints heading south. FOLLOW THE TRACKS: "The bear prints go on south, and the drag-marks with them. Whatever they are carrying, they are taking it home. Home is not far: over the next rise, south." TOLD: home is over the next rise, south.
+It was TRUE. Next screen: two huge white bears beside a hot spring in the moonlight. "Bear prints come in from the north, old ones under new ones, and all of them end at the den." e2-bears-at-the-spring.png. That's a picture I'd put on a wall. The game told me something, I went, there it was. (No den drawn, just the bones and the pool.)
+There's a button that says "Bathe in the spring". With two bears. You bet I'm pressing that.
+
+### 01:47 — in the bath with two bears (clock 1 h 41)
+
+- BATHE IN THE SPRING, with two snow bears a yard off. "You take off what you can bear to and get in. It is hot enough to make you swear…" Nice line. Not a word about the bears.
+- **DOESN'T FIT:** the bath text ignores the two bears, and my man is drawn standing at the edge of the screen, dressed, the whole time. Cost: the funniest picture of the evening, and I had to imagine it. (tool shot 00437)
+- LOOK AT BEARS: "A bear the colour of the drifts, with a head like an anvil. It was asleep until you came. It would like you to know that." Good, that is a joke with teeth. Then "It is old, and scarred, and bigger again. Think before you close with it." I read that last sentence on a dead walker last night, so now I know it is a stamp for "stronger than you".
+- TALK TO THE BEAR: "It does not answer. Things rarely do." Ha.
+- SEARCH THE BONES: "Bones, dragged in under the overhang and cracked: deer, mostly. Among them a traveller's pack." There is no overhang; the bones lie on open snow by a pond. And I read them from right across the screen.
+- TAKE THE PACK: "Your pack is on your back." TAKE THE TRAVELLER'S PACK: "You pull at the pack. Stiff as a board, and frozen fast to whatever is underneath. You let go before anything tears." The same words as the flag last night. OPEN IT: "Nothing but frost."
+- **DOESN'T FIT:** the bones dangle a pack, and three sensible tries get three answers that contradict each other. I can't tell if it is empty, frozen, or mine. Cost: I am about to pick a fight with two bears for something that may not exist.
+- SET A SNARE: "You would have to go right up to the snow bear for that, and that is asking for a fight. Say it again, if you mean to." Fair warning, politely put. I like that it asks.
+- THAW THE PACK WITH SOL: "It blackens, and stinks, and goes out. There is too much ice in it." So SOL has now been told no, and I'm told the pack is burning and frozen. Fourth different answer. Fine. Bears it is. I have eight fire arrows I stole from a fort for exactly this.
