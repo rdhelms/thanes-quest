@@ -450,3 +450,33 @@ What happened there? The sun went. A family of miners, or a few families, went i
 - Finished with no draughts, a sliver of health each, door open, frost: "**The fire in its chest goes from white to yellow, and from yellow to red, and it sits down against the wall it came out of, and is a forge.** There is work lying finished in the bottom of the hearth." (shot: e4-and-is-a-forge) I actually felt sorry for it. Level 33.
 - **DOESN'T FIT** (aim): door open, I typed CAST FROST AT THE FORGE and it went at the clinker behind me. "Rime runs over the clinker." I'd named my target. Cost me a third of my health.
 - **BROKE** (for whoever fixes things): at the moment the last frost killed it, the play tool reported a page error, "Cannot read properties of undefined (reading 'from')". Nothing looked wrong on the screen.
+
+### 02:29 — Work lying finished in the hearth (clock 4 h 37)
+
+- "You find an anvil hammer, and 207 silver." LOOK: "The horn of the anvil, broken off short, **with the arm still on it for a handle. It is warm.** It is very much too heavy, and there is nothing in the world that likes being hit with it." I'm carrying its *arm*. Best trophy of the four evenings (the millclaw maul's second).
+- PUT THE STAR IRON IN THE HEARTH: "You turn it over twice and learn nothing." I've now tried the star iron on every fire in the place. **DOESN'T FIT**, still the one that hurts.
+- That line about the crack like a pot in a cold sink still says (more) at the bottom after everything's over. I never saw what the more was; I was busy. Didn't fit, small.
+- Going back up to try the hammer on the two I ran past.
+
+### 02:30 — Up and out, into a blizzard (clock 4 h 42)
+
+- The slag room had **three** clinkers in it again, backs to the warm, though I'd killed the one that followed me. **DOESN'T FIT**, small. But the hammer! One swing hit two of them. Five or six swings and all three were heaps, and I'd barely a scratch, where two of them had killed me twenty minutes before. *That's* what twenty levels should feel like. A weapon did in one minute what level 32 hadn't.
+- LOOK AROUND afterwards: "It is not easy to be sure which are only heaps." It is now.
+- Out of the door in the chimney and the world had gone white, a blizzard with the far half of the picture eaten by it, and the four dead still standing about in it. (shot: e4-back-out-in-the-snow) Great way to end. I'd put the fire out, though, and the chimney's still smoking, still "hot to the hand". **DOESN'T FIT**: I killed the thing that heats this place and nothing up here knows.
+- Stopping here: 1 h 14, the thing's dead, I'm happy. Never got to the fire at the foot of the wall to the north-west, where there's *somebody*.
+- **TOLD:** the glow (held, and how); the burnt wood (held); the smoke with no chimney (held, it was the star); the ruin north of the star (held); "one stroke, just once" at the anvil (held); something with horns that goes through trees (not seen); the word that breaks things (not found); somebody's fire north-west (not checked); a cliff with a white stripe (not checked); the word pictures of a bear "asleep" under a heap of snow (false, it was standing up).
+
+## Retelling, evening 4
+
+I'd been seeing a glow on the horizon for two nights, "like a fire with no smoke to speak of". Tonight I walked to it. Three bears' worth of trouble, some wolves, and then the trees went black. Then the ground had fire in the cracks. And then there it was, a fallen star, a lump of iron as big as a house, still hot, with hares sitting round it. I knocked a piece off.
+
+Uphill from it there's a chimney, standing on its own at the bottom of the big wall. It's hot. There's a door in it and a ladder going down. At the bottom there's a bellows the size of a boat working by itself, and when I hung on the rope to see what was stuck in it, somebody came up to see who was working. They were made out of slag. They're the workmen. There's a forge down there and nobody's told it to stop. I sharpened my sword on the anvil and split a hair with it. In the last room there was a hearth against the wall with feet. It got up. It had an anvil for a hand. You beat it by waiting for it to open its door to breathe fire at you and chucking frost down its throat, and it cracks like a hot pot in cold water. And when it was dead it just sat down and was a forge.
+
+What happened there? A star came down and burnt the forest in one go. Somebody (big; the anvil's up to my ribs) dug down next to it to forge the iron, or were already there. "Built from the top down" says they dug. Then whoever it was left, or died, and the forge kept working, and made itself some workmen out of what it had, and one day got up itself. The hammer was put down "like a spoon across a bowl": somebody finished, and meant to come back.
+
+**Against the bar:** this is over the bar from the burnt wood on, nearly an hour of it. One idea (a star fell here) runs through five or six places and I got to work it out by walking. It fell short in the words: the game doesn't know its own hottest place is hot, and it wouldn't let me forge the star. And the first fifteen minutes (tarn, bear, bear, wolves, boxes of small change) could have been any other evening.
+
+- **Best thing:** walking up on the star, and then the frost down the throat of the Walking Forge. I can't choose.
+- **Worst thing:** a lump of star-iron in my bag, on the biggest anvil in the world: "stiff with rust and ice, and will not do what it was made for."
+- **Would I play tomorrow?** Yes. Tonight, if you'd let me.
+- Clock: 1 h 14 min (3 h 28 to 4 h 42).
