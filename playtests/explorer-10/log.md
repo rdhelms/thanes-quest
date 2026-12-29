@@ -148,3 +148,12 @@ to matter. Twice I pressed Step aside for "gets its horns down under you" and go
 the step failed. Ran for the door at a fifth health; healed next door between two borers; went back: full health again. Not a word that he'd
 healed. That's standard, but it stung. On re-entry I got the room text I'd missed by falling in in the dark: "a hill of dead leaves with
 a wood of small lights growing on it. It is breathing." Superb, and a shame it's hidden from whoever comes in with the torch out.
+**15:50** GOT HIM, 1 h 06 by the clock, at a fifth of my health, on the fourth go (3 tries + one retreat). "The Old Borer goes over on its back like a boat,
+and the lights on it go out, the little ones first. It had been lying on something." I actually went quiet. Then: "a borer's-horn blade... as black as a boot,
+with an edge that has been through whole trees. It is hollow, and weighs nothing much, and you hardly breathe harder for swinging it."
+THAT is a reward. It's a piece of him, it says what it's for. (e1-old-borer-dead). Best 17 minutes of the evening. About 2 minutes too long because of the
+second half where the little one stands inside the big one and I can't see whose ! is whose.
+Annoyance: getting hit or whiffing replaces the "what's coming" line, and the hero is often hidden behind the root or inside the beetle.
+The hero sits down cross-legged beside the upturned beetle for an hour. Lovely. There's a round black tunnel in the wall ("Tunnels come into this one... as round
+as if they had been drilled") that I badly want to crawl into: LOOK IN THE TUNNEL "You see nothing like that here." DOESN'T FIT: it's the biggest thing on
+the screen, and the room text says "The biggest of the tunnels comes out here".
