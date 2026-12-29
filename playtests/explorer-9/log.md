@@ -315,3 +315,27 @@ What happened there? A lake drowned a hall. They'd seen it coming, they'd packed
 - Fang Gap. Five bone-coloured wolves in the mouth of it. "It has all the room in the world here, and means to use it. You have never seen one like it, and you would as soon not have." That second sentence is the third time tonight (hound, ice man, wolf). A stamp again.
 - I had a torch, wolves hate fire. WAVE THE TORCH AT THE WOLVES from the edge: "There is nothing near enough to need that." OK, fair. In close: "You stand. The fell wolf swerves off, and falls over its own feet." Ha! Swinging the torch stopped one for a second or two. Not five.
 - Dead, one step from the gap. "The wolf was hungry, and you were slow." Fair cop. I could see what each was doing but not what five were doing, and buttons one at a time aren't fast enough for five. Having another go.
+
+### 02:12 — Fang Gap beats me (clock 3 h 28)
+
+- Second go: Ward, frost on the sword, STAND YOUR GROUND as they came in, and two of them went over their own feet at once with stars round their heads. Superb, I felt like I'd learned something from the bears. Ran for the gap. Reached the very edge of the screen with the gap in front of me and it wouldn't let me through; every sidestep had pushed me up the picture against the rock, not into the opening. Dead.
+- Third go: cleaner still, past all five with most of my health, and again pinned at the edge of the picture. **DOESN'T FIT** (kind: controls and layout; cost: the volcano). The gap is described ("A gap goes east through the wall") but it isn't drawn, there's a rock face and then snow. I don't know whether I was a foot too high. I put my back to the rock and they lined up in single file to eat me, which was funny. Guard, then hit, killed one. Then a second had me. Three deaths on one screen.
+- In fairness: some of this is me playing with one button at a time. Somebody with quick hands on Shift might do it. But the blows from five wolves come faster than I can read the lines that are supposed to tell me about them.
+- **HINT BOOK**, first time. The list has nothing for "how do I get through the wolves' gap" or "the wall in the east" (there's "I can't get through the wall / the pass is too hard" but that reads like the main road). I asked it "I keep dying in fights". Clue 1: "Watch for a gold ! over an enemy: hold Shift (guard) while it shows and the blow is parried, leaving it open. Then hit back." I'd found that out. What I wanted was: is there another way in? Food for wolves? Night? It didn't know.
+- I turned back. Honestly I'd have gone round to look for another gap, tomorrow, because I still want the smoking hill. But three deaths and an hour is bedtime.
+- **TOLD, not checked:** the black hill with smoke; the glow on the ground; somebody who knows about the mine; the thing under the river ice.
+
+## Retelling, evening 3
+
+I found a mine tonight. It was boarded up, and barred on the inside. There were cloaks on pegs, and somebody had been counting days on a post, and then somebody else had, and then a third, and it stopped at three. Behind some black water there was a room where people had lived: a cradle, bowls turned over on the table, and children's drawings scratched low on the wall. The first suns were proper suns. Then there was a square one, and one with legs. The children who drew them had never seen the sun, they'd only been told. Further down there were blind white dogs, and their mother asleep, and I stood still and she lost me. And at the very end the family was standing with their faces against the rock, dead, trying to walk north. One of them only came up to my belt. I said the sun-word and they turned their faces away from it.
+
+After that I got chased by three bears to a robbers' fort and died laughing, climbed a stone arch, saw a volcano, met an eagle bigger than me eating a deer, and was eaten three times by the same wolves, trying to get to the volcano.
+
+What happened there? The sun went. A family of miners, or a few families, went into the warm and barred the door. They lived there for years, long enough for a child to be born who'd never been out. Then the cold got them anyway, or something did, and they got up and walked north like all the others, and the mountain was in the way.
+
+**Against the bar:** the mine is over the bar. It's the best thing I've found in the game and one of the best small places I've found in any game. The arch, the eagle and the bears made a good walk. Falls short: the fort for the third time; five wolves at a gap with no other answer I could find; the best room in the game not answering the best word in the game.
+
+- **Best thing:** the suns, and the end of the gallery.
+- **Worst thing:** Fang Gap. Not dying, but being at the gap and not being let through it.
+- **Would I play tomorrow?** Yes. I want that volcano. I also want to tell somebody in the game about the mine.
+- Clock: 1 h 03 min (2 h 25 to 3 h 28).
