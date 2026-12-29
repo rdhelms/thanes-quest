@@ -274,3 +274,18 @@ What happened there? A lake drowned a hall. They'd seen it coming, they'd packed
 - Then a yellow button that says **Take the treasure**. 262 silver and a moon-silver brooch. I took it, and I felt like a thief, and the button's cheerful wording is the wrong voice for that room. **DOESN'T FIT**, tone.
 - Going out she was awake and in the middle of the room, "swings her head round at you, jaws wide." I stepped round her twice and ran for the door. I could have killed her for whatever she's guarding. I'd read the straw, so I didn't. First time this game has made me choose not to fight.
 - SLEEP BY THE FIRE: "You sleep by their fire, in the warm, in the bed somebody made for it, and nothing comes. You wake whole. The fire is ash, and you lay the hearth again as you found it, for whoever is next." Oh, very good.
+
+### 02:04 — the tower is the fort (clock 2 h 57)
+
+- **TOLD** at the very start tonight: "To the north you can see a broken tower." I came up here for that. It's the fort. The same grey fort, same gate, same red flag, two new men: "This is ours," somebody calls from the wall. "Walk round it." Third evening, third time. (kind: seen before; cost: the thing I set out for tonight.) **DOESN'T FIT** with a game that just showed me that mine.
+
+### 02:06 — the Bare Shins, and my first death (clock 3 h 02)
+
+- ASK ABOUT THE MINE (nobody but robbers near): "Somebody who has lived here longer than you might know." **TOLD:** there's somebody to ask about the mine. I'd really like to.
+- One screen east, "The Bare Shins". (That's a great name for a bald hill.) Three bears asleep in the open, and "Something in a coat of ice is walking north, and has not turned for you." LOOK: "Ice, grown thick as a hand over somebody who froze to death out here. They are walking inside it." And "Where the wind has swept the snow off the ice, something long and dark goes by underneath, slowly, and is gone." **TOLD:** something under the river ice.
+- The bears were awake and on me before I'd finished reading. "asleep in the open", and I hadn't moved. SOL at the ice man did nothing I could see, he just carried on north. I'd hoped he'd melt.
+- "The snow bear blows and stamps, ears up, and comes no nearer." That's a bluff charge! And last night's was "gone quiet. Head low, ears back", which is the real one. **That's true of bears.** Somebody did their homework. I love it. BACK AWAY, FACING THEM is what you're supposed to do.
+- Except I was on the edge of the screen and backing away did nothing at all, and RUN WEST did nothing at all, and I stood there with my nose to three bears. **DOESN'T FIT** (kind: controls; cost: the fight). Holding the left arrow finally took me off the screen.
+- And all three bears came through after me, to the fort, in front of two robbers with a bow and a shield who stood and watched. I had a tenth of my health and I was laughing, because this is the plan, isn't it, bring the bears to the robbers. One claw later: "The bear does not hurry, because it does not have to. Afterwards it goes back to sleep." **Best death message I've had in years.** (shots/e3-dead-between-bears-and-fort.png)
+- First death in three evenings. Three bears at level 15 is not a fight, it's a wall. Fair? The text told me to think before closing with one last night. It didn't let me leave, though.
+- "Try again from Last Muster": one screen back, nothing lost. Good.
