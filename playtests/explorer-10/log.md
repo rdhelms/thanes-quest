@@ -551,3 +551,34 @@ One more try with less in my pack. If not, I'll buy him out with his own money.
 DOESN'T FIT: the new perk said draughts do "half as much again". Can't see it.
 Third time with "the kind that gets up again". It's the best death line in the game but it doesn't stand three goes.
 Enough. I'm buying him out. 240 of it is his.
+
+15:04 (5:28) "The chief counts it twice. 'Right,' says the chief to the room. 'We never liked it here.' They are gone before the fire has burned down, and they have left the key in the door."
+WE NEVER LIKED IT HERE. I'm still grinning. 500 silver, 240 of it his own. I bought a fort with the man's own money. Money finally BUYS something in this game.
+SIT IN THE CHAIR: "You sit in the good chair. It is every bit as good as it looks." I walked over and sat in it before I did anything else. Of course I did, and it knew I would.
+CLAIM THE FORT: "The walls are up already. That is the good thing about a fort." My green flag. e4-my-fort. Achievements: "Out by the Wall, In at the Gate, Flag in the Snow. +35 renown."  So the heist was a planned way through, and the game let me think I'd invented it. That's how you do it.
+DOESN'T FIT: "they have left the key in the door". I have the key. I took it off his belt. The one line that trips over the best thing I did.
+DOESN'T FIT: NAME THE FORT WARM KEY -> "You consider it, and the moment passes." I named my hut the first evening. (Indoors; I'll try outside.)
+DOESN'T FIT: the green flag was up for good with nobody asking about the pikemen two minutes north at Crow's Kettle. Aren't they the same gang? Will they come?
+
+15:04 (5:31) NAME THIS PLACE WARM KEY -> "Place Warm Key," you say, and the flag flaps once. DOESN'T FIT: I was briefly the lord of Place Warm Key. NAME IT WARM KEY fixed it.
+Then climbed MY tower, looked at the map, and the whole country had filled in: lakes, dozens of them, woods, huts, stone rings, a wall of mountains, the smoking hill beyond, and WARM KEY in red in the middle of it with a little fort and a flag. e4-map-warm-key. That is "wow", flat out, and for a MAP. Climbing the tower you had to win to be shown the country: that's the best reward the fort gave. Ubisoft towers, except I earned the thing.
+DOESN'T FIT: from my own tower I see "a black hill with smoke", "something black and sharp, all points" and "a cliff with a white stripe down it". Same three wonders, same words, that I climbed up to see last night. Are they the same ones? If not, they aren't wonders.
+Building menu: a house, a stall, fish racks. Same as evening 2. For a FORT I want men on the wall.
+One short walk, then bed.
+
+15:05 (5:33) East: a ring of rune stones, in fog. "The runes on the tallest stone are a list of names, and none of them can be made out. On the back of it, where the wind has not got at it, somebody has cut a lookout on legs, over a row of sharp stakes, and which way to walk: just west."
+DOESN'T FIT: last night's stone, word for word, with a different thing cut on the back. And tonight what somebody cut into an ancient stone, out of the wind, is directions to the fort next door which I bought ten minutes ago. The first one was a small mystery. The second one makes the first one a machine. e4-stones-again.
+Stopping there, 1 h 18 on the clock. I'd had the best of it. I'd rather go to bed owning a fort than look at another stone.
+
+## Retelling (evening 4, to my friend)
+"I'm miles from anywhere, on a frozen lake, and there's a boat on the bottom of it with something swimming over it. I got the box out and nearly lost the arm.
+Then a fort. An actual log fort with a tower and a flag, full of pikemen. They killed me at the gate. I worked out that you go for the archer and you don't let go of him. I got in, I got up the tower, there's a man looking the other way and it would NOT let me push him off, I'm still cross about that. He shot me. I went back and pinned him to the rail and the northern lights came out.
+Then I put my ear to the hall door and I could hear snoring. So I walked in and took the key off the chief's belt while he was asleep. It says you breathe when he breathes, and the key's warm. Emptied his strongroom and climbed out through a hole in the wall.
+THEN I went back in the morning and tried to fight him for the place, and he flattened me twice. So I bought it off him. With his own money. He says to the room, 'We never liked it here.' I've got a fort now. It's called Warm Key, and it's on the map."
+What stays: "It is warm." "We never liked it here." The map filling in.
+Against the bar: nearest to "wow" was the key, then the map from the tower. Furthest from it was dying to one watchman three arrows after arriving at level 24, and the second stone.
+How it compares with the other evenings: the best of the four, and the only one with a beginning, a middle and an end. It is one PLACE, with several ways through it, that let me fail and change my mind. It did not feel like the volcano country. The start (box under ice, camp of three, stones) was the same furniture again.
+Did I feel stronger at 24 than at 9? No. Not once, except for five blows with the longsword.
+- **Best thing:** taking a warm key off a snoring man's belt, and then buying his fort with his own silver.
+- **Worst thing:** "Whoever is keeping watch up here was watching the other way", and I couldn't push him.
+- **Next evening?** Yes. I've got a fort to see to, and something black in the lake that I owe a fishing line.
