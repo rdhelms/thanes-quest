@@ -199,3 +199,37 @@ The first hour: would I pay $20 now? Yes. The hour had a house, a boss and a sto
 
 **Best:** the hollow under Jorunn's Corner, bear to beetle. **Worst:** the same heartwood in five boxes out of seven, and prose I'd loved ten minutes before coming round again word for word.
 **Next evening?** Yes, without being asked. The ship is still over that wall.
+
+
+# Evening 2
+
+Started 
+# Evening 2
+
+Started 14:12 real time. Server and browser restarted as planned. The play clock starts at 1:20.
+
+**14:13** Level 12, mail shirt, a blue book and some eagle feathers. Middle of nowhere: Grettir's Aunt's Looking-Glass (ha). Different country: bare
+brown fell, grey rock, big sky. On the map a giant's RIBS and a stone ARCH to the west. I want those. READ TOME: "When you close the book the cold stays in your hands,
+waiting." OK, an ice spell? KNEEL (the words said "Kneel, and shade your eyes, and you can see weed down there"): I got a prayer instead. "You offer a few words to
+whoever is listening." DOESN'T FIT: did as the text said and it heard something else. Cost: small, a laugh.
+East: Ulfar's Acre, heavy boot prints "of several sizes". Followed: "Beside them runs a smooth furrow, where a sack was dragged. Whatever was taken, it is going home
+with them... They came this way today." Now I have a job, and nobody gave it to me. Six reindeer digging through the snow in front of a wall of rock: lovely screen.
+TOLD: robbers, today, going west, with a sack. Camp smoke at the foot of the wall a long way west.
+**14:13** Shot a reindeer from the hilltop with one word: "Venison, and a thick grey hide." The others didn't even look up. Followed the tracks, met "a rime-walker", an ice woman
+walking north through the herd who didn't see me; and there was a WHITE reindeer among the grey ones and LOOK AT THE WHITE REINDEER only said "Six reindeer are digging
+through to the moss". DOESN'T FIT: the one odd animal on the screen and the game has nothing to say. Cost: a minute, and I'd have followed it anywhere.
+Then the robbers' camp, Wolf's-Head Cut: four of them round a fire with a heap of loot, my hero on the hill above them, and up on the skyline a whole herd of deer
+filing past. "Pay them to leave here", "Tell them the news", "Talk". This is what I want from a game: I found them, and I have choices. TOLD tracks went to their camp: TRUE.
+**14:15** The robbers are the funniest people in this. "Everything you're carrying," he says, "and then we'll see." ASK ABOUT THE SACK: "I heard you," he says. He is looking at your
+boots now. "Them too." Told them my news about some Gorm and some beast (stories I never lived, it's a borrowed save, fine): "That's too good to be made up by somebody
+with your face." Threatened: "He did it better," somebody says, "the last one." Asked their price: "Forty silver, and it's yours. The mice go with it." I LAUGHED OUT LOUD.
+Paid it. "It is shared out on the spot, with some argument. They go off a few at a time, and the last of them lifts a hand, not very high."
+Skyrim has never once done this. I bought a bandit camp. (Pay button: first try defaults to "Not now", second try the menu never came up and my key said SOL
+instead; typing PAY worked at once.)
+Claimed it: my own green flag, "so that there is no mistake". Named it The Mice. It lets me BUILD. Stall for 20 silver, up came a striped awning. And I bought a house by
+pressing the wrong row ("Send for the rest, 70 silver") and there it was, stone and turf, instantly. (e2-the-mice)
+DOESN'T FIT, and it hurt: the pile of loot they sat in front of (helmet, shield, sword, all drawn). "Whatever was in the sack is here somewhere." SEARCH THE HOARD: "Other
+people's things, in a heap: boots, a saddle with no horse, a lamp, a good many blankets." No helmet. TAKE: "nothing like that here". Then I claimed the camp and the heap VANISHED with
+the tents. SEARCH FOR THE SACK: "Whatever was in the sack is here somewhere." TAKE SACK: "You pull at the sack. Stiff as a board, and frozen fast to whatever is underneath." There's no
+sack on the screen. I tracked those people across three screens for that sack. Cost: 5 minutes and the point of the job.
+Also: "carriers" materialise in ten seconds in the emptiest place in the world. Silly, but I'd rather have the house.
