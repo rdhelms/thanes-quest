@@ -223,3 +223,9 @@ What happened there? A lake drowned a hall. They'd seen it coming, they'd packed
 - **Worst thing:** the 300 silver taken at Greywatch without a price or a question. The bones with the pack run it close.
 - **Would I play tomorrow?** Yes, and I'd be thinking about the stone with a face and the row of white posts at work.
 - Clock: 1 h 20 min (1 h 05 to 2 h 25). I went over the hour because I was in the middle of the hall.
+
+# EVENING 3
+
+### 01:58 — Cold Kettle Shelter, level 15 (clock 2 h 25)
+
+- New borrowed game. Not blue any more: brown heather and black rock, a shelter with a thatched roof, a brass bell, a striped pole, a box on a stick like a letterbox, a sledge, and a red flag. Something black and broken on top of the hill. First impression: somewhere else entirely. Good.
