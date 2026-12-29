@@ -407,6 +407,10 @@ the game:
   the Cinder Country (`src/game/data/marauders.ts`, `src/engine/farfights.ts`). So are the shapes of its houses (`src/engine/farhuts.ts`).
 - **What is kept there.** Each of the four has its own things put by in chests and boxes, its own way of finishing
   a house and things left behind in one, and its robbers have their own things to say. All of it is in `src/game/data/farther.ts`.
+- **Forts.** A held fort is entered at the gate: a guardroom, a hall with the chief in it, an iron-doored strongroom,
+  and the top of the tower. Fight through it, a room at a time; or go in at night, when they are mostly asleep, and lift
+  the key off the chief's belt; or climb the broken end of the wall, and break the box open for all of them to hear; or
+  pay the chief to go. Once it is yours, `hire a hand`, up to four: nothing hunts near it, and they fill the strongbox.
 - **Outposts.** A reaver camp out past the first ring, once it is cleared, can be claimed (`claim the camp`), and so
   can a held fort. It gets a flag, a name (`call it Farhold`) and a place on the map. Build there, a piece at a
   time and from what that country gives: a house to sleep in, a wall that keeps hunters out, a lookout that marks
@@ -596,6 +600,7 @@ src/engine/          the engine; nothing in here knows about this particular gam
   greats.ts greatuse.ts greatart.ts   the great landmarks: where they stand, what they give, how they are drawn
   again.ts sense.ts          how one camp, house or ring of stones differs from the next; good ideas taken as they were meant
   farland.ts         how the countries past the first wall are painted
+  forts.ts fortart.ts   the inside of a held fort, the ways to take one, and the hands hired to keep it
   outposts.ts postart.ts   camps claimed and built up: what can be done there, and how the pieces are drawn
   natives.ts nativeart.ts   what lives in one far country and no other: where, how it behaves, and how it is drawn
   jobs.ts jobart.ts greatbeasts.ts dragon.ts   the jobs out there, and how what is in them is drawn; the dragons
@@ -633,6 +638,7 @@ src/game/            the game itself, as data
   data/land.ts       how high each kind of country lies, and the words for hills, rivers, trees and ground
   data/wildlife.ts   the animals, their habits and words, snares, fishing, and who buys what
   data/countries.ts  the countries past the first wall, and the landmarks in them
+  data/forts.ts      who holds a fort, what they say, what the chief and the hired hands cost
   data/outposts.ts   what can be built at an outpost, what it costs, and what a stall buys and sells
   data/jobs.ts jobgear.ts   the great beasts, the carriers' loads, a pass retaken; what is made of a head
   data/answers.ts    what people and places say to the plain verbs a typist tries in a story

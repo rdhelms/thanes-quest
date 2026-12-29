@@ -102,6 +102,17 @@ describe('forts', () => {
     expect(sim.state.room).toBe(yard(far));
   });
 
+  it('can be walked into by night past whoever has the gate, from either side, and nobody asks if it is meant', () => {
+    for (const [X, Y] of [[8, -5], [-12, -10], [15, 12], [17, -9], [-20, 1], [-16, 16]])
+      for (const x of [30, 290]) {
+        const sim = at(wildId(X, Y), NIGHT);
+        [sim.p.x, sim.p.y] = [x, 165];
+        expect(say(sim, 'look'), `${X},${Y}`).toContain(W.nightYard);
+        const said = played(sim, 'go in at the gate', () => sim.state.room === keepId(X, Y, 'guard'));
+        expect(sim.state.room, `${X},${Y} from ${x}: ${said}`).toBe(keepId(X, Y, 'guard'));
+      }
+  });
+
   it('can be robbed by night, with the key off the belt of the chief', () => {
     const sim = at(room(far, 'guard'), NIGHT);
     expect(foes(sim).every((a) => a.act === 'sit')).toBe(true);

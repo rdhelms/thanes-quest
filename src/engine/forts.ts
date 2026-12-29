@@ -31,6 +31,8 @@ const DEEP = 46;
 const CORNERS = { guard: [74, 246], hall: [66, 254], store: [104, 216] } as const;
 /** Four in the yard's own reckoning: how near somebody asleep has to be come to. */
 const ASLEEP = 26;
+/** ...and of whoever has the gate, who has sat down at it: there is a way in between two of them. */
+const NODDING = 8;
 
 const defOf = (c: Content): FortsDef => c.frontier!.forts!;
 export const keepId = (X: number, Y: number, part: Part): string => `keep_${X}_${Y}_${part}`;
@@ -71,8 +73,9 @@ function ways(c: Content, X: number, Y: number): Record<string, DoorDef> {
   const iron = { if: [s.open], locked: w.locked };
   return {
     gate: { x0: 152, y0: FL + 9, x1: 168, y1: FL + 11, to: wildId(X, Y), x: gx + 2, y: 130, dir: 'down', out: true },
-    up: by(CORNERS.guard[0], -1, 'top', 118, 144),
-    toHall: by(CORNERS.guard[1], 1, 'hall', CORNERS.hall[0] + 10),
+    // (Nobody runs on into the place with the guard of it at their heels. Back out is another matter.)
+    up: { ...by(CORNERS.guard[0], -1, 'top', 118, 144), if: [{ calm: true }], locked: w.guardBusy },
+    toHall: { ...by(CORNERS.guard[1], 1, 'hall', CORNERS.hall[0] + 10), if: [{ calm: true }], locked: w.guardBusy },
     toGuard: { ...by(CORNERS.hall[0], -1, 'guard', CORNERS.guard[1] - 10), out: true },
     toStore: { ...by(CORNERS.hall[1], 1, 'store', CORNERS.store[0] + 10), ...iron },
     fromStore: { ...by(CORNERS.store[0], -1, 'hall', CORNERS.hall[1] - 10), if: [s.open], locked: w.storeShut },
@@ -134,7 +137,7 @@ greatHands.keep = (c, id) => {
       },
       doors: [door.gate, door.up, door.toHall],
       things: [
-        thing('gate', ['gate', 'door'], 160, 106, w.gate, { try: ['go out'] }), thing('stair', ['arch', 'tower'], 62, 122, w.stair, { try: ['climb the stair'] }), thing('hallway', ['hall', 'passage'], 258, 122, w.toHall, { try: ['go into the hall'] }),
+        thing('gate', ['gate', 'door'], 160, 106, w.gate), thing('stair', ['arch', 'tower'], 62, 122, w.stair, { reach: 400, try: ['climb the stair'] }), thing('hallway', ['hall', 'passage'], 258, 122, w.toHall, { reach: 400, try: ['go into the hall'] }),
         thing('fire', ['hearth'], 168, 140, w.fire), thing('hand', ['man', 'folk'], 134, 132, w.hand, { if: [hands(1)], try: ['talk to them'] }),
       ],
       spawns: crew(c, X, Y, 'guard', [[202, 126], [120, 128]], { if: [s.held], warn: w.warnGuard }),
@@ -159,11 +162,11 @@ greatHands.keep = (c, id) => {
       doors: [door.toGuard, door.toStore],
       things: [
         thing('chief', ['chief', 'man'], 208, 116, w.chief, { reach: 400, if: [s.held, { quiet: false }, { not: s.flag('.woken') }], try: [], tryWhen: [{ if: [{ night: true }, { calm: true }, { not: s.flag('.key') }], try: ['take the key', w.payTry] }, { if: [{ calm: true }], try: [w.payTry] }] }),
-        thing('guardway', ['arch', 'passage', 'guardroom'], 54, 122, w.toGuard, { try: ['go back to the guardroom'] }),
-        thing('iron', ['door', 'strongroom'], 266, 122, w.door, { try: ['go into the strongroom'], lookWhen: [{ if: [s.open], look: w.doorOpen }] }),
+        thing('guardway', ['arch', 'passage', 'guardroom'], 54, 122, w.toGuard),
+        thing('iron', ['door', 'strongroom'], 266, 122, w.door, { reach: 400, try: ['go into the strongroom'], lookWhen: [{ if: [s.open], look: w.doorOpen }] }),
         thing('hearth', ['hearth'], 160, 104, w.hearth, { reach: 50, try: ['sit by the fire'] }), thing('seat', ['seat', 'bench'], 212, 108, w.seat, { try: ['sit in the chair'] }), thing('table', ['table'], 136, 146, w.table, { reach: 400 }),
         thing('bed', ['bed'], 106, 116, w.bed, { try: [], tryWhen: [{ if: [s.flag()], try: ['sleep'] }] }),
-        thing('board', ['sign', 'board'], 82, 110, w.board, { if: [s.ours], try: [w.hireTry] }), thing('hand', ['folk', 'man'], 172, 134, w.hand, { if: [hands(2)], try: ['talk to them'] }),
+        thing('board', ['sign', 'board'], 82, 110, w.board, { reach: 150, if: [s.ours], try: [w.hireTry] }), thing('hand', ['folk', 'man'], 172, 134, w.hand, { if: [hands(2)], try: ['talk to them'] }),
       ],
       spawns: crew(c, X, Y, 'hall', [[208, 116], [130, 159], [222, 158]], { if: [s.held, { not: s.flag('.woken') }], warn: w.warnHall }),
       rules: [first, ...taken],
@@ -184,10 +187,10 @@ greatHands.keep = (c, id) => {
       },
       doors: [door.fromStore, door.gap],
       things: [
-        thing('box', ['chest'], 134, 122, w.box, { if: [{ any: [{ not: s.had }, { not: s.ours }] }], lookWhen: [{ if: [s.had], look: w.boxEmpty }], try: [], tryWhen: [{ if: [s.had], try: [] }, { if: [s.open], try: ['open the box'] }, { if: [], try: ['open the box', 'break the box open'] }] }),
+        thing('box', ['chest'], 134, 122, w.box, { reach: 110, if: [{ any: [{ not: s.had }, { not: s.ours }] }], lookWhen: [{ if: [s.had], look: w.boxEmpty }], try: [], tryWhen: [{ if: [s.had], try: [] }, { if: [s.open], try: ['open the box'] }, { if: [], try: ['open the box', 'break the box open'] }] }),
         thing('chest', ['chest'], 134, 122, w.boxMine, { store: true, if: [s.had, s.ours], try: ['open chest'] }),
-        thing('iron', ['door', 'hall'], 92, 122, w.door, { try: ['go into the hall'], lookWhen: [{ if: [s.open], look: w.doorOpen }] }),
-        thing('gap', ['wall', 'boulder', 'arch'], 180, 112, w.gapIn, { try: ['climb out over the wall'] }),
+        thing('iron', ['door', 'hall'], 92, 122, w.door, { reach: 400, tryWhen: [{ if: [s.open], try: ['go into the hall'] }], lookWhen: [{ if: [s.open], look: w.doorOpen }] }),
+        thing('gap', ['wall', 'boulder', 'arch'], 180, 112, w.gapIn),
       ],
       spawns: crew(c, X, Y, 'hall', [[126, 132], [118, 146], [136, 152]], { if: [s.held, s.flag('.woken')], post: undefined }).map((q, k) => ({ ...q, id: `${id}:${k}` })),
       rules: [first, ...taken],
@@ -252,6 +255,7 @@ greatHands.room = (c, X, Y, was) => {
   const rules = (def.rules ?? []).map((r) => (r.cleared && JSON.stringify(r.do).includes(`"fort.${id}"`) ? { cleared: true as const, if: [s.held, { not: s.flag('.yard') }], do: [{ set: `fort.${id}.yard` }, { note: w.yardLeft }] } : r));
   return {
     ...def, rules,
+    lookParts: [{ if: [{ night: true }, s.held, { calm: true }, { quiet: false }], look: w.nightYard }, ...(def.lookParts ?? [])],
     scene: { ...def.scene, when: [...(def.scene.when ?? []), { if: [{ flag: `fort.${id}.hands`, min: 2 }], props: [{ t: 'folk', x: gx + 26, y: gy + 3, seed: 1, v: 'idle-down' }] }] },
     doors: [{ x0: gx - 6, y0: gy - 3, x1: gx + 10, y1: gy - 1, to: keepId(X, Y, 'guard'), x: 160, y: 114, dir: 'down', if: [{ calm: true }], locked: w.gateBusy }, ...(def.doors ?? [])],
     things: [
@@ -302,14 +306,14 @@ greatHands.enter = (sim) => {
   const h = here(sim);
   if (!h) return;
   // After dark they are most of them asleep, all but whoever is up the tower.
-  if (dark(sim) && h.part !== 'top') for (const a of theirs(sim)) if (a.ai.post > 0) (a.ai.post = h.part === 'yard' ? a.ai.post * 0.6 : ASLEEP), h.part !== 'yard' && ((a.ai.warned = 1), (a.act = 'sit'));
+  if (dark(sim) && h.part !== 'top') for (const a of theirs(sim)) if (a.ai.post > 0) [a.ai.post, a.ai.warned, a.act] = [h.part === 'yard' ? NODDING : ASLEEP, 1, 'sit'];
   if (h.part === 'store') bring(sim, h);
 };
 const ownWas = greatHands.own;
 greatHands.own = (sim, a, def, go) => {
   if (ownWas) ownWas(sim, a, def, go);
   else go();
-  if (a.ai.post === ASLEEP && a.act === 'idle') a.act = 'sit';
+  if ((a.ai.post === ASLEEP || a.ai.post === NODDING) && a.act === 'idle') a.act = 'sit';
 };
 
 /** With hands in a fort of the player's, nothing hunts for so many places round it. */
@@ -363,7 +367,10 @@ const walkTo = (sim: Sim, at: { x: number; y: number; d: number }, line: string)
 /** Through one of the ways, once near enough to it. */
 function go(sim: Sim, d: DoorDef, line: string, afoot: boolean, said?: string): void {
   const [x, y] = [(d.x0 + d.x1) / 2, (d.y0 + d.y1) / 2];
-  if (!sim.within(x, y, 34)) return afoot ? walkTo(sim, { x, y: Math.max(y, sim.room.scene.walkTop + 4), d: 24 }, line) : sim.say('You are not close enough.');
+  // (Walked to just short of, since a walk made on somebody's behalf never sets foot on a threshold: in at a side wall, or up to a gate.)
+  const side = d.x1 - d.x0 < 12;
+  const to = { x: side ? x + (x < 160 ? 9 : -9) : x, y: Math.max(side ? y : y + 5, sim.room.scene.walkTop + 4), d: 24 };
+  if (!sim.within(x, y, 34)) return afoot ? walkTo(sim, to, line) : sim.say('You are not close enough.');
   if (!all(sim, d.if)) return sim.say(d.locked!);
   if (sim.state.room !== d.to) sim.sound('door');
   sim.enterRoom(d.to, d.x, d.y, d.dir, said);

@@ -1079,7 +1079,7 @@ export const content: Content = {
   ],
   // Hurt out in the wild with nothing about, a Thane can sit down out of the wind for an hour.
   offers: [
-    { label: 'Sit and rest an hour', say: 'rest', if: [{ hurt: true }, { calm: true }, { afield: true }, { fire: false }] },
+    { label: 'Sit and rest an hour', say: 'rest', if: [{ hurt: true }, { calm: true }, { afield: true }, { fire: false }, { any: [{ open: true }, { quiet: true }] }] },
     // Out in the country, cold or benighted, with wood about and a way to light it.
     { label: 'Make a fire', say: 'light hearth', if: [{ open: true }, { afield: true }, { any: [{ cold: 1 }, { night: true }, { brewkit: true }, { make: 'stuff' }, { awaits: 'fire' }, { leaves: 'fire' }] }, { calm: true }, { fire: false }, { not: { settle: 'do:fire' } }, { not: { settle: 'lit' } }, { wood: true }, { any: [{ has: 'flint' }, { has: 'torch' }, { knows: 'flame' }] }] },
     { label: 'Sleep by the fire', say: 'sleep', if: [{ open: true }, { afield: true }, { fire: true }, { calm: true }, { night: true }] },
