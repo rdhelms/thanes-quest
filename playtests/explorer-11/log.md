@@ -432,3 +432,22 @@ about". The front door is the easy way in and the secret one is watched? Cost: n
 DOESN'T FIT: LOOK AT SPEARS (a rack of three on the wall): "stood up against the stone with their butts in the snow, two to a
 tower." That's about some other place entirely. No stone, no snow, no towers here.
 Odd: walking up at night I got "Achievement: Borrowed, Not Returned. You learned to fight a new way..." for nothing I'd done.
+3:26 The lookout, under the northern lights. "Whoever is keeping watch up here is watching the other way, and leaning out a little to
+do it." So I typed PUSH ARCHER. "One hand is all it takes. It is a long way down, into a deep drift. After a while a hat comes out of
+it, with somebody under the hat, who looks up, thinks about the climb, and goes home." I laughed so hard I had to stop.
+THIS is what typing is for. There was no button for it. It hinted, I tried, it paid, and nobody had to die. Best moment in three evenings.
+3:30 The hall. "There are forty pegs along the wall for forty shields, and two shields." (Two plus two. A whole war lost, in a coat rack.)
+"The fire is low, and the chief is snoring. There is a big iron key on the chief's belt." STEAL KEY: "You breathe when the chief
+breathes, and lift the key off the belt. It is warm." That last word. My shoulders were up round my ears. And the barred door on the left stands open
+in the picture. (shot e3-chief-asleep)
+DOESN'T FIT: "The fire is low": the biggest fire I've seen drawn in this game is roaring behind him. He's drawn standing up, like the last sleepers. Only noticed.
+Compare last night: pike chief, die, die, pay 23. Here: three ways in (fight, pay, creep) and creeping is by far the best of them.
+3:33 Strongroom, one box: "The key turns as if it had been waiting to. They kept everything they had in it." 160 silver, a steel
+longsword, 12 iron arrows, meat, cloth. "One corner has rotted through": that's the gap I'd seen from outside! So the way
+in I couldn't use is my way out. "You climb out over the logs, and down into the yard." Not one blow struck.
+The whole place was shown from outside (the gap, the lookout) and it all came back. Beautifully made little heist. 16 minutes, start to end.
+DOESN'T FIT: I took the flag down on the roof ("It makes a very fair blanket again") and from outside it's still flying (shot
+e3-out-flag-still-up). I'd looked forward to seeing that bare pole. Small, but it was MY joke. Also there's no flag/blanket in my bag.
+3:34 Next door, four of the dead walking north through a ruin with snow on their shoulders. "It is on the north, and on nothing nearer."
+"Whatever they are listening for, it is not you." (shot e3-dead-walking) Quiet and horrible. I stood to one side and let them go.
+Worked out by now: things that walk north at night don't want me. I didn't need telling.
