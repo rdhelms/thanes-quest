@@ -325,3 +325,21 @@ great deal of something, folded up." Then the box closes and THE MILLCLAW is the
 name bar like an Elden Ring boss (shot e2-millclaw). I said a word I won't write down. WOW, no
 question. The drowned hall, the shells, the little ones, the cut trunks: it told me what was coming for three rooms.
 DOESN'T FIT: "with the day a long way up in it": it's night out (moon on the top bar). Only noticed.
+2:27 Got it to half. "Two eyes come out of the heap by the far wall, on stalks, and look at you separately." It
+lifts one claw "to the roof. It takes some lifting." Then: "The Millclaw puts you with the mussels." Hahaha. Dead,
+and I want to go straight back. That's the test of a boss.
+Moves so far: claw to the roof = step. Snips sideways = guard?? Puts out a claw open = grab, ? Goes in
+behind its claws and waits = leave it alone (I hit it and paid). White "!" means I can't tell the first time; fair, I
+suppose, but at 1/3 health a blow it's a dear lesson.
+TOOL/GAME?: with the claw up I pressed Step aside and the button wasn't there for that instant (health was nil). I died of it.
+LOOK AT PILLAR while alive: "There are nicks in it, all round, at the height of your neck. It was too thick
+to go through. It looks as though that was a disappointment." A-ha. Theory: get behind the pillar
+and let it snip at that.
+(THINK in front of the boss reads me the main quest. The one place I'd love a nudge about the room.)
+2:33 Second try, with the bow from the doorway, because it was slow to wake. It came as far as the pillar and there it has
+stayed, swinging nothing. Every arrow it flinches back a step. I am standing at the door, not touched,
+half its bar gone. I've found the hole in the fence. My person takes it (we all did it to
+dragons in Skyrim), but a boss that good shouldn't be beaten by standing still.
+CORRECTION: it isn't stuck. At half health "something has come": it called a small one to pin me in the doorway and then came over
+itself. Clever. I had it to a quarter and drank a draught when I should have stepped (my own fault: a
+draught doesn't stop the blow that's already coming). "Puts you with the mussels" again. Third go, obviously. I've no wish to do anything else.
