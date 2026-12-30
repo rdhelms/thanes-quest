@@ -352,3 +352,11 @@ Still going back. I'm not going to bed with it on a sliver. (Elden Ring rules.)
 claw was up, stepped as late as I could see to, and still got clipped, twice. A third of my blood a time; a draught
 gives back about what the next blow takes. I no longer know what "step aside" does against this thing. One more, with
 the one thing I've not tried (the Ward spell), then bed.
+2:56 GOT IT. Fifth try. Actually shouted. "The Millclaw folds up, joint by joint, and the claws come down last, and
+the floor shakes." What did it: Ward takes one whole blow, and I'd been ignoring that key for two evenings. And I'd learned
+its moves: open claw = guard and hit back; claw to the roof = there's time for a swing under it; behind its claws = keep
+your hands to yourself (I drank a draught there, which felt very clever). By the end I was reading the animal and not the colours.
+Best fight I've had in anything with pixels this size.
+"There are things among the shells behind it that did not grow there."
+Prize: a MILLCLAW MAUL. "The last joint of a claw, on a pole of black oak." I'm carrying its claw. 87 silver. That's how you do it.
+(shot e2-millclaw-dead) Now: there are three men with pikes sitting outside the front door. 1:25 on the clock but I must.
