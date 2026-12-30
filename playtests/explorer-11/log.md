@@ -360,3 +360,46 @@ Best fight I've had in anything with pixels this size.
 "There are things among the shells behind it that did not grow there."
 Prize: a MILLCLAW MAUL. "The last joint of a claw, on a pole of black oak." I'm carrying its claw. 87 silver. That's how you do it.
 (shot e2-millclaw-dead) Now: there are three men with pikes sitting outside the front door. 1:25 on the clock but I must.
+3:04 Came out into white fog, and the three were still there. The maul hits everybody in front at once: one swing knocked all
+three, one died, level 14. Then their pikes did it: "from well out of reach". Killed one, hurt two, died. That chief was at
+the door and I tried to dive back in past him; no.
+DOESN'T FIT: THROW FIRE POT AT PIKEMAN before the fight: "you think about ... going to look for it in the snow afterwards, and you
+keep it in your hand." In a fight the same words throw it. So I can't open an ambush with it. Cost: my whole plan.
+DOESN'T FIT: the bones by the wall said nothing about it but the dropped sledge is again drawn as a small chest.
+1:32 on the clock. I'll go round them, deliver the fish and stop.
+3:10 After dying I'd come back WITHOUT the sledge (it lay where I had dropped it, by the chief's boots). Fine, but it
+wasn't said; I got to Last Loaf Shelter and wondered where my fish was. TAKE SLEDGE: "You would have to go right up to
+the pike chief for that, and that is asking for a fight. Say it again, if you mean to." Excellent; it asks first.
+Paid them 23 silver. AGAIN 23. The pack that killed me three times.
+DOESN'T FIT: "they are packed before you have put your purse away, and gone." They stand there drawn for several seconds and more
+(they were still walking off when I left). Only noticed. "Somebody laughs. 'Is that all you came for?'" and
+"It was only ever somewhere to sit down": third time I hear these exact lines.
+GO TO SHELTER: "The shelter is only part of the scenery. Leave it be." The shelter is the address on my job!
+And on LOOK the place still doesn't mention shelter, bell or sledge.
+Delivered late: "Botolf looks the load over, and sighs, and counts 28 silver into your hand." Half. Fair, I dawdled.
+Botolf is a good one: asked about the Millclaw, "thinks about it, for long enough that you wonder whether he heard. 'No,' he
+says." About the dog: "'Cold,' he says." You'd know him without a name on it. (shot e2-botolf)
+
+## Retelling (evening 2, 1 h 39 min)
+Tonight I hauled a sledge of smoked fish over a frozen lake country, for money, because a note on it said so. On the way:
+three men with pikes killed me twice, two bears watched me go by, two frozen men walked past in the other direction, inside
+their ice, between some ducks. I followed prints you could sit in and found the bear that made them, asleep, and robbed it between the paws. And then
+there's this roof sticking up out of a lake. It's a hall that drowned. You go in at the loft, through frozen nets, down
+a ladder, and there's a hole in the floor with thin black ice, and I had a frost spell so I froze it harder. And then the floor's all mussel
+shells. And then you see what's been eating the mussels. It killed me four times. On the fifth I got it, and now I carry its claw
+on a stick. I was half an hour over bedtime.
+
+### Against the bar
+Nearest "wow": the box closing and the Millclaw sitting there. Then CAST FROST ON ICE. Then the great bear.
+Furthest: reading DIG on the first sign of the evening and getting last night's joke again, word for word; and buying off
+the people who killed me for 23 silver. What would stay with me: the whole drowned hall, top to bottom. It's a real place, with a
+smell, and everything in it is about one animal.
+
+Best thing: the drowned hall and its owner.
+Worst thing: second-hand jokes and lines (DIG, the frozen box, the "apology" bones, "only ever somewhere to sit down").
+Would I play tomorrow: yes, without being reminded. I've got a claw on a stick.
+
+Fights tonight: pike chief camp (2 deaths, walked away), two clawbacks (won, half health, the best normal fight), the Millclaw (4 deaths, won on
+the 5th), the three at the hall (1 death, bought off). Hard, mostly fair. What I couldn't tell: how long before a blow lands
+(stepping at the red "!" is too early against the slow ones), and pikes hitting from outside my reach on both sides.
+Stopped at 3:11 on the running clock: load delivered, boss dead, very late.
