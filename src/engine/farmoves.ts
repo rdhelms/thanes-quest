@@ -27,7 +27,7 @@ const named = (text: string, sim: Sim, a: ActorState): string => {
 };
 
 /** One under way: how far on it is, where it began, and who it is for; and, on the way over to them first, for how long (`up`). */
-interface Doing { m: HeroMove; t: number; x: number; y: number; to?: [number, number]; at?: string; side: 1 | -1; had: Set<string>; end?: number; up?: number }
+interface Doing { m: HeroMove; t: number; x: number; y: number; to?: [number, number]; at?: string; side: 1 | -1; had: Set<string>; end?: number; up?: number; room: string }
 const doing = new WeakMap<Sim, Doing>();
 
 // ---------------------------------------------------------------------------------------------
@@ -76,9 +76,10 @@ const armed = (sim: Sim): boolean => sim.content.items[sim.p.weapon ?? '']?.kind
 /** Is it one there is what is wanted for, in hand? */
 const fits = (sim: Sim, m: HeroMove): boolean => (!m.blade || armed(sim)) && (!m.shield || !!sim.p.shield);
 const girth = (sim: Sim, a: ActorState): number => sim.content.enemies[a.ref].girth ?? 0;
-const big = (sim: Sim, a: ActorState): boolean => sim.content.enemies[a.ref].ai === 'boss';
+/** One of the great ones: whoever a story ends with, and whatever is a good deal bigger than a man. What puts those off their guard is their own affair. */
+const big = (sim: Sim, a: ActorState): boolean => sim.content.enemies[a.ref].ai === 'boss' || girth(sim, a) > 0;
 
-/** Off their guard for a while: never one of the great ones, who are not to be had so. */
+/** Off their guard for a while: never one of the great ones. */
 function stagger(sim: Sim, a: ActorState, n: number): void {
   if (big(sim, a) || a.act === 'dead' || beaten(a)) return;
   a.ai.atk = a.ai.draw = 0;
@@ -86,7 +87,7 @@ function stagger(sim: Sim, a: ActorState, n: number): void {
 }
 /** Thrown back across the snow. */
 function thrown(sim: Sim, a: ActorState, dir: number, far: number): void {
-  if (big(sim, a) || girth(sim, a) || a.act === 'dead') return;
+  if (big(sim, a) || a.act === 'dead') return;
   [a.ai.shove, a.ai.shx, a.ai.shy] = [8, dir * far, 0];
 }
 
@@ -229,7 +230,7 @@ const DOES: Record<string, (sim: Sim, d: Doing, a: ActorState | undefined) => bo
       sim.sound('parry');
       sim.impact('kill');
       // Something that size is where it stops.
-      if (big(sim, b) || girth(sim, b)) stop = true;
+      if (big(sim, b)) stop = true;
     }
     // (A few strides on past the last of them, and no more.)
     if (!stop && d.had.size && !foes(sim).some((b) => !d.had.has(b.id) && (b.x - p.x) * d.side > 0 && Math.abs(b.y - p.y) < 14)) stop = Math.abs(p.x - d.x) > 40;
@@ -254,7 +255,7 @@ const DOES: Record<string, (sim: Sim, d: Doing, a: ActorState | undefined) => bo
         shake(sim, b, 0.5);
       }
       if (see.length) sim.note(named(w.eyes, sim, see[0])), gainSkill(sim, 'block', 4);
-      else sim.note(not.length ? w.noEyes : w.missed);
+      else sim.note(!not.length ? w.missed : big(sim, not[0]) ? w.great : w.noEyes);
     }
     return d.t >= 9;
   },
@@ -269,7 +270,7 @@ const DOES: Record<string, (sim: Sim, d: Doing, a: ActorState | undefined) => bo
       sim.sound('snarl', { k: 0.5 });
       sim.impact('kill');
       trail(sim, 'fxroar', p.x, p.y, 'right', 10);
-      sim.note(fresh.length ? w.roars : live.length ? w.roarOld : w.roarDead);
+      sim.note(fresh.length ? w.roars : live.length ? w.roarOld : all_.some((b) => big(sim, b)) ? w.great : w.roarDead);
       gainSkill(sim, 'speech', fresh.length ? 5 : 0.5);
       for (const b of fresh) {
         b.ai.roared = 1;
@@ -321,7 +322,7 @@ function begin(sim: Sim, m: HeroMove): void {
   p.mdx = p.mdy = 0;
   const side = a.x < p.x ? -1 : 1;
   p.dir = side < 0 ? 'left' : 'right';
-  doing.set(sim, { m, t: -1, x: p.x, y: p.y, at: a.id, side, had: new Set(), up: 0 });
+  doing.set(sim, { m, t: -1, x: p.x, y: p.y, at: a.id, side, had: new Set(), up: 0, room: sim.state.room });
   recent.set(sim, m.id);
 }
 
@@ -359,7 +360,9 @@ greatHands.tick = (sim) => {
   const p = sim.p;
   if (!d) return;
   const it = doing.get(sim);
-  if (it) {
+  // (Whoever is somewhere else by now is not still doing it.)
+  if (it && it.room !== sim.state.room) doing.delete(sim), delete p.slip, delete p.ai;
+  else if (it) {
     if (it.up !== undefined && !goesOver(sim, it)) return;
     if (it.t < 0) it.x = p.x, it.y = p.y;
     it.t++;

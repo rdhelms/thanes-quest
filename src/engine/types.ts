@@ -994,7 +994,7 @@ export interface MovesDef {
   times: number;
   shown: number;
   list: HeroMove[];
-  words: Record<'head' | 'none' | 'part' | 'half' | 'learned' | 'how' | 'breath' | 'far' | 'nobody' | 'blade' | 'shield' | 'untaught' | 'more' | 'pick' | 'short' | 'stale' | 'back' | 'split' | 'missed' | 'halts' | 'eyes' | 'noEyes' | 'roars' | 'roarOld' | 'roarDead' | 'ready' | 'grown', string> & { nth: string[] };
+  words: Record<'head' | 'none' | 'part' | 'half' | 'learned' | 'how' | 'breath' | 'far' | 'nobody' | 'blade' | 'shield' | 'untaught' | 'more' | 'pick' | 'short' | 'stale' | 'back' | 'split' | 'missed' | 'halts' | 'eyes' | 'noEyes' | 'great' | 'roars' | 'roarOld' | 'roarDead' | 'ready' | 'grown', string> & { nth: string[] };
 }
 
 export interface PerkDef {

@@ -179,6 +179,16 @@ describe('using one', () => {
     expect(fightOffers(sim).find((o) => o.line === 'roar like a bear')?.label).toContain(moves.words.stale);
   });
 
+  it('does not put the great ones off their guard, who are to be had only in their own way', () => {
+    for (const ref of ['wyrm', 'greatclinker']) {
+      const { sim, foes } = face([ref], 40, ['roar', 'kick', 'heavy']);
+      Object.assign(foes[0].ai, { open: 0, stun: 0 });
+      const said = say(sim, 'roar like a bear', 5);
+      expect(foes[0].ai.roared, ref).toBeUndefined();
+      expect(said, ref).toContain(moves.words.great);
+    }
+  });
+
   it('is refused, for nothing, to somebody out of breath, too far off, or with no blade', () => {
     const { sim, foes } = face(['bandit'], 22, ['heavy']);
     sim.p.sp = 5;

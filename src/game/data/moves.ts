@@ -76,7 +76,7 @@ export const moves: MovesDef = {
     more: 'Another move...', pick: 'Which?', short: 'no breath left', stale: 'they have heard it', back: 'Never mind',
     split: 'Straight through the shield, and out of the other side of it.', missed: 'There is nobody there when it lands.',
     halts: '%a was on the way to you, and runs onto the point.', eyes: '%a has a faceful of it, and cannot see.', noEyes: 'It goes in where the eyes were. Nobody minds.',
-    roars: 'You roar. There is a silence, after it, with everybody in it looking at you.', roarOld: 'They have heard that one.', roarDead: 'The dead have heard louder.',
+    great: 'It is a good deal bigger than you are, and does not seem to notice.', roars: 'You roar. There is a silence, after it, with everybody in it looking at you.', roarOld: 'They have heard that one.', roarDead: 'The dead have heard louder.',
     ready: 'You are a match, now, for the country past the %s wall of mountains.', nth: ['next', 'first', 'second', 'third', 'fourth', 'fifth', 'sixth', 'seventh'],
     grown: 'There was a time when these would have had the better of you. It was not so long ago.',
   },
