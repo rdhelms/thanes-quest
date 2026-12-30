@@ -47,3 +47,40 @@ Opened the map after climbing (shot e1-map-after-climb). Oh, that's good. A whol
 TALL WOODS, drawn in, two frozen tarns against the western crags, two roofs, stone rings, crags both
 sides. One climb did that. First "ooh" of the evening, minute 13.
 Plan: thieves west first (tracks fresh), then the roof north.
+14 min. The thieves. They don't jump me, which surprised me. "Fire's full," says one without turning his
+head. "Go round." TALK: "Everything you're carrying, and then we'll see." TELL THEM THE NEWS gave me
+two bits of gossip from the earlier adventure (you brought down a great beast; Gorm took the robbers
+in), and the axeman says "That's too good to be made up by somebody with your face". Funny, and I
+haven't seen bandits do this in Skyrim. "Think it over" says I could PAY THE REAVERS: ten silver and
+"we were never here". I have 180. Ten is nothing. That's a bit too cheap to be a decision.
+DOESN'T FIT: "says the reaver nearest to you, without turning his head. There is a sword across his
+knees." The two people here are standing, an axeman and a bowman, neither has a sword. Cost: I looked
+for a third man. Only a moment.
+LOOK AT both: "Older than most who live by that trade, and scarred ... Think before you close." So the
+game sizes them up for me. I'll save and find out what a fight is like, since I'm borrowing it.
+The fight: under a minute by the clock. Axeman 4 swings, archer 3. I lost a fifth of my health to one
+arrow. "Scarred, which is to say good at it. Think before you close" was a good deal of worry for
+seven swings. The fight waits for me while I think, blows are announced in words ("The axeman reaches
+the axe out, over the top of your guard"), and the buttons did as told. Odd: "Step aside (10 breath,
+heavy pack)" with 19 of 40 in the bag. Is half full heavy?
+And they were good company. I feel slightly bad. Then: "Nobody holds this camp. You could claim it,
+and make an outpost of it." Oh, really?
+Chest: "four hareskins, sewn together into something that was going to have sleeves, and 16 silver."
+That's the stuff. Somebody's bad sewing makes them a person after I've killed them.
+DOESN'T FIT: LOOK IN TENT did the hole instead: "You get down in it and move the stone they had got
+to. Under it is a clay pot, and in the pot is amber." Only afterwards did LOOK AT PIT say "A tent,
+pitched beside a hole. They have been digging". So I had the prize before I had the question. Cost:
+spoiled a small find. (ENTER TENT works properly.) LOOK IN CAULDRON: no such word, with a pot drawn
+on the snow.
+Claimed the camp: "Then you put a flag in, so that there is no mistake."
+CALL IT THE BORROWED COAT: "you say, and the flag flaps once." Heh. It'll take a house, wall,
+lookout, stall; a house wants firewood, nails, 2 wolf pelts, or 70 silver to have the rest sent. I
+like that there is a money way. But it's a borrowed game and one evening; I won't settle down.
+Two ravens' worth of something dead to the north. Go and see.
+Three timber wolves on a kill. "It means: this is mine. It does not mean: come here." Good line, and
+actually a warning I could have heeded. I wanted two pelts. Bow first: got one shot off and they were
+on me, so the bow's no use at that distance. Sword, guard on gold, step on red, and SOL when all
+three were round me: two went down in a flash with ripostes. That FELT good: one word on a key and
+the sun goes off in their faces. 1/3 health gone.
+Correction: "heavy pack" was right. The bearskin weighs 15 and I'm at 40/40, so "No room in your
+pack: the wolf pelt stays where it lies." My own fault.
