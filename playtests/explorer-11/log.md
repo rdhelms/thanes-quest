@@ -343,3 +343,12 @@ dragons in Skyrim), but a boss that good shouldn't be beaten by standing still.
 CORRECTION: it isn't stuck. At half health "something has come": it called a small one to pin me in the doorway and then came over
 itself. Clever. I had it to a quarter and drank a draught when I should have stepped (my own fault: a
 draught doesn't stop the blow that's already coming). "Puts you with the mussels" again. Third go, obviously. I've no wish to do anything else.
+Third death, at a tenth of its health. "A guard is no use against that. Step out of its way." I HAD stepped. I stepped when the red ! came
+up, the claw hung there, I swung, and it fell on me anyway. So a step lasts a moment, and this blow is slow: you
+have to step LATE, or twice. The help says "Red: step aside" and nothing about when. In a fight that
+stops to wait for me, "when" isn't something I can see. That's the one unfair thing in it.
+Still going back. I'm not going to bed with it on a sliver. (Elden Ring rules.)
+2:49 Fourth death. I did it in order this time: guarded the grab (that works: you get a riposte), swung once while the
+claw was up, stepped as late as I could see to, and still got clipped, twice. A third of my blood a time; a draught
+gives back about what the next blow takes. I no longer know what "step aside" does against this thing. One more, with
+the one thing I've not tried (the Ward spell), then bed.
