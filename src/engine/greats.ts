@@ -106,6 +106,9 @@ export function greatsNear(c: Content, X: number, Y: number, reach: number): Gre
   return out.sort((a, b) => Math.hypot(a.X - X, a.Y - Y) - Math.hypot(b.X - X, b.Y - Y));
 }
 
+/** Something drawn that is neither a foe nor anybody to talk to. */
+export interface Drawn { key: string; spec: CharSpec; at: Pick<HoundState, 'x' | 'y' | 'dir' | 'act' | 'frame'> & { ai?: Record<string, number> } }
+
 /** What is done about them (greatuse.ts), which comes later than the rest: nobody is out where they are before it has. */
 export const greatHands: {
   enter?: (sim: Sim) => void;
@@ -146,11 +149,14 @@ export const greatHands: {
   /** A game saved when the far country lay another way: what was the player's there comes with it (moved.ts). */
   moved?: (sim: Sim) => void;
   gets?: (sim: Sim, a: ActorState, def: EnemyDef, dmg: number, skill: string) => number;
-  /** The player's hound (hound.ts): its turn, each tick; and how it is drawn, if there is one. */
+  /** Whatever goes about with the player (hound.ts): its turn, each tick; and how it is drawn, if there is any. (What a blow leaves in the air behind it is drawn so too: farmoves.ts.) */
   tick?: (sim: Sim) => void;
   /** What there is in the pack to be used in a fight, as buttons. */
   thrown?: (sim: Sim) => { label: string; line: string }[];
-  hound?: (sim: Sim) => { key: string; spec: CharSpec; at: HoundState } | null;
+  hound?: (sim: Sim) => Drawn[];
+  /** The hero's own moves (farmoves.ts): one said, and what the character sheet has of them. */
+  move?: (sim: Sim, line: string) => boolean;
+  sheet?: (sim: Sim) => string[];
   /** What those jobs have data call by name: a game already going has its behaviours before they come. */
   runs?: Record<string, Behaviour>;
 } = {};

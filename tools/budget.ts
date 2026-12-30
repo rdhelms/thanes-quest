@@ -13,8 +13,9 @@ export const WEIGHT: Record<string, number> = {
   index: 45,
   whole: 399,
   // (With the carriers who trade, what they sell, and the hound, drawn: what silver is for out there. And
-  // thirty things there is one of, with what each is for: something new to find is worth the wait for it.)
-  under: 226,
+  // thirty things there is one of, with what each is for: something new to find is worth the wait for it.
+  // And the hero's own fighting moves, learned out there and drawn: what makes going so far feel like getting stronger.)
+  under: 232,
   after: 66,
   spring: 18,
   faces: 14,

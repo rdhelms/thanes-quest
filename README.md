@@ -153,8 +153,9 @@ of the dead) goes through a guard, so step aside. A bear that rears and roars is
 Answered right, a foe is "Staggered!" and the next blow counts for more; but some come straight back with
 a second blow of another kind, the hardened ones oftener. A move that has caught you out is pointed
 out, its mark red if it is heavy and the button that meets it lit, until you have met it rightly once:
-after that the sign is yours to read (gentle fights always say). Out in the open country foes are never much softer
-than you are well armed and well grown; LOOK says so of a tough one. Each foe has only so much
+after that the sign is yours to read (gentle fights always say). Out in the open country foes are not much softer
+than you are well armed and well grown, until you have outgrown the country they live in: from then on each level
+of yours takes most of one off them (`keepsUp` in `src/engine/combat.ts`). LOOK says so of a tough one. Each foe has only so much
 nerve. Wounds, wasted blows, fire, noise, a light at night and seeing its fellows go all take from it.
 Then beasts run and people yield, and you `let them go`, `take their purse` or `strike them down`;
 which you did gets about, and changes how others meet you. Some never break. Other ends: `throw it
@@ -162,6 +163,12 @@ some meat`, `yield` (half your silver), `back away` from an unhurt beast. The gr
 rocks stop arrows and charges, and guard your back; ice, or ground frozen with Frost, takes the feet
 from whatever charges; a pack over two-thirds full makes stepping aside dearer (`drop my pack`);
 beasts downwind smell you sooner. Running is a bad plan. The buttons offer all of this, with its cost.
+
+**Fighting moves** are learned from foes. Whoever answers the same sort of blow rightly three times can do it
+themselves: a heavy blow, a leap, a felling cut, a long thrust, a shield run, snow in their eyes, a bear's roar. Three are to be
+had near home, and one in each far country from whoever fights that way there. Each takes breath, has a button in a fight
+(three at once, the rest behind `Another move...`), can be typed, and is on the character sheet. What they are, what teaches
+each and what is taken for it when typed is `src/game/data/moves.ts`; what they do, `src/engine/farmoves.ts`.
 
 A swing, a shot or a guard turns you to the
 foe first, if one is within reach and you are not facing it. Nobody can walk where the near face of a wall is drawn. In a fight, once you are hurt, the first
@@ -619,6 +626,7 @@ src/engine/          the engine; nothing in here knows about this particular gam
   outposts.ts postart.ts   camps claimed and built up: what can be done there, and how the pieces are drawn
   natives.ts nativeart.ts   what lives in one far country and no other: where, how it behaves, and how it is drawn
   jobs.ts jobart.ts greatbeasts.ts dragon.ts   the jobs out there, and how what is in them is drawn; the dragons
+  farmoves.ts farmoveart.ts   the fighting moves the hero learns from foes, and what a blow leaves in the air
   traders.ts traderwares.ts hound.ts traderart.ts   the carriers who come to the bell, what they sell, the hound, how they are drawn
   matter.ts          how things answer the plain verbs and the runewords by what they are made of
   growth.ts price.ts leave.ts   skills and what practice builds; what things cost; paying reavers to go
@@ -868,7 +876,7 @@ npm run perf             # the built game on a cheap phone in a real browser: lo
 AGAINST=origin/main npm run perf   # ...held against another commit, the two measured in turn: do this if tests/work.test.ts says a tick has come to take more work
 npm run thumb            # a finger on the real page, on seven screens and a desk: no button moves under it, or does what was not meant
                          # (needs `npm run dev`; VIEW=390x844 for one)
-npm run qa -- fights     # how players of two skill levels fare in each fight, by kit (GENTLE=1, TAPPER=1, KITS=newcomer|saga|iska)
+npm run qa -- fights     # how players of two skill levels fare in each fight, by kit (GENTLE=1, TAPPER=1, MOVES=1, KITS=newcomer|saga|iska)
 npm run qa -- campaign   # a mortal bot takes the Elder's work again and again: does growth keep pace?
 npm run qa -- soak 80    # an unkillable bot walks 80 frontier screens looking for breakage
 npm run qa -- way        # a walk from the High Garth to the Giant's Table, through each pass, by day and night: fights met

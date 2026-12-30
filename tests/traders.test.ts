@@ -271,7 +271,7 @@ describe('a hound', () => {
     expect(sim.state.hound!.room).toBe('village');
     const back = new Sim(content, { behaviours, seed: 1 });
     back.state = JSON.parse(JSON.stringify(sim.state));
-    expect(greatHands.hound!(back)).toMatchObject({ key: 'hound' });
+    expect(greatHands.hound!(back)).toMatchObject([{ key: 'hound' }]);
     back.lose('hound');
     back.step();
     expect(back.state.hound).toBeUndefined();

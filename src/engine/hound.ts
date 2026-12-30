@@ -98,9 +98,9 @@ greatHands.tick = (sim) => {
 
 greatHands.hound = (sim) => {
   const at = sim.state.hound;
-  if (!at || at.room !== sim.state.room || !sim.content.frontier?.hound) return null;
+  if (!at || at.room !== sim.state.room || !sim.content.frontier?.hound) return [];
   const packed = sim.p.inv.houndpack > 0;
-  return { key: packed ? 'hound+' : 'hound', spec: defOf(sim)[packed ? 'packed' : 'spec'], at };
+  return [{ key: packed ? 'hound+' : 'hound', spec: defOf(sim)[packed ? 'packed' : 'spec'], at }];
 };
 
 // ---------------------------------------------------------------------------------------------
