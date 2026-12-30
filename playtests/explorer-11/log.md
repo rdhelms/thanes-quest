@@ -84,3 +84,49 @@ three were round me: two went down in a flash with ripostes. That FELT good: one
 the sun goes off in their faces. 1/3 health gone.
 Correction: "heavy pack" was right. The bearskin weighs 15 and I'm at 40/40, so "No room in your
 pack: the wolf pelt stays where it lies." My own fault.
+WEAR BEARSKIN: "It is like wearing a door; and like a door, it keeps the wind out." And my pack was
+light again, so I could take the pelts. The game told me "heavy as a door" when I looked at it, then
+paid it off. I worked that out myself, it wasn't told. Typed TAKE FIREWOOD, TAKE HEARTWOOD, TAKE MEAT
+and all three worked, each with its own line. CAST MEND put most of my blood back for 8 mana, free.
+Nits: TAKE ALL: "Take what, exactly?" (thirty years of text games say otherwise). GO TO THE LONE ROOF,
+which LOOK has just told me is to the north: "You see nothing like that here." Yes you do, you just
+said so. Walked north instead; cost nothing.
+The lone roof is a house in the stump of a giant tree (shot e1-stump-house). "The stump of a tree, as
+wide as a house, because it is one." I grinned. Inside, the walls "have rings. Somebody has counted
+them as far as the bed, and written nine hundred, and stopped." That is my favourite line so far.
+KNOCK worked. "A great many people did, all at once, by the beds." Lit the hearth and the whole room
+warms from brown-black to gold (shot e1-stump-lit). Nice.
+I fixed the stool, swept the snow. Nothing comes of it, no reward and no word. Fine for me once.
+DOESN'T FIT: "a row of notches cut in the log under it, and one very deep notch at the end." That is
+the one mystery in the room, and LOOK AT NOTCHES and LOOK AT NOTCH both give "The walls are all one
+piece, and have rings." Cost: the one thing I wanted to ask here has no answer. (Also: which log?
+the walls are one piece.)
+DOESN'T FIT: LOOK: "The floor is laid with split pine from end to end. There was no shortage of it."
+Planks drawn. Then I sweep: "the floor is earth, beaten hard, and dry under where the snow was."
+Cost: only noticed, but it's the room contradicting itself three minutes apart.
+DOESN'T FIT: the button "8 Sweep the snow out" does whatever the NEXT button is. First press fixed the
+stool; second and third press tried to take the spear ("Your pack will not take the boar-spear").
+Clicked it squarely with the mouse too. Typing SWEEP THE SNOW OUT did it at once. Cost: two minutes
+and some trust in the buttons.
+DOESN'T FIT: TAKE MEAT at the kill: "come away with a haunch ... nobody else's now." Pack was full,
+and I came away with nothing: at the hearth COOK VENISON says "You have nothing to cook." Cost: dinner.
+Outside words say "roof" and inside "the thatch has fallen in": the picture outside is a snow-topped
+stump with no roof. Only noticed.
+TOLD false: the map I'm looking at has a broken tower drawn on it to the north, LOOK named "a broken
+tower", but WHERE IS THE BROKEN TOWER: "You could not say. It is not on your map, and nothing here
+answers to it." It is on my map. The help page told me to use WHERE IS. Cost: trust in WHERE IS.
+"Sit and rest an hour" at the hearth: "You bar the door, and sleep ... It is light when you wake".
+A whole night for a button that says an hour. Suits me, I'm whole.
+READ SIGN: "It says DIG." So I DIG. "At the depth of your knees there is a board that says GO ON. At
+the depth of your waist there is one that says NEARLY. At the depth of your chin there is a pot with
+45 silver in it, and a board that says NOW PUT IT BACK HOW YOU FOUND IT." I laughed out loud. That's
+the moment of the evening so far; it's pure old Sierra. (shot e1-dig) And then I typed FILL HOLE,
+because it told me to: "A hole, and a sign." PUT IT BACK: "You would have to pick it up first." The
+joke set me up and dropped me.
+Shot two hares with the bow, roasted one. Good little loop.
+TOLD: smoke out of the snow at the foot of the cliff, south-west, "as if somebody lived in a drift";
+a smell of fish a long way NW "which makes no sense at all out here". I can't pass smoke. South, west.
+Frozen tarn. "A barrel stands in the snow with its lid on. It moves a little, and stops when you
+look." KNOCK ON BARREL: "You knock. The barrel growls." OPEN: "A badger comes out, and goes over your
+boots, your knee and your shoulder, in that order, and away." 24 silver. I'm enjoying this a lot: the
+funny ones are all physical, and quick.
