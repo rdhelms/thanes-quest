@@ -543,3 +543,8 @@ Then I took the glaive all the way back to a burial mound that wanted a pole, be
 **Best thing:** the Split Hill and the Hush. **Worst thing:** the words not knowing what's in the picture or in my hand: pole, CROSS, where am I. **Play tomorrow?** Yes. For the first time, properly yes: I'd have been late to bed. **$20?** On tonight, yes without thinking about it.
 
 **Time:** 3:12 to 4:35, 1 h 23 min. **Fights:** the Hush (one death), its owls (one death, then ran), three dead men (driven off with a word). Archer (pushed). All the marks made sense tonight: amber meet it, red get out of the way, white hit it. **Money:** about 964 silver and still nowhere to spend it.
+
+---
+# Evening 4 (level 24)
+Clock 4:36. New game server, new browser. "Geirrid's Gathering." Brown heath with snow blowing off it, standing stones with a little cairn in the middle, tracks. 900 silver.
+Standing stones again on the first screen. SOL gave me a bearskin on evening 1 and a flower on evening 3. We'll see.
