@@ -130,3 +130,34 @@ Frozen tarn. "A barrel stands in the snow with its lid on. It moves a little, an
 look." KNOCK ON BARREL: "You knock. The barrel growls." OPEN: "A badger comes out, and goes over your
 boots, your knee and your shoulder, in that order, and away." 24 silver. I'm enjoying this a lot: the
 funny ones are all physical, and quick.
+Best place tonight: Ferrymen's Gap. A black tarred tent on oar poles, a landing dug out of the snow
+"the way you would dig one at a river", three ferry folk "with the look of people who used to be paid
+for something". "Fare's a penny ... The mere's froze with the ferry in it, and everybody that used to
+cross the water crosses here now. Same fare." I paid the penny. "Mind the step. She's icy on the far
+side." Later: "I'll have her up in the spring." He looks east. "If there's a spring." That is a whole
+short story in a toll. Two and two, not four. (kept shot e1-ferrymen)
+And it pays off my nose: the fish smell is "Arne's cart ... came back without it. Said wolves. Said
+fat wolves, which I've never heard of." So the odd smell in LOOK had a story behind it. NOW I WANT
+that cart.
+DOESN'T FIT (small): LOOK calls them "A ferryman and two bandits" when everything else calls them
+ferry folk. Took the shine off for a second. ASK ABOUT THE MERE printed nothing at all; ASK ABOUT THE
+TALL WOODS just repeats his speech about the fare.
+TOLD: fish-cart, went to Eldmark way, "fat wolves". Smell was NW of Osk's Columns.
+The Grey Stones, north of the gap. SAY SOL in the ring: "For a breath it is noon. Every stone has a
+shadow but one, and that one is not a stone. It is a bearskin, stood on end and frozen. It must have
+been there for years." Oh, that's GOOD. Nobody told me to do that. A shout used as a lamp.
+DOESN'T FIT: the stones are drawn with marks cut in them, big ones, like Y and R (shot e1-grey-stones).
+READ RUNES: "There are no runes. Somebody has marked out where they were to go". I read the picture
+as a clue; the words deny it. Cost: a minute, and I stopped trusting the drawing.
+TOLD: fish smell now "a long way to the north".
+1:00 The Reavers' Rota. A board by the fire: "WATCH: ULF. KETIL. ULF. GRIM. ... THE POT: GRIM.
+KETIL. GRIM. KETIL. NOT ULF. Under that, in a second hand: WHY NOT ULF. Under that, in a third, cut
+very deep: YOU KNOW WHY." Second proper laugh. Then I ask the bandit ABOUT ULF, ABOUT THE POT, ABOUT
+THE ROTA and get "Keep talking. It's your breath" and "looking at your boots now. Them too", the
+same two lines word for word as the thieves an hour ago. A great joke with nobody home behind it.
+The board promises three people with names and habits, and what's standing there is Bandit and Archer.
+Bought them off for FIVE silver. "Make it five silver, and you can have it. The mice go with it."
+Then the pay box was set on "Not now", so my first Enter did nothing. OK, careful, but fiddly.
+DOESN'T FIT: with them gone LOOK says "what was left lying about is there for the snow to cover" and
+SEARCH TENTS "a heap of other people's things", with nothing I can pick over.
+Also "The far tops have gone soft and grey, as if somebody were rubbing them out": second time tonight.
