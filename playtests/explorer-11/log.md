@@ -301,3 +301,27 @@ DOESN'T FIT: "They all pick up their swords". Two pikes and a bow.
 Bones again: same "with an apology", same "a flint, and a letter the damp has made unreadable" as last night's. Word for word.
 I walked at the door. They came for me. I dived in past them: "It is pitch dark. Something nearby is
 breathing, and you hope it is you." YES. First hole in the ground in two evenings.
+2:11 The Net Loft (shot e2-net-loft): two crayfish as long as I am, under frozen nets: "It carries its claws in
+front of it like somebody bringing in two armfuls of firewood." There's a fish in the net "looking surprised".
+One of the best-drawn monsters I've seen in this style. They let me be until I walked past them; the
+white "!" (a blow I don't know), I guarded, and slid through the doorway.
+Nit: OPEN TRAPDOOR: "there is nothing to say it was ever meant to again", when LOOK AT TRAPDOOR
+had just said it's a hatch with a ladder, "in a shaft that something has kept open".
+2:16 The Drowned Hall (shot e2-drowned-hall). A pit of thin black ice in the floor. "White lines run across it from side
+to side, and when you put a foot on the edge there are more of them. Lying flat, a person might be spread
+thin enough." So there is a CRAWL button. But I've got a Frost spell: CAST FROST ON ICE: "The black goes
+grey, and the grey goes white. You try it with one foot, and then with the other. It would bear a horse."
+And the picture CHANGED. Fist in the air. That is exactly what I play these for. Best puzzle moment in years.
+2:20 The Midden: "The floor crunches. It is mussel shells, from wall to wall ... Somebody is fond of mussels." Two
+clawbacks "opening mussels, one after another, with great patience." Fought both. This was the best
+fight so far: raised claw = red = step aside, "reaches, as if for a mussel" = a grab. After two blows I
+could read them without the colours. Half my health at worst, no draught, and up to level 13 in the
+middle, which fills your health. Felt earned.
+Odd: "Drop the rope" is still on my buttons down here, so I've apparently dragged a sledge of fish
+through a loft, over ice and down a lake? It isn't drawn. LOOK AT ROPE: "You see nothing like that here."
+2:22 "The hall ends in the biggest room of it. The roof is all ice, and green, with the day a long way
+up in it. There are pine trunks lying about the floor, cut through as clean as cheese; and against the far wall a
+great deal of something, folded up." Then the box closes and THE MILLCLAW is there, half the screen, with a
+name bar like an Elden Ring boss (shot e2-millclaw). I said a word I won't write down. WOW, no
+question. The drowned hall, the shells, the little ones, the cut trunks: it told me what was coming for three rooms.
+DOESN'T FIT: "with the day a long way up in it": it's night out (moon on the top bar). Only noticed.
