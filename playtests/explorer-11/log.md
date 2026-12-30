@@ -637,3 +637,65 @@ Still wondering: where the dead are going. What was on the other side of the bar
 
 ## A last retelling
 It's an old-fashioned adventure game you type into, except it's also Skyrim, except it's all snow and very drily funny. I had four goes at it in four different bits of the north. The first was woods: robbers and wolves and a little ferry. The second was frozen lakes, and there's a drowned hall under one of them with a monster crab-sort-of-thing. The third was bare hills; I burgled a fort in the night, and then fell into a cave under a split rock and fought an owl the size of a door in complete silence. The fourth I was strong, and everything led to everything else: a carving sent me to a tower, there were robbers in the way, I took their money and bought a sword with it, there was a bear living in the tower with, I think, a cub, so I left her be, and shot a snow lion instead. You can do daft things like lie down in a coffin and it's thought of it. And then you ask it about the key it just gave you and it's never heard of keys.
+
+## What didn't fit
+Most costly first.
+
+**Costly: I changed what I did, lost time, or lost a moment I'd earned**
+1. **The barrow slab, Hogni's Brake (evening 3).** The game: "A lever would shift it, in time: a stout pole, and something to cut one with." I came back over the map at night with a claw "as long as a scythe, on a white ash pole". LEVER SLAB WITH GLAIVE: "You set your shoulder to the slab and push." PRY SLAB WITH POLE: 'The game does not know the word "pole".' Words against words. Cost: a quarter of an hour, and it ended the evening. Same screen, three voices about trees: LOOK "Pines, close together, and dark between the trunks"; none drawn; MAKE FIRE "not a stick between the snow and the sky"; CUT BRANCH "good dry wood". (e3-mound-door, e3-mound-night)
+2. **Cold Hearths, inside (evening 4).** Outside, a great round broken drum. Inside, the same square guardroom, hall and strongroom as Crow Hold, down to the chair, the shield, the key on its nail, the three spears and the fallen corner. LOOK says "one curved side" and "a fire in an iron basket"; neither is drawn. Picture against words, and a repeat. Cost: the pay-off of an hour's walk. (e4-cold-hearths, e4-hearths-hall, against e3-crow-hold-guardroom)
+3. **The fish-cart after the wolves (evening 1).** Three wolves dead and gone; LOOK: "Wolves have the cart, fat and idle among the fish"; TAKE FISH: "there are wolves lying on the heaps". Words against picture. Cost: the end of the best thread of that evening. LOOK AT WOLVES also calls the famous fat wolves "Lean and grey, with its ribs showing". (e1-fish-cart, e1-cart-no-wolves)
+4. **CROSS at the pit on the Wind Stair (evening 3).** The word the picture begs for sends you out by the door beside you. Coming out half dead it put me back in with the owls. The buttons cross properly. Words. (e3-wind-stair)
+5. **WHERE IS, against the map (evenings 1, 3, 4).** The map has the thing drawn and the words say "It is not on your map": the broken tower (1), the glow (3), the drum I had just been told was on it (4), the Curlew Hat, which the quest book lists under "ALSO ON YOUR MAP" (4), and Hogni's Brake while I was standing in it with "You are here" on the map (3). Map against words. Cost: I stopped asking.
+6. **The door-key (evening 4).** "14 silver, and a door-key." EXAMINE KEY: "You see nothing like that here." USE KEY ON DOOR: "You are not carrying that." Not in the bag, not named in the quests. If it's what put The Curlew Hat on my map, nobody said so (that's my guess). Words against words. Cost: the best hook of the evening. (e4-chief-yields)
+7. **The snow lion (evening 4).** With "Snow lion" as its name, SHOOT LION and LOOK AT LION did nothing and said nothing. Then over the body: "No room in your pack: the snow lion's head stays where it lies. You take its head. It fills your arms." I hadn't got it. TAKE HEAD, "cannot see how it would be done". TAKE SNOW LION'S HEAD worked. Words against words. Cost: nearly left the trophy behind. (e4-lion-dead)
+8. **The hollow and the smaller hollow (evening 4).** 'The game does not know the word "cub".' And by morning two wolves lie in the bear's bed "over something they have killed" that isn't drawn and can't be looked at, before or after. Cost: the most touching thing in the game, and I couldn't tell if I was reading a tragedy or a muddle. (e4-wolves-home, e4-bear-in-hall)
+9. **The two turf huts (evening 4).** One mile, one evening, the same hut: breathing felt with horses, fox pelts, drift, hole in the thatch, stool with a leg off, same sentences. Repeat. Cost: I shan't look in a third.
+10. **"Sweep the snow out" (evening 1).** The button did the next button's job, twice over. Typing it worked. Cost: two minutes and some trust. It didn't happen to me again with other buttons.
+11. **The notches in the stump house (evening 1).** The one mystery in the room has no answer: LOOK AT NOTCHES gives the walls.
+
+**Medium**
+12. "With its eyes shut", over a picture of the Hush glaring with both. The best line in the game loses half its fright. (e3-the-hush) The same with sleepers everywhere: two bears "asleep" standing (e2-bears-asleep), the great bear with "one paw over its nose" and its eye open (e2-great-bear), the lion (e4-snow-cat).
+13. "Ready the sword" put the worse sword back in my hand before the Hush.
+14. "Standing along the wall with their backs to you" on every return, with owls in my face.
+15. A fighting button, pressed in the owls' room, and I was in the next room. I don't know what I did.
+16. "%t has 240 silver to buy with." Broken text. (e4-percent-t)
+17. The shelter: LOOK doesn't mention the shelter, the bell or the sledge; LOOK AT SHELTER gives frostcaps; "pole" isn't a word; GO TO SHELTER, "only part of the scenery", with the shelter as the address on my job (evening 2).
+18. A sledge you put down is drawn as a small chest, so I tried to rob it (evening 2). After I died it wasn't with me and nothing said so.
+19. THROW FIRE POT won't open a fight, only join one (evening 2). THROW MEAT drops it at your own feet (evening 3).
+20. GIVE PACK, GIVE SILVER to the three from the ice: I tried to give it back and nobody had thought of that (evening 3).
+21. OPEN BARREL with something scratching in it: silence (evening 4). ASK ABOUT THE MERE: silence (evening 1). A box that takes ("all this") and doesn't tell you what you got (evening 4).
+22. READ RUNES "There are no runes", with runes drawn (evening 1, e1-grey-stones).
+23. The deadliest chief in the north sells up for 23 silver and leaves 24 in the box (evening 2).
+24. TAKE MEAT with a full pack: "come away with a haunch", and no haunch (evening 1).
+25. The two guards who let me stroll in at the gate wouldn't let me near the gap at the back (evening 3).
+26. The Grey Sticks: "Bare dead trees", not a tree drawn (evening 4).
+27. LOOK AT SPEARS in Crow Hold: "with their butts in the snow, two to a tower". Some other place's words (evening 3).
+28. Ruin on the map is a tower with a door; on the ground it's a garden wall (evening 1, e1-ruin-end).
+
+**Small, only noticed:** plank floor or beaten earth; "two bandits" among the ferry folk; swords that are pikes; the flag still flying after I took it down (that one stung a bit, e3-out-flag-still-up); "the fire is low", roaring; Svala's two hats; daylight in the roof at night; the Hush's room going from day to black in a blink; dead walkers by daylight; an antler that's bones when you take it; bears on two legs drawn on four; a fur cloak that's a purple cape.
+
+**The same words again:** the DIG sign (1, 2); the frozen box (1, 2); bones "with an apology" and the unreadable letter (1, 2); the camp that "was only ever somewhere to sit down" (three times); the bearskin in the stones (1, 3); the scratching barrel (1, 4); the worm's bones and its tooth (3, 4); the sledge of smoked fish (2, 4); "as if somebody were rubbing them out" (all four). Each was good once.
+
+**TOLD, and false or never checked:** nearly everything I was told was true: camps, fir tree, smoke, fish, posts, drum, home of the bears, "not far ahead" for the lion. That is worth a lot. Never checked: the volcano; the glow; the Curlew Hat; the snow on "Hold Hard"; the pass the reavers took back; the cart in the ferryman's story as far as Eldmark. False: "You put what you can see on your map", if you then ask the words.
+One thing I took back: "Borrowed, Not Returned" isn't unearned, it's for learning an enemy's move. It turns up long after, that's all.
+
+## Puzzles
+1. **The pit by the tent (1).** LOOK IN TENT solved it for me before I knew there was one. Not a puzzle, an accident.
+2. **The scratching barrel (1).** Opened it. A badger. Fair and funny.
+3. **Frozen box (1, and again 2).** "Frozen" said so; held a torch to it. Fair. The second one, no fun at all.
+4. **Reavers on the road (1, 2, 4).** Fight, pay or walk round. Fair; paying is far too cheap early on, right on evening 4 (467 silver).
+5. **Standing stones (1, 3, 4).** Say SOL. Nobody tells you, you try it. Fair, a joy, different in two out of three.
+6. **The thin ice in the drowned hall (2).** CAST FROST ON ICE. The best puzzle: I knew what the spell did, I saw ice, I put them together.
+7. **The Millclaw (2).** Four deaths. Every message told me what I'd done wrong. Fair, except I couldn't tell how long between a red mark and the blow.
+8. **Crow Hold (3).** Too many men. WAIT for night, walk in, STEAL KEY. My plan, start to finish. Fair and wonderful.
+9. **Three men in the ice (3).** SOL. Fair. Should have taken: giving the pack back.
+10. **The wind on the rib (3).** LISTEN: "There. Now." Fair. Should have taken: CROSS.
+11. **The stair owls (3).** Beat them once, killed by them once, ran past them once. Fair-ish: three at once in a corner is deadlier than their queen. Should have taken: meat, on the floor, near them.
+12. **The Hush (3).** One death, then won. Fair, and the best fight.
+13. **The barrow slab (3).** NOT passed. Told clearly what I needed, not told where, and it refused the pole in my hand. Not fair. Should have taken: LEVER or PRY with a glaive or spear; the word "pole".
+14. **The bears' tower (4).** Tracks all going out, so go in now. Fair, clever, and I felt clever.
+15. **The door-key (4).** NOT passed. Can't be looked at or asked about, except by Torvi, who's funny about it.
+16. **The lion (4).** Follow, shoot, learn the sway, follow the blood. Fair.
+
+I never opened the hint book. I half wanted it once, at the slab, only to ask where to find something that cuts a pole. I'd have been cross to need it for that.
