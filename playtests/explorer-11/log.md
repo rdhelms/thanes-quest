@@ -161,3 +161,70 @@ Then the pay box was set on "Not now", so my first Enter did nothing. OK, carefu
 DOESN'T FIT: with them gone LOOK says "what was left lying about is there for the snow to cover" and
 SEARCH TENTS "a heap of other people's things", with nothing I can pick over.
 Also "The far tops have gone soft and grey, as if somebody were rubbing them out": second time tonight.
+1:08 Followed the fish smell north three country-screens and there it was: Carter's Hause. "A wolf
+lifts its head from the fish and shows you its teeth, without getting up. That is close enough." On
+the cart: "THE FERRY ... Under it, smaller: FISH. SALT. ASK." Shot e1-fish-cart. An hour's thread:
+a smell in a wood, a ferryman with no water, a cart. This is the best thing the game did tonight and
+nobody gave me a quest for it. TALK TO WOLF: "it has a cart of herring, and you have nothing it wants".
+DOESN'T FIT: LOOK AT WOLVES here: "Lean and grey, with its ribs showing". The whole joke, told by
+Bram and by LOOK, is that they are FAT wolves. Cost: it broke the joke at the punchline.
+Fought them (Might from the prayer still on me). Three swings each; the last "has had enough. It
+goes, and looks back once."
+DOESN'T FIT, and this one hurt: wolves dead and gone, screen empty (shot e1-cart-no-wolves), and LOOK
+still says "Wolves have the cart, fat and idle among the fish ... they let it, as long as it goes
+past", and TAKE FISH: "there are wolves lying on the heaps. You find you are not that hungry." There
+are no wolves. I just killed them for that fish. No herring drawn either. Cost: the entire reward
+for the evening's best hunt, and belief in the place.
+Went out and came back: same words, same missing wolves. "Journey to Ferrymen's Gap" only described
+the cart again (I wanted to tell Bram about his herring). Opened the map and there's a SHIP drawn in the ice up in the
+NE corner (shot e1-map-end). And the broken tower is two squares east, through this gap. One more. It's 1:17.
+1:18 Followed an old single trail east ("The stride has got short, and slow. Whatever they are
+carrying, they will not carry it much further"). At the end, something square frozen in ice. TAKE BOX:
+"A blade would be a good two hours at it, and come away the worse. Something warm would be quicker."
+MELT ICE WITH TORCH: "It hisses, and sweats, and gives way a finger's breadth at a time". A proper
+little Sierra puzzle, solved the way I'd solve it. Inside: "fur mittens, on a string to go through the
+sleeves". On a string. So a child's. It doesn't say so. That got me more than any speech.
+And 24 silver + smoked meat. Nits: LIGHT TORCH at noon: "The dark backs off a few paces and waits."
+LOOK AT DRIFT: "hardly any snow", when the text says the box is at the foot of a drift.
+LOOK also named "Hold Hard" to the west, a place I've never been told of. (It's the cart's gap?
+That's called Carter's Hause.) Confusing.
+1:25 The broken tower, Hogni's Ward. On the map it's a grand ruined keep. On the ground it is one
+length of wall and two standing stones (shot e1-ruin-end). SEARCH RUIN gives "Whoever laid them did
+not mean it to be a ruin", GO INSIDE gives "Nothing happens, though you were quite sure about it".
+I crossed eight screens to this. No hole, no stair, no door. SAY SOL: "the shadows of walls that are no longer there lie across
+the snow, as sharp as the ones that are." Beautiful, and that's all there is.
+Bones with a pack: 25 silver "with an apology", a letter the damp has made unreadable. BURY BONES:
+"leave a mark in it you could cover with a coin". Fair.
+DOESN'T FIT: map symbol (tower with a door) against what's drawn (a garden wall). Cost: disappointment
+at the end of the evening; I'd saved it up as the dessert.
+
+Note: money. 180 to 314 silver, and I met one person who'd take any of it: a penny.
+
+## Retelling (evening 1, 1 h 31 min)
+So I borrowed this thing that looks exactly like King's Quest, except it's an open world the size of
+a county. I started in a wood with a stone heap that turned out to have a bearskin under it, folded
+"by somebody very strong". Over the hill there's a table laid for two in the snow and one supper's
+still hot. So I ate it. Then I robbed some robbers, put my flag on their camp, called it The Borrowed Coat.
+There's a signpost that says DIG and when you dig there's another sign that says NEARLY. There's a
+barrel with an angry badger. And there's a ferryman, up a mountain, with no water, charging a penny
+to walk through a gap, because his river froze and he's keeping his hand in. He tells you wolves took
+his fish-cart, and you've BEEN smelling fish for half an hour. So I went and found it.
+And then the game forgot the wolves were dead and wouldn't give me the fish.
+
+### Against the bar
+Nearest "wow": opening the map after climbing the first hill, and the Tall Woods all drawn in. Next
+nearest: finding the fish-cart by smell. Furthest: TAKE FISH after the wolves were gone; and the
+grand ruin that is one bit of wall. What would stay with me: the ferryman's landing cut in snow.
+
+### After the first hour: would I pay $20?
+Yes, just. At one hour I had laughed twice and followed something because I was curious, not because
+of an arrow. Two worries: nothing has been hard, and I haven't been underground once. If it's all
+one-screen jokes on the surface I'll be done by the weekend.
+
+Best thing: Ferrymen's Gap and the smell that leads from it to the cart.
+Worst thing: killing the wolves for the fish and being told there are wolves lying on the fish.
+Would I play tomorrow: yes. There's a ship in the ice on that map.
+
+Fights tonight: 3 (two reavers; three timber wolves; three "fat" wolves). All won with half my health or
+more left and no draught drunk. Clear warnings, buttons obeyed.
+Stopped at 1:31: evening's up, natural stop at the ruin.
