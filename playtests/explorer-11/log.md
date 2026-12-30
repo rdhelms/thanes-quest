@@ -451,3 +451,28 @@ e3-out-flag-still-up). I'd looked forward to seeing that bare pole. Small, but i
 3:34 Next door, four of the dead walking north through a ruin with snow on their shoulders. "It is on the north, and on nothing nearer."
 "Whatever they are listening for, it is not you." (shot e3-dead-walking) Quiet and horrible. I stood to one side and let them go.
 Worked out by now: things that walk north at night don't want me. I didn't need telling.
+3:38 The Quiet Moot, stones again. This one IS the first evening's: "There are no runes ... has not come back" (with runes drawn), SAY SOL: "one is not a stone.
+It is a bearskin, stood on end and frozen. It must have been there for years". Second bearskin that's been there for years. PRAY: same words. The
+third time I do my little routine, and it paid with a repeat. I won't do it again.
+3:39 "Something lay down here and died, and it was longer than a hall." WOW, that picture (shot e3-great-bones). Ribs three times my
+height, a skull like a shed. And a button: "Pull a tooth".
+3:42 A worm's tooth (a dragon's? I hope so). PULL: "It comes out all at once, and you sit down in the snow." Then I spent four minutes on my pack.
+"No room". It was 42/57 when I left Crow Hold. It turns out SAY SOL at the stones had put a 15-weight BEARSKIN in my pack without telling me (it said I saw one).
+And I'd gone looking for what was heavy in the wrong place. Wearing it (door again) sorted it.
+MAKE an eagle-feather cloak: have everything, but "It wants a fire", and MAKE FIRE: "not a stick between the snow and the sky ... wood has
+to be carried". Good rule, honest answer. (I have a "dry log" that won't do, apparently. Hm.)
+DOESN'T FIT: SOL text gives no sign that you now carry the bearskin; first evening I had to TAKE BEARSKIN. Cost: 4 minutes.
+3:47 The map drew a little DOORWAY on Hogni's Brake, two squares back, where I'd walked through and seen a white hump and a hare. There's a hole
+in the ground and the only thing that told me is the map. Nobody said and I didn't LOOK there. Going back. (Map also swapped the
+forest it had drawn there for the mound once I'd been.)
+3:49 LOOK AT MOUND: "One end is higher than the other, and it is the south end, as if it were meant to face the sun." DIG AT MOUND:
+"nothing but snow and frozen turf, until at the high end your fingers find stone cut square: a lintel. Under it, a door, with a slab in
+it." And it draws the door in the picture! (shot e3-mound-door) Dungeon-digger's dream.
+DOESN'T FIT: LOOK: "Pines, close together, and dark between the trunks" and SOL's "noon under the pines ... every bough": not one pine drawn, open moor. Only noticed (but it's why I didn't
+connect the picture with a mound).
+OPEN SLAB: "A lever would shift it, in time: a stout pole, and something to cut one with. Or a word that pushes." So I need an axe. I've
+two swords, neither cuts a pole. CUT POLE WITH SWORD answers nothing at all. LEVER SLAB WITH SWORD: "You set your shoulder to the slab and push until you see lights."
+There were three SPEARS on the wall in Crow Hold. A spear is a pole!
+DOESN'T FIT, and it cost me: same screen, three voices. LOOK: "Pines, close together, and dark between the trunks ... resin weeping from a pine". Picture: no trees. MAKE FIRE:
+"There is nothing here that would burn: not a stick between the snow and the sky." CUT BRANCH WITH LONGSWORD (ten seconds before): "You break a stick of it over your
+knee. It snaps clean. That is good dry wood." I can't tell whether I'm in a wood, and the puzzle in front of me is to find a pole.
