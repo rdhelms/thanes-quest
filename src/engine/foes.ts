@@ -39,6 +39,8 @@ const the = (def: EnemyDef): string => The(def).replace(/^The /, 'the ');
 export const fill = (text: string, def: EnemyDef): string => text.replace('%a', The(def)).replace('%n', the(def));
 const pick = (sim: Sim, list: string[]): string => list[Math.floor(sim.rand() * list.length)];
 const isBeast = (def: EnemyDef): boolean => !!def.spec.body && def.spec.body !== 'human';
+/** Is any of these words what this sort of them in particular is called: the archer, the pikeman, the chief? */
+export const calledBy = (def: EnemyDef | undefined, words: string[]): boolean => !!def && words.some((w) => w === def.name.toLowerCase().split(' ').at(-1) || (w === 'bowman' && def.ai === 'archer'));
 export const isMan = (def: EnemyDef): boolean => !isBeast(def) && !def.undead && def.ai !== 'boss';
 export const off = (sim: Sim, a: ActorState): number => Math.hypot(sim.p.x - a.x, (sim.p.y - a.y) * 2);
 const until = (sim: Sim, flag: string): boolean => Number(sim.state.flags[flag] ?? 0) > sim.state.tick;

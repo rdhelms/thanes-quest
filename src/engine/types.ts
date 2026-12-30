@@ -6,6 +6,7 @@ import type { CountryDef } from './country';
 import type { Behind, FaceSpec, Mood } from './face';
 import type { MouthDef } from './mouths';
 import type { AgainDef } from './again';
+import type { OddmentsDef } from './oddments';
 import type { SenseDef } from './sense';
 import type { Sim } from './sim';
 import type { RampName } from './palette';
@@ -1237,10 +1238,10 @@ type FarLook = NonNullable<RegionDef['look']>;
 export interface FarHouse { form: string; empty: string; lit: string; cold: string; walls?: { look: string } }
 /** What past the first wall is one country's and no other's, by its look: fetched with what is under the ground. */
 export interface FartherDef {
-  /** What is put by there, in a chest or anything else. */
-  goods: Record<FarLook, { give: [string, number][]; say: string }[]>;
+  /** What is put by there, in a chest or anything else; and what is in whatever somebody set down at the end of their trail (`fled`). No two are had in a playthrough. */
+  goods: Record<FarLook | 'fled', { give: [string, number][]; say: string }[]>;
   /** How each kind of find that holds something looks there, by its id. */
-  boxes: Record<string, Record<FarLook, string[]>>;
+  boxes: Record<string, Record<FarLook, string[]> & { fled?: string[] }>;
   /** What a great landmark that is searched may give instead of what it says, one of these to each, by its kind. */
   greats: Record<string, [string, number][][]>;
   /** What was left behind in an empty house: for LOOK, how it is drawn, and as a thing to look at and to take. */
@@ -1596,6 +1597,9 @@ export interface FortsDef {
   /** Said as each hand comes; and by any of them, spoken to. */
   hired: string[];
   handTalk: string[];
+  /** How they are told of asleep, and with their back turned: one of them, and several. */
+  asleep: [string, string];
+  turned: [string, string];
   words: Record<string, string>;
   /** What is said differently of one that is built another way (GreatDef.shape), and whether its walls are logs. */
   shapes: Record<string, { logs?: true; words: Record<string, string> }>;
@@ -1804,6 +1808,8 @@ export interface FrontierDef {
   sense?: SenseDef;
   /** How one camp, house, troll or ring of stones differs from the last (again.ts). */
   again?: AgainDef;
+  /** What there is only one of out there (oddments.ts). */
+  oddments?: OddmentsDef;
   /** Ways down, now and then, out in the country: each a short run of rooms under the ground. See VaultDef. */
   vaults?: VaultDef[];
   /**

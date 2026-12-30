@@ -544,6 +544,15 @@ const BUILD = /^(?:build|make|put up|set up|raise|finish|start|erect|construct|w
 const TRADING = /^(?:trade|barter|shop|do business)\b|^(?:use|look (?:at|in|over)|open|check|visit|go to|browse)\s+(?:the |my )?(?:stall|shop|box|trading stall|trading post)\b/;
 const RIDE = /^(?:ride|travel|go|leave|get a ride|catch a ride|take a ride)\b.*\b(?:carriers?|sledge|sled)\b|^(?:take|catch|hire|call)\s+(?:a |the )?(?:carriers?|sledge|sled|ride)\b|^ride\s+(?:back |home|to\b)/;
 
+/** A place of the player's given a name ("name it Warm Key"). True if it was. */
+export function called(sim: Sim, id: string, l: string): boolean {
+  const name = /^(?:call|name|rename) (?:this place|this|it|the place|the outpost|this outpost|my outpost|the camp|the fort)(?: to| as)? ["']?([a-z' -]+?)["']?$/.exec(l)?.[1].split(' ').filter(Boolean).map((q) => q[0].toUpperCase() + q.slice(1)).join(' ');
+  if (!name || name.length > 24 || !claimedAt(sim, id)) return false;
+  sim.state.flags[houseKey(sim.state.flags, id, 'name')] = name;
+  sim.say(defOf(sim.content).words.named.replace('%s', name));
+  return true;
+}
+
 const base = greatHands.line;
 greatHands.line = (sim, line, afoot) => outpostLine(sim, line, afoot) || !!base?.(sim, line, afoot);
 
@@ -574,8 +583,7 @@ function outpostLine(sim: Sim, typed: string, afoot: boolean): boolean {
     const m = BUILD.exec(l);
     return !!m && pieces.some((x) => new RegExp(`^(?:${x.on})$`).test(m[1])) && done(sim.say(w.first));
   }
-  const called = /^(?:call|name|rename) (?:it|this|this place|the place|the outpost|this outpost|my outpost|the camp|the fort)(?: to| as)? ["']?([a-z' -]+?)["']?$/.exec(l)?.[1].split(' ').filter(Boolean).map((q) => q[0].toUpperCase() + q.slice(1)).join(' ');
-  if (called && called.length <= 24) return (f[houseKey(f, p.id, 'name')] = called), done(sim.say(w.named.replace('%s', called)));
+  if (called(sim, p.id, l)) return true;
   if (claiming && !/^(?:build|make|set up|start)/.test(l)) return done(claim(sim, p));
   if (/^(?:build|extend|expand|improve|add to|work on|what can i build)(?: (?:up|it|something|more|here|on|to|the|my|this|outpost|camp|fort|place))*$/.test(l)) return done(menu(sim, p));
   const m = BUILD.exec(l);

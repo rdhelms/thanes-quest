@@ -1,0 +1,28 @@
+// What there is to be had of the oddments (oddments.ts) that can be had nowhere else, and what it is all
+// called. This comes with the rest of what there is to carry, so that a game begun again with one of them
+// in the bag knows what it is.
+
+import type { ItemDef } from '../../engine/types';
+
+export const oddItems: Record<string, ItemDef> = {
+  tallhat: { id: 'tallhat', weight: 1, icon: 'hood', name: 'tall black hat', nouns: ['tallhat', 'furhood'], kind: 'gear', slot: 'head', warm: 8, mods: { words: 20, mana: 30 }, wear: { hood: 'stone' }, look: 'A tall black hat with a red band. Words of power and spells both come back to you sooner in it. The snowman wants it back.' },
+  stumpaxe: { id: 'stumpaxe', weight: 7, icon: 'hatchet', name: 'feller\'s axe', nouns: ['stumpaxe', 'hatchet'], kind: 'weapon', power: 16, mods: { open: 50, breath: 15 }, look: 'A long axe that has spent years in a stump and is none the worse. What it finds open, it finds wide open.' },
+  pricedgloves: { id: 'pricedgloves', weight: 1, icon: 'mittens', name: 'pair of red gloves', plural: 'pairs of red gloves', nouns: ['pricedgloves', 'mittens'], kind: 'gear', slot: 'hands', warm: 14, keeps: ['hands'], mods: { stamina: 25 }, wear: { mitts: 'red' }, look: 'Red gloves, with the price still sewn in one of them. They keep your hands alive, and your breath comes back sooner.' },
+  flagcloak: { id: 'flagcloak', weight: 3, icon: 'pelt', name: 'flag with MINE on it', plural: 'flags with MINE on them', nouns: ['flagcloak', 'banner'], kind: 'wrap', warm: 34, mods: { dmg: 10 }, wear: { cloak: 'red', mantle: 'gold' }, look: 'Good red wool with one word on it, in gold. Worn as a cloak it is warm, and you hit harder in it. People can read it from behind.' },
+  kitecloak: { id: 'kitecloak', weight: 2, icon: 'pelt', name: 'sailcloth cloak', nouns: ['kitecloak'], kind: 'wrap', warm: 26, keeps: ['wind'], mods: { stamina: 50 }, wear: { cloak: 'cream', mantle: 'cream' }, look: 'It was a kite. It keeps out half the wind, and takes some of the walking off you. You have to be firm with it on hills.' },
+  icecoat: { id: 'icecoat', weight: 10, icon: 'hide', name: 'frozen coat', nouns: ['icecoat', 'houndcoat', 'mail'], kind: 'armor', power: 36, warm: 12, wear: { tunic: 'blue', collar: 'ice' }, look: 'A long blue coat, frozen as hard as a door. It turns a blade better than mail does. Sitting down in it takes planning.' },
+  coffinring: { id: 'coffinring', weight: 0, icon: 'amulet', name: 'plain gold ring', nouns: ['coffinring', 'trinket'], kind: 'trinket', mods: { armor: 12, regen: 8 }, look: 'A gold ring that was in a stone coffin with nobody else. Blows slide off you while you have it on, and you mend. It fits rather too well.' },
+  hotegg: { id: 'hotegg', weight: 1, icon: 'amulet', name: 'black hen\'s egg', nouns: ['hotegg', 'egg', 'trinket'], kind: 'trinket', warm: 28, mods: { regen: 12 }, look: 'A black egg, as heavy as a hammer and as hot as a loaf. Kept inside your shirt, it warms you and mends you. Now and then it knocks.' },
+  shortsword: { id: 'shortsword', weight: 5, icon: 'sword', name: 'sword without a point', plural: 'swords without points', nouns: ['shortsword', 'sword'], kind: 'weapon', power: 17, mods: { breath: -20, open: 20 }, look: 'As good a sword as anybody ever made, as far as it goes. It stops an inch short.' },
+  ironhand: { id: 'ironhand', weight: 3, icon: 'mittens', name: 'iron hand', nouns: ['ironhand', 'mittens'], kind: 'gear', slot: 'hands', warm: 6, keeps: ['hands'], mods: { dmg: 10, armor: 8 }, wear: { mitts: 'metal' }, look: 'A gauntlet with a great many small joints. You hit harder in it, and can take hold of a blade. It will not let go of a cup.' },
+  readglass: { id: 'readglass', weight: 1, icon: 'amulet', name: 'reading-glass', plural: 'reading-glasses', nouns: ['readglass', 'trinket'], kind: 'trinket', mods: { open: 60, words: 10 }, look: 'A round glass in a brass rim, that makes small things large. Look at somebody through it and you can see just where to hit them, when there is an opening.' },
+  bigspoon: { id: 'bigspoon', weight: 6, icon: 'hatchet', name: 'giant\'s spoon', nouns: ['bigspoon'], kind: 'weapon', power: 15, mods: { open: 90, breath: 25 }, look: 'An iron spoon as long as your leg. It is not sharp. It has never had to be.' },
+};
+
+export const oddNouns: Record<string, string[]> = {
+  tallhat: ['tall hat', 'black hat', 'tall black hat', 'top hat', 'snowmans hat', "snowman's hat"], stumpaxe: ["feller's axe", 'fellers axe', 'long axe', 'stump axe', 'axe from the stump'], pricedgloves: ['red gloves', 'pair of red gloves', 'priced gloves'],
+  flagcloak: ['flag with mine on it', 'mine flag', 'red flag'], kitecloak: ['sailcloth cloak', 'kite cloak', 'kite'], icecoat: ['frozen coat', 'blue coat', 'ice coat', 'scarecrow', 'long blue coat'], coffinring: ['plain gold ring', 'coffin ring'],
+  hotegg: ["black hen's egg", 'black hens egg', 'black egg', "hen's egg", 'hens egg', 'hot egg'], egg: ['eggs'], shortsword: ['sword without a point', 'pointless sword', 'short sword', 'unfinished sword'], ironhand: ['iron hand', 'iron glove', 'iron gauntlet'],
+  readglass: ['reading glass', 'reading-glass', 'magnifying glass', 'lens', 'round glass'], bigspoon: ["giant's spoon", 'giants spoon', 'spoon', 'big spoon', 'iron spoon'],
+  bath: ['bathtub', 'tub', 'bath tub', 'copper bath', 'hot bath'], hen: ['chicken', 'black hen', 'hens'], pillow: ['pillows', 'bolster'], badger: ['badgers'], snowmen: ['ring of snowmen'], washing: ['washing line', 'clothes line', 'line of washing', 'laundry', 'shirts'], turnip: ['turnips'], honestybox: ['honesty box', 'money box', 'box for the money'],
+};

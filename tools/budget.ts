@@ -11,9 +11,10 @@ export const FIRST = 'the first load';
 export const WEIGHT: Record<string, number> = {
   engine: 230,
   index: 45,
-  whole: 397,
-  // (With the carriers who trade, what they sell, and the hound, drawn: what silver is for out there.)
-  under: 213,
+  whole: 399,
+  // (With the carriers who trade, what they sell, and the hound, drawn: what silver is for out there. And
+  // thirty things there is one of, with what each is for: something new to find is worth the wait for it.)
+  under: 226,
   after: 66,
   spring: 18,
   faces: 14,

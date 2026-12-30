@@ -3,7 +3,8 @@
 
 import { describe, expect, it } from 'vitest';
 import './whole';
-import { bandOf, chart, countryAt, edgeOf, kindAt, roomOf, wildId } from '../src/engine/frontier';
+import { chart } from '../src/engine/atlas';
+import { bandOf, countryAt, edgeOf, kindAt, roomOf, wildId } from '../src/engine/frontier';
 import { keepId } from '../src/engine/forts';
 import { greatAt, greatSpot, greatsNear, type Great } from '../src/engine/greats';
 import { hostile } from '../src/engine/combat';

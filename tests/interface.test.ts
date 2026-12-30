@@ -442,7 +442,7 @@ describe('the map', () => {
   });
 
   it('marks places with names of their own', async () => {
-    const { chart } = await import('../src/engine/frontier');
+    const { chart } = await import('../src/engine/atlas');
     const shell = playing('village');
     const cells = chart(content, shell.sim.state.flags, shell.sim.state.room);
     expect(cells.find((c) => c.here)?.named).toBe(true);

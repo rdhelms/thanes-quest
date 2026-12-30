@@ -7,7 +7,7 @@ import { bandOf, countryAt, edgeOf, onDeadRoad, onlyCountry, homes, type Side } 
 import { BEYOND, zoneAt } from './marches';
 import { mix } from './noise';
 import type { Behaviour, Sim } from './sim';
-import type { ActorState, CharSpec, Chore, Content, FarHouse, EnemyDef, GreatDef, HoundState, RoomDef } from './types';
+import type { ActorState, CharSpec, Chore, Content, Effect, FarHouse, EnemyDef, FindDef, GreatDef, HoundState, RoomDef } from './types';
 
 /** How far across a block of country with one landmark in it is, in cells. */
 const BLOCK = 7;
@@ -121,6 +121,11 @@ export const greatHands: {
   /** Of a place shut on one side (rounds.ts): which of the ways across it come round to what is there, or null if that is not for this to say; and which way the nearest way through the wall is, and how far. */
   round?: (c: Content, room: string, side: Side, across: Side[]) => Side[] | null;
   through?: (c: Content, room: string, side: Side) => string | null;
+  /** What is put by in the far country (fargoods.ts): in a chest with that much silver in it; and how a find that has some in it is told of. */
+  goods?: (c: Content, X: number, Y: number, silver: number) => { opens: string; got: Effect[] } | null;
+  farWords?: (c: Content, X: number, Y: number, def: FindDef) => Record<string, string>;
+  /** The places on the map, once there is one to be drawn (atlas.ts). */
+  chart?: (c: Content, flags: Record<string, unknown>, here: string) => { x: number; y: number; here: boolean }[];
   /** What kind of house stands at a place in the far country (farhuts.ts). */
   house?: (c: Content, X: number, Y: number) => FarHouse | undefined;
   /** The first room under a tower (crypt.ts), or down whatever its country has for one (mouths.ts). */
@@ -132,6 +137,8 @@ export const greatHands: {
   drag?: (sim: Sim) => number;
   struck?: (sim: Sim) => void;
   tied?: (sim: Sim) => string | null;
+  /** Whoever is asleep where they are, or has their back turned: how they are told of, one of them and several (forts.ts). */
+  unaware?: (sim: Sim, a: ActorState) => [string, string] | undefined;
   /** What lives out there and nowhere else, that has a way of its own (natives.ts): its turn (`go` is the common way of taking one), and how much of a blow gets to it. */
   own?: (sim: Sim, a: ActorState, def: EnemyDef, go: () => void) => void;
   /** Whether whatever kept a place keeps it no longer, one of those having it instead. */

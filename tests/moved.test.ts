@@ -82,7 +82,7 @@ describe('a game saved when the walls ran straight', () => {
     const again = new Sim(content, { behaviours, saved: structuredClone(sim.state) });
     expect(again.state.flags).toEqual(flags);
     expect(says(again.drain()).join(' ')).not.toContain('The walls of the far country');
-    expect(game().state.flags.lie).toBe(1);
+    expect(game().state.flags.lie).toBe(2);
   });
 
   it('can be taken up wherever in the far country it was left', () => {

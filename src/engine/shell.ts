@@ -2,18 +2,18 @@
 // keys into intent messages. It owns no world state; in a networked game this is the client.
 // Still no DOM here, so tests can drive it.
 
-import { atPeace, hostile, keeping, postOf, threat, warded } from './combat';
+import { aside, atPeace, berth, hostile, keeping, postOf, threat, warded } from './combat';
 import { bagRows, groundRows, itemActions, loadText, storedRows, storeHere, weighed } from './commands';
 import { wrap } from './font';
 import { hangs, type Cue } from './heard';
-import { fightOffers, fightOn, known, moveOf } from './foes';
-import { cellOf, chart, onDeadRoad, placeAt, roomOf } from './frontier';
+import { calledBy, fightOffers, fightOn, known, moveOf } from './foes';
+import { cellOf, onDeadRoad, placeAt, roomOf } from './frontier';
 import { journeyBar, journeyNeeds, journeyTime, named } from './journey';
 import { roadText } from './pack';
 import { musings, offerHeld, triesOn } from './knots';
 import { ICONS } from './icons';
 import { askers, fresh, inText, look, renown, tasks, type Place } from './goals';
-import { GREAT } from './greats';
+import { GREAT, greatHands } from './greats';
 import { offerLabel, tryLabel } from './leave';
 import { all, questKey } from './rules';
 import { facesHere } from './looks';
@@ -26,7 +26,7 @@ import { DAY_LENGTH, Sim, type Behaviour } from './sim';
 import { goodbye } from './tidings';
 import type { ActorState, Board, ChoiceRow, Content, DoorDef, GameState, Intent, Look, MoveDef, SimEvent } from './types';
 import { lacksUnder } from './vaults';
-import { routeTo, type Pace } from './walk';
+import { nearestGround, routeTo, type Pace } from './walk';
 import { countryOf } from './works';
 
 export interface Store {
@@ -308,6 +308,10 @@ export class Shell {
     this.noteAt = this.uiTick;
     // Long enough to read: hints are a sentence, not a word.
     this.noteUntil = this.uiTick + Math.min(most, Math.max(70, text.length * 4));
+  }
+  /** What a foe has begun is up to be read, and has not landed yet: nothing else is written over it (`noteNext`). */
+  private get warned(): boolean {
+    return !!this.signed && this.noteText === this.signed && this.uiTick < this.noteUntil && this.sim.rs.actors.some((a) => a.kind === 'enemy' && a.act !== 'dead' && a.ai.wind > 0);
   }
   private held = new Set<string>();
   private tapDir: [number, number] = [0, 0];
@@ -955,7 +959,7 @@ export class Shell {
     }
     if (this.modal) return;
     // What was said over a foe's move is told once that has been dealt with.
-    if (this.noteNext.length && this.uiTick >= this.noteUntil) this.showNote(this.noteNext.splice(0).join(' '));
+    if (this.noteNext.length && (this.uiTick >= this.noteUntil || (this.noteText === this.signed && !this.warned && this.uiTick > this.noteAt + 12))) this.showNote(this.noteNext.splice(0).slice(-2).join(' '));
     // Something opened from the menu or the bag is done with: back to where it was opened from.
     this.resume();
     if (this.modal) return;
@@ -1343,15 +1347,22 @@ export class Shell {
     const wary = this.wary();
     const sc = this.sim.scene();
     b.hold = false;
-    const plain = routeTo(sc, p.x, p.y, b.x, b.y, blocked);
+    // Going round keeps off the very top and foot of the picture too, unless that is the way it
+    // is going: a step too far there is a step into the next screen. (No further than the walk begins.)
+    const [goN, goS] = [b.on?.[1] === -1, b.on?.[1] === 1];
+    const [goE, goW] = [b.on?.[0] === 1, b.on?.[0] === -1];
+    const rim = (x: number, y: number): boolean => (!goS && y > Math.max(footOf() - 8, p.y)) || (!goN && y < Math.min(sc.walkTop + 4, p.y)) || (!!b.on && ((!goE && x > Math.max(PW - 14, p.x)) || (!goW && x < Math.min(13, p.x))));
+    let plain = routeTo(sc, p.x, p.y, b.x, b.y, blocked);
+    if (b.on) {
+      const clear = routeTo(sc, p.x, p.y, b.x, b.y, (x, y) => !!blocked?.(x, y) || rim(x, y));
+      const [e, f] = [clear.at(-1), plain.at(-1)];
+      if (e && f && Math.hypot(e.x - f.x, (e.y - f.y) * 2) <= 4) plain = clear;
+    }
     b.paces = plain;
     // What a walk to somewhere in the open would have to cross, or what stands about where it ends.
     const inside = wary.filter((z) => z.has(b.x, b.y));
     if (wary.length && !inside.some((z) => !z.moving)) {
-      // Going round keeps off the very top and foot of the picture too, unless that is the way it
-      // is going: a step too far there is a step into the next screen. (No further than the walk begins.)
-      const [goN, goS] = [b.on?.[1] === -1, b.on?.[1] === 1];
-      const round = routeTo(sc, p.x, p.y, b.x, b.y, (x, y) => !!blocked?.(x, y) || (!goS && y > Math.max(footOf() - 8, p.y)) || (!goN && y < Math.min(sc.walkTop + 4, p.y)) || wary.some((z) => z.has(x, y)));
+      const round = routeTo(sc, p.x, p.y, b.x, b.y, (x, y) => !!blocked?.(x, y) || rim(x, y) || wary.some((z) => z.has(x, y)));
       const end = round[round.length - 1] ?? { x: p.x, y: p.y };
       const last = plain[plain.length - 1] ?? { x: p.x, y: p.y };
       // Round it is a way there, or as near as the plain way gets (off an edge, that is the edge).
@@ -1404,24 +1415,18 @@ export class Shell {
     const sim = this.sim;
     const p = sim.p;
     const out: { has: (x: number, y: number) => boolean; moving: boolean; foe: ActorState }[] = [];
-    // A berth round a point. Already within it, the walk may go round or away, never nearer.
-    const berth = (cx: number, cy: number, r: number): ((x: number, y: number) => boolean) => {
-      const now = Math.hypot(p.x - cx, (p.y - cy) * 2);
-      const keep = now < r ? now - 1 : r;
-      return (x, y) => Math.hypot(x - cx, (y - cy) * 2) < keep;
-    };
     for (const a of sim.rs.actors) {
       if (a.kind !== 'enemy' || !hostile(sim, a) || (a.ai.lag ?? 0) > 0) continue;
       const def = this.content.enemies[a.ref];
       if (!def || def.ai === 'boss') continue;
-      if (keeping(sim, a)) out.push({ has: berth(a.ai.px, a.ai.py, postOf(sim, a) + 10), moving: false, foe: a });
+      if (keeping(sim, a)) out.push({ has: berth(p, a.ai.px, a.ai.py, aside(sim, a)), moving: false, foe: a });
       // The dead held at the edge of warded ground have eyes for nothing else: no berth needed.
       // (One that has been struck knows very well who is there.)
       else if (!a.ai.seen && a.hp >= (a.ai.max ?? def.hp) && !(a.ai.post > 0) && !(def.drift && warded(sim, a))) {
         // The dead on their road turn only for somebody close, or coming at them (and a walk
         // never steps at them): a short berth does. Anything else has to be kept well clear of.
         const r = def.drift ? 40 : (def.ai === 'archer' ? 170 : 120) + 12;
-        out.push({ has: berth(a.x, a.y, r), moving: !!def.drift && a.act !== 'idle', foe: a });
+        out.push({ has: berth(p, a.x, a.y, r), moving: !!def.drift && a.act !== 'idle', foe: a });
       }
     }
     return out;
@@ -1545,7 +1550,7 @@ export class Shell {
         signed = true;
       }
       else if (e.t === 'note' && e.aside) this.waitingTurn.push({ t: 'aside', text: e.text, heard: e.heard, room: this.sim.state.room, at: this.sim.state.tick });
-      else if (e.t === 'note' && signed) this.noteNext.push(e.text);
+      else if (e.t === 'note' && (signed || (this.warned && !this.modal))) this.noteNext.push(e.text);
       else if (e.t === 'note') {
         // A note that goes with something said is shown once that has been read, not in the
         // middle of it: whether it came just after the words or just before them.
@@ -1952,7 +1957,7 @@ export class Shell {
   }
 
   /** A foe being gone at, to be struck as soon as it is in reach, and for how many ticks more. */
-  private rush: { id: string; n: number } | null = null;
+  private rush: { id: string; n: number; near?: number; since?: number; round?: Pace[] } | null = null;
   /** The next step of that; null if there is nobody to go at, or they are there. */
   private closing(): [number, number] | null {
     const r = this.rush;
@@ -1969,6 +1974,18 @@ export class Shell {
       return [0, 0];
     }
     this.beat = Math.max(this.beat, 2);
+    // Caught on something that stands between (a tent, a trunk): by the shorter way round it.
+    const off = Math.hypot(dx, dy * 2);
+    if (off < (r.near ?? 999) - 1) [r.near, r.since] = [off, 0];
+    else if (!r.round?.length && (r.since = (r.since ?? 0) + 1) > 5) {
+      const sc = this.sim.scene();
+      const long = (w: Pace[]): number => (w.length && Math.hypot(w.at(-1)!.x - a.x, (w.at(-1)!.y - a.y) * 2) < 30 ? w.length : 999);
+      r.round = [21, -21].map((d) => routeTo(sc, p.x, p.y, ...nearestGround(sc, a.x + d, a.y, 12))).sort((v, w) => long(v) - long(w))[0];
+      r.n = r.round.length + 20;
+      [r.near, r.since] = [off, 0];
+    }
+    const pace = r.round?.shift();
+    if (pace) return [pace.dx, pace.dy];
     return [Math.abs(dx) >= 20 ? Math.sign(dx) : 0, Math.abs(dy) > 4 ? Math.sign(dy) : 0];
   }
   /**
@@ -1976,7 +1993,7 @@ export class Shell {
    * nearest. Where fights do not pause, that is only somebody a step or two off, and only for
    * somebody who is not walking: a blow struck on the move is struck there and then.
    */
-  private meant(noun?: string): ActorState | undefined {
+  private meant(noun?: string, line = ''): ActorState | undefined {
     const sim = this.sim;
     const p = sim.p;
     const { pause } = this.settings;
@@ -1984,7 +2001,10 @@ export class Shell {
     if (!pause && !noun && (this.held.size || this.tapDir[0] || this.tapDir[1])) return undefined;
     const off = (a: ActorState): number => Math.hypot(a.x - p.x, (a.y - p.y) * 2) - (a.ai.open > 0 ? 60 : 0);
     const all_ = noun ? sim.rs.actors.filter((a) => a.kind === 'enemy' && hostile(sim, a) && !((a.ai.lag ?? 0) > 0) && this.content.enemies[a.ref].nouns.includes(noun)) : fightOn(sim).filter((a) => off(a) < (pause ? 90 : 48));
-    const a = all_.sort((x, y) => off(x) - off(y))[0];
+    // ("Attack the archer" is not to be the axeman, who is nearer.)
+    const said = line.toLowerCase().split(/[^a-z]+/);
+    const named = (a: ActorState): number => Number(calledBy(this.content.enemies[a.ref], said));
+    const a = all_.sort((x, y) => named(y) - named(x) || off(x) - off(y))[0];
     return a && !(Math.abs(a.x - p.x) < 24 && Math.abs(a.y - p.y) <= 8) ? a : undefined;
   }
 
@@ -2133,7 +2153,7 @@ export class Shell {
     const m = /^(?:(strike|swing|hit|attack|stab)|guard|block|parry|defend|raise (?:my |your |the )?(?:guard|shield))(?: (?:out|now|it|them|him|her|myself))?$/i.exec(line.trim());
     // Said of something further off than an arm: go over, and strike.
     const r = m ? null : this.sim.parser.parse(line);
-    const foe = r?.ok && r.verb === 'attack' && r.nouns.length === 1 && !this.modal ? this.meant(r.nouns[0]) : undefined;
+    const foe = r?.ok && r.verb === 'attack' && r.nouns.length === 1 && !this.modal ? this.meant(r.nouns[0], line) : undefined;
     if (foe) return (this.rush = { id: foe.id, n: 200 }), (this.bound = this.errand = null), true;
     if (!m || !fightOn(this.sim).length) return false;
     if (m[1]) this.strike();
@@ -2620,7 +2640,7 @@ export class Shell {
 
   /** How far the map's cursor may go, as offsets from where the player stands: the country known so far, and a step beyond. */
   private mapBounds(): [number, number, number, number] {
-    const cells = chart(this.content, this.sim.state.flags, this.sim.state.room);
+    const cells = greatHands.chart?.(this.content, this.sim.state.flags, this.sim.state.room) ?? [];
     const here = cells.find((c) => c.here) ?? { x: 0, y: 0 };
     const xs = cells.map((c) => c.x - here.x);
     const ys = cells.map((c) => c.y - here.y);

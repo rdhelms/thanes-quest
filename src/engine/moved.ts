@@ -2,7 +2,9 @@
 // valley and all inside the first wall is where it was; but further out the passes have shifted,
 // and a camp somebody had made an outpost of may have a wall through it. What the player had done
 // out there comes with them: a pass they opened is open where it is now, and an outpost they built
-// is at the nearest camp that will do. (flags: `lie`, once it has been seen to.)
+// is at the nearest camp that will do. The same again for games saved while there were camps next door
+// to camps (before 2026-12-29), but the passes, which have stayed where they were. (flags: `lie`, once
+// it has been seen to: 1 the first time, 2 both.)
 
 import { bandOf, parseWild, wildId } from './frontier';
 import { greatAt, greatHands } from './greats';
@@ -89,14 +91,15 @@ greatHands.moved = (sim) => {
   const { flags: f, rooms } = sim.state;
   dugAnew(sim);
   mouthed(sim);
-  if (f.lie) return;
-  f.lie = 1;
+  if (f.lie === 2) return;
+  const straight = !f.lie;
+  f.lie = 2;
   const c = sim.content;
   if (!c.frontier?.marches) return;
   let told = false;
 
   // The passes: open is open.
-  const passes = new Map(passesMoved(c).filter(([a, b]) => String(a) !== String(b)).map(([a, b]) => [wildId(...a), wildId(...b)]));
+  const passes = new Map((straight ? passesMoved(c) : []).filter(([a, b]) => String(a) !== String(b)).map(([a, b]) => [wildId(...a), wildId(...b)]));
   told ||= [...passes.keys()].some((id) => f[`pass.${id}`]);
   carry(sim, passes, (k) => /^(?:pass|fell|toll)\./.test(k));
 

@@ -42,6 +42,7 @@ import { tried } from './data/tried';
 import { prices } from './data/prices';
 import { make, makeItems, makeMenus, makeNouns, makeRules, makeTopics, makeVerbs } from './data/make';
 import { jobItems, jobNouns } from './data/jobgear';
+import { oddItems, oddNouns } from './data/oddgear';
 import { spoilItems, spoilNouns } from './data/spoils';
 import { brekkaMenu, brekkaTopics, deerHabit, folkMenu, hallaMenu, hallaTopics, tokeMenu, tokeTopics, wildEnemies, wildItems, wildlife, wildNouns, wildOffers, wildRules, wildVerbs } from './data/wildlife';
 import { asides, campRules, charDoes, crossingAsides, crossingRules, dogRules, foeDoes, gateRules, hallBare, hallRules, hangingRules, hangtreeRules, hollowRules, innRules, oldroadRules, towerRules, villageRules } from './data/answers';
@@ -58,6 +59,7 @@ const items: Record<string, ItemDef> = {
   ...makeItems,
   ...spoilItems,
   ...jobItems,
+  ...oddItems,
   ...settleItems,
   ...brewItems,
   // Every draught that can be brewed from what grows wild.
@@ -85,7 +87,7 @@ const items: Record<string, ItemDef> = {
   hatchet: { id: 'hatchet', weight: 4, icon: 'hatchet', name: 'hatchet', nouns: ['hatchet'], kind: 'weapon', power: 4, look: 'A wood-hatchet with a nicked edge. Made for kindling, but it has no opinions about what it splits.' },
   sword: { id: 'sword', weight: 6, name: 'iron sword', nouns: ['sword'], kind: 'weapon', power: 7, look: 'Plain iron, well kept. Odd made it before his forge died, and it shows: every line of it is impatient.' },
   bow: { id: 'bow', weight: 4, name: 'hunting bow', nouns: ['bow'], kind: 'bow', power: 5, look: "Toke's yew bow. It comes with a quiver that never seems to run dry, which you have decided not to question." },
-  longsword: { id: 'longsword', weight: 8, name: 'steel longsword', nouns: ['sword', 'longsword'], kind: 'weapon', power: 10, look: 'Steel, not iron: brighter, longer, and balanced so that it seems to want to move. Odd is quietly proud of it.' },
+  longsword: { id: 'longsword', weight: 8, name: 'steel longsword', nouns: ['sword', 'longsword'], kind: 'weapon', power: 10, look: 'Steel, not iron: brighter, longer, and balanced so that it seems to want to move.' },
   mail: { id: 'mail', weight: 20, name: 'mail shirt', nouns: ['mail'], kind: 'armor', power: 25, wear: { mail: true }, look: 'A shirt of riveted rings. It weighs as much as a small sheep and turns a quarter of what hits you.' },
   token: { id: 'token', weight: 1, name: 'wolf-tooth token', nouns: ['token', 'trinket'], kind: 'trinket', mods: { dmg: 12 }, look: "A wolf's eye-tooth on a thong, drilled and carved with a single line. Whoever wore it struck harder for it, or believed they did, which in a fight comes to the same thing." },
   torc: { id: 'torc', weight: 2, name: 'iron torc', nouns: ['torc', 'trinket'], kind: 'trinket', mods: { armor: 8 }, look: 'A neck-ring of twisted iron, heavy and cold. It was made to turn the one blow that mail does not cover.' },
@@ -1107,7 +1109,7 @@ export const content: Content = {
   vocab: {
     ...vocab,
     verbs: { ...vocab.verbs, ...makeVerbs, ...Object.fromEntries(Object.entries(wildVerbs).map(([k, v]) => [k, [...(vocab.verbs[k] ?? []), ...v]])) },
-    nouns: { ...vocab.nouns, ...brewNouns(brew), ...makeNouns, ...greatNouns, ...spoilNouns, ...jobNouns, ...settleNouns, ...Object.fromEntries(Object.entries(wildNouns).map(([k, v]) => [k, [...(vocab.nouns[k] ?? []), ...v]])), stag: [...(vocab.nouns.stag ?? []), 'herd', 'herds', 'hind', 'hinds', 'red deer'] },
+    nouns: { ...vocab.nouns, ...brewNouns(brew), ...makeNouns, ...greatNouns, ...spoilNouns, ...jobNouns, ...oddNouns, ...settleNouns, ...Object.fromEntries(Object.entries(wildNouns).map(([k, v]) => [k, [...(vocab.nouns[k] ?? []), ...v]])), stag: [...(vocab.nouns.stag ?? []), 'herd', 'herds', 'hind', 'hinds', 'red deer'] },
   },
   wildlife,
   drawn,

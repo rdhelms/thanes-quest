@@ -17,7 +17,7 @@ import { greatAt, greatHands, greatSpot, GREAT, shapeOf, type Great } from './gr
 import { have } from './greatuse';
 import { mix } from './noise';
 import { depart } from './leave';
-import { claimPost, lookAt, siteAt } from './outposts';
+import { called, claimPost, lookAt, siteAt } from './outposts';
 import { all, run } from './rules';
 import { DAY_LENGTH, type Sim } from './sim';
 import type { ActorState, Cond, Content, DoorDef, FortsDef, LayerDef, PropDef, RoomDef, SpawnDef, ThingDef } from './types';
@@ -34,6 +34,8 @@ const CORNERS = { guard: [74, 246], hall: [66, 254], store: [104, 216] } as cons
 const ASLEEP = 26;
 /** ...and of whoever has the gate, who has sat down at it: there is a way in between two of them. */
 const NODDING = 8;
+/** ...and of whoever is keeping watch at the top, looking out: near enough to breathe on. */
+const BACK = 18;
 
 const defOf = (c: Content): FortsDef => c.frontier!.forts!;
 export const keepId = (X: number, Y: number, part: Part): string => `keep_${X}_${Y}_${part}`;
@@ -237,15 +239,15 @@ greatHands.keep = (c, id) => {
       kind: 'outdoor', horizon: out.horizon, walkTop: 126,
       layers: [...seen, { t: 'towertop', floor: 116, seed, wall }],
       props: [{ t: 'towerhole', x: 92, y: 142 }, { t: 'barrel', x: 214, y: 128 }].map(m),
-      when: [{ if: [s.ours], props: [m({ ...pole, ramp: 'green' } as PropDef)] }, { if: [{ not: s.ours }], props: [m({ ...pole, ...(by ? { v: by } : {}) } as PropDef)] }, { if: [hands(4)], props: [m({ t: 'folk', x: 186, y: 132, seed: 0, v: 'idle-up' })] }],
+      when: [{ if: [s.ours], props: [m({ ...pole, ramp: 'green' } as PropDef)] }, { if: [{ not: s.ours }, { not: s.flag('.struck') }], props: [m({ ...pole, ...(by ? { v: by } : {}) } as PropDef)] }, { if: [{ not: s.ours }, s.flag('.struck')], props: [m({ ...pole, v: 'beasts' } as PropDef)] }, { if: [hands(4)], props: [m({ t: 'folk', x: 186, y: 132, seed: 0, v: 'idle-up' })] }],
     },
     doors: [door.down],
     things: [
-      thing('hole', ['arch', 'tower', 'hatch'], 92, 142, w.hole, { try: ['go down'] }), thing('view', ['sky'], 160, 124, w.view, { reach: 400, try: ['look out over the country'] }), thing('flag', ['banner'], 250, 124, w.flagTheirs, { reach: 400, lookWhen: [{ if: [s.ours], look: w.flagMine }] }),
+      thing('hole', ['arch', 'tower', 'hatch'], 92, 142, w.hole, { try: ['go down'] }), thing('view', ['sky'], 160, 124, w.view, { reach: 400, try: ['look out over the country'] }), thing('flag', ['banner'], 250, 124, w.flagTheirs, { reach: 400, lookWhen: [{ if: [s.ours], look: w.flagMine }, { if: [s.flag('.struck')], look: w.flagNone }], try: [], tryWhen: beasts ? [] : [{ if: [{ not: s.ours }, { not: s.flag('.struck') }, { calm: true }], try: ['take down the flag'] }] }),
       thing('hand', ['folk', 'man'], 186, 132, w.handUp, { if: [hands(4)], try: ['talk to them'] }),
     ],
     spawns: crew(c, X, Y, 'top', [[206, 142]], { if: [s.held], warn: w.warnTop, post: 70 }),
-    rules: [first],
+    rules: [first, ...(dead ? [] : [{ enter: true as const, if: [s.held, { quiet: false } as Cond], do: [{ note: w.back }] }])],
   };
 };
 
@@ -339,6 +341,8 @@ greatHands.enter = (sim) => {
   if (!h) return;
   // After dark they are most of them asleep, all but whoever is up the tower.
   if (dark(sim) && h.part !== 'top' && !keepersOf(sim.content, h.X, h.Y)) for (const a of theirs(sim)) if (a.ai.post > 0) [a.ai.post, a.ai.warned, a.act] = [h.part === 'yard' ? NODDING : ASLEEP, 1, 'sit'];
+  // (The watch is kept over the country, and not over the ladder; except by the old garrison, who were told about ladders.)
+  if (h.part === 'top' && keepersOf(sim.content, h.X, h.Y) !== 'dead') for (const a of theirs(sim)) if (a.ai.post > 0) [a.ai.post, a.ai.warned] = [BACK, 1];
   if (h.part === 'store') bring(sim, h);
   // Once the dead walk no longer, the last of the garrison has sat down.
   if (h.part === 'hall' && !is(sim, h) && keepersOf(sim.content, h.X, h.Y) === 'dead' && sim.atRest()) {
@@ -351,6 +355,12 @@ greatHands.own = (sim, a, def, go) => {
   if (ownWas) ownWas(sim, a, def, go);
   else go();
   if ((a.ai.post === ASLEEP || a.ai.post === NODDING) && a.act === 'idle') a.act = 'sit';
+  if (a.ai.post === BACK && a.act !== 'dead') a.dir = a.x > 160 ? 'right' : 'left';
+};
+const unawareWas = greatHands.unaware;
+greatHands.unaware = (sim, a) => {
+  const d = defOf(sim.content);
+  return a.ai.post === BACK ? d.turned : a.ai.post === ASLEEP || a.ai.post === NODDING ? d.asleep : unawareWas?.(sim, a);
 };
 
 /** With hands in a fort of the player's, nothing hunts for so many places round it. */
@@ -458,6 +468,40 @@ function key(sim: Sim, h: Here, line: string, afoot: boolean): void {
   sim.say(w.keyTake);
 }
 
+const PUSH = /^(?:push|shove|tip|throw|knock|kick|heave|nudge|bump|trip|tackle|boot|barge|bundle|help)\b/;
+/** Is it whoever is up here that is to be pushed, and not something of theirs? */
+const atThem = (l: string): boolean => !/\b(?:barrel|cask|flag|pole|hatch|hole|snow|ladder)\b/.test(l);
+/**
+ * Off the top of the tower, with somebody at the edge of it looking the other way; or too far gone to
+ * hold on. There is a drift at the bottom. What was in their hands stays up here.
+ */
+function pushOff(sim: Sim, h: Here, line: string, afoot: boolean): void {
+  const w = wordsAt(sim.content, h.X, h.Y);
+  const [a] = theirs(sim);
+  const spent = a.hp < (a.ai.max ?? sim.content.enemies[a.ref].hp) * 0.4;
+  if (a.ai.post !== BACK && !spent) return sim.say(keepersOf(sim.content, h.X, h.Y) === 'dead' ? w.pushDead : w.pushNo);
+  if (!sim.within(a.x, a.y, 30)) return afoot ? walkTo(sim, { x: a.x + (sim.p.x < a.x ? -24 : 24), y: a.y + 1, d: 4 }, line) : sim.say('You are not close enough.');
+  sim.rs.actors = sim.rs.actors.filter((b) => b !== a);
+  sim.rs.dead.push(a.id);
+  (sim.rs.deadAt ??= {})[a.id] = sim.state.tick;
+  sim.sound('fall');
+  sim.say(spent ? w.pushSpent : w.push);
+  run(sim, sim.content.enemies[a.ref].death ?? []);
+  sim.award(`fort.${h.yard}.push`, 3);
+}
+
+/** Their flag, off its pole. */
+function strike(sim: Sim, h: Here): void {
+  const w = wordsAt(sim.content, h.X, h.Y);
+  if (theirs(sim).length) return sim.say(w.viewBusy);
+  if (sim.state.flags[`post.${h.yard}`]) return sim.say(w.flagKeep);
+  if (is(sim, h, 'struck') || keepersOf(sim.content, h.X, h.Y) === 'beasts') return sim.say(w.flagNone);
+  sim.state.flags[`fort.${h.yard}.struck`] = true;
+  sim.sound('take');
+  sim.say(w.flagTake);
+  sim.give('cloth');
+}
+
 /** They name the price first, and it is a second thing to say yes to it. */
 function pay(sim: Sim, h: Here, sure: boolean): void {
   const w = wordsAt(sim.content, h.X, h.Y);
@@ -539,7 +583,8 @@ function fortLine(sim: Sim, typed: string, afoot: boolean): boolean {
   if (!h) return false;
   const c = sim.content;
   const w = wordsAt(c, h.X, h.Y);
-  const l = typed.toLowerCase().replace(/[.!?]+\s*$/, '').replace(/\s+/g, ' ').trim();
+  // ("Sneak up and take the key" is taking the key, and how it is to be done.)
+  const l = typed.toLowerCase().replace(/[.!?]+\s*$/, '').replace(/\s+/g, ' ').trim().replace(/^(?:(?:sneak|creep|tiptoe|slip|walk|run|go|steal|sidle)\b[a-z ]*? (?:and|to|then)|(?:quietly|carefully|softly|gently|try to)) (?=(?:quietly |carefully )?(?:take|steal|get|grab|lift|pinch|push|shove|tip|knock|kick|throw)\b)(?:quietly |carefully )?/, '');
   const done = (_: void): true => true;
   const door = ways(c, h.X, h.Y);
   const through = (d: DoorDef, said?: string): true => done(go(sim, d, typed, afoot, said));
@@ -561,11 +606,13 @@ function fortLine(sim: Sim, typed: string, afoot: boolean): boolean {
     if (h.part === 'hall' && /^(?:read|look|examine|study|check|inspect)\b/.test(l) && says('board', 'names', 'plank', 'roster')) return (sim.state.flags[`fort.${h.yard}.read`] = true), done(sim.say(w.board));
   }
   if (/^(?:claim|take over|occupy|settle|hold|capture)\b/.test(l) || /^(?:plant|raise|put up|fly|hoist|run up) (?:a |the |my )?flag$/.test(l)) return done(claimPost(sim, h.yard));
+  if (/^(?:call|name|rename)\b/.test(l) && called(sim, h.yard, l)) return true;
   if (/^listen\b/.test(l)) return done(listen(sim, h));
   if (h.part === 'hall' && theirs(sim).length && /^(?:how much\b|what(?:'s| is| would be) (?:the|your) price|what (?:would|will) it (?:take|cost)|what do you want|name (?:a|your) price|(?:ask|say|find out)\b.*\bprice\b|haggle\b)/.test(l)) return done(pay(sim, h, false));
   if (/^(?:pay|bribe|buy|offer|give)\b/.test(l) && says('chief', 'them', 'fort', 'hall', 'leave', 'go', 'silver', 'it')) return done(pay(sim, h, Number(/\b(\d+)\b/.exec(l)?.[1] ?? 0) >= priceOf(c, h.X, h.Y)));
   if (/^(?:take|steal|get|grab|lift|pinch|filch|pick)\b/.test(l) && says('key', 'keys')) return done(key(sim, h, typed, afoot));
   if (/^(?:sleep|go to (?:bed|sleep)|lie down|rest|use the bed|get into bed)\b/.test(l) && h.part !== 'top') return done(sleep(sim, h));
+  if (/^(?:talk|speak|chat|greet|say|ask|tell|hail|shout)\b/.test(l) && theirs(sim).length && theirs(sim).every((a) => a.ai.post === ASLEEP)) return done(sim.say(w.asleepTalk));
   if (/^(?:talk|speak|chat|greet)\b/.test(l) && !theirs(sim).length && num(sim, h, 'hands')) return done(sim.say(defOf(c).handTalk[mix(sim.state.tick >> 6, h.X, h.Y) % defOf(c).handTalk.length]));
   if (/^(?:hire|take on|recruit|employ|sign on|sign up)\b/.test(l)) return done(hire(sim, h, /^take on a hand$/.test(l)));
   if (says('board', 'names', 'plank', 'roster') && h.part === 'hall' && sim.state.flags[`post.${h.yard}`]) return done(sim.say(`${w.board} ${num(sim, h, 'hands') ? w.boardSome.replace('%n', ['', 'One', 'Two', 'Three', 'Four'][num(sim, h, 'hands')]) : w.boardNone}`));
@@ -576,13 +623,15 @@ function fortLine(sim: Sim, typed: string, afoot: boolean): boolean {
     return false;
   }
   if (h.part === 'top') {
+    if (PUSH.test(l) && theirs(sim).length && atThem(l)) return done(pushOff(sim, h, typed, afoot));
+    if (/^(?:take|pull|tear|cut|haul|get|lower|strike|steal|grab|remove|rip|untie)\b/.test(l) && says('flag', 'banner', 'blanket', 'colours')) return done(strike(sim, h));
     if (/^(?:go down|climb down|leave|go out|exit|down|descend|go back|enter|climb)\b/.test(l)) return through(door.down);
     if (/^(?:look|gaze|peer|stare)\b.*\b(?:out|over|round|around|country|view|land|horizon)\b|^(?:spy|survey|watch)\b/.test(l)) return done(lookOut(sim, h));
     return false;
   }
   if (h.part === 'guard') {
     if (/^(?:go|walk|get|climb)\b.*\bout\b|^(?:leave|exit|go outside)\b/.test(l) || (IN.test(l) && says('gate', 'yard'))) return through(door.gate);
-    if (UP.test(l) && says('stair', 'stairs', 'tower', 'up', 'steps', 'upstairs') || /^(?:climb|up|go up|go upstairs)$/.test(l) || (IN.test(l) && says('tower', 'top'))) return through(door.up);
+    if (UP.test(l) && says('stair', 'stairs', 'ladder', 'rungs', 'lookout', 'platform', 'tower', 'up', 'steps', 'upstairs') || /^(?:climb|up|go up|go upstairs)$/.test(l) || (IN.test(l) && says('tower', 'top', 'lookout'))) return through(door.up);
     if (IN.test(l) && says('hall', 'passage', 'chief')) return through(door.toHall);
     return false;
   }

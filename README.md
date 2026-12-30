@@ -366,6 +366,10 @@ the game:
   bear, a ferry-horn by a frozen mere, a bread oven in a ruin, a door with no house round it.
   Each can be looked at and tried, and each shows something more to the word ORUN. Two of them send
   the finder back to the village with something for somebody.
+- **Things there is only one of.** Out past the first wall there are thirty more, each in one place in a
+  playthrough: a bath, a throne, a kite on a rope, a well with no village. They are data
+  (`src/game/data/oddments.ts`, and what some of them give in `oddgear.ts`); which place has which is dealt
+  as they are come to (`src/engine/oddments.ts`).
 - **The world's own rules.** The runewords and spells work on the country as well as on what
   lives in it. Out in the wild, again and again, there are boxes frozen into ice, bundles hung high
   in pines, sledges under the ice of meres, and hunters' stores under a heap of stones: each can be
@@ -406,10 +410,12 @@ the game:
   Woods, pikes and wolves that go for the feet on the Meres, shields and long leaps on the Fells, two knives and hot ash in
   the Cinder Country (`src/game/data/marauders.ts`, `src/engine/farfights.ts`). So are the shapes of its houses (`src/engine/farhuts.ts`).
 - **What is kept there.** Each of the four has its own things put by in chests and boxes, its own way of finishing
-  a house and things left behind in one, and its robbers have their own things to say. All of it is in `src/game/data/farther.ts`.
+  a house and things left behind in one, and its robbers have their own things to say. All of it is in `src/game/data/farther.ts`;
+  none of the goods turns up twice (`src/engine/fargoods.ts`).
 - **Forts.** A held fort is entered at the gate: a guardroom, a hall with the chief in it, an iron-doored strongroom,
   and the top of the tower. Fight through it, a room at a time; or go in at night, when they are mostly asleep, and lift
-  the key off the chief's belt; or climb the broken end of the wall, and break the box open for all of them to hear; or
+  the key off the chief's belt; or climb the broken end of the wall, and break the box open for all of them to hear
+  (the watchman up there has their back to you, and a drift below); or
   pay the chief to go, at a price that is named first. They are built in four ways (tower, stockade, gatehouse, round
   tower), and not all held by robbers. In some the old garrison is still on duty, dead: they do not sleep and cannot be
   paid, but there is something they are waiting for. In others beasts have moved in: they hunt by night, and follow meat by day. Once it is yours, `hire a hand`, up to four: nothing hunts near it, and they fill the strongbox.
@@ -607,6 +613,7 @@ src/engine/          the engine; nothing in here knows about this particular gam
   marches.ts moved.ts where the walls of the far country run and their passes; bringing a save from when they ran straight across
   greats.ts greatuse.ts greatart.ts   the great landmarks: where they stand, what they give, how they are drawn
   again.ts sense.ts          how one camp, house or ring of stones differs from the next; good ideas taken as they were meant
+  oddments.ts oddart.ts fargoods.ts   what there is one of in the far country, and how it is drawn; what is put by there
   farland.ts         how the countries past the first wall are painted
   forts.ts fortart.ts   the inside of a held fort, the ways to take one, and the hands hired to keep it
   outposts.ts postart.ts   camps claimed and built up: what can be done there, and how the pieces are drawn
