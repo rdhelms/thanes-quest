@@ -403,3 +403,32 @@ Fights tonight: pike chief camp (2 deaths, walked away), two clawbacks (won, hal
 the 5th), the three at the hall (1 death, bought off). Hard, mostly fair. What I couldn't tell: how long before a blow lands
 (stepping at the red "!" is too early against the slow ones), and pikes hitting from outside my reach on both sides.
 Stopped at 3:11 on the running clock: load delivered, boss dead, very late.
+
+# Evening 3
+04:30 Restarted server and browser (planned). Clock starts at 3:12.
+3:12 The Watching Kin, level 15, 454 silver. Brown heath showing through snow, a stockade with a lookout on legs up the hill.
+Third evening and it does look like a third country: the ground itself is different.
+Standing stones again. I know the trick now: SAY SOL: "all the shadows lie down toward the cairn. Where they cross, the snow is gone, and
+something white has come up through the ground and opened. There are three of them." Not the same answer as the first
+night (that was a frozen bearskin). THAT is how you repeat a place. READ RUNES: "says GO, or possibly GOAT. The arrow is
+clearer. It points west, to a small drawing of a row of white posts, bent over all one way." Ribs? I think ribs. PRAY gives a
+blessing (Warmth?). I like that this is a routine I learned by myself.
+TOLD: west: white posts, all bent one way. North: a stockade. Map also has something dark and cracked, SW.
+Clicked the dark thing: "a glow on the ground, like a fire with no smoke to speak of", 5 south 4 west. A fallen star?? And the
+arrow put a giant RIB CAGE on the map, 3 west. The map does half the game's work of making me want things.
+Plan: stockade (near, high) then bones then the glow.
+3:17 The Bare Fells' stockade (shot e3-stockade): "Somebody has set a ring of whole trees on end here, sharpened them, and called it a
+fort." Red flag, lookout, a skull over the gate, two sentries. "You can see a shield, a pair of boots and a pair of eyes." New, and looks great.
+LOOK AT GATE told me about the back: "At the far end the logs have rotted at the foot and gone over, and there is a dark gap
+behind them." A Quest for Glory way in! GO THROUGH GAP: "Not with that about. It would have you by the heels". So: not in daylight?
+There's a button "Wait for night (it will be cold)". I'm going to try to sneak a fort at night. Did not think I'd be doing that. WANT.
+(same talk again: "Everything you're carrying, and then we'll see"; "It was only ever somewhere to sit down". Twenty silver this time.)
+TOLD: "Not with that about".
+3:22 IT WORKED. Waited for dark, walked back, straight in at the gate past the two outside, and inside: "They are asleep round the
+fire, more or less. You could go by, if you kept away from their feet. Tally marks go right round the walls. By the door they
+are days. After that somebody has got bored, and they are sheep." Crow Hold (shot e3-crow-hold-guardroom). I am Garrett from Thief. I'm grinning.
+DOESN'T FIT: the two outside aren't asleep and let me stroll between them and in at the gate, yet the gap at the back is "Not with that
+about". The front door is the easy way in and the secret one is watched? Cost: nearly gave the plan up at the gap.
+DOESN'T FIT: LOOK AT SPEARS (a rack of three on the wall): "stood up against the stone with their butts in the snow, two to a
+tower." That's about some other place entirely. No stone, no snow, no towers here.
+Odd: walking up at night I got "Achievement: Borrowed, Not Returned. You learned to fight a new way..." for nothing I'd done.
