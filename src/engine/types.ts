@@ -98,7 +98,7 @@ export interface Faces {
 export type Held = 'bow' | 'spear' | 'axe' | 'rake' | 'buckets' | 'knife' | 'cup' | 'pen' | 'lamb' | 'shield' | 'knives';
 
 export interface CharSpec {
-  body?: 'human' | 'wolf' | 'bear' | 'deer' | 'sheep' | 'hare' | 'fox' | 'bird' | 'rat' | 'boar' | 'icebear' | 'lion' | 'wyrm' | 'redwyrm' | 'palewyrm' | 'sledge' | 'troll' | 'pike' | 'eagle' | 'cinderback' | 'borer' | 'clawback' | 'owl' | 'clinker' | 'hound';
+  body?: 'human' | 'wolf' | 'bear' | 'deer' | 'sheep' | 'hare' | 'fox' | 'bird' | 'rat' | 'boar' | 'icebear' | 'lion' | 'wyrm' | 'redwyrm' | 'palewyrm' | 'sledge' | 'troll' | 'pike' | 'eagle' | 'cinderback' | 'borer' | 'clawback' | 'owl' | 'clinker' | 'hound' | 'fxarc' | 'fxring' | 'fxline' | 'fxspray' | 'fxroar' | 'fxshield' | 'fxghost';
   /** Drawn this many times life size (1 if absent). For beasts, `skin` is the colour of the coat. */
   size?: number;
   skin: RampName;
@@ -956,6 +956,8 @@ export interface TemperDef {
 
 export interface FightDef {
   tempers: Record<string, TemperDef>;
+  /** What the hero can learn of all that. */
+  moves?: MovesDef;
   words: {
     waits: string; how: string; yours: string; quiet: string; noRoom: string; turned: string; roused: Record<string, string>; short: string; slips: string; stands: string; backs: string; letGo: string;
     crash: string; crashUnder: string; slid: string; slidMan: string; open: string; again: string; between: string; bolts: { beast: string; man: string };
@@ -966,6 +968,33 @@ export interface FightDef {
     pack: string; packNone: string; packUp: string; packPart: string; packFull: string; packOn: string; packThere: string; spared: string[]; purse: string; purseNone: string; struck: string; handsUp: string;
     look: { yields: string; bolts: string; cowed: string }; aside: string; passDriven: { wolf: string; man: string };
   };
+}
+
+/** One of a foe's ways of striking that the hero can learn (farmoves.ts, game/data/moves.ts). */
+export interface HeroMove {
+  id: string;
+  name: string;
+  /** What its button says, and what else is taken for it. */
+  line: string;
+  said: string;
+  /** Breath it takes; whether it wants a blade in hand, or a shield; how far off somebody can be: any further, and they are run up to first. */
+  cost: number;
+  blade?: true;
+  shield?: true;
+  near: number;
+  /** The foes' own moves (MoveDef ids) that teach it, by being met rightly. */
+  of: string[];
+  /** Said once it has been seen all but often enough, and when it is learned; and what it does. */
+  seen: string;
+  got: string;
+  text: string;
+}
+export interface MovesDef {
+  /** How often one has to be met before it is known, and how many of them have a button at once. */
+  times: number;
+  shown: number;
+  list: HeroMove[];
+  words: Record<'head' | 'none' | 'part' | 'half' | 'learned' | 'how' | 'breath' | 'far' | 'nobody' | 'blade' | 'shield' | 'untaught' | 'more' | 'pick' | 'short' | 'stale' | 'back' | 'split' | 'missed' | 'halts' | 'eyes' | 'noEyes' | 'great' | 'roars' | 'roarOld' | 'roarDead' | 'ready' | 'grown', string> & { nth: string[] };
 }
 
 export interface PerkDef {
@@ -2531,6 +2560,8 @@ export interface PlayerState {
   guardT?: number;
   /** Stepping aside, or going back a step at a time: so far each tick, for so many more. */
   slip?: { dx: number; dy: number; n: number; back?: true };
+  /** In the air: how high (`alt`), for as long as a leap lasts. */
+  ai?: Record<string, number>;
   /** Another blow asked for while the last was still being struck, and whom at: it follows. */
   next?: { at?: string };
   /** How many times a smith has improved what is carried: each step sharpens the blade or thickens the mail. */

@@ -217,7 +217,12 @@ describe('coming back stronger', () => {
     expect(before).toBeGreaterThan(1);
     sim.p.level = 40;
     expect(keepsUp(sim, foe, 0)).toBe(0);
-    // Never softer than its place makes it.
-    expect(keepsUp(sim, foe, 5)).toBe(5);
+    // And more than that: whoever was hard there to begin with is so no longer, by degrees.
+    expect(keepsUp(sim, foe, 5)).toBe(0);
+    sim.p.level = 9;
+    expect(keepsUp(sim, foe, 9)).toBe(9);
+    sim.p.level = 16;
+    expect(keepsUp(sim, foe, 9)).toBeLessThan(9);
+    expect(keepsUp(sim, foe, 9)).toBeGreaterThan(0);
   });
 });

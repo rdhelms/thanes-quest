@@ -846,9 +846,9 @@ export function fightOffers(sim: Sim): { label: string; line: string }[] {
   }
   const cost = asideCost(sim);
   out.push({ label: p.sp < cost * 0.6 ? 'Step aside (no breath left)' : `Step aside (${cost} breath${laden(sim) > 0 ? ', heavy pack' : ''})`, line: 'step aside' });
+  out.push(...(greatHands.thrown?.(sim) ?? []));
   out.push({ label: p.sp < p.maxSp * 0.6 ? 'Stand, and get your breath' : 'Stand your ground', line: 'stand your ground' });
   out.push({ label: `Back away, facing ${foes.length > 1 || isMan(defOf(sim, foes[0])) ? 'them' : 'it'}`, line: 'back away' });
-  out.push(...(greatHands.thrown?.(sim) ?? []));
   const men = robbers(sim);
   if (men.length && p.gold > 0) out.push({ label: `Give them ${ransom(sim)} silver to stop`, line: 'yield' });
   const beast = hungry(sim);

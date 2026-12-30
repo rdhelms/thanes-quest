@@ -365,6 +365,9 @@ export function skillsPage(sim: Sim): { title: string; lines: string[]; heads: n
   const perks = sim.content.perks.filter((k) => (p.skills[k.skill]?.lv ?? 0) >= k.lv);
   head('Perks');
   lines.push(...(perks.length ? perks.map((k) => `  ${k.name}: ${k.text}`) : ['  None yet: practice earns them.']), '');
+  // (The heading of it is the first line.)
+  const [title, ...moves] = greatHands.sheet?.(sim) ?? [];
+  if (title) head(title), lines.push(...moves, '');
   if (p.spells.length) {
     head('Spells');
     lines.push(...(sim.content.spellwork ? spellNotes(sim) : p.spells.map((id) => sim.content.spells[id]?.name ?? id)).map((t) => `  ${t}`), '');
@@ -2230,7 +2233,8 @@ function repacked(sim: Sim, line: string, afoot: boolean): boolean {
 }
 
 function carryOut(sim: Sim, line: string, afoot = false): void {
-  if (sim.dev && devCommand(sim, line)) return;
+  // One of the hero's own fighting moves, in a fight, is that before it is anything else it might be taken for.
+  if ((sim.dev && devCommand(sim, line)) || greatHands.move?.(sim, line)) return;
   // "Build a bedroom", "put the cup on the shelf", "hang the shield over the hearth": in a house of the player's, that is what is meant.
   const indoors = indoorsOf(sim.content);
   if (houseIn(sim) && indoors?.line(sim, line)) return;

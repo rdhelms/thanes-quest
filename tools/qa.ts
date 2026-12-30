@@ -33,7 +33,7 @@ import '../src/game/all';
 import { tellings } from '../src/engine/glimpse';
 import { glimpses } from './glimpses';
 import { HOURS, foes, seenIn, skies, type Seen } from './seen';
-import { DECENT, LIVELY, NOVICE, READER, SURE, TAPPER, brawl, type Skill } from './brawl';
+import { DECENT, LEARNED, LIVELY, NOVICE, READER, SURE, TAPPER, brawl, type Skill } from './brawl';
 import { jobsReport } from './jobs';
 import { strayReport } from './stray';
 import { thawReport } from './thawed';
@@ -149,8 +149,8 @@ function fights(): void {
   // GENTLE=1: fights set to gentle, as the settings allow. TAPPER=1: a third player, slower still.
   // PAUSE=1: fights that pause until the player acts, as the settings allow, and the two who play that way.
   const live = !process.env.PAUSE;
-  for (const who of [...(process.env.TAPPER ? [TAPPER] : []), NOVICE, DECENT, ...(live ? [LIVELY] : [SURE, READER])]) {
-    console.log(`\n${who === TAPPER ? 'TAPPER: slower, never guards or drinks' : who === NOVICE ? 'NOVICE: slow, never guards' : who === READER ? 'READER: answers each sign as it should be' : who === SURE ? 'SURE: reads the signs, one in four wrongly' : who === LIVELY ? 'LIVELY: answers the signs, half a second late, one in seven wrongly' : 'DECENT: guards when a blow is coming'}${process.env.GENTLE ? ', gentle' : ''}   (wins/10, health left, seconds)`);
+  for (const who of [...(process.env.TAPPER ? [TAPPER] : []), NOVICE, DECENT, ...(live ? (process.env.MOVES ? [LIVELY, LEARNED] : [LIVELY]) : [SURE, READER])]) {
+    console.log(`\n${who === TAPPER ? 'TAPPER: slower, never guards or drinks' : who === NOVICE ? 'NOVICE: slow, never guards' : who === READER ? 'READER: answers each sign as it should be' : who === SURE ? 'SURE: reads the signs, one in four wrongly' : who === LEARNED ? 'LEARNED: the same, with every fighting move' : who === LIVELY ? 'LIVELY: answers the signs, half a second late, one in seven wrongly' : 'DECENT: guards when a blow is coming'}${process.env.GENTLE ? ', gentle' : ''}   (wins/10, health left, seconds)`);
     row(['room', ...KIT.map((k) => k.name)]);
     for (const room of rooms) {
       const def = roomOf(content, room)!;
@@ -169,6 +169,8 @@ function fights(): void {
           sim.p.skills.blade.lv = kit.blade;
           sim.state.flags.light = 1e9;
           if (process.env.GENTLE) sim.state.flags.gentle = 1;
+          // MOVES=1: a last player who has learned every fighting move there is.
+          if (who.moves) for (const m of content.fight!.moves!.list) (sim.state.flags[`move.have.${m.id}`] = true), (sim.state.flags['move.order'] = content.fight!.moves!.list.map((q) => q.id).join(' '));
           // ENTER=n (or s, e, w): arrive as a player walking in from that side does, not at 300,140.
           const side = process.env.ENTER;
           if (side === 'n') sim.enterRoom(room, 160, sim.scene(room).walkTop + 2, 'down');

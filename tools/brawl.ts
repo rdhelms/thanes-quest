@@ -1,10 +1,10 @@
 // A stand-in for a person in a fight. It sees what a person sees, and is as slow as one.
 
-import { beaten, moveOf } from '../src/engine/foes';
+import { beaten, fightOffers, moveOf } from '../src/engine/foes';
 import type { Sim } from '../src/engine/sim';
 import type { ActorState, Intent } from '../src/engine/types';
 
-export interface Skill { react: number; guards: boolean; drinks: boolean; reads?: boolean; lag?: number; slips?: number; says?: boolean }
+export interface Skill { react: number; guards: boolean; drinks: boolean; reads?: boolean; lag?: number; slips?: number; says?: boolean; moves?: boolean }
 export const NOVICE: Skill = { react: 8, guards: false, drinks: true };
 export const DECENT: Skill = { react: 6, guards: true, drinks: true };
 /** Somebody on a phone who taps Hit and hopes: slow, never guards, and does not think to drink. */
@@ -21,6 +21,9 @@ export const SURE: Skill = { ...READER, slips: 0.25 };
  * second to see one, make up their mind, and find the button; and one in seven they get wrong.
  */
 export const LIVELY: Skill = { react: 3, guards: false, drinks: true, reads: true, lag: 10, slips: 0.15 };
+
+/** The same, who uses whatever moves they have learned (engine/farmoves.ts) whenever there is breath and nobody is about to strike. */
+export const LEARNED: Skill = { ...LIVELY, moves: true };
 
 /** `says`: and says ISKA, if they know it, as often as it can be said, once anything means them harm. */
 
@@ -99,6 +102,15 @@ export function brawl(sim: Sim, who: Skill, maxTicks = 4000): { hp: number; tick
       if (--guardFor === 0) it.push({ t: 'block', on: false });
       send(it);
       continue;
+    }
+    if (who.moves && wait <= 0 && p.act !== 'swing') {
+      const lines = sim.content.fight!.moves!.list.filter((m) => p.sp >= m.cost + 6 && Math.hypot(dx, dy * 2) < m.near && Math.abs(dy) < 20 && !(m.id === 'roar' && foes.some((f) => f.ai.roared)) && !(m.id === 'kick' && (e.ai.dust || e.ai.open > 0)));
+      const offer = lines.length && fightOffers(sim).find((o) => lines.some((m) => m.line === o.line));
+      if (offer) {
+        send([...it, { t: 'move', dx: 0, dy: 0 }, { t: 'say', line: offer.line }]);
+        wait = 14 + who.react;
+        continue;
+      }
     }
     if (wait > 0) {
       wait--;

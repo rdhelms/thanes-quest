@@ -1323,8 +1323,7 @@ export class Renderer {
       const heel = Object.keys(p.inv).map((id) => (p.inv[id] > 0 ? sim.content.items[id]?.follows : undefined)).find(Boolean);
       if (heel && (outdoors || heel.body !== 'sledge')) person('heel', heel, this.heel(st.room, st.tick, p, heel.body === 'sledge' ? 27 : 16), false);
       else this.trail = null;
-      const hound = greatHands.hound?.(sim);
-      if (hound) person(hound.key, hound.spec, hound.at, false);
+      for (const { key, spec, at } of greatHands.hound?.(sim) ?? []) person(key, spec, at, false);
       // While ISKA holds, every fire in sight lies down flat on its sticks, and does not flicker.
       // In a wind they lean with it, and so does their smoke.
       const lean = sky && !stilled ? sky.wind * sky.way : 0;

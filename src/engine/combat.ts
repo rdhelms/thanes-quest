@@ -131,8 +131,8 @@ const might = (a: ActorState): number => 1 + 0.25 * (a.ai.lv ?? 0);
  * How tough a foe out in the open country is: as its place makes it, and never so soft that somebody
  * well armed and well hardened has nothing to fear from it. Only the wary and the desperate still
  * come at a mail coat. Near home that only goes so far: there, somebody who has grown strong is meant to feel it.
- * And whoever is up to the next country out, and comes back, finds this one easier: half of that is gone,
- * and all of it for somebody up to the one after. A fort goes by the ground it stands on.
+ * And whoever has outgrown a country finds those who live in it easier, by most of a level for each of their
+ * own past what it is fit for: the camp that was too much once goes down in a blow each. A fort goes by the ground it stands on.
  * The fights set by hand are what they are, and so is everything when fights are gentle.
  */
 export function keepsUp(sim: Sim, def: EnemyDef, level: number): number {
@@ -143,8 +143,8 @@ export function keepsUp(sim: Sim, def: EnemyDef, level: number): number {
   const at = parseWild(sim.state.room) ?? (fort && ([Number(fort[1]), Number(fort[2])] as [number, number]));
   const most = at ? Math.min(6, 2 + 2 * bandOf(sim.content, ...at)) : 6;
   const kit = Math.min(most, Math.floor((p.maxHp - 40) / 25 + armourOf(sim) / 25 + Math.max(0, arms - 7) / 4));
-  const past = at && bandOf(sim.content, ...at) > 0 ? [1, 2].filter((n) => fitFor(sim.content, ...at, n) > fitFor(sim.content, ...at) && p.level >= fitFor(sim.content, ...at, n)).length : 0;
-  return level + Math.max(0, Math.ceil((kit - level) * (1 - past / 2)));
+  const past = at ? Math.max(0, p.level - Math.max(7, fitFor(sim.content, ...at)) - 3) : 0;
+  return Math.max(0, Math.round(level + (past ? 0 : Math.max(0, kit - level)) - past * 0.8));
 }
 
 function knock(sim: Sim, a: ActorState, dx: number, dy: number): void {

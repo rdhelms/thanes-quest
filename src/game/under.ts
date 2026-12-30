@@ -38,6 +38,8 @@ import '../engine/forts';
 import '../engine/rounds';
 import '../engine/oddart';
 import '../engine/oddments';
+import '../engine/farmoveart';
+import '../engine/farmoves';
 import { forget } from '../engine/frontier';
 import type { Content } from '../engine/types';
 import { below } from './data/below';
@@ -51,6 +53,7 @@ import { house } from './data/house';
 import { headPrices, jobEnemies, jobFeats, jobFixtures, jobs, jobTempers, jobTidings } from './data/jobs';
 import { marauders, marauderTempers } from './data/marauders';
 import { mouths, mouthWords } from './data/mouths';
+import { moveFeats, moves } from './data/moves';
 import { nativeEnemies, nativeFeats, nativePrices, natives, nativeTempers } from './data/natives';
 import { again } from './data/again';
 import { oddments } from './data/oddments';
@@ -67,7 +70,7 @@ export function dig(content: Content): void {
   content.frontier!.posts = outposts;
   content.frontier!.forts = forts;
   content.offers!.push(...outpostOffers);
-  content.feats!.push(...outpostFeats, ...fortFeats, ...jobFeats, ...traderFeats, ...nativeFeats, ...farFeats);
+  content.feats!.push(...outpostFeats, ...fortFeats, ...jobFeats, ...traderFeats, ...nativeFeats, ...farFeats, ...moveFeats);
   content.frontier!.jobs = jobs;
   content.tidings!.facts.push(...jobTidings);
   content.frontier!.traders = traders;
@@ -88,6 +91,7 @@ export function dig(content: Content): void {
   }
   Object.assign(content.enemies, depthEnemies, farEnemies, jobEnemies, nativeEnemies);
   Object.assign(content.fight!.tempers, depthTempers, farTempers, jobTempers, nativeTempers, marauderTempers);
+  content.fight!.moves = moves;
   // The far countries' own robbers and wolves are heard and smelt as any others are.
   const own = marauders(content);
   Object.assign(content.enemies, own);
