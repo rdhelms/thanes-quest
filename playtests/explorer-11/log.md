@@ -253,3 +253,23 @@ much nearer, and has not noticed." I would have paid double. An explorer's tool,
 DOESN'T FIT: her portrait has a yellow hood, not two hats. Only noticed.
 Svala about the hart: "I couldn't tell you. I could sell you something, though." She's the first
 person out here who would talk and she knows nothing about the giant white deer standing 3 yards from her.
+Bought smoked meat and a fire pot (18), 123 silver left. North, dragging my sledge into a camp. "They
+have a pot on, and all of them look at it, and then at you, and it is quite clear which they would
+sooner share." A pike CHIEF: "Whoever this is has outlived everybody who ever came at them. You would as
+soon not be next." That is as plain a warning as I've ever been given in a game. Naturally I saved
+and went for him. Rime on the sword, fire pot, SOL. Killed one of three, then the two pikes got me from
+both sides behind a tree I couldn't see through, and I died. "The chief leans on the pike, and waits to see if you are the
+kind that gets up again." Ha! OK. First real fight. FAIR: I was told.
+Not fair: the birch at the right edge hides you, them and half the "!" marks completely.
+Second try: threw the pot, dropped the sledge rope, stepped and guarded by colour. Worse. They come from both sides;
+stepping from one pike puts you on the other. Held out silver mid-fight: "The reaver looks at what
+you are holding out, and then past you, at whoever speaks for them. 'Not me'". Good. Then dead again,
+face down in their campfire. Beaten fairly. This level is too low for that man. Restored and paid 23.
+DOESN'T FIT (sense, not words): the deadliest man in the north, who "has outlived everybody", packs up
+his winter camp for TWENTY-THREE silver and leaves a chest with 24 in it. I made a silver on the deal. Third camp I could
+buy for pocket money. It drains the threat out of the place that had just properly frightened me.
+Two white bears on the next hill, and me towing a load of fish. LOOK: "Two snow bears lie asleep in the
+open". They're standing up, side by side, staring (shot e2-bears-asleep). LOOK AT BEAR: "It was asleep until
+you came. It would like you to know that."
+DOESN'T FIT: asleep in the words, on their feet in the picture. Cost: I didn't know whether to creep or run.
+I went on north without touching anything. Want, not have to: 56 silver and a bed.
