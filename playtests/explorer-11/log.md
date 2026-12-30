@@ -476,3 +476,21 @@ There were three SPEARS on the wall in Crow Hold. A spear is a pole!
 DOESN'T FIT, and it cost me: same screen, three voices. LOOK: "Pines, close together, and dark between the trunks ... resin weeping from a pine". Picture: no trees. MAKE FIRE:
 "There is nothing here that would burn: not a stick between the snow and the sky." CUT BRANCH WITH LONGSWORD (ten seconds before): "You break a stick of it over your
 knee. It snaps clean. That is good dry wood." I can't tell whether I'm in a wood, and the puzzle in front of me is to find a pole.
+
+**3:57, Thrain's Vigil, a cracked crag, and a hole.** Overshot Crow Hold on the way back for a spear and walked into a crag split top to bottom. LOOK AT CRACK: "It is wider at the foot, and it does not stop there." That is all the asking I need. Inside: a crooked strip of sky, a rope out of it, a pack on a ledge, three men standing upright in a block of ice, and a black opening behind them. LOOK AT ROPE: "The bottom of it goes into the ice, where one of the three has it wound round his wrist, and he has not let go." That is the best single sentence tonight. I typed PULL ROPE, wondering if I would pull him over, and it climbed me up to the pack instead: 220 silver sewn in the lining. Not what I asked, but I'll take it. (shot e3-cracked-crag is outside.)
+- DOESN'T FIT: PULL ROPE climbed it. (words, small)
+- DOESN'T FIT: WHERE IS THE GLOW says it is not on my map; the map has the glow drawn on it. (map against words, small)
+- DOESN'T FIT: the dead who walk "at night" were also up and about in broad daylight at the Folly. (small)
+- DOESN'T FIT: "The far tops have gone soft and grey, as if somebody were rubbing them out" has come up every evening now, same words. Lovely once.
+
+**4:00. THE BEST MOMENT OF THE THREE EVENINGS.** I came down off the ledge with the dead men's silver in my pack and typed LOOK AT MEN IN ICE. "There are three holes in the ice, the shape of men." I had not noticed them go. Then something was lifting its arm at me. I said "oh no" out loud. The picture does it as well: three black man-shapes in the blue, and three white-haired things on the floor around me. (e3-men-in-ice, e3-men-out-of-ice.) Nobody told me not to rob them; I just did, and they minded.
+SOL drove them back ("The dead flinch from it as from a blow, and turn their faces away") and the light held them off long enough to walk past into the hill. So I never hit one. That felt like my idea.
+- DOESN'T FIT: GIVE PACK TO DEAD, GIVE SILVER TO DEAD: I wanted to put it back. "The rime-walker does not hear you" for the first; nothing at all for the second. Giving it back is the obvious thing to try and it deserves a real answer. (words, medium)
+- DOESN'T FIT: LOOK AT DEAD with three of them round me answers about the holes. TALK TO DEAD: "They go by, or stand, as they were" while swinging at me. (words, small)
+
+**4:02, The Wind Stair.** A cave the wind made. A pit across it with one rib of rock "about as wide as your boots; and the wind has the use of that as well."
+
+**4:04.** LISTEN told me the wind stops for breath: "There. Now." So I crossed. Heard about it from the words, solved by paying attention, thirty seconds. Exactly the size I like.
+- DOESN'T FIT: having crossed, the first CROSS put me back in the ice room with the dead gone, and I had to go through again. I could not tell whether I had crossed or gone home. (confusing, small)
+
+**4:06, a loft of owls.** "Three stair owls that would come up to your shoulder are standing along the wall with their backs to you." (more) "Their heads are not." Ha! Real laugh and a real shiver, and I have NEVER met these before, here or in any other game. LOOK AT OWLS: "You have never seen one like it, and you would as soon not have."
