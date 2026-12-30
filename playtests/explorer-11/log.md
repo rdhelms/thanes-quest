@@ -273,3 +273,31 @@ open". They're standing up, side by side, staring (shot e2-bears-asleep). LOOK A
 you came. It would like you to know that."
 DOESN'T FIT: asleep in the words, on their feet in the picture. Cost: I didn't know whether to creep or run.
 I went on north without touching anything. Want, not have to: 56 silver and a bed.
+2:00 Geirrid's Ait. Best picture yet (shot e2-rime-walkers): two blue ice-men walking away over a mere,
+between fat ducks. "Ice, grown thick as a hand over somebody who froze to death out here. They are
+walking inside it." And "Six eiders are sitting about on the ice, saying 'oo' to each other, like people
+being told something." Horror and comedy in one frame and neither spoils the other. They didn't attack. They
+walked off north. I just waited until they'd gone, which felt like playing cleverly.
+And... "a lump of dirty ice ... with something square inside it", old prints leading to it. The frozen box
+again. I know the answer already (torch). This time a sea-chest "a hundred miles from any sea".
+2:04 I sat back in my chair. The tracks on the ice: "There is a hole in the snow here, the shape of something
+asleep, with room in it for a cart ... you could sit down in one [print]". Followed them, and:
+"It is asleep, with one paw over its nose. You could sit in the paw." LOOK AT BEAR: "so big that you
+had taken the back half of it for a hill". A white bear the size of a house, with a chest between its
+paws. (shot e2-great-bear) THAT is the wow. Evening two, minute 32. The build-up is what does it: small bears, then
+the hole, then the prints, then it.
+Then I robbed it. SNEAK TO CHEST: "There is nowhere to hide that a wolf's nose would not find" (wrong
+beast). OPEN CHEST: "You break the hasp", right under its chin, and it doesn't stir. Four arrows, feathers, 25
+silver, draught. After that entrance I wanted either teeth or treasure. I got feathers.
+DOESN'T FIT: "one paw over its nose": the picture has its eye open, head up, nose bare, paw in front.
+DOESN'T FIT: I dropped the sledge rope and the sledge turned into a second small iron-bound CHEST on
+the snow. I tried to open it; clicked it: "Taken: a loaded sledge." Cost: a minute of thinking there was more loot.
+The bear could be a fight. I died twice to three men with sticks. No.
+2:08 THE LEANING BID (shot e2-leaning-hall). A great hall drowned to its eaves in a frozen lake. "There
+was a hall here, and then there was a lake. The hall was the taller, by about a loft." I read that line
+twice. There are reavers all round it: "There's treasure in here," says one of them. "We're it." Somebody
+groans.
+DOESN'T FIT: "They all pick up their swords". Two pikes and a bow.
+Bones again: same "with an apology", same "a flint, and a letter the damp has made unreadable" as last night's. Word for word.
+I walked at the door. They came for me. I dived in past them: "It is pitch dark. Something nearby is
+breathing, and you hope it is you." YES. First hole in the ground in two evenings.
