@@ -622,3 +622,18 @@ I had a hero who could look after themselves this time. Started at some stones w
 **Best thing:** it all joined up tonight: sign, arch, tower, money, sword, lion, each because of the last. **Worst thing:** the same rooms behind different doors (the tower, the huts), and a word like "lion", "key", "cub" or "drum" falling on the floor. **Play tomorrow?** Yes, there's a volcano. **$20?** Yes.
 
 **Time:** 4:36 to 5:59, 1 h 23 min. **Fights:** two bears (won, hurt), three shieldmen (won, one draught), two fell wolves (won easily), lion (won). No deaths. First evening of no deaths since the first. **Money:** 900 up to 997, 940 spent and glad of it.
+
+---
+# When I finished
+
+## From memory
+(Written before reading back.)
+A cold country with a lot of sky. You see something from a hill and go to it.
+What I remember first is **the Hush**, the owl as tall as a door in a room with no sound, and the sun going down half way through. Then **three holes in the ice the shape of men**. Then pushing a sleeping archer off the wall of a fort. Then the hollow in the straw with a smaller hollow inside it. Then the snow lion wagging its backside like a cat. Then the hall under the lake with the big clawed thing I died to four times, and freezing the thin ice so I could walk on it. The table laid for two in the woods. The child's mittens on a string, in a frozen box. The fish cart I followed by its smell.
+People: Torvi, who clanks, and does knives. Svala, who does hats. A ferryman, Bram, who takes a penny. Botolf, whom I met and could tell you nothing about. A chief who said "You saw me put it down". Nobody else. They were all good for a line or two and I liked that they stopped there.
+The dead who walk north. They are in every country and never turn round.
+I couldn't tell you the names of most of the places. I could tell you what was in them.
+Still wondering: where the dead are going. What was on the other side of the barrow slab. What the door-key opens, and whether it's the Curlew Hat. Who laid the table for two. Whether the little bear is all right. Who scratched out the runes. What the glow on the ground was, with no smoke. What's in the volcano. That's a good list to be left with, and about half of it I tried to find out and was told no such word.
+
+## A last retelling
+It's an old-fashioned adventure game you type into, except it's also Skyrim, except it's all snow and very drily funny. I had four goes at it in four different bits of the north. The first was woods: robbers and wolves and a little ferry. The second was frozen lakes, and there's a drowned hall under one of them with a monster crab-sort-of-thing. The third was bare hills; I burgled a fort in the night, and then fell into a cave under a split rock and fought an owl the size of a door in complete silence. The fourth I was strong, and everything led to everything else: a carving sent me to a tower, there were robbers in the way, I took their money and bought a sword with it, there was a bear living in the tower with, I think, a cub, so I left her be, and shot a snow lion instead. You can do daft things like lie down in a coffin and it's thought of it. And then you ask it about the key it just gave you and it's never heard of keys.
