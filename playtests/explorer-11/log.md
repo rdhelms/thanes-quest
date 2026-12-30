@@ -228,3 +228,28 @@ Would I play tomorrow: yes. There's a ship in the ice on that map.
 Fights tonight: 3 (two reavers; three timber wolves; three "fat" wolves). All won with half my health or
 more left and no draught drunk. Clear warnings, buttons obeyed.
 Stopped at 1:31: evening's up, natural stop at the ruin.
+
+# Evening 2
+04:05 Restarted server and browser (planned). Clock starts at 1:32. "The Snow-Bent Rookery, 495 renown".
+Level 12, 260 silver, mail shirt, snares, a Frost spell. Then I read the sign on the very first screen.
+"It says DIG." ... Oh no. It's the same sign. That was my favourite joke yesterday.
+Word for word, down to the 45 silver. The joke of the week is a stamp. And beside it, boot tracks
+"Wherever they keep what they take is close: over the next rise": that's exactly how last night
+began. Two for two. I'll leave the thieves and go north, over ground I can't guess.
+1:36 Long Bench Shelter (shot e2-shelter). A carriers' stop on a frozen mere: thatched shelter, red and
+white pole with a bell, a letterbox, a loaded sledge, and a white hart "half as tall again as any
+deer", which "looks straight at you, without fear, the way a king looks at somebody who has come to
+ask for something". This screen is the prettiest yet. Then LOOK describes a mere, a nest and mushrooms
+and says NOTHING about the shelter, the bell, the box or the sledge.
+DOESN'T FIT: LOOK AT SHELTER answers with frostcaps ("where the ground is sheltered"). LOOK AT POLE: "The
+game does not know the word 'pole'", when the game's own words called it "a painted pole" last night.
+Cost: I tried four words to find out what the place was. LOOK AT BOX told me.
+The sledge: smoked fish for Last Loaf Shelter, 56 silver, within the day, "and wolves can smell it."
+That's a job from a thing, no quest-giver. Yes please. Took it. (Open it and help yourself is there too.)
+RING THE BELL: "Another bell answers yours, out in the trees. Then there is a pony, and behind the pony
+a woman in at least two hats". Svala. She sold me a far-glass for 160 of my 305 silver. "Everybody
+starts with the big end." It put a country of lakes on my map in one look: "Everything is suddenly
+much nearer, and has not noticed." I would have paid double. An explorer's tool, at a price that hurt a bit.
+DOESN'T FIT: her portrait has a yellow hood, not two hats. Only noticed.
+Svala about the hart: "I couldn't tell you. I could sell you something, though." She's the first
+person out here who would talk and she knows nothing about the giant white deer standing 3 yards from her.
