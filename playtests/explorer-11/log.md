@@ -642,7 +642,7 @@ It's an old-fashioned adventure game you type into, except it's also Skyrim, exc
 Most costly first.
 
 **Costly: I changed what I did, lost time, or lost a moment I'd earned**
-1. **The barrow slab, Hogni's Brake (evening 3).** The game: "A lever would shift it, in time: a stout pole, and something to cut one with." I came back over the map at night with a claw "as long as a scythe, on a white ash pole". LEVER SLAB WITH GLAIVE: "You set your shoulder to the slab and push." PRY SLAB WITH POLE: 'The game does not know the word "pole".' Words against words. Cost: a quarter of an hour, and it ended the evening. Same screen, three voices about trees: LOOK "Pines, close together, and dark between the trunks"; none drawn; MAKE FIRE "not a stick between the snow and the sky"; CUT BRANCH "good dry wood". (e3-mound-door, e3-mound-night)
+1. **The barrow slab, Hogni's Brake (evening 3).** The game: "A lever would shift it, in time: a stout pole, and something to cut one with." I came back over the map at night with a claw "as long as a scythe, on a white ash pole". LEVER SLAB WITH GLAIVE: "You set your shoulder to the slab and push." PRY SLAB WITH POLE: 'The game does not know the word "pole".' Words against words. Cost: about ten minutes, there and at it, and it ended the evening. Same screen, three voices about trees: LOOK "Pines, close together, and dark between the trunks"; none drawn; MAKE FIRE "not a stick between the snow and the sky"; CUT BRANCH "good dry wood". (e3-mound-door, e3-mound-night)
 2. **Cold Hearths, inside (evening 4).** Outside, a great round broken drum. Inside, the same square guardroom, hall and strongroom as Crow Hold, down to the chair, the shield, the key on its nail, the three spears and the fallen corner. LOOK says "one curved side" and "a fire in an iron basket"; neither is drawn. Picture against words, and a repeat. Cost: the pay-off of an hour's walk. (e4-cold-hearths, e4-hearths-hall, against e3-crow-hold-guardroom)
 3. **The fish-cart after the wolves (evening 1).** Three wolves dead and gone; LOOK: "Wolves have the cart, fat and idle among the fish"; TAKE FISH: "there are wolves lying on the heaps". Words against picture. Cost: the end of the best thread of that evening. LOOK AT WOLVES also calls the famous fat wolves "Lean and grey, with its ribs showing". (e1-fish-cart, e1-cart-no-wolves)
 4. **CROSS at the pit on the Wind Stair (evening 3).** The word the picture begs for sends you out by the door beside you. Coming out half dead it put me back in with the owls. The buttons cross properly. Words. (e3-wind-stair)
@@ -677,7 +677,7 @@ Most costly first.
 
 **The same words again:** the DIG sign (1, 2); the frozen box (1, 2); bones "with an apology" and the unreadable letter (1, 2); the camp that "was only ever somewhere to sit down" (three times); the bearskin in the stones (1, 3); the scratching barrel (1, 4); the worm's bones and its tooth (3, 4); the sledge of smoked fish (2, 4); "as if somebody were rubbing them out" (all four). Each was good once.
 
-**TOLD, and false or never checked:** nearly everything I was told was true: camps, fir tree, smoke, fish, posts, drum, home of the bears, "not far ahead" for the lion. That is worth a lot. Never checked: the volcano; the glow; the Curlew Hat; the snow on "Hold Hard"; the pass the reavers took back; the cart in the ferryman's story as far as Eldmark. False: "You put what you can see on your map", if you then ask the words.
+**TOLD, and false or never checked:** nearly everything I was told was true: camps, fir tree, smoke, fish, posts, drum, home of the bears, "not far ahead" for the lion. That is worth a lot. Never checked: the volcano; the glow; the Curlew Hat; the pass the reavers took back. False: "You put what you can see on your map", if you then ask the words.
 One thing I took back: "Borrowed, Not Returned" isn't unearned, it's for learning an enemy's move. It turns up long after, that's all.
 
 ## Puzzles
@@ -699,3 +699,35 @@ One thing I took back: "Borrowed, Not Returned" isn't unearned, it's for learnin
 16. **The lion (4).** Follow, shoot, learn the sway, follow the blood. Fair.
 
 I never opened the hint book. I half wanted it once, at the slab, only to ask where to find something that cuts a pole. I'd have been cross to need it for that.
+
+## Against the bar
+**Where it got there.** "Wow", said out loud, four times: the Hush and the dark coming down (3); the three holes in the ice (3); the first sight of the Millclaw in its hall (2); the aurora over the dead and the tower (4). "Vast": yes, from every hill, because what you see from a hill is there when you walk to it. "Deep": yes, wherever two things I'd learnt met each other, frost and ice, night and a fort, a roar and three shieldmen. "Typing is richer": GET IN COFFIN, SHOUT in the silent room, SOL in the stones, LISTEN to the wind. I'd have missed the best of it with buttons only. "Family friendly": as far as I saw, yes; dark in a good way.
+**Where it fell short.** "Affect players deeply": nearly, twice, and both times it slipped. The hollow in the straw, and the dead men's pack. The picture in my head was perfect, and when I reached out to do something about it there was nothing to hold. And each time I met a thing for the second time (the hut, the fort, the box, the bones) the country got smaller by that much. It isn't fewer places I'd ask for, it's that the second one should know it's the second.
+**Did the four evenings feel like four places?** Out of doors, yes: woods, lakes, bare hills, brown moor. You'd know one from another by a single picture. Evenings 3 and 4 share a name on the map, "The Bare Fells", and a skeleton. Indoors, no: huts are a hut and forts are a fort. The drowned hall and the Wind Stair were the exceptions, and they're the two I'd tell people about.
+**The one change that would do most:** make the words know what's in front of me. Whatever the game has just named, drawn, or put in my hand (a key, a pole, a cub, a lion, the drum on my map) ought to be a word it knows and has something to say about, and once a thing's dead, gone, taken or awake the words should have noticed. That's one job, and it would mend eight of my eleven costly ones.
+
+## Against the alternatives
+1. **Skyrim.** Still first on a tired evening: I can walk into any hole and the inside matches the outside, and my hands know it. But Skyrim never made me laugh and hasn't surprised me since about 2013.
+2. **This.** Above the other two for an evening when I want to be told something. More ideas an hour than Skyrim, better jokes than nearly anything, and a real reason to go over the next hill.
+3. **An old Sierra game.** I love them, I've finished them. This plays fairer (it warns you, it asks "Say it again, if you mean to", it puts you back at the door when you die), and it's bigger. Sierra knew every noun on the screen, mind. This doesn't yet.
+4. **Elden Ring.** Better fights by a mile, and I'm not always up to it. The Hush would hold its head up there. Three owls in a corner is the wrong thing to have borrowed.
+On evening 1 I'd have put this fourth. After evening 3 it was second, and stayed there.
+
+## A public review
+**Recommended.** 6.0 hours.
+Snow, silence, and the driest sense of humour in the north. You type what you want to do, or click if you can't be bothered, and an alarming amount of the time it has thought of it. I lay down in a stone coffin and there was a ring in it. I robbed a fort in my socks. I fought an owl as big as a door in a room with no sound, and the sun went down in the middle, and I shouted at it. See something from a hill, walk to it, it's there.
+Against: the second hut is the first hut, the second fort is the first fort, and every so often it hands you a key and then swears blind there's no such thing. Little gangs will kill you far more often than the big monsters. Stick with it past the first evening, which is the quietest.
+If you ever typed LOOK UNDER BED and hoped, this is yours.
+
+## Paying
+Yes, $20, and I'd feel I'd done well. After evening 1: just about, for the promise. After 2: yes, grumbling. After 3 and 4: without thinking.
+I'd tell one friend in particular, the one who also remembers dying on a staircase in 1986: "It's a Sierra game that thinks it's Skyrim. Get to the split rock. Don't take the pack. Actually, take the pack."
+
+## Anything else
+- **The clock:** 0:00 to 5:59 across four evenings (1 h 31, 1 h 39, 1 h 23, 1 h 23).
+- **Deaths:** none, seven, two, none. Seven on evening 2 was at the edge of what I'd put up with; what kept me was that each death said what I'd done wrong and was funny.
+- **The marks in a fight:** amber, meet it on the shield; red, get out of the way; white, hit it. It took me until evening 3 to be sure of that. On evening 4 the message just says so, "(Guard.)", "(Step aside.)", and it was a better evening for it. I'd have liked that on evening 2. I never worked out what "+++" means.
+- **Money:** three evenings with a purse full and next to nothing to spend it on, then Torvi. I'd have swapped a good deal for Torvi on evening 1.
+- **What I can't judge:** I couldn't hear anything. If the sound really does stop in the Hush's room, that would be extraordinary; if there's music over it, take it off. I read every word, and I'd guess the persona skims a third of the LOOKs. Fights came to me as a row of still pictures with time to think between, so they were easier to read for me than for a person at a keyboard, and "too deadly" may be worse than I say.
+- **The tool:** nothing stopped in the middle of an evening. No crash that I saw.
+- **Hint book:** not opened. Wanted once, at the slab.
